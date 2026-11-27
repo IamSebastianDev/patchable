@@ -21,7 +21,7 @@ test('keeps what was folded when coming back to a section', () => {
   const parts = document.querySelector<HTMLDetailsElement>('[data-group="Parts"]')!;
   parts.open = false;
 
-  section('library').click();
+  section('source').click();
   section('design').click();
 
   expect(document.querySelector('[data-group="Parts"]')).toBe(parts);

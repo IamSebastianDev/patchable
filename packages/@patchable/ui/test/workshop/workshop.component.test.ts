@@ -1,3 +1,4 @@
+import { output } from '@patchable/modules';
 import { expect, test } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
@@ -108,7 +109,7 @@ test.each([
 
 test('picks the normal of an input from the other inputs', () => {
   const { editor, handle, press, input, change, control, all } = mountWorkshop();
-  editor.open('output');
+  editor.importModule(JSON.stringify(output));
   press(handle('r'));
 
   expect(all('[data-field="normal"] option').map((o) => o.textContent?.trim())).toEqual([
@@ -196,12 +197,4 @@ test('deletes the selection with the button on the rail', () => {
 
   expect(all('[data-handle]')).toHaveLength(1);
   expect(remove().hasAttribute('disabled')).toBe(true);
-});
-
-test('opens another module from the library', () => {
-  const { picker, change, all } = mountWorkshop();
-
-  change(picker(), 'output');
-
-  expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual(['volume', 'l', 'r']);
 });

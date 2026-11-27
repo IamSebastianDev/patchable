@@ -1,3 +1,4 @@
+import { output } from '@patchable/modules';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
 
@@ -24,11 +25,11 @@ test('selects what it adds, and removes what is selected', () => {
   expect(editor.spec().nodes).toHaveLength(1);
 });
 
-test('opens another module as a fresh model', () => {
+test('imports another module as a fresh model', () => {
   const editor = createEditor();
   const before = editor.model();
 
-  editor.open('output');
+  editor.importModule(JSON.stringify(output));
 
   expect(editor.model()).not.toBe(before);
   expect(editor.spec().name).toBe('Output');

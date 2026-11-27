@@ -32,7 +32,6 @@ export const mountWorkshop = () => {
   const pin = (name: string) => find(`[data-pin="${name}"]`);
   const chip = (id: string) => find(`[data-chip="${id}"]`);
   const input = (name: string) => host.querySelector<HTMLInputElement>(`[data-field="${name}"]`)!;
-  const picker = () => host.querySelector<HTMLSelectElement>('[data-part="open"]')!;
 
   // What the module is now, as plain data.
   const control = (id: string) => editor.spec().controls.find((found) => found.id === id);
@@ -48,7 +47,6 @@ export const mountWorkshop = () => {
     pin,
     chip,
     input,
-    picker,
     press,
     change,
     control,

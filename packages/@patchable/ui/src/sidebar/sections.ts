@@ -1,11 +1,10 @@
 import type { Editor } from '@patchable/editor';
 import type { ComponentFragment } from '@grainular/nord';
-import { Braces, FolderOpen, PencilRuler, type IconNode } from 'lucide';
+import { Braces, PencilRuler, type IconNode } from 'lucide';
 import { Inspector } from '../inspector/inspector.component.js';
 import { Files } from '../workshop/files.component.js';
 import { Problems } from '../workshop/problems.component.js';
 import { Source } from '../workshop/source.component.js';
-import { Library } from './library.component.js';
 import { Palette } from './palette.component.js';
 
 type Group = {
@@ -40,11 +39,5 @@ export const sections: readonly Section[] = [
       { title: 'Problems', content: Problems },
       { title: 'JSON', content: Source },
     ],
-  },
-  {
-    name: 'library',
-    title: 'Library',
-    icon: FolderOpen,
-    groups: [{ title: 'Start from', content: Library }],
   },
 ];

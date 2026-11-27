@@ -1,4 +1,5 @@
 import { derived, flattened, grain, readonly } from '@grainular/grains';
+import { oscillator } from '@patchable/modules';
 import { manifests } from '@patchable/nodes';
 import { createValidator, type ManifestRegistry, type ModuleSpec } from '@patchable/spec';
 import { addControl, type Part } from '../action/add-control.js';
@@ -7,7 +8,6 @@ import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
 import { moduleFile } from '../file/module-file.js';
 import { readModule } from '../file/read-module.js';
-import { library } from '../library/library.js';
 import { createModel } from '../model/create-model.js';
 import { watchSpec } from '../model/watch-spec.js';
 import type { Selection } from './selection.js';
@@ -16,11 +16,11 @@ const registry: ManifestRegistry = manifests;
 const validate = createValidator(registry);
 
 const modelOf = (spec: ModuleSpec) => createModel({ spec, manifests: registry });
-const fromLibrary = (name: string) => modelOf(structuredClone(library[name]!));
 
 /** The state of the workshop: the module, what is selected, and which side shows. */
 export const createEditor = () => {
-  const model = grain(fromLibrary('oscillator'));
+  // Work starts on a copy of the oscillator; anything else comes from a file.
+  const model = grain(modelOf(structuredClone(oscillator)));
   const selection = grain<Selection | undefined>(undefined);
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
@@ -35,9 +35,6 @@ export const createEditor = () => {
     select(undefined);
     model.set(next);
   };
-
-  /** Starts over with a copy of something in the library. */
-  const open = (name: string) => load(fromLibrary(name));
 
   /**
    * Starts over with a module from a file. A file that is not a valid module
@@ -82,9 +79,7 @@ export const createEditor = () => {
     side: readonly(side),
     spec,
     issues,
-    library: Object.keys(library),
     select,
-    open,
     importModule,
     exportModule,
     flip,

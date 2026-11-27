@@ -1,3 +1,4 @@
+import { output } from '@patchable/modules';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
 import { moduleFile } from '../../src/file/module-file.js';
@@ -31,7 +32,7 @@ test('exports the module as it is, and imports it again', () => {
   const editor = createEditor();
   editor.model().name.set('Mine');
   const file = editor.exportModule()!;
-  editor.open('output');
+  editor.importModule(JSON.stringify(output));
 
   expect(editor.importModule(file.text)).toEqual([]);
 
