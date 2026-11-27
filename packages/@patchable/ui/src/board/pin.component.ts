@@ -1,6 +1,7 @@
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { ownerOf, type Carrying } from './create-carrying.js';
+import type { Carrying } from '../shared/create-carrying.js';
+import { ownerOf } from './owner-of.js';
 import type { Wiring } from './create-wiring.js';
 import type { Pin as PinPlace } from './layout-board.js';
 import { wirable } from './wirable.directive.js';

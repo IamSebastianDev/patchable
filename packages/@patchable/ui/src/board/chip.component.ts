@@ -5,7 +5,7 @@ import type { ModuleNode } from '@patchable/spec';
 import type { Point } from '../layout/point.js';
 import { movable } from '../workshop/movable.directive.js';
 import { CHIP } from './board-size.js';
-import type { Carrying } from './create-carrying.js';
+import type { Carrying } from '../shared/create-carrying.js';
 import type { Pin } from './layout-board.js';
 
 type ChipProps = {

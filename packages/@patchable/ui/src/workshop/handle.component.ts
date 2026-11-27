@@ -1,8 +1,9 @@
-import { derived, grain } from '@grainular/grains';
+import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { moveControl, type Editor } from '@patchable/editor';
 import type { Control } from '@patchable/spec';
 import type { Point } from '../layout/point.js';
+import type { Carrying } from '../shared/create-carrying.js';
 import { movable } from './movable.directive.js';
 
 type HandleProps = {
@@ -10,6 +11,7 @@ type HandleProps = {
   readonly control: Control;
   readonly at: Point;
   readonly panel: { readonly width: number; readonly height: number };
+  readonly carrying: Carrying;
 };
 
 /** How much room each kind takes up, around the point it is placed by. */
@@ -29,7 +31,8 @@ const within = (value: number, size: number) => Math.min(size, Math.max(0, value
  * Lies over a control while arranging, so that pressing it selects and drags
  * instead of turning or patching.
  */
-export const Handle = ({ editor, control, at, panel }: HandleProps) => {
+export const Handle = (props: HandleProps) => {
+  const { editor, control, at, panel, carrying } = props;
   const { id, kind } = control;
   const { selection, select, draft } = editor;
 
@@ -37,22 +40,25 @@ export const Handle = ({ editor, control, at, panel }: HandleProps) => {
     selection,
     (current) => current?.part === 'control' && current.id === id,
   );
-  // Only the handle moves while dragging; the control follows on release.
-  const offset = grain<Point>({ x: 0, y: 0 });
+  // A control stays on its panel, while dragging as on release.
+  const kept = (by: Point) => ({
+    x: within(at.x + by.x, panel.width) - at.x,
+    y: within(at.y + by.y, panel.height) - at.y,
+  });
 
+  const onDrag = (by: Point) => carrying.carry({ id, by: kept(by) });
   const onDrop = (by: Point | undefined) => {
-    offset.set({ x: 0, y: 0 });
+    carrying.carry(undefined);
     if (!by) return;
 
-    const x = within(at.x + by.x, panel.width);
-    const y = within(at.y + by.y, panel.height);
-    draft.edit(moveControl({ id, x, y }));
+    const moved = kept(by);
+    draft.edit(moveControl({ id, x: at.x + moved.x, y: at.y + moved.y }));
   };
 
-  const style = derived(
-    offset,
-    ({ x, y }) => `left: ${at.x}px; top: ${at.y}px; transform: translate(${x}px, ${y}px)`,
-  );
+  const style = carrying.follow(() => {
+    const now = carrying.shift(id, at);
+    return `left: ${now.x}px; top: ${now.y}px`;
+  });
 
   return html`
     <div
@@ -62,7 +68,7 @@ export const Handle = ({ editor, control, at, panel }: HandleProps) => {
       style="${style}"
       ${movable({
         onGrab: () => select({ part: 'control', id }),
-        onDrag: offset.set,
+        onDrag,
         onDrop,
       })}
     ></div>

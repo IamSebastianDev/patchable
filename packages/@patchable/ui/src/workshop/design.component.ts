@@ -6,6 +6,7 @@ import { locateJacks } from '../jack/locate-jacks.js';
 import { layoutControls } from '../layout/layout-controls.js';
 import { PANEL_HEIGHT, panelWidth } from '../layout/panel-size.js';
 import { Panel } from '../panel/panel.component.js';
+import { createCarrying } from '../shared/create-carrying.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { Handle } from './handle.component.js';
 
@@ -28,11 +29,19 @@ export const Design = ({ editor, module }: DesignProps) => {
     onUnplug: () => undefined,
   });
 
+  // A control being dragged takes its drawing along with its handle.
+  const carrying = createCarrying();
+  const styleOf = (id: string) =>
+    carrying.follow(() => {
+      const { x, y } = carrying.shift(id, { x: 0, y: 0 });
+      return `transform: translate(${x}px, ${y}px)`;
+    });
+
   return html`
     <div class="relative" data-rail>
-      ${Panel({ module, patching })}
+      ${Panel({ module, patching, styleOf })}
       ${spec.controls.map((control) =>
-        Handle({ editor, control, at: positions.get(control.id)!, panel: size }),
+        Handle({ editor, control, at: positions.get(control.id)!, panel: size, carrying }),
       )}
     </div>
   `;

@@ -232,3 +232,24 @@ test.each([
 
   expect(all('[data-field]').map((node) => node.dataset['field'])).toEqual(fields);
 });
+
+test.each(['tune', 'out'])('takes the %s control along while its handle is dragged', (id) => {
+  const { handle, editor } = mountWorkshop();
+  const drawn = () =>
+    document
+      .querySelector(
+        `[data-module="draft"] ${id === 'tune' ? '[data-part="knob-dial"]' : '[data-jack="out"]'}`,
+      )!
+      .getBoundingClientRect();
+  const before = { box: drawn(), spec: editor.draft.spec() };
+
+  handle(id).dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  window.dispatchEvent(new PointerEvent('pointermove', at(110, 60)));
+
+  expect([drawn().x - before.box.x, drawn().y - before.box.y]).toEqual([10, -40]);
+  // The module itself changes only on release.
+  expect(editor.draft.spec()).toBe(before.spec);
+
+  window.dispatchEvent(new PointerEvent('pointercancel'));
+  expect(drawn().y).toBe(before.box.y);
+});
