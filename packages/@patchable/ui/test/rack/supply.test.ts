@@ -41,3 +41,16 @@ test('is taken out like any module', () => {
 
   expect(all('[data-part="switch"]')).toEqual([]);
 });
+
+test('lets every LED know when the supply browns out', () => {
+  const { find, brownout } = mountRack();
+  const frame = find('[data-rail]');
+  expect(frame.dataset['brownout']).toBe('false');
+
+  brownout.set(0.5);
+
+  expect([frame.dataset['brownout'], frame.style.getPropertyValue('--strain')]).toEqual([
+    'true',
+    '0.5',
+  ]);
+});

@@ -1,6 +1,7 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
 import { instantiate, type ModuleInstance } from '@patchable/runtime';
 import type { Cable } from '@patchable/spec';
+import { createBrownout } from './create-brownout.js';
 import { followCables } from './follow-cables.js';
 import { followLeds } from './follow-leds.js';
 
@@ -14,13 +15,16 @@ type EngineModule = {
 type Options = {
   readonly modules: Grain<readonly EngineModule[]>;
   readonly cables: Grain<readonly Cable[]>;
+  /** How badly the supply is browning out, from 0 to 1. */
+  readonly strain: Grain<number>;
   readonly context: BaseAudioContext;
   readonly repeat: (tick: () => void) => () => void;
 };
 
 /** A running module, and the way to take it down again. */
-const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext) => {
-  const instance = instantiate(spec, context);
+const build = ({ spec, values, levels }: EngineModule, brownout: AudioNode) => {
+  const instance = instantiate(spec, brownout.context);
+  const steady = instance.drift(brownout);
 
   const subscriptions = Object.entries(values).map(([control, value]) => {
     instance.set(control, value());
@@ -30,6 +34,7 @@ const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext
 
   const dispose = () => {
     subscriptions.forEach((unsubscribe) => unsubscribe());
+    steady();
     instance.dispose();
     // Without power nothing is lit.
     Object.values(levels).forEach((level) => level.set(0));
@@ -39,11 +44,13 @@ const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext
 };
 
 /**
- * Builds the audio for a rack and keeps it following the rack's modules, values
- * and cables. The engine only listens: changing the rack is nothing but setting
+ * Builds the audio for a rack and keeps it following the rack's modules, values,
+ * cables and the strain on its supply. The engine only listens: changing the rack is nothing but setting
  * its grains. Returns the way to take it all down again.
  */
-export const startEngine = ({ modules, cables, context, repeat }: Options) => {
+export const startEngine = ({ modules, cables, strain, context, repeat }: Options) => {
+  const brownout = createBrownout(context);
+  brownout.strain(strain());
   const running = new Map<string, ReturnType<typeof build>>();
   const instances = new Map<string, ModuleInstance>();
 
@@ -62,7 +69,7 @@ export const startEngine = ({ modules, cables, context, repeat }: Options) => {
     list
       .filter(({ id }) => !running.has(id))
       .forEach((module) => {
-        const built = build(module, context);
+        const built = build(module, brownout.output);
         running.set(module.id, built);
         instances.set(module.id, built.instance);
       });
@@ -78,12 +85,17 @@ export const startEngine = ({ modules, cables, context, repeat }: Options) => {
   };
   sync();
 
-  const subscriptions = [modules.subscribe(sync), cables.subscribe(sync)];
+  const subscriptions = [
+    modules.subscribe(sync),
+    cables.subscribe(sync),
+    strain.subscribe(brownout.strain),
+  ];
   const unfollow = followLeds({ modules, instances, repeat });
 
   return () => {
     unfollow();
     subscriptions.forEach((unsubscribe) => unsubscribe());
     running.forEach(({ dispose }) => dispose());
+    brownout.dispose();
   };
 };

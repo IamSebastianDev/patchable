@@ -1,0 +1,24 @@
+/*
+ * Under a supply that cannot keep up, every LED dims and flickers, more so the
+ * further over it is: --strain runs from 0 to 1.
+ */
+@reference '../theme/theme.css';
+
+[data-brownout='true'] .led-lamp::after {
+  animation: brownout 1.3s linear infinite;
+}
+
+@keyframes brownout {
+  0%,
+  22%,
+  40%,
+  71%,
+  100% {
+    filter: brightness(calc(0.85 - var(--strain) * 0.25));
+  }
+
+  26%,
+  74% {
+    filter: brightness(calc(0.7 - var(--strain) * 0.55));
+  }
+}

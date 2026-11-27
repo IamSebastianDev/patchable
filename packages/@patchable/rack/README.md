@@ -23,6 +23,9 @@ replaces it. Only it and the modules plugged into it are built. `load` is what t
 draw, from their nodes and LEDs; past `TRIP_AT` times the capacity it trips, and
 the next switch on resets it. A new module is plugged in while there are headers.
 
+Between the capacity and the trip it browns out: `brownout` goes from 0 to 1, and
+every oscillator sags flat and wobbles on top of its tuning, knobs untouched.
+
 `revise({ source, spec })` gives the modules from one source a new spec, keeping
 knob positions and the cables that still have their jacks.
 

@@ -16,6 +16,7 @@ export const mountRack = () => {
   const powered = grain(false);
   const tripped = grain(false);
   const load = grain(60);
+  const brownout = grain(0);
   const wired = grain<readonly string[]>(['vco', 'out']);
   const screws = grain<ScrewHead>('slit');
   const size = grain({ hp: 30, rows: 2 });
@@ -56,6 +57,7 @@ export const mountRack = () => {
         powered,
         tripped,
         load,
+        brownout,
         wired,
         screws,
         size,
@@ -92,6 +94,7 @@ export const mountRack = () => {
     presses,
     tripped,
     load,
+    brownout,
     wired,
     cableColor,
     memory,

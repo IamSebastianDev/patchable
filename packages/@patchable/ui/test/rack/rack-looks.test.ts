@@ -41,6 +41,7 @@ test('draws a module in a rack as it was designed', () => {
         powered: grain(false),
         tripped: grain(false),
         load: grain(0),
+        brownout: grain(0),
         wired: grain(['one']),
         screws: grain('slit'),
         size: grain({ hp: 30, rows: 1 }),

@@ -16,6 +16,7 @@ import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
 import { moduleDraw } from '../power/module-draw.js';
 import { plugIn } from '../power/plug-in.js';
+import { strainOf } from '../power/strain-of.js';
 import { opened } from './opened.js';
 import { fits, freePlace, smallestCase } from './placement.js';
 
@@ -87,6 +88,14 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     const unit = rating();
     return unit !== undefined && load() > unit.capacity * TRIP_AT;
   };
+
+  /** How badly the supply would brown out under that load. */
+  const strain = derived(load, (drawn) => {
+    const unit = rating();
+    return unit ? strainOf({ load: drawn, capacity: unit.capacity }) : 0;
+  });
+  /** How badly it does: nothing browns out without power. */
+  const brownout = derived(combined([strain, powered]), ([amount, on]) => (on ? amount : 0));
 
   // Follows every knob and place of every module there is, whichever those are.
   const states = flattened(
@@ -221,7 +230,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
 
   const powerOn = () => {
     const { context, close } = openAudio();
-    const stop = startEngine({ modules: live, cables, context, repeat });
+    const stop = startEngine({ modules: live, cables, strain, context, repeat });
     // What is plugged in later can be too much as well.
     const watch = load.subscribe(() => {
       if (overloaded()) trip();
@@ -257,6 +266,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     supply,
     wired: readonly(wired),
     load,
+    brownout,
     tripped: readonly(tripped),
     patch,
     setScrews: (head: ScrewHead) => screws.set(head),

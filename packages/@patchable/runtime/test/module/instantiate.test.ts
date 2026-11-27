@@ -107,3 +107,15 @@ test('tells how strong the signal into an LED is, without passing it on', async 
   expect(peak(samples)).toBe(0);
   expect(() => level('out')).toThrow('No LED');
 });
+
+test('pulls the pitch by what drifts it, and lets go again', async () => {
+  const context = offline();
+  const instance = instantiate(tone, context);
+  instance.connect('out', context.destination);
+  const octave = new ConstantSourceNode(context, { offset: -1200 });
+  octave.start();
+
+  instance.drift(octave);
+
+  expect(Math.abs(cycles(await render(context)) - 220)).toBeLessThanOrEqual(1);
+});

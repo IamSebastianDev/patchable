@@ -71,6 +71,19 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return found.level();
   };
 
+  /**
+   * Adds a signal, in cents, to the pitch of whatever has one, on top of how it
+   * is tuned. Returns the way to undo that.
+   */
+  const drift = (source: AudioNode) => {
+    assertRunning();
+
+    const pitches = [...nodes.values()].flatMap((node) => (node.drift ? [node.drift] : []));
+    pitches.forEach((pitch) => source.connect(pitch));
+
+    return () => pitches.forEach((pitch) => source.disconnect(pitch));
+  };
+
   /** Stops and disconnects everything the module created. */
   const dispose = () => {
     disposed = true;
@@ -79,7 +92,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     lamps.forEach((lamp) => lamp.disconnect());
   };
 
-  return { set, connect, inlet, level, dispose };
+  return { set, connect, inlet, level, drift, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

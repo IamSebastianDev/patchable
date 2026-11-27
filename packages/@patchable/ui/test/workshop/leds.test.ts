@@ -50,6 +50,7 @@ const mountLamp = (settings: Settings) => {
         powered: grain(true),
         tripped: grain(false),
         load: grain(0),
+        brownout: grain(0),
         wired: grain(['one']),
         screws: grain('slit'),
         size: grain({ hp: 30, rows: 1 }),

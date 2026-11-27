@@ -4,6 +4,8 @@ import type { InputBinding } from './input-binding.factory.js';
 export type NodeInstance = {
   readonly inputs: Readonly<Record<string, InputBinding>>;
   readonly outputs: Readonly<Record<string, AudioNode>>;
+  /** Pitch in cents, for what has one: a failing supply pulls it out of tune. */
+  readonly drift?: AudioParam;
   /** Stops and disconnects the node. Safe to call twice. */
   readonly dispose: () => void;
 };

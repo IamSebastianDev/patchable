@@ -18,5 +18,5 @@ export const createOscillator: NodeFactory = (context, params) => {
     }),
   };
 
-  return wrapNode({ node, inputs, params });
+  return { ...wrapNode({ node, inputs, params }), drift: node.detune };
 };

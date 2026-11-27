@@ -14,6 +14,7 @@ import { RackSidebar, type RackSidebarProps } from './rack-sidebar.component.js'
 import { Slot } from './slot.component.js';
 import '../workshop/workshop.component.css';
 import './rack.component.css';
+import './brownout.css';
 
 type RackProps = RackSidebarProps & {
   readonly modules: Grain<readonly RackModule[]>;
@@ -26,6 +27,8 @@ type RackProps = RackSidebarProps & {
   /** The modules plugged into the supply. */
   readonly wired: Grain<readonly string[]>;
   readonly load: Grain<number>;
+  /** How badly the supply is browning out, from 0 to 1. */
+  readonly brownout: Grain<number>;
   readonly onPower: () => void;
 };
 
@@ -39,7 +42,7 @@ const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
 export const Rack = (props: RackProps) => {
   const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
-  const { powered, tripped, wired, load, onPower } = props;
+  const { powered, tripped, wired, load, brownout, onPower } = props;
   const power = { powered, tripped, load, onPower };
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
@@ -87,8 +90,9 @@ export const Rack = (props: RackProps) => {
     ({ x, y, zoom }) => `transform: translate(${x}px, ${y}px) scale(${zoom})`,
   );
   const dimensions = derived(
-    size,
-    ({ hp, rows }) => `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px`,
+    combined([size, brownout]),
+    ([{ hp, rows }, strain]) =>
+      `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px; --strain: ${strain}`,
   );
   // Two rails to a row, which the panels are screwed onto.
   const strips = derived(size, ({ rows }) =>
@@ -106,7 +110,13 @@ export const Rack = (props: RackProps) => {
           ${picksCables((input) => clicked.set(input))}
         >
           <div class="absolute top-6 left-6 origin-top-left" style="${world}" data-world>
-            <div class="case" style="${dimensions}" data-rail data-screws="${screws}">
+            <div
+              class="case"
+              style="${dimensions}"
+              data-rail
+              data-screws="${screws}"
+              data-brownout="${derived(brownout, (strain) => strain > 0)}"
+            >
               ${$each(strips).$as(
                 (top) =>
                   html`<div class="case-rail h-3" style="top: ${top}px" data-part="strip"></div>`,

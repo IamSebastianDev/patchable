@@ -23,7 +23,8 @@ colours: the rack has a usual one, and a clicked cable can be given its own.
 
 A power supply is a module like any other: a switch and a meter wired to a
 `supply` node. Three are built in and you can design your own. A module
-without a header, or in a rack without a supply, shows that it has no power.
+without a header, or in a rack without a supply, shows that it has no power. A
+supply that is over its capacity browns out: the rack's LEDs dim and flicker.
 
 ## Patching
 

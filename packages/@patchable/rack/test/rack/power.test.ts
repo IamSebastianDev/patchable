@@ -2,6 +2,7 @@ import { oscillator, supplies } from '@patchable/modules';
 import { supplyIn } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { offlineRack } from '../fixtures/offline-rack.js';
+import { strainOf } from '../../src/power/strain-of.js';
 
 const [small, medium] = supplies;
 type Rack = ReturnType<typeof offlineRack>['rack'];
@@ -94,4 +95,32 @@ test('switches off when its supply is taken out', () => {
   rack.remove('psu');
 
   expect([rack.powered(), closed.length]).toEqual([false, 1]);
+});
+
+test('strains from over capacity up to where it trips', () => {
+  const strains = [150, 200, 230, 260, 400].map((load) => strainOf({ load, capacity: 200 }));
+
+  expect(strains.map((strain) => Math.round(strain * 100) / 100)).toEqual([0, 0, 0.5, 1, 1]);
+});
+
+test('browns out only while powered and over capacity', () => {
+  const { rack } = offlineRack();
+  // 240 mA on a supply of 200.
+  addOscillators(rack, 6);
+  expect(rack.brownout()).toBe(0);
+
+  rack.togglePower();
+  expect(rack.brownout()).toBeCloseTo(2 / 3);
+
+  rack.remove(rack.modules().at(-1)!.id);
+  expect(rack.brownout()).toBeCloseTo(1 / 6);
+});
+
+test('sounds flat while browning out', async () => {
+  const { rack, listen } = offlineRack();
+  addOscillators(rack, 6);
+
+  rack.togglePower();
+
+  expect((await listen()).hertz).toBeLessThan(440);
 });

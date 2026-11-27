@@ -14,7 +14,8 @@ const announce = () => {
 };
 
 export const RackPage = () => {
-  const { modules, cables, powered, screws, size, cableColor, wired, load, tripped } = rack;
+  const { modules, cables, powered, screws, size, cableColor, wired, load, brownout, tripped } =
+    rack;
 
   queueMicrotask(announce);
 
@@ -27,6 +28,7 @@ export const RackPage = () => {
     cableColor,
     wired,
     load,
+    brownout,
     tripped,
     choices,
     files,
