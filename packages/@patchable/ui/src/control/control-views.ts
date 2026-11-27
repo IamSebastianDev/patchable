@@ -1,0 +1,104 @@
+import { combined, derived, type Grain } from '@grainular/grains';
+import { html, type ComponentFragment } from '@grainular/nord';
+import type { ControlModel } from '@patchable/editor';
+import { decalPaths } from '../decal/decal-paths.js';
+import { decalStyle } from '../decal/decal-style.js';
+import { Decal } from '../decal/decal.component.js';
+import { Picture } from '../decal/picture.component.js';
+import { Jack } from '../jack/jack.component.js';
+import { Knob } from '../knob/knob.component.js';
+import { controlSizes } from '../layout/control-sizes.js';
+import type { Point } from '../layout/point.js';
+import { positionStyle } from '../layout/position-style.js';
+import { Led } from '../led/led.component.js';
+import { Slider } from '../slider/slider.component.js';
+import type { ControlHost, ModelBy } from './control-host.js';
+
+type Kind = ControlModel['kind'];
+
+export type ViewProps<K extends Kind = Kind> = {
+  readonly control: ModelBy[K];
+  /** Where on the panel it sits. */
+  readonly at: Grain<Point>;
+  readonly host: ControlHost;
+};
+
+/** A control shows its label, or its id when it has none. */
+const labelOf = ({ id, label }: ControlModel) =>
+  derived(combined([id, label]), ([name, text]) => text || name);
+
+/** Knobs and sliders hold the same kind of value, and differ in how it is drawn. */
+const range =
+  (draw: typeof Knob) =>
+  ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
+    const { min, max, curve, size } = control;
+
+    return draw({
+      label: labelOf(control),
+      value: host.value(control),
+      range: derived(combined([min, max, curve]), ([low, high, bend]) => ({
+        min: low,
+        max: high,
+        // An unset curve is held as `''` once it has been through a select.
+        curve: bend || undefined,
+      })),
+      initial: control.default,
+      style: positionStyle(at),
+      size,
+    });
+  };
+
+const jack = ({ control, at, host }: ViewProps<'jack'>) =>
+  Jack({
+    label: labelOf(control),
+    dir: control.dir(),
+    module: host.module,
+    jack: control.id,
+    style: positionStyle(at),
+    ...host.jack(control),
+  });
+
+const led = ({ control, at, host }: ViewProps<'led'>) =>
+  Led({
+    label: labelOf(control),
+    glow: host.glow(control),
+    color: control.color,
+    style: positionStyle(at),
+    size: control.size,
+  });
+
+const decal = ({ control: { shape, size, turn, blend, color }, at }: ViewProps<'decal'>) =>
+  Decal({
+    path: derived(shape, (name) => decalPaths[name]),
+    style: derived(combined([at, size, turn, blend]), ([point, side, angle, mix]) =>
+      decalStyle({ ...point, size: side, turn: angle, blend: mix }),
+    ),
+    color,
+  });
+
+const image = ({ control: { source, size, turn, blend }, at }: ViewProps<'image'>) =>
+  Picture({
+    source,
+    style: derived(combined([at, size, turn, blend]), ([point, side, angle, mix]) =>
+      decalStyle({ ...point, size: side || controlSizes.image, turn: angle, blend: mix }),
+    ),
+  });
+
+/** Kinds there is no drawing for yet are left blank. */
+const blank = () => html``;
+
+/**
+ * How each kind of control is drawn, wherever its panel is. The type asks for
+ * every kind, so a new one cannot be forgotten.
+ */
+export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => ComponentFragment } = {
+  knob: range(Knob),
+  slider: range(Slider),
+  jack,
+  switch: blank,
+  button: blank,
+  led,
+  scope: blank,
+  decal,
+  image,
+};

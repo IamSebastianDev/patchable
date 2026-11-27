@@ -12,6 +12,10 @@ mount(() => Rack({ modules, cables, powered, screws, onPower, onPlug, onUnplug, 
 Knobs, sliders, jacks, LEDs, decals and pictures are drawn. Switches, buttons and
 scopes are not drawn yet.
 
+Rack and workshop draw every control with the same views, from the same model. A
+`ControlHost` supplies what differs: in a rack, knobs turn the rack's values and
+jacks take cables; while designing, nothing is connected.
+
 ## Patching
 
 Drag from jack to jack, either way round. Grab a patched input to move its cable,

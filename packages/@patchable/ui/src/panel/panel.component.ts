@@ -1,11 +1,11 @@
 import { html } from '@grainular/nord';
+import { createModel } from '@patchable/editor';
+import { manifests } from '@patchable/nodes';
 import type { Patching } from '../cable/create-patching.js';
-import { layoutControls } from '../layout/layout-controls.js';
-import { PANEL_HEIGHT, panelWidth } from '../layout/panel-size.js';
-import { Control } from './control.component.js';
-import { DEFAULT_COLOR } from './default-color.js';
-import { DEFAULT_FINISH } from './default-finish.js';
-import { PanelFrame } from './panel-frame.component.js';
+import { controlView } from '../control/control-view.js';
+import { rackHost } from '../control/rack-host.js';
+import { layoutModel } from '../layout/layout-model.js';
+import { ModulePanel } from './module-panel.component.js';
 import type { RackModule } from './rack-module.js';
 
 type PanelProps = {
@@ -13,21 +13,23 @@ type PanelProps = {
   readonly patching: Patching;
 };
 
-/** The front of a module in a rack, drawn entirely from its spec. */
+/**
+ * The front of a module in a rack. It is drawn from the same model the workshop
+ * edits, which in a rack simply never changes.
+ */
 export const Panel = ({ module, patching }: PanelProps) => {
-  const { id, spec } = module;
-  const { controls, name, title = name, hp } = spec;
-  const { color = DEFAULT_COLOR, finish = DEFAULT_FINISH } = spec;
-  const positions = layoutControls(spec);
+  const model = createModel({ spec: module.spec, manifests });
+  const layout = layoutModel(model);
+  const host = rackHost({ module, patching });
 
-  return PanelFrame({
-    module: id,
-    title,
-    color,
-    finish,
-    style: `width: ${panelWidth(hp)}px; height: ${PANEL_HEIGHT}px`,
-    children: html`${controls.map((control) =>
-      Control(control.kind, { control, module, patching, ...positions.get(control.id)! }),
-    )}`,
+  return ModulePanel({
+    module: module.id,
+    model,
+    layout,
+    children: html`${model
+      .controls()
+      .map((control) =>
+        controlView(control.kind, { control, at: layout.controlAt(control), host }),
+      )}`,
   });
 };
