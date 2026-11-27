@@ -17,7 +17,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
   const nodes = createNodes({ spec, context });
   const jacks = createJacks({ spec, context });
   connectWires({ spec, nodes, jacks: jacks.nodes });
-  const setters = createSetters({ spec, nodes });
+  const setters = createSetters({ spec, nodes, context });
 
   let disposed = false;
 
