@@ -7,6 +7,7 @@ import { layoutControls } from '../layout/layout-controls.js';
 import { PANEL_HEIGHT, panelWidth } from '../layout/panel-size.js';
 import { Panel } from '../panel/panel.component.js';
 import { createCarrying } from '../shared/create-carrying.js';
+import { Guides } from '../snap/guides.component.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { Handle } from './handle.component.js';
 
@@ -41,8 +42,9 @@ export const Design = ({ editor, module }: DesignProps) => {
     <div class="relative" data-rail>
       ${Panel({ module, patching, styleOf })}
       ${spec.controls.map((control) =>
-        Handle({ editor, control, at: positions.get(control.id)!, panel: size, carrying }),
+        Handle({ editor, control, positions, panel: size, carrying }),
       )}
+      ${Guides({ carrying })}
     </div>
   `;
 };

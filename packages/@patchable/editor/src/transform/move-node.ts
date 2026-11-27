@@ -1,3 +1,4 @@
+import { toHalf } from './to-half.js';
 import { updateNode } from './update-node.js';
 
 type Options = {
@@ -6,6 +7,6 @@ type Options = {
   readonly y: number;
 };
 
-/** Places a node on the board by hand, on whole pixels. */
+/** Places a node on the board by hand, on half pixels. */
 export const moveNode = ({ id, x, y }: Options) =>
-  updateNode({ id, change: (node) => ({ ...node, x: Math.round(x), y: Math.round(y) }) });
+  updateNode({ id, change: (node) => ({ ...node, x: toHalf(x), y: toHalf(y) }) });

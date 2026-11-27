@@ -37,10 +37,10 @@ test.each(['r', 'Not valid', ''])('refuses to rename a control to "%s"', (to) =>
   expect(renameControl({ from: 'l', to })(spec)).toBe(spec);
 });
 
-test('moves a control to whole pixels without touching the others', () => {
+test('moves a control to half pixels without touching the others', () => {
   const next = moveControl({ id: 'amount', x: 10.4, y: 20.6 })(spec);
 
-  expect(next.controls[0]).toMatchObject({ x: 10, y: 21 });
+  expect(next.controls[0]).toMatchObject({ x: 10.5, y: 20.5 });
   expect(next.controls.slice(1)).toEqual(spec.controls.slice(1));
 });
 

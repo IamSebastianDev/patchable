@@ -1,3 +1,4 @@
+import { toHalf } from './to-half.js';
 import { updateControl } from './update-control.js';
 
 type Options = {
@@ -6,9 +7,12 @@ type Options = {
   readonly y: number;
 };
 
-/** Places a control by hand, on whole pixels, overriding the automatic layout. */
+/**
+ * Places a control by hand, overriding the automatic layout. On half pixels,
+ * which that layout itself uses, so one can line up exactly with the other.
+ */
 export const moveControl = ({ id, x, y }: Options) =>
   updateControl({
     id,
-    change: (control) => ({ ...control, x: Math.round(x), y: Math.round(y) }),
+    change: (control) => ({ ...control, x: toHalf(x), y: toHalf(y) }),
   });

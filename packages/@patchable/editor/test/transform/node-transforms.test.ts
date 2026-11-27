@@ -51,6 +51,6 @@ test('moves a wire in one step, and never doubles one', () => {
   expect(rewire({ add: ['r', 'amp.in'] })(moved).wires).toEqual(moved.wires);
 });
 
-test('places a node on whole pixels', () => {
-  expect(moveNode({ id: 'amp', x: 1.6, y: 2.2 })(spec).nodes[0]).toMatchObject({ x: 2, y: 2 });
+test('places a node on half pixels', () => {
+  expect(moveNode({ id: 'amp', x: 1.6, y: 2.2 })(spec).nodes[0]).toMatchObject({ x: 1.5, y: 2 });
 });

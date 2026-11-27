@@ -47,6 +47,9 @@
   --color-canvas: #101114;
   --color-canvas-dot: #26282d;
 
+  /* Alignment guides while dragging. */
+  --color-guide: #ff4fa3;
+
   /* The logic board behind a panel. */
   --color-board: #123d2b;
   --color-chip: #151515;

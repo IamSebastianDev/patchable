@@ -1,10 +1,13 @@
 import { derived, grain } from '@grainular/grains';
 import type { Point } from '../layout/point.js';
+import type { Guides } from '../snap/snap.js';
 
 /** Something being dragged, and how far from where it lies. */
 type Carried = {
   readonly id: string;
   readonly by: Point;
+  /** What it has lined up with on the way. */
+  readonly guides?: Guides;
 };
 
 /**
@@ -25,6 +28,7 @@ export const createCarrying = () => {
 
   return {
     shift,
+    guides: (): Guides => carried()?.guides ?? {},
     /** Something to bind to: recomputed whenever what is carried moves. */
     follow: <T>(read: () => T) => derived(carried, read),
     carry: (next: Carried | undefined) => carried.set(next),

@@ -6,6 +6,8 @@ import { layoutControls } from '../layout/layout-controls.js';
 import { panelWidth } from '../layout/panel-size.js';
 import { Chip } from './chip.component.js';
 import { createCarrying } from '../shared/create-carrying.js';
+import { Guides } from '../snap/guides.component.js';
+import { nodeLines } from '../snap/node-lines.js';
 import { ownerOf } from './owner-of.js';
 import { createWiring } from './create-wiring.js';
 import { layoutBoard } from './layout-board.js';
@@ -62,8 +64,17 @@ export const Board = ({ editor, spec }: BoardProps) => {
       ></div>
       ${spec.controls.map((control) => Pad({ editor, control, at: positions.get(control.id)! }))}
       ${traces.map(({ path, type }) => Wire({ path, type }))}
-      ${chips.map((chip) => Chip({ editor, pins, carrying, ...chip }))}
+      ${chips.map((chip) =>
+        Chip({
+          editor,
+          pins,
+          carrying,
+          lines: nodeLines(chip.node.id, { chips, pins }),
+          ...chip,
+        }),
+      )}
       ${pins.map((pin) => Pin({ pin, wiring, carrying }))} ${Wire({ path: held })}
+      ${Guides({ carrying })}
     </div>
   `;
 };

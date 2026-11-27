@@ -3,12 +3,20 @@ import type { Point } from '../layout/point.js';
 import { followPointer } from '../shared/follow-pointer.js';
 import { scaleOf } from '../shared/scale-of.js';
 
+export type Drag = {
+  /** How far it has been carried, in pixels of the element's canvas. */
+  readonly by: Point;
+  /** How much that canvas is magnified on screen. */
+  readonly scale: number;
+  /** Alt is held: put it exactly where the pointer says. */
+  readonly free: boolean;
+};
+
 type Options = {
   readonly onGrab: () => void;
-  /** How far it has been carried so far, in pixels of the element's canvas. */
-  readonly onDrag: (by: Point) => void;
+  readonly onDrag: (drag: Drag) => void;
   /** Let go. `undefined` for a mere click, or a gesture taken away. */
-  readonly onDrop: (by: Point | undefined) => void;
+  readonly onDrop: (drag: Drag | undefined) => void;
 };
 
 /** Below this, a press is a click that wobbled. */
@@ -26,17 +34,18 @@ export const movable = ({ onGrab, onDrag, onDrop }: Options) =>
 
       // The pointer moves on screen, the element in the zoomed canvas.
       const scale = scaleOf(element);
-      const offset = ({ clientX, clientY }: PointerEvent) => ({
-        x: (clientX - down.clientX) / scale,
-        y: (clientY - down.clientY) / scale,
+      const dragged = ({ clientX, clientY, altKey }: PointerEvent) => ({
+        by: { x: (clientX - down.clientX) / scale, y: (clientY - down.clientY) / scale },
+        scale,
+        free: altKey,
       });
 
-      const move = (event: PointerEvent) => onDrag(offset(event));
+      const move = (event: PointerEvent) => onDrag(dragged(event));
       const end = (event: PointerEvent) => {
-        const by = offset(event);
-        const moved = Math.hypot(by.x, by.y) * scale >= THRESHOLD;
+        const drag = dragged(event);
+        const moved = Math.hypot(drag.by.x, drag.by.y) * scale >= THRESHOLD;
 
-        onDrop(moved ? by : undefined);
+        onDrop(moved ? drag : undefined);
       };
 
       release?.();

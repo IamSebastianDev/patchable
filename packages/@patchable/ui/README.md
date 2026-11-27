@@ -20,6 +20,9 @@ or drop it on nothing to unplug; Delete unplugs a focused input.
 `Workshop({ editor })` arranges a module's panel, shows its fields in an
 inspector and its spec as JSON, and plays it through the editor's test bench.
 
+Dragging snaps controls and nodes into line, with guides; hold Alt to place
+freely.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that
