@@ -1,5 +1,5 @@
 {
-  "name": "@patchable/playground",
+  "name": "@patchable/rack-app",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,9 +8,10 @@
     "build": "tsc -p . && vite build"
   },
   "dependencies": {
+    "@grainular/nord": "^2.4.0",
     "@patchable/modules": "*",
-    "@patchable/runtime": "*",
-    "@patchable/spec": "*"
+    "@patchable/rack": "*",
+    "@patchable/ui": "*"
   },
   "devDependencies": {
     "@repository/configs": "*",

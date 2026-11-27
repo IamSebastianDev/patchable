@@ -6,7 +6,7 @@ A Eurorack-inspired Web Audio framework.
 
 ```sh
 npm install
-npm run dev     # playground at http://localhost:5173
+npm run dev     # the rack at http://localhost:5173
 npm run check   # format check, lint, build (type check), test; needs Google Chrome
 ```
 
