@@ -2,11 +2,13 @@
   "name": "patchable",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "type": "module",
   "scripts": {
     "build": "turbo run build",
+    "dev": "turbo run dev",
     "test": "turbo run test",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

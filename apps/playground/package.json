@@ -1,0 +1,17 @@
+{
+  "name": "@patchable/playground",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build"
+  },
+  "dependencies": {
+    "@patchable/runtime": "*",
+    "@patchable/spec": "*"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
