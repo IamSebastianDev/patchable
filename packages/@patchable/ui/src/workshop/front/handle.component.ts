@@ -28,7 +28,7 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   jack: 'size-9 -translate-y-1/2',
   switch: 'h-10 w-8 -translate-y-1/2',
   // A ring takes less height than a column.
-  meter: 'h-28 w-10 -translate-y-1/2 data-[look=circular]:size-16',
+  meter: 'h-20 w-8 -translate-y-1/2 data-[look=circular]:size-12',
   button: 'size-9 -translate-y-1/2',
   led: '-translate-y-1/2',
   // Small, so above whatever else it lies near.

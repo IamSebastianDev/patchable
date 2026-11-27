@@ -1,9 +1,13 @@
-/* A gauge that fills by its --level, in one of its looks, and what is said about it. */
+/*
+ * Light that grows with --level: an elongated LED, a stack of them or a ring.
+ * Each look is one shape, cut from the dark track and from the lit fill alike.
+ */
 @reference '../theme/theme.css';
 
+/* The gauge is centred on its place; what is said about it hangs below. */
 .meter {
-  --fill: var(--color-trace-value);
-  @apply absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1;
+  --fill: var(--color-glow);
+  @apply absolute -translate-x-1/2 -translate-y-1/2;
 }
 
 .meter[data-state='over'] {
@@ -14,48 +18,79 @@
   --fill: var(--color-led);
 }
 
-/* A column that fills from the bottom. */
 .meter-gauge {
-  @apply bg-jack-hole relative h-24 w-4 overflow-hidden rounded-sm;
+  @apply relative h-16 w-1.5;
+}
+
+.meter-track,
+.meter-light,
+.meter-fill {
+  @apply absolute inset-0 rounded-full;
+}
+
+.meter-track {
+  background: color-mix(in srgb, var(--color-jack-hole) 60%, transparent);
+}
+
+/* The glow is cast around whatever shape the fill has been cut to. */
+.meter-light {
+  filter: drop-shadow(0 0 1px var(--fill)) drop-shadow(0 0 4px var(--fill));
 }
 
 .meter-fill {
-  @apply absolute inset-x-0 bottom-0;
-  height: calc(var(--level) * 100%);
   background: var(--fill);
+  clip-path: inset(calc(100% - var(--level) * 100%) 0 0 0 round 3px);
 }
 
-/* The column cut into ten, which light one whole segment at a time. */
+/* Eight small LEDs, which light one whole one at a time. */
 .meter[data-look='segmented'] {
   & .meter-gauge {
-    mask-image: repeating-linear-gradient(to top, black 0 8%, transparent 8% 10%);
+    @apply h-15.5 w-4;
+  }
+
+  & .meter-track,
+  & .meter-fill {
+    @apply rounded-none;
+    mask-image: repeating-linear-gradient(to bottom, black 0 6px, transparent 6px 8px);
   }
 
   & .meter-fill {
-    height: round(var(--level) * 100%, 10%);
+    clip-path: inset(calc(100% - round(var(--level) * 8, 1) * 8px) 0 0 0);
   }
 }
 
-/* A ring that fills clockwise over the same sweep as a knob. */
+/* A thin ring, lit clockwise over the same sweep as a knob. */
 .meter[data-look='circular'] {
   & .meter-gauge {
-    @apply size-12 rounded-full;
+    @apply size-10;
+  }
+
+  & .meter-track,
+  & .meter-fill {
+    mask-image: radial-gradient(
+      closest-side,
+      transparent calc(100% - 4.5px),
+      black calc(100% - 4px) calc(100% - 0.5px),
+      transparent
+    );
+    clip-path: none;
+  }
+
+  & .meter-track {
     background: conic-gradient(
       from 225deg,
-      var(--fill) calc(var(--level) * 270deg),
-      var(--color-jack-hole) 0 270deg,
+      color-mix(in srgb, var(--color-jack-hole) 60%, transparent) 270deg,
       transparent 0
     );
-    mask-image: radial-gradient(closest-side, transparent 62%, black 64%);
   }
 
   & .meter-fill {
-    @apply hidden;
+    background: conic-gradient(from 225deg, var(--fill) calc(var(--level) * 270deg), transparent 0);
   }
 }
 
 .meter-text {
-  @apply h-3 whitespace-nowrap;
+  @apply absolute top-full left-1/2 mt-1.5 -translate-x-1/2 whitespace-nowrap;
 }
 
 .meter[data-state='tripped'] .meter-text {

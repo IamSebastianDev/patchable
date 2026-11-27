@@ -112,25 +112,15 @@ section[data-finish='print'] {
   box-shadow: 3px 3px 0 var(--color-art);
 }
 
-/* Ink in an outline, with the second colour behind. */
+/* Flat ink on a faint print of the same shape, and no light. */
 [data-finish='print'] .meter[data-state='ok'] {
   --fill: var(--color-panel-ink);
 }
 
-[data-finish='print'] .meter-gauge {
-  background: transparent;
-  box-shadow:
-    0 0 0 2px currentColor,
-    4px 4px 0 1px var(--color-art);
+[data-finish='print'] .meter-light {
+  filter: none;
 }
 
-/* Dark segments are printed faintly, or an empty meter would not be there at all. */
-[data-finish='print'] .meter[data-look='segmented'] .meter-gauge {
+[data-finish='print'] .meter:not([data-look='circular']) .meter-track {
   background: color-mix(in srgb, currentColor 18%, transparent);
-}
-
-[data-finish='print'] .meter[data-look='circular'] .meter-gauge {
-  background: conic-gradient(from 225deg, var(--fill) calc(var(--level) * 270deg), transparent 0);
-  box-shadow: none;
-  border: 2px solid currentColor;
 }

@@ -21,7 +21,8 @@ export const Meter = ({ level, text, state, look, style }: MeterProps) => html`
     style="${style}"
   >
     <div class="meter-gauge" style="${derived(level, (full) => `--level: ${Math.min(1, full)}`)}">
-      <span class="meter-fill"></span>
+      <span class="meter-track"></span>
+      <span class="meter-light"><span class="meter-fill"></span></span>
     </div>
     <output class="meter-text text-label" data-part="meter-text">${text}</output>
   </div>
