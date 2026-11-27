@@ -1,12 +1,13 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { blankModule, existingModules } from '@patchable/editor';
-import { Plus, Save, Trash2 } from 'lucide';
+import { FolderOpen, Plus, Save, Trash2 } from 'lucide';
 import { Inspector } from '../inspector/inspector.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { mayLeave } from '../workshop/may-leave.js';
 import { newModuleDialog } from '../workshop/new-module.dialog.js';
+import { openModuleDialog } from '../workshop/open-module.dialog.js';
 import type { WorkshopProps } from '../workshop/workshop-props.js';
 import { Collapsible } from './collapsible.component.js';
 import { HistoryButtons } from './history-buttons.component.js';
@@ -34,6 +35,14 @@ export const Sidebar = (props: WorkshopProps) => {
     const chosen = await openDialog(newModuleDialog, {
       caption: 'New module',
       props: { blank: blankModule, existing: existingModules, library },
+    });
+    if (chosen && (await mayLeave({ editor, onSave }))) editor.start(chosen.spec, chosen.id);
+  };
+
+  const openExisting = async () => {
+    const chosen = await openDialog(openModuleDialog, {
+      caption: 'Open a module',
+      props: { existing: existingModules, library },
     });
     if (chosen && (await mayLeave({ editor, onSave }))) editor.start(chosen.spec, chosen.id);
   };
@@ -69,6 +78,15 @@ export const Sidebar = (props: WorkshopProps) => {
           ${on('click', () => void startNew())}
         >
           ${Icon({ src: Plus })}
+        </button>
+        <button
+          type="button"
+          class="rail-button"
+          title="Open a module"
+          data-part="open"
+          ${on('click', () => void openExisting())}
+        >
+          ${Icon({ src: FolderOpen })}
         </button>
         <button
           type="button"
