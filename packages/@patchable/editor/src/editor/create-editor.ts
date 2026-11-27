@@ -7,6 +7,8 @@ import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
 import { createBench } from '../bench/create-bench.js';
 import { createValues } from '../bench/create-values.js';
+import { moduleFile } from '../file/module-file.js';
+import { readModule } from '../file/read-module.js';
 import { library } from '../library/library.js';
 import { createModel } from '../model/create-model.js';
 import { watchSpec } from '../model/watch-spec.js';
@@ -19,12 +21,12 @@ type Options = {
   readonly openAudio: Parameters<typeof createBench>[0]['openAudio'];
 };
 
-const modelFor = (name: string) =>
-  createModel({ spec: structuredClone(library[name]!), manifests: registry });
+const modelOf = (spec: ModuleSpec) => createModel({ spec, manifests: registry });
+const fromLibrary = (name: string) => modelOf(structuredClone(library[name]!));
 
 /** The state of the workshop: the module, what is selected, and the test bench. */
 export const createEditor = ({ openAudio }: Options) => {
-  const model = grain(modelFor('oscillator'));
+  const model = grain(fromLibrary('oscillator'));
   const selection = grain<Selection | undefined>(undefined);
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
@@ -59,10 +61,29 @@ export const createEditor = ({ openAudio }: Options) => {
 
   const select = (next: Selection | undefined) => selection.set(next);
 
-  /** Starts over with a copy of something in the library. */
-  const open = (name: string) => {
+  const load = (next: ReturnType<typeof modelOf>) => {
     select(undefined);
-    model.set(modelFor(name));
+    model.set(next);
+  };
+
+  /** Starts over with a copy of something in the library. */
+  const open = (name: string) => load(fromLibrary(name));
+
+  /**
+   * Starts over with a module from a file. A file that is not a valid module
+   * leaves everything as it was. Either way, says what was wrong with it.
+   */
+  const importModule = (text: string) => {
+    const { spec: read, issues: found } = readModule(text);
+    if (read) load(modelOf(read));
+
+    return found;
+  };
+
+  /** The module as a file, or nothing while it could not be read back. */
+  const exportModule = () => {
+    const current = spec();
+    return validate(current).ok ? moduleFile(current) : undefined;
   };
 
   const show = (next: 'front' | 'back') => {
@@ -95,6 +116,8 @@ export const createEditor = ({ openAudio }: Options) => {
     library: Object.keys(library),
     select,
     open,
+    importModule,
+    exportModule,
     show,
     add,
     insert,

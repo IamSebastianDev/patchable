@@ -2,6 +2,7 @@ import type { Editor } from '@patchable/editor';
 import type { ComponentFragment } from '@grainular/nord';
 import { Braces, FolderOpen, PencilRuler, type IconNode } from 'lucide';
 import { Inspector } from '../inspector/inspector.component.js';
+import { Files } from '../workshop/files.component.js';
 import { Problems } from '../workshop/problems.component.js';
 import { Source } from '../workshop/source.component.js';
 import { Library } from './library.component.js';
@@ -35,6 +36,7 @@ export const sections: readonly Section[] = [
     title: 'Source',
     icon: Braces,
     groups: [
+      { title: 'File', content: Files },
       { title: 'Problems', content: Problems },
       { title: 'JSON', content: Source },
     ],

@@ -23,6 +23,9 @@ inspector and its spec as JSON, and plays it through the editor's test bench.
 Dragging snaps controls and nodes into line, with guides; hold Alt to place
 freely.
 
+Modules are imported and exported as JSON files, under Source. A file that is not
+a valid module is refused with the reasons, and what is open stays.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that
