@@ -9,10 +9,10 @@ const Problem = ({ severity, path, message }: Issue) => html`
   </li>
 `;
 
-/** What is wrong with the module as it stands. */
-export const Problems = ({ editor: { draft } }: { readonly editor: Editor }) => html`
+/** What is wrong with the module as it stands. Audio waits until it is right. */
+export const Problems = ({ editor: { issues } }: { readonly editor: Editor }) => html`
   <ul class="grid gap-1" data-part="issues">
-    ${$each(derived(draft.issues, (issues) => [...issues]))
+    ${$each(derived(issues, (current) => [...current]))
       .$as(Problem)
       .$empty(() => html`<li class="text-muted text-xs" data-part="no-issues">None.</li>`)}
   </ul>

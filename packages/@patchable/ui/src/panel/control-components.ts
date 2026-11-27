@@ -1,7 +1,10 @@
+import { grain } from '@grainular/grains';
 import { html, type ComponentFragment } from '@grainular/nord';
 import type { Control as ControlSpec } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
+import { cableState } from '../jack/cable-state.js';
 import { Jack } from '../jack/jack.component.js';
+import { patchable } from '../jack/patchable.directive.js';
 import { Knob } from '../knob/knob.component.js';
 import type { RackModule } from './rack-module.js';
 
@@ -18,15 +21,40 @@ export type ControlProps<K extends Kind = Kind> = {
   readonly y: number;
 };
 
+const at = (x: number, y: number) => `left: ${x}px; top: ${y}px`;
+
 /** Knobs and sliders hold the same kind of value, and are both drawn as knobs. */
 const rangeKnob = ({ control, module, x, y }: ControlProps<'knob' | 'slider'>) => {
   const { id, label = id, min, max, curve, default: initial } = control;
 
-  return Knob({ label, value: module.values[id]!, min, max, curve, initial, x, y });
+  return Knob({
+    label,
+    value: module.values[id]!,
+    range: grain({ min, max, curve }),
+    initial: () => initial,
+    style: at(x, y),
+  });
 };
 
-const jack = ({ control: { id, label = id, dir }, module, patching, x, y }: ControlProps<'jack'>) =>
-  Jack({ label, dir, plug: { module: module.id, jack: id }, patching, x, y });
+const jack = ({
+  control: { id, label = id, dir },
+  module,
+  patching,
+  x,
+  y,
+}: ControlProps<'jack'>) => {
+  const plug = { module: module.id, jack: id };
+
+  return Jack({
+    label,
+    dir,
+    module: module.id,
+    jack: id,
+    style: at(x, y),
+    state: cableState({ patching, plug }),
+    behaviour: patchable({ patching, plug }),
+  });
+};
 
 /** Kinds the rack cannot play yet are left blank. */
 const blank = () => html``;

@@ -1,5 +1,5 @@
-/** What is selected: a control on the panel, or a node on the board behind it. */
-export type Selection = {
-  readonly part: 'control' | 'node';
-  readonly id: string;
-};
+import type { ControlModel } from '../model/control-model.js';
+import type { NodeModel } from '../model/node-model.js';
+
+/** What is selected: the control or node itself. */
+export type Selection = ControlModel | NodeModel;

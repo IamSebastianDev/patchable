@@ -11,10 +11,11 @@ const strokes: Readonly<Record<PortType, string>> = {
 };
 
 type WireProps = {
-  readonly path: string | Grain<string>;
+  readonly path: Grain<string>;
   readonly type?: PortType;
 };
 
+/** A whole `<svg>` per wire, so that its path is parsed as SVG. */
 export const Wire = ({ path, type = 'sig' }: WireProps) => html`
   <svg class="pointer-events-none absolute inset-0 size-full overflow-visible">
     <path

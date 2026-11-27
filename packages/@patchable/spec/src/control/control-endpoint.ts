@@ -5,7 +5,12 @@ import type { Control } from './control-schema.js';
  * How a control looks from inside its module. This flips the direction of a
  * jack: an input jack is where a signal comes from.
  */
-export const controlEndpoint = (control: Control) => {
+type Facing = {
+  readonly kind: Control['kind'];
+  readonly dir?: 'in' | 'out' | undefined;
+};
+
+export const controlEndpoint = (control: Facing) => {
   switch (control.kind) {
     case 'knob':
     case 'slider':

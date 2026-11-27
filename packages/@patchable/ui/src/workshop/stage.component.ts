@@ -1,12 +1,12 @@
-import { combined, derived } from '@grainular/grains';
+import { derived } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import type { Editor } from '@patchable/editor';
+import type { Editor, ModuleModel } from '@patchable/editor';
 import { Board } from '../board/board.component.js';
 import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
-import { panelWidth } from '../layout/panel-size.js';
+import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import type { Point } from '../layout/point.js';
-import { Design } from './design.component.js';
+import { Front } from './front/front.component.js';
 import { nudge } from './nudge.js';
 
 const arrows: Readonly<Record<string, Point>> = {
@@ -21,22 +21,33 @@ const takeFocus = ({ currentTarget }: Event) => {
 };
 
 /**
- * Where the module is worked on, from the front or from behind. While the sound
- * is being tested the handles step aside, so that knobs can be turned. It holds
- * the keyboard focus, because what is inside it is redrawn on every change.
+ * Where the module is worked on, from the front or from behind. Both faces stay
+ * drawn and follow the model; flipping only changes which one shows. Only another
+ * module is drawn anew.
  */
 export const Stage = ({ editor }: { readonly editor: Editor }) => {
   const { bench, side, selection, removeSelected } = editor;
+  const camera = createCamera();
 
-  // A one item list of what to draw: a new item is a new drawing.
-  const drawing = derived(combined([bench.shown, side]), ([shown, facing]) => [
-    { ...shown, facing },
-  ]);
+  // The layout in use, for the keyboard.
+  let layout: ModelLayout | undefined;
 
-  const faces = {
-    front: ({ spec, values }: ReturnType<typeof bench.shown>) =>
-      Design({ editor, module: { id: 'draft', spec, values } }),
-    back: ({ spec }: ReturnType<typeof bench.shown>) => Board({ editor, spec }),
+  const drawing = (model: ModuleModel) => {
+    layout = layoutModel(model);
+    // Both faces are placed by the width of the panel alone, so the panel stays
+    // put on a flip, and the board grows to its right.
+    const anchor = derived(layout.width, (width) => `margin-left: -${width / 2}px`);
+
+    return html`
+      <div class="w-max" style="${anchor}">
+        <div hidden="${derived(side, (facing) => facing !== 'front')}">
+          ${Front({ editor, model, layout })}
+        </div>
+        <div hidden="${derived(side, (facing) => facing !== 'back')}">
+          ${Board({ editor, model, layout })}
+        </div>
+      </div>
+    `;
   };
 
   const press = (event: KeyboardEvent) => {
@@ -49,24 +60,11 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
     if (testing || onPin || (!by && !deletes)) return;
 
     event.preventDefault();
-    const current = selection();
     if (!by) return removeSelected();
 
     const step = event.shiftKey ? 10 : 1;
-    if (current) nudge({ editor, selection: current, by: { x: by.x * step, y: by.y * step } });
+    if (selection()) nudge({ editor, layout: layout!, by: { x: by.x * step, y: by.y * step } });
   };
-
-  const camera = createCamera();
-
-  /*
-   * Both faces are placed by the width of the panel alone, so the panel stays put
-   * on a flip, and the board grows to its right.
-   */
-  const place = (shown: ReturnType<typeof bench.shown> & { facing: 'front' | 'back' }) => html`
-    <div class="w-max" style="margin-left: -${panelWidth(shown.spec.hp) / 2}px">
-      ${faces[shown.facing](shown)}
-    </div>
-  `;
 
   const world = derived(
     camera.view,
@@ -93,7 +91,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
         ${on('keydown', press)}
       >
         <div class="absolute top-12 left-1/3 origin-top-left" style="${world}" data-world>
-          ${$each(drawing).$as(place)}
+          ${$each(derived(editor.model, (model) => [model])).$as(drawing)}
         </div>
       </div>
       <button

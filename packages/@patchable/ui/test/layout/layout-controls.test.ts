@@ -13,7 +13,7 @@ test('places knobs above a row of jacks, inside the panel', () => {
 test('keeps a position the spec asks for', () => {
   const placed = layoutControls({
     ...output,
-    controls: [{ id: 'l', kind: 'jack', dir: 'in', x: 10, y: 20 }],
+    controls: [{ id: 'l', kind: 'jack', x: 10, y: 20 }],
   });
 
   expect(placed.get('l')).toEqual({ x: 10, y: 20 });

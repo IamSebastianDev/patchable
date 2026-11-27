@@ -1,44 +1,45 @@
-import { derived, type WritableGrain } from '@grainular/grains';
+import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { createTurning } from './create-turning.js';
-import type { curves } from './curves.js';
+import { createTurning, type Range } from './create-turning.js';
 import { turnable } from './turnable.directive.js';
 import './knob.component.css';
 
 type KnobProps = {
-  readonly label: string;
+  /** Plain text in a rack, a grain while the module is being designed. */
+  readonly label: string | Grain<string>;
   readonly value: WritableGrain<number>;
-  readonly min: number;
-  readonly max: number;
-  readonly curve?: keyof typeof curves | undefined;
-  readonly initial: number;
-  readonly x: number;
-  readonly y: number;
+  readonly range: Grain<Range>;
+  /** Where a double click turns it back to. */
+  readonly initial: () => number;
+  /** Where on the panel it sits, as `left` and `top`. */
+  readonly style: string | Grain<string>;
 };
 
 /** A knob sweeps three quarters of a circle, from seven o'clock to five. */
 const SWEEP = 270;
 
-export const Knob = ({ label, value, min, max, curve, initial, x, y }: KnobProps) => {
-  const turning = createTurning({ value, min, max, curve });
+export const Knob = ({ label, value, range, initial, style }: KnobProps) => {
+  const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
-  const position = derived(value, turning.positionOf);
+  const rotation = derived(
+    combined([value, range]),
+    ([current]) => `--turn: ${turning.positionOf(current) * SWEEP - SWEEP / 2}deg`,
+  );
   const text = derived(value, (current) => String(Number(current.toPrecision(3))));
-  const rotation = derived(position, (at) => `--turn: ${at * SWEEP - SWEEP / 2}deg`);
 
   // The given point is the centre of the dial, not of the whole group.
   return html`
     <div
       class="absolute grid -translate-x-1/2 -translate-y-5.5 justify-items-center gap-0.5"
-      style="left: ${x}px; top: ${y}px"
+      style="${style}"
     >
       <button
         type="button"
         class="knob-dial border-knob-edge focus-visible:outline-accent relative size-11 cursor-ns-resize touch-none rounded-full border-2 p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         data-part="knob-dial"
         ${turnable(turning)}
-        ${on('dblclick', () => value.set(initial))}
+        ${on('dblclick', () => value.set(initial()))}
       >
         <span class="knob-pointer" style="${rotation}"></span>
       </button>

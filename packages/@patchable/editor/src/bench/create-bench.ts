@@ -5,45 +5,54 @@ import { audioKey } from './audio-key.js';
 import { benchPatch } from './bench-patch.js';
 
 type Options = {
-  readonly preview: Grain<ModuleSpec>;
+  readonly spec: Grain<ModuleSpec>;
+  readonly isValid: (spec: ModuleSpec) => boolean;
+  /** The grains the knobs on screen turn, so that turning them is heard. */
+  readonly valuesOf: (spec: ModuleSpec) => Parameters<typeof benchPatch>[0]['values'];
   readonly openAudio: Parameters<typeof createRack>[0]['openAudio'];
 };
 
 /**
- * Keeps a rack around the module being previewed, so that its panel has values
- * to show and can be listened to. A change that can be heard rebuilds the rack,
- * interrupting the sound; a change of looks alone does not.
+ * Keeps a rack around the module, so that it can be listened to. A change that
+ * can be heard rebuilds the rack, interrupting the sound; a change of looks, or
+ * one that leaves the module invalid, does not.
  */
-export const createBench = ({ preview, openAudio }: Options) => {
-  const build = (spec: ModuleSpec) => createRack({ patch: benchPatch(spec), openAudio });
+export const createBench = ({ spec, isValid, valuesOf, openAudio }: Options) => {
+  const build = (next: ModuleSpec) =>
+    createRack({ patch: benchPatch({ spec: next, values: valuesOf(next) }), openAudio });
 
-  let key = audioKey(preview());
-  let rack: Rack = build(preview());
+  let key = audioKey(spec());
+  // Built when first needed: the knobs it listens to may not exist before that.
+  let rack: Rack | undefined;
+  let latest = spec();
 
   const powered = grain(false);
-  /** What to draw: a spec, together with the values that belong to it. */
-  const shown = grain({ spec: preview(), values: rack.modules[0]!.values });
 
   const togglePower = () => {
+    rack ??= build(latest);
     rack.togglePower();
     powered.set(rack.powered());
   };
 
-  const rebuild = (spec: ModuleSpec) => {
-    const wasPowered = rack.powered();
-    if (wasPowered) rack.togglePower();
+  const rebuild = () => {
+    const wasPowered = rack?.powered() ?? false;
+    if (wasPowered) rack!.togglePower();
 
-    rack = build(spec);
-    if (wasPowered) rack.togglePower();
+    rack = wasPowered ? build(latest) : undefined;
+    rack?.togglePower();
   };
 
-  preview.subscribe((spec) => {
-    const next = audioKey(spec);
-    if (next !== key) rebuild(spec);
+  // Lasts as long as the bench does, which is as long as the editor.
+  spec.subscribe((next) => {
+    if (!isValid(next)) return;
 
-    key = next;
-    shown.set({ spec, values: rack.modules[0]!.values });
+    latest = next;
+    const heard = audioKey(next);
+    if (heard === key) return;
+
+    key = heard;
+    rebuild();
   });
 
-  return { shown: readonly(shown), powered: readonly(powered), togglePower };
+  return { powered: readonly(powered), togglePower };
 };

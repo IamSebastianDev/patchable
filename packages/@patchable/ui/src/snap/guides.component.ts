@@ -1,11 +1,12 @@
+import { derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import type { Carrying } from '../shared/create-carrying.js';
+import type { Guides as Lines } from './snap.js';
 
 /** The lines the dragged thing has snapped to, across the whole drawing. */
-export const Guides = ({ carrying }: { readonly carrying: Carrying }) => {
+export const Guides = ({ guides }: { readonly guides: Grain<Lines> }) => {
   const line = (axis: 'x' | 'y', side: 'left' | 'top') =>
-    carrying.follow(() => {
-      const at = carrying.guides()[axis];
+    derived(guides, (current) => {
+      const at = current[axis];
       return at === undefined ? 'display: none' : `${side}: ${at}px`;
     });
 

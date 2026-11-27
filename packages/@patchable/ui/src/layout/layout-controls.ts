@@ -1,17 +1,23 @@
-import type { Control, ModuleSpec } from '@patchable/spec';
+import type { Control } from '@patchable/spec';
 import { PANEL_HEIGHT, panelWidth } from './panel-size.js';
 
 const KNOB = { top: 96, step: 84 };
 const JACK = { bottom: PANEL_HEIGHT - 44, step: 56, width: 40 };
 
-const isJack = ({ kind }: Control) => kind === 'jack';
+/** All the layout needs to know: which controls there are, and any set places. */
+type Laid = {
+  readonly controls: readonly Pick<Control, 'id' | 'kind' | 'x' | 'y'>[];
+  readonly hp?: number | undefined;
+};
+
+const isJack = ({ kind }: Laid['controls'][number]) => kind === 'jack';
 
 /**
  * Where each control sits on its panel. A spec may say so itself; whatever it
  * leaves open is placed automatically, so any spec can be drawn: knobs from the
  * top down, jacks in rows from the bottom up.
  */
-export const layoutControls = ({ controls, hp }: ModuleSpec) => {
+export const layoutControls = ({ controls, hp }: Laid) => {
   const width = panelWidth(hp);
 
   const knobs = controls.filter((control) => !isJack(control));

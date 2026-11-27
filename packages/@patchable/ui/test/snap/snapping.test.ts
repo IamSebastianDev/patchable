@@ -8,7 +8,11 @@ const at = (clientX: number, clientY: number, altKey = false) => ({
   bubbles: true,
 });
 
-const guide = (axis: string) => document.querySelector<HTMLElement>(`[data-guide="${axis}"]`)!;
+/** Both faces have guides, so take the one that is showing. */
+const guide = (axis: string) =>
+  [...document.querySelectorAll<HTMLElement>(`[data-guide="${axis}"]`)].find(
+    (line) => !line.closest('[hidden]'),
+  )!;
 const shown = (axis: string) => getComputedStyle(guide(axis)).display !== 'none';
 
 /** Picks something up and holds it that far from where it was. */
@@ -51,7 +55,7 @@ test('places freely while Alt is held', () => {
 });
 
 test('lines a node up with another node', () => {
-  const { part, chip, editor } = mountWorkshop();
+  const { part, chip, node } = mountWorkshop();
   part('side-back').click();
   part('insert-gain').click();
   const left = (id: string) => chip(id).offsetLeft;
@@ -61,5 +65,5 @@ test('lines a node up with another node', () => {
   expect(shown('x')).toBe(true);
 
   release();
-  expect(editor.draft.spec().nodes.find(({ id }) => id === 'gain1')?.x).toBe(target);
+  expect(node('gain1')?.x).toBe(target);
 });

@@ -23,7 +23,7 @@ test('draws the nodes, a pin per endpoint and a trace per wire', () => {
   const { all, chip } = mountBoard();
 
   expect(chip('osc')).toBeDefined();
-  expect(all('[data-pin]').map((pin) => pin.dataset['pin'])).toEqual([
+  expect(all('[data-pin]').map((found) => found.dataset['pin'])).toEqual([
     'tune',
     'out',
     'osc.frequency',
@@ -44,9 +44,9 @@ test('inserts a node and inspects it', () => {
 });
 
 test('sets a param of a node, and clears it again', () => {
-  const { part, input, change, editor } = mountBoard();
+  const { part, input, change, node } = mountBoard();
   part('insert-gain').click();
-  const params = () => editor.draft.spec().nodes.find(({ id }) => id === 'gain1')?.params;
+  const params = () => node('gain1')?.params;
 
   change(input('gain'), '0');
   expect(params()).toEqual({ gain: 0 });
@@ -116,33 +116,44 @@ test.each([
   ['its body', '[data-chip="osc"]'],
   ['a port label', '[data-chip="osc"] span'],
 ])('moves a node by %s', (_, selector) => {
-  const { editor, chip } = mountBoard();
-  const grabbed = findIn(selector);
+  const { chip, node } = mountBoard();
   const before = { x: chip('osc').offsetLeft, y: chip('osc').offsetTop };
 
-  grabbed.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  findIn(selector).dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
   window.dispatchEvent(new PointerEvent('pointerup', at(130, 120)));
 
-  expect(editor.draft.spec().nodes[0]).toMatchObject({ x: before.x + 30, y: before.y + 20 });
+  expect(node('osc')).toMatchObject({ x: before.x + 30, y: before.y + 20 });
 });
 
 test('takes its pins and wires along while being dragged', () => {
-  const { editor, chip, pin, all } = mountBoard();
+  const { chip, pin, all, node } = mountBoard();
   const traces = () => all('[data-part="wire"]').map((wire) => wire.getAttribute('d'));
-  const before = { pin: pin('osc.out').style.left, traces: traces(), spec: editor.draft.spec() };
+  const element = chip('osc');
+  const before = { pin: pin('osc.out').style.left, traces: traces() };
 
-  chip('osc').dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  element.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
   window.dispatchEvent(new PointerEvent('pointermove', at(140, 130)));
 
+  expect(chip('osc')).toBe(element);
   expect(Number.parseFloat(pin('osc.out').style.left)).toBe(Number.parseFloat(before.pin) + 40);
-  // Both wires touch the node.
   expect(traces()[0]).not.toBe(before.traces[0]);
   expect(traces()[1]).not.toBe(before.traces[1]);
-  // The module itself changes only on release.
-  expect(editor.draft.spec()).toBe(before.spec);
 
   window.dispatchEvent(new PointerEvent('pointercancel'));
   expect(traces()).toEqual(before.traces);
+  expect(node('osc')).not.toHaveProperty('x');
+});
+
+test('keeps its pins, and their focus, while the module changes', () => {
+  const { pin, part, input, change } = mountBoard();
+  const output = pin('osc.out');
+  output.focus();
+  part('insert-gain').click();
+
+  change(input('id'), 'level');
+
+  expect(pin('osc.out')).toBe(output);
+  expect(pin('level.in')).toBeDefined();
 });
 
 test('shows where a node is after every move', () => {

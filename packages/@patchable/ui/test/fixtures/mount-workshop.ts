@@ -34,35 +34,30 @@ export const mountWorkshop = () => {
 
   const part = (name: string) => find(`[data-part="${name}"]`);
   const handle = (id: string) => find(`[data-handle="${id}"]`);
-  const input = (name: string) => host.querySelector<HTMLInputElement>(`[data-field="${name}"]`)!;
-  const picker = () => host.querySelector<HTMLSelectElement>('[data-part="open"]')!;
-  const area = () => host.querySelector<HTMLTextAreaElement>('[data-part="source"]')!;
-
-  const write = (source: string) => {
-    area().value = source;
-    area().dispatchEvent(new Event('input', { bubbles: true }));
-  };
-
   const pin = (name: string) => find(`[data-pin="${name}"]`);
   const chip = (id: string) => find(`[data-chip="${id}"]`);
-  const wires = () => editor.draft.spec().wires;
+  const input = (name: string) => host.querySelector<HTMLInputElement>(`[data-field="${name}"]`)!;
+  const picker = () => host.querySelector<HTMLSelectElement>('[data-part="open"]')!;
 
-  const control = (id: string) => editor.draft.spec().controls.find((found) => found.id === id);
+  // What the module is now, as plain data.
+  const control = (id: string) => editor.spec().controls.find((found) => found.id === id);
+  const node = (id: string) => editor.spec().nodes.find((found) => found.id === id);
+  const wires = () => editor.spec().wires;
 
   return {
     editor,
-    pin,
-    chip,
-    wires,
+    find,
     all,
     part,
     handle,
+    pin,
+    chip,
     input,
     picker,
-    area,
     press,
     change,
-    write,
     control,
+    node,
+    wires,
   };
 };

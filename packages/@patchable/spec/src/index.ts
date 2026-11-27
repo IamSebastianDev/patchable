@@ -1,3 +1,4 @@
+export { controlEndpoint } from './control/control-endpoint.js';
 export { type Control, ControlSchema } from './control/control-schema.js';
 export { moduleSpecJsonSchema } from './module/module-json-schema.js';
 export { type ModuleSpec, ModuleSpecSchema } from './module/module-schema.js';

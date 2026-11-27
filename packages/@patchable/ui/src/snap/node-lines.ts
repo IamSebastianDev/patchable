@@ -1,28 +1,45 @@
+import type { ModuleModel, NodeModel } from '@patchable/editor';
 import { CHIP } from '../board/board-size.js';
-import type { layoutBoard } from '../board/layout-board.js';
-import { ownerOf } from '../board/owner-of.js';
+import { chipHeight, type ModelLayout } from '../layout/layout-model.js';
 
-type Board = Pick<ReturnType<typeof layoutBoard>, 'chips' | 'pins'>;
+type Options = {
+  readonly node: NodeModel;
+  readonly model: ModuleModel;
+  readonly layout: ModelLayout;
+};
 
-/** The left, middle and right of a chip; and its top and bottom. */
+/** The left, middle and right of a chip. */
 const columns = (x: number) => [x, x + CHIP.width / 2, x + CHIP.width];
-const rows = (chip: Board['chips'][number]) => [chip.y, chip.y + chip.height];
 
 /**
  * A node lines up with the edges and middles of other nodes. Its ports also line
  * up with other pins, which is what makes a wire run straight.
  */
-export const nodeLines = (id: string, { chips, pins }: Board) => {
-  const own = chips.find(({ node }) => node.id === id)!;
-  const others = chips.filter((chip) => chip !== own);
-  const heights = (mine: boolean) =>
-    pins.filter(({ name }) => (ownerOf(name) === id) === mine).map(({ y }) => y);
+export const nodeLines = ({ node, model, layout }: Options) => {
+  const others = model.nodes().filter((other) => other !== node);
+  const rows = (chip: NodeModel) => {
+    const { y } = layout.nodeAt(chip)();
+    return [y, y + chipHeight(chip)];
+  };
+  const heights = (ends: Parameters<ModelLayout['endAt']>[0][]) =>
+    ends.map((end) => layout.endAt(end)().y);
 
   return {
-    x: [{ moving: columns(own.x), targets: others.flatMap(({ x }) => columns(x)) }],
+    x: [
+      {
+        moving: columns(layout.nodeAt(node)().x),
+        targets: others.flatMap((other) => columns(layout.nodeAt(other)().x)),
+      },
+    ],
     y: [
-      { moving: rows(own), targets: others.flatMap(rows) },
-      { moving: heights(true), targets: heights(false) },
+      { moving: rows(node), targets: others.flatMap(rows) },
+      {
+        moving: heights(Object.values(node.ports)),
+        targets: heights([
+          ...model.controls(),
+          ...others.flatMap((other) => Object.values(other.ports)),
+        ]),
+      },
     ],
   };
 };

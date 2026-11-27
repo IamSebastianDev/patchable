@@ -1,21 +1,23 @@
 import { createDirective } from '@grainular/nord';
+import type { EndModel } from '@patchable/editor';
 import { followPointer } from '../shared/follow-pointer.js';
 import { scaleOf } from '../shared/scale-of.js';
 import type { Wiring } from './create-wiring.js';
-import { endpointAt } from './endpoint-at.js';
+import { endAt, pinEnds } from './end-at.js';
 
 type Options = {
   readonly wiring: Wiring;
-  readonly name: string;
+  readonly end: EndModel;
 };
 
 /** Makes a pin something wires can be dragged from; Delete takes its wires off. */
-export const wirable = ({ wiring, name }: Options) => {
+export const wirable = ({ wiring, end }: Options) => {
   const press = ({ key }: KeyboardEvent) => {
-    if (key === 'Delete' || key === 'Backspace') wiring.clear(name);
+    if (key === 'Delete' || key === 'Backspace') wiring.clear(end);
   };
 
   return createDirective<HTMLElement>((element) => {
+    pinEnds.set(element, end);
     const lifetime = new AbortController();
     let release: (() => void) | undefined;
 
@@ -31,12 +33,12 @@ export const wirable = ({ wiring, name }: Options) => {
         return { x: (clientX - left) / scale, y: (clientY - top) / scale };
       };
       const move = (event: PointerEvent) =>
-        wiring.move(pointOf(event), endpointAt(event.clientX, event.clientY));
-      const end = ({ clientX, clientY }: PointerEvent) => wiring.drop(endpointAt(clientX, clientY));
+        wiring.move(pointOf(event), endAt(event.clientX, event.clientY));
+      const drop = ({ clientX, clientY }: PointerEvent) => wiring.drop(endAt(clientX, clientY));
 
       release?.();
-      wiring.grab(name, pointOf(down));
-      release = followPointer({ move, end, cancel: wiring.cancel });
+      wiring.grab(end, pointOf(down));
+      release = followPointer({ move, end: drop, cancel: wiring.cancel });
     };
 
     const { signal } = lifetime;

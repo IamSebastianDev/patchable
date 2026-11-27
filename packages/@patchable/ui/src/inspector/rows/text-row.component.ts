@@ -1,21 +1,21 @@
-import type { Control } from '@grainular/forms';
+import { bind } from '@grainular/forms';
+import type { WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { binding } from './binding.js';
 import { Row } from './row.component.js';
 
-type TextRowProps = {
+type TextRowProps<T> = {
   readonly name: string;
-  readonly control: Control<string>;
+  readonly value: WritableGrain<T>;
 };
 
-export const TextRow = ({ name, control }: TextRowProps) =>
+/** A change is taken when the field is left or confirmed, not on every key. */
+export const TextRow = <T extends string | undefined>({ name, value }: TextRowProps<T>) =>
   Row({
     name,
-    control,
     input: html`<input
       class="input"
       data-field="${name}"
       spellcheck="false"
-      ${control.bind(binding)}
+      ${bind(value, 'change')}
     />`,
   });

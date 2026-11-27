@@ -1,71 +1,52 @@
 import { combined, derived } from '@grainular/grains';
 import { $each, html, type ComponentFragment } from '@grainular/nord';
-import type { Editor } from '@patchable/editor';
+import type { ControlModel, Editor, ModuleModel, NodeModel } from '@patchable/editor';
+import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import { BaseForm } from './forms/base-form.component.js';
+import type { ControlFormProps } from './forms/control-form-props.js';
 import { kindForms } from './forms/kind-forms.js';
 import { ModuleForm } from './forms/module-form.component.js';
 import { NodeBaseForm } from './forms/node-base-form.component.js';
 import { nodeForms } from './forms/node-forms.js';
-import type { NodeFormProps } from './forms/node-form-props.js';
 
-// Specs name node types as plain strings, and only valid ones are ever drawn.
-const formsByType: Readonly<Record<string, (props: NodeFormProps) => ComponentFragment>> =
-  nodeForms;
+// Node types are plain strings on the model, which was built from valid ones.
+const formsByType: Readonly<Record<string, (node: NodeModel) => ComponentFragment>> = nodeForms;
 
-type InspectorProps = {
-  readonly editor: Editor;
+const kindForm = <K extends ControlModel['kind']>(kind: K, props: ControlFormProps<K>) =>
+  kindForms[kind](props);
+
+type Subject = ControlModel | NodeModel | ModuleModel;
+
+type Context = {
+  readonly model: ModuleModel;
+  readonly layout: ModelLayout;
 };
 
-/** The forms of what is selected: a control, a node, or else the module. */
-export const Inspector = ({ editor }: InspectorProps) => {
-  const { draft, selection } = editor;
+const formFor = (subject: Subject, { model, layout }: Context) => {
+  if ('wires' in subject) return ModuleForm(subject);
+  if ('ports' in subject) {
+    return html`${NodeBaseForm({ layout, node: subject })} ${formsByType[subject.type]!(subject)}`;
+  }
 
-  const findControl = (id: string) => draft.spec().controls.find((control) => control.id === id);
-  const findNode = (id: string) => draft.spec().nodes.find((node) => node.id === id);
+  const props = { model, layout, control: subject };
+  return html`${BaseForm(props)} ${kindForm(subject.kind, props)}`;
+};
 
-  const moduleSubject = {
-    key: 'module',
-    render: () => ModuleForm({ editor }),
+/** The form of what is selected: a control, a node, or else the module. */
+export const Inspector = ({ editor }: { readonly editor: Editor }) => {
+  const { model, selection } = editor;
+
+  // Keyed by the object itself: each thing gets its own form, bound to its grains.
+  const subject = derived(combined([selection, model]), ([selected, current]) => [
+    selected ?? current,
+  ]);
+
+  const form = (item: Subject) => {
+    const current = model();
+    return html`<div class="grid gap-2">
+      ${formFor(item, { model: current, layout: layoutModel(current) })}
+    </div>`;
   };
 
-  /** How to inspect each kind of selection, or nothing if it is gone. */
-  const subjects = {
-    control: (id: string) => {
-      const control = findControl(id);
-      if (!control) return undefined;
-
-      const { kind } = control;
-      const direction = control.kind === 'jack' ? control.dir : '';
-      const props = { editor, id, current: () => findControl(id) };
-
-      return {
-        key: `control:${kind}:${direction}:${id}`,
-        render: () =>
-          html`<div class="grid gap-2">${BaseForm(props)} ${kindForms[kind](props)}</div>`,
-      };
-    },
-    node: (id: string) => {
-      const node = findNode(id);
-      if (!node) return undefined;
-
-      const props = { editor, id, current: () => findNode(id) };
-      const Params = formsByType[node.type]!;
-
-      return {
-        key: `node:${node.type}:${id}`,
-        render: () => html`<div class="grid gap-2">${NodeBaseForm(props)} ${Params(props)}</div>`,
-      };
-    },
-  };
-
-  const subject = () => {
-    const current = selection();
-    return (current && subjects[current.part](current.id)) ?? moduleSubject;
-  };
-
-  // Derived rather than stored, so it cannot go stale. A one item list keyed by
-  // what decides the shape of the form makes a form per subject.
-  const key = derived(combined([draft.spec, selection]), () => [subject().key]);
-
-  return html`<section class="grid gap-2">${$each(key).$as(() => subject().render())}</section>`;
+  return html`<section class="grid gap-2">${$each(subject).$as(form)}</section>`;
 };

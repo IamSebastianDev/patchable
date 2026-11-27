@@ -1,75 +1,78 @@
 import { grain } from '@grainular/grains';
-import { canConnect, type Wire } from '@patchable/spec';
+import {
+  endRole,
+  rewire,
+  type EndModel,
+  type ModuleModel,
+  type WireModel,
+} from '@patchable/editor';
+import { canConnect } from '@patchable/spec';
 import type { Point } from '../layout/point.js';
-import type { Pin } from './layout-board.js';
-
-type Options = {
-  readonly pins: readonly Pin[];
-  readonly wires: readonly Wire[];
-  readonly onRewire: (change: { readonly remove?: Wire; readonly add?: Wire }) => void;
-};
 
 /** A wire in the hand: one end on a pin, the other following the pointer. */
 type Drag = {
-  readonly anchor: Pin;
+  readonly anchor: EndModel;
   readonly pointer: Point;
-  readonly over: Pin | undefined;
+  readonly over: EndModel | undefined;
   /** The wire being moved, if this began on a wired input. */
-  readonly pulled: Wire | undefined;
+  readonly pulled: WireModel | undefined;
 };
 
-/** A wire runs from a source to a target whose type it can drive. */
-const fits = (a: Pin, b: Pin) => {
-  const [from, to] = a.role === 'source' ? [a, b] : [b, a];
-  return from.role === 'source' && to.role === 'target' && canConnect(from.type, to.type);
+/** A wire from one end to the other, whichever way round they were given. */
+const wireBetween = (a: EndModel, b: EndModel) => {
+  const [from, to] = endRole(a).role === 'source' ? [a, b] : [b, a];
+  const source = endRole(from);
+  const target = endRole(to);
+  const fits =
+    source.role === 'source' && target.role === 'target' && canConnect(source.type, target.type);
+
+  return fits ? { from, to } : undefined;
 };
 
-/**
- * The rules of wiring by hand, free of the DOM. Nothing changes until the wire is
- * let go: changing the module redraws the board, and the gesture with it.
- */
-export const createWiring = ({ pins, wires, onRewire }: Options) => {
+const fits = (a: EndModel, b: EndModel) => wireBetween(a, b) !== undefined;
+
+/** The rules of wiring by hand, free of the DOM. */
+export const createWiring = (model: ModuleModel) => {
   const drag = grain<Drag | undefined>(undefined);
-  const pin = (name: string) => pins.find((candidate) => candidate.name === name);
 
-  const grab = (name: string, pointer: Point) => {
-    const grabbed = pin(name)!;
+  const grab = (end: EndModel, pointer: Point) => {
     // Several wires may end on one input; the latest is the one that comes off.
-    const pulled = grabbed.role === 'target' ? wires.findLast(([, to]) => to === name) : undefined;
-    const anchor = pulled ? pin(pulled[0])! : grabbed;
+    const pulled = model.wires().findLast(({ to }) => to === end);
 
-    drag.set({ anchor, pointer, over: undefined, pulled });
+    drag.set({ anchor: pulled?.from ?? end, pointer, over: undefined, pulled });
   };
 
-  const move = (pointer: Point, name: string | undefined) => {
+  const move = (pointer: Point, end: EndModel | undefined) => {
     const current = drag();
     if (!current) return;
 
-    const target = name === undefined ? undefined : pin(name);
-    const over = target && fits(current.anchor, target) ? target : undefined;
+    const over = end && fits(current.anchor, end) ? end : undefined;
     drag.set({ ...current, pointer, over });
   };
 
-  const drop = (name: string | undefined) => {
+  const drop = (end: EndModel | undefined) => {
     const current = drag();
     drag.set(undefined);
     if (!current) return;
 
     const { anchor, pulled } = current;
-    const target = name === undefined ? undefined : pin(name);
-    const [from, to] = anchor.role === 'source' ? [anchor, target] : [target, anchor];
-    const add: Wire | undefined = from && to && fits(from, to) ? [from.name, to.name] : undefined;
+    const add = end && wireBetween(anchor, end);
+    // Dropped back where it came from, a pulled wire is simply left alone.
+    if (pulled && add?.from === pulled.from && add.to === pulled.to) return;
 
-    if (add || pulled) onRewire({ ...(pulled && { remove: pulled }), ...(add && { add }) });
+    rewire(model, { remove: pulled, add });
   };
 
   const cancel = () => drag.set(undefined);
 
-  /** Takes every wire off a pin, for the keyboard. */
-  const clear = (name: string) =>
-    wires.filter((wire) => wire.includes(name)).forEach((wire) => onRewire({ remove: wire }));
+  /** Takes every wire off an end, for the keyboard. */
+  const clear = (end: EndModel) =>
+    model
+      .wires()
+      .filter(({ from, to }) => from === end || to === end)
+      .forEach((remove) => rewire(model, { remove }));
 
-  return { drag, pin, fits, grab, move, drop, cancel, clear };
+  return { drag, fits, grab, move, drop, cancel, clear };
 };
 
 export type Wiring = ReturnType<typeof createWiring>;

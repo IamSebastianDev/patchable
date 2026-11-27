@@ -1,25 +1,24 @@
-import type { Control } from '@grainular/forms';
+import { bind } from '@grainular/forms';
+import type { Grain, WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { binding } from './binding.js';
 import { Row } from './row.component.js';
 
-type NumberRowProps = {
+type NumberRowProps<T> = {
   readonly name: string;
-  readonly control: Control<number | null>;
+  readonly value: WritableGrain<T>;
   /** What applies while the field is empty. */
-  readonly placeholder?: number | undefined;
+  readonly placeholder?: number | Grain<string> | undefined;
 };
 
-export const NumberRow = ({ name, control, placeholder }: NumberRowProps) =>
+export const NumberRow = <T>({ name, value, placeholder }: NumberRowProps<T>) =>
   Row({
     name,
-    control,
     input: html`<input
       class="input"
       type="number"
       step="any"
       data-field="${name}"
       placeholder="${placeholder ?? ''}"
-      ${control.bind(binding)}
+      ${bind(value, 'change')}
     />`,
   });

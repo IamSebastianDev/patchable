@@ -1,45 +1,68 @@
-import { grain, readonly } from '@grainular/grains';
+import { derived, flattened, grain, readonly } from '@grainular/grains';
+import { manifests } from '@patchable/nodes';
+import { createValidator, type ManifestRegistry, type ModuleSpec } from '@patchable/spec';
+import { addControl, type Part } from '../action/add-control.js';
+import { addNode } from '../action/add-node.js';
+import { removeControl } from '../action/remove-control.js';
+import { removeNode } from '../action/remove-node.js';
 import { createBench } from '../bench/create-bench.js';
-import { createDraft } from '../draft/create-draft.js';
+import { createValues } from '../bench/create-values.js';
 import { library } from '../library/library.js';
-import { addControl, type Part } from '../transform/add-control.js';
-import { addNode } from '../transform/add-node.js';
-import { removeControl } from '../transform/remove-control.js';
-import { removeNode } from '../transform/remove-node.js';
-import { renameControl } from '../transform/rename-control.js';
-import { renameNode } from '../transform/rename-node.js';
+import { createModel } from '../model/create-model.js';
+import { watchSpec } from '../model/watch-spec.js';
 import type { Selection } from './selection.js';
+
+const registry: ManifestRegistry = manifests;
+const validate = createValidator(registry);
 
 type Options = {
   readonly openAudio: Parameters<typeof createBench>[0]['openAudio'];
 };
 
-type Renaming = {
-  readonly part: Selection['part'];
-  readonly from: string;
-  readonly to: string;
-};
+const modelFor = (name: string) =>
+  createModel({ spec: structuredClone(library[name]!), manifests: registry });
 
-/** Controls and nodes are removed and renamed alike, each in their own list. */
-const parts = {
-  control: { list: 'controls', remove: removeControl, rename: renameControl },
-  node: { list: 'nodes', remove: removeNode, rename: renameNode },
-} as const;
-
-/** The state of the workshop: the draft, what is selected, and the test bench. */
+/** The state of the workshop: the module, what is selected, and the test bench. */
 export const createEditor = ({ openAudio }: Options) => {
-  const draft = createDraft(library['oscillator']!);
-  const bench = createBench({ preview: draft.preview, openAudio });
+  const model = grain(modelFor('oscillator'));
   const selection = grain<Selection | undefined>(undefined);
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
 
+  // Read-only views of the model, for showing, checking, hearing and saving.
+  const spec = flattened(derived(model, watchSpec));
+  const issues = derived(spec, (current) => validate(current).issues);
+
+  const knobValue = createValues();
+  // The spec being heard may be older than the model, while that is invalid, so
+  // its knobs are matched up by id.
+  const valuesOf = ({ controls }: ModuleSpec) =>
+    Object.fromEntries(
+      controls.flatMap((heard) => {
+        if (heard.kind !== 'knob' && heard.kind !== 'slider') return [];
+
+        const found = model()
+          .controls()
+          .find(({ id }) => id() === heard.id);
+        const turned = found?.kind === 'knob' || found?.kind === 'slider' ? found : undefined;
+
+        return [[heard.id, turned ? knobValue(turned) : grain(heard.default)] as const];
+      }),
+    );
+
+  const bench = createBench({
+    spec,
+    isValid: (next) => validate(next).ok,
+    valuesOf,
+    openAudio,
+  });
+
   const select = (next: Selection | undefined) => selection.set(next);
 
-  /** Starts a draft as a copy of something in the library. */
+  /** Starts over with a copy of something in the library. */
   const open = (name: string) => {
     select(undefined);
-    draft.load(structuredClone(library[name]!));
+    model.set(modelFor(name));
   };
 
   const show = (next: 'front' | 'back') => {
@@ -47,40 +70,28 @@ export const createEditor = ({ openAudio }: Options) => {
     side.set(next);
   };
 
-  /** Whatever an edit appended gets selected, so it can be adjusted right away. */
-  const selectAdded = (part: Selection['part'], edit: Parameters<typeof draft.edit>[0]) => {
-    const { list } = parts[part];
-    const before = draft.spec()[list].length;
-    draft.edit(edit);
-
-    const items = draft.spec()[list];
-    if (items.length > before) select({ part, id: items.at(-1)!.id });
-  };
-
-  const add = (part: Part) => selectAdded('control', addControl(part));
-  const insert = (type: string) => selectAdded('node', addNode(type));
+  // Whatever is added gets selected, so that it can be adjusted right away.
+  const add = (part: Part) => select(addControl(model(), part));
+  const insert = (type: string) => select(addNode(model(), registry[type]!));
 
   const removeSelected = () => {
     const current = selection();
     if (!current) return;
 
     select(undefined);
-    draft.edit(parts[current.part].remove(current.id));
-  };
+    if ('ports' in current) return removeNode(model(), current);
 
-  /** Renames a control or node, keeping it selected under its new name. */
-  const rename = ({ part, from, to }: Renaming) => {
-    const { list, rename: renamed } = parts[part];
-    draft.edit(renamed({ from, to }));
-
-    if (draft.spec()[list].some(({ id }) => id === to)) select({ part, id: to });
+    removeControl(model(), current);
   };
 
   return {
-    draft,
-    bench,
+    model: readonly(model),
     selection: readonly(selection),
     side: readonly(side),
+    spec,
+    issues,
+    knobValue,
+    bench,
     library: Object.keys(library),
     select,
     open,
@@ -88,7 +99,6 @@ export const createEditor = ({ openAudio }: Options) => {
     add,
     insert,
     removeSelected,
-    rename,
   };
 };
 

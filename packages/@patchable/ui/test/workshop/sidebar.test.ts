@@ -29,10 +29,10 @@ test('keeps what was folded when coming back to a section', () => {
 });
 
 test('counts the problems on the rail', () => {
-  const { editor, write } = mountWorkshop();
+  const { editor } = mountWorkshop();
   expect(section('source').textContent?.trim()).toBe('');
 
-  write(JSON.stringify({ ...editor.draft.spec(), wires: [['nope', 'osc.frequency']] }));
+  editor.model().name.set('');
 
   expect(section('source').textContent?.trim()).toBe('1');
 });

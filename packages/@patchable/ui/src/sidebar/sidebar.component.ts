@@ -13,7 +13,7 @@ import { sections } from './sections.js';
 export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
   const shown = grain('design');
   // Problems are counted on the rail, as their section may be out of sight.
-  const problems = derived(editor.draft.issues, ({ length }) => (length > 0 ? String(length) : ''));
+  const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
 
   return html`
     <aside

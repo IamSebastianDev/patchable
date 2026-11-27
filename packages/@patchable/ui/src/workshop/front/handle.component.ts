@@ -1,0 +1,78 @@
+import { derived, type WritableGrain } from '@grainular/grains';
+import { html } from '@grainular/nord';
+import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
+import type { ModelLayout } from '../../layout/layout-model.js';
+import { PANEL_HEIGHT } from '../../layout/panel-size.js';
+import type { Point } from '../../layout/point.js';
+import { positionStyle } from '../../layout/position-style.js';
+import { controlLines } from '../../snap/control-lines.js';
+import type { Guides } from '../../snap/snap.js';
+import { createDragging } from '../create-dragging.js';
+import { movable } from '../movable.directive.js';
+
+type HandleProps = {
+  readonly editor: Editor;
+  readonly model: ModuleModel;
+  readonly layout: ModelLayout;
+  readonly control: ControlModel;
+  readonly guides: WritableGrain<Guides>;
+};
+
+/** How much room each kind takes up, around the point it is placed by. */
+const boxes: Readonly<Record<ControlModel['kind'], string>> = {
+  knob: 'h-21 w-14 -translate-y-7',
+  slider: 'h-21 w-14 -translate-y-7',
+  jack: 'size-9 -translate-y-1/2',
+  switch: 'size-9 -translate-y-1/2',
+  button: 'size-9 -translate-y-1/2',
+  led: 'size-5 -translate-y-1/2',
+  scope: 'size-9 -translate-y-1/2',
+};
+
+const clamp = (value: number, size: number) => Math.min(size, Math.max(0, value));
+
+/**
+ * Lies over a control while arranging, so that pressing it selects and drags
+ * instead of turning or patching.
+ */
+export const Handle = ({ editor, model, layout, control, guides }: HandleProps) => {
+  const { selection, select } = editor;
+  const at = layout.controlAt(control);
+
+  const lines = () =>
+    controlLines({
+      at: at(),
+      others: model
+        .controls()
+        .filter((other) => other !== control)
+        .map((other) => layout.controlAt(other)()),
+      panel: { width: layout.width(), height: PANEL_HEIGHT },
+    });
+
+  // A control stays on its panel.
+  const within = ({ x, y }: Point) => ({
+    x: clamp(x, layout.width()),
+    y: clamp(y, PANEL_HEIGHT),
+  });
+
+  const dragging = createDragging({
+    item: control,
+    at,
+    lines,
+    within,
+    guides,
+    onGrab: () => select(control),
+  });
+
+  return html`
+    <div
+      class="data-[selected=true]:border-accent hover:bg-accent/10 group-data-[powered=true]/stage:hidden absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${
+        boxes[control.kind]
+      }"
+      data-handle="${control.id}"
+      data-selected="${derived(selection, (current) => current === control)}"
+      style="${positionStyle(at)}"
+      ${movable(dragging)}
+    ></div>
+  `;
+};

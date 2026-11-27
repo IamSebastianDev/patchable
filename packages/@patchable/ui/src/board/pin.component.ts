@@ -1,30 +1,28 @@
-import { derived } from '@grainular/grains';
+import { derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import type { Carrying } from '../shared/create-carrying.js';
-import { ownerOf } from './owner-of.js';
+import { endRole, type EndModel } from '@patchable/editor';
+import type { ModelLayout } from '../layout/layout-model.js';
+import { positionStyle } from '../layout/position-style.js';
 import type { Wiring } from './create-wiring.js';
-import type { Pin as PinPlace } from './layout-board.js';
 import { wirable } from './wirable.directive.js';
 
 type PinProps = {
-  readonly pin: PinPlace;
+  readonly end: EndModel;
+  /** `controlId` or `nodeId.port`, as a spec would name it now. */
+  readonly name: Grain<string>;
+  readonly layout: ModelLayout;
   readonly wiring: Wiring;
-  readonly carrying: Carrying;
 };
 
-export const Pin = ({ pin, wiring, carrying }: PinProps) => {
-  const { name, type, role } = pin;
-  const position = carrying.follow(() => {
-    const { x, y } = carrying.shift(ownerOf(name), pin);
-    return `left: ${x}px; top: ${y}px`;
-  });
+export const Pin = ({ end, name, layout, wiring }: PinProps) => {
+  const { type, role } = endRole(end);
 
   // While a wire is in the hand, every pin shows whether it could take it.
   const state = derived(wiring.drag, (drag) => {
-    if (!drag || drag.anchor.name === name) return 'idle';
-    if (!wiring.fits(drag.anchor, pin)) return 'dim';
+    if (!drag || drag.anchor === end) return 'idle';
+    if (!wiring.fits(drag.anchor, end)) return 'dim';
 
-    return drag.over?.name === name ? 'over' : 'target';
+    return drag.over === end ? 'over' : 'target';
   });
 
   return html`
@@ -35,8 +33,8 @@ export const Pin = ({ pin, wiring, carrying }: PinProps) => {
       data-type="${type}"
       data-role="${role}"
       data-state="${state}"
-      style="${position}"
-      ${wirable({ wiring, name })}
+      style="${positionStyle(layout.endAt(end))}"
+      ${wirable({ wiring, end })}
     ></button>
   `;
 };

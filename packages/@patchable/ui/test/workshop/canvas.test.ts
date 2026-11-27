@@ -14,7 +14,10 @@ const drag = (element: Element, dx: number, dy: number) => {
 
 /** Zooms about the top left corner of what is drawn. */
 const zoom = (stage: Element, deltaY: number) => {
-  const { x, y } = rect(document.querySelector('[data-module="draft"], [data-board]')!);
+  const [front, back] = ['[data-module="draft"]', '[data-board]'].map((selector) =>
+    document.querySelector(selector)!,
+  );
+  const { x, y } = rect(front!.getBoundingClientRect().width > 0 ? front! : back!);
   stage.dispatchEvent(
     new WheelEvent('wheel', { deltaY, ctrlKey: true, clientX: x, clientY: y, cancelable: true }),
   );
@@ -80,8 +83,7 @@ test('draws the wire in hand where the pointer is while zoomed', () => {
   grab(pin('tune')).moveOver(pin('osc.detune'));
 
   const held = all('[data-part="wire"]').at(-1)!.getAttribute('d')!;
-  const from = pin('tune');
-  expect(held.startsWith(`M ${Number.parseFloat(from.style.left)} `)).toBe(true);
+  expect(held.startsWith(`M ${Number.parseFloat(pin('tune').style.left)} `)).toBe(true);
 });
 
 test('keeps the view on a flip', () => {

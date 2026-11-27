@@ -1,10 +1,13 @@
-import type { Editor } from '@patchable/editor';
-import type { Control } from '@patchable/spec';
+import type { ControlModel, ModuleModel } from '@patchable/editor';
+import type { ModelLayout } from '../../layout/layout-model.js';
 
-export type ControlFormProps = {
-  readonly editor: Editor;
-  /** The id of the control being edited. */
-  readonly id: string;
-  /** That control as the module has it now, if it still does. */
-  readonly current: () => Control | undefined;
+type Kind = ControlModel['kind'];
+
+/** The model of each kind of control. */
+type ModelBy = { [K in Kind]: Extract<ControlModel, { kind: K }> };
+
+export type ControlFormProps<K extends Kind = Kind> = {
+  readonly model: ModuleModel;
+  readonly layout: ModelLayout;
+  readonly control: ModelBy[K];
 };
