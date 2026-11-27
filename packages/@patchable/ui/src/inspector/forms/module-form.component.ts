@@ -1,11 +1,17 @@
 import { html } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
 import { ColorRow } from '../rows/color-row.component.js';
+import { FinishRow } from '../rows/finish-row.component.js';
 import { NumberRow } from '../rows/number-row.component.js';
 import { TextRow } from '../rows/text-row.component.js';
 
-export const ModuleForm = ({ name, title, hp, category, description, color }: ModuleModel) => html`
-  ${TextRow({ name: 'name', value: name })} ${TextRow({ name: 'title', value: title })}
-  ${NumberRow({ name: 'hp', value: hp })} ${TextRow({ name: 'category', value: category })}
-  ${TextRow({ name: 'description', value: description })} ${ColorRow({ value: color })}
-`;
+export const ModuleForm = (model: ModuleModel) => {
+  const { name, title, hp, category, description, color, finish } = model;
+
+  return html`
+    ${TextRow({ name: 'name', value: name })} ${TextRow({ name: 'title', value: title })}
+    ${NumberRow({ name: 'hp', value: hp })} ${TextRow({ name: 'category', value: category })}
+    ${TextRow({ name: 'description', value: description })} ${ColorRow({ value: color })}
+    ${FinishRow({ value: finish })}
+  `;
+};

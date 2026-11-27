@@ -1,0 +1,127 @@
+/*
+ * Print: a poster you can play. Flat ink in two colours, a big title, a motif
+ * behind the controls and the grain of a screen print. Nothing casts light.
+ */
+
+/*
+ * The motifs are background layers, so they can never cover a control, wherever
+ * it has been put. Which one a colour gets is set below.
+ */
+[data-finish='print'] {
+  --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29' opacity='0.8'/%3E%3C/svg%3E");
+  /* Arcs out of the bottom left corner. */
+  --motif: radial-gradient(
+    circle at 0 100%,
+    var(--color-art) 0 34px,
+    transparent 35px 88px,
+    var(--color-art) 89px 104px,
+    transparent 105px
+  );
+}
+
+/* A staircase along the bottom. */
+[data-finish='print']:is(
+  [data-color='pewter'],
+  [data-color='slate'],
+  [data-color='graphite'],
+  [data-color='coal'],
+  [data-color='cobalt']
+) {
+  --motif:
+    linear-gradient(var(--color-art) 0 0) left bottom / 33.5% 56px no-repeat,
+    linear-gradient(var(--color-art) 0 0) center bottom / 34% 76px no-repeat,
+    linear-gradient(var(--color-art) 0 0) right bottom / 33.5% 96px no-repeat;
+}
+
+/* A sun behind the first knob, ending above its name. */
+[data-finish='print']:is(
+  [data-color='linen'],
+  [data-color='signal'],
+  [data-color='rust'],
+  [data-color='mustard'],
+  [data-color='moss']
+) {
+  --motif: radial-gradient(circle at 50% 82px, var(--color-art) 0 36px, transparent 37px);
+}
+
+section[data-finish='print'] {
+  /* Knobs are printed in the ink of the lettering, whatever the colour. */
+  --color-knob: var(--color-panel-ink);
+  --color-knob-pointer: var(--color-panel);
+
+  background: var(--texture-paper), var(--motif), var(--color-panel);
+  /* Only the grain is blended in. The list repeats, so every layer is named. */
+  background-blend-mode: overlay, normal, normal, normal;
+
+  & [data-part='panel-title'] {
+    margin-inline: var(--spacing-2, 8px);
+    border-bottom: 3px solid currentColor;
+    font-family: var(--font-poster);
+    font-size: var(--text-poster);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-align: left;
+  }
+}
+
+/* A flat disc, printed a little off its second colour, with seven bold ticks. */
+[data-finish='print'] .knob-dial {
+  border: 0;
+  background: var(--color-knob);
+  box-shadow: 3px 3px 0 var(--color-art);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: repeating-conic-gradient(
+      from 222.5deg,
+      var(--color-panel-ink) 0 5deg,
+      transparent 0 45deg
+    );
+    mask:
+      conic-gradient(from 222deg, var(--color-shade) 0 276deg, transparent 0),
+      radial-gradient(closest-side, transparent 83%, var(--color-shade) 84%);
+    mask-composite: intersect;
+  }
+}
+
+[data-finish='print'] .knob-pointer {
+  inset: 0;
+
+  &::after {
+    width: 4px;
+    height: 50%;
+  }
+}
+
+/* A ring of ink around the hole. */
+[data-finish='print'] .jack-socket {
+  border: 3px solid currentColor;
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-jack-hole) 52%,
+    var(--color-jack) 56% 72%,
+    var(--color-panel) 76%
+  );
+}
+
+/* An output is set apart by a block of ink behind both name and socket. */
+[data-finish='print'] [data-jack][data-dir='out'] {
+  color: var(--color-plate-ink);
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -20px -6px -4px;
+    background: var(--color-plate);
+  }
+
+  & .jack-socket {
+    --color-panel: var(--color-plate);
+  }
+}

@@ -9,6 +9,7 @@
 @import './colors.css';
 @import './screws.css';
 @import './finishes/machined.css';
+@import './finishes/print.css';
 
 /* Look for class names in the components next to this folder. */
 @source '..';
@@ -19,6 +20,10 @@
   /* Panel lettering is smaller than anything on Tailwind's own scale. */
   --text-label: 9px;
   --text-title: 13px;
+
+  /* The big title of a printed panel. */
+  --font-poster: 'Helvetica Neue', Arial, sans-serif;
+  --text-poster: 18px;
 
   /* What a finish lights things with, and what it shadows them with. */
   --color-light: #ffffff;
@@ -33,6 +38,8 @@
   /* Output labels are set apart by an inverted plate. */
   --color-plate: #e6e0d2;
   --color-plate-ink: #1a1a19;
+  /* A second ink, for what is printed or lit beside the lettering. */
+  --color-art: #3a3d45;
 
   --color-knob: #1b1c1f;
   --color-knob-highlight: #4c4f54;

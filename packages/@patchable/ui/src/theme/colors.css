@@ -9,6 +9,7 @@
   --color-panel-ink: #1c1c1a;
   --color-plate: #1c1c1a;
   --color-plate-ink: #efede8;
+  --color-art: #e4572e;
 }
 
 [data-color='bone'] {
@@ -16,6 +17,7 @@
   --color-panel-ink: #26241e;
   --color-plate: #26241e;
   --color-plate-ink: #e3dcca;
+  --color-art: #e4572e;
 }
 
 [data-color='linen'] {
@@ -23,6 +25,7 @@
   --color-panel-ink: #26231d;
   --color-plate: #26231d;
   --color-plate-ink: #e8e2d4;
+  --color-art: #4d807a;
 }
 
 [data-color='aluminium'] {
@@ -30,6 +33,7 @@
   --color-panel-ink: #17191b;
   --color-plate: #17191b;
   --color-plate-ink: #dfe1e3;
+  --color-art: #d2452f;
 }
 
 [data-color='pewter'] {
@@ -37,6 +41,7 @@
   --color-panel-ink: #f4f2ec;
   --color-plate: #f4f2ec;
   --color-plate-ink: #3a3c40;
+  --color-art: #f2c14e;
 }
 
 [data-color='slate'] {
@@ -44,6 +49,7 @@
   --color-panel-ink: #f0ede5;
   --color-plate: #e6e0d2;
   --color-plate-ink: #2c3035;
+  --color-art: #7d97b3;
 }
 
 [data-color='graphite'] {
@@ -51,6 +57,7 @@
   --color-panel-ink: #ece7db;
   --color-plate: #e6e0d2;
   --color-plate-ink: #1a1a19;
+  --color-art: #3a3d45;
 }
 
 [data-color='coal'] {
@@ -58,6 +65,7 @@
   --color-panel-ink: #d9d5ca;
   --color-plate: #d9d5ca;
   --color-plate-ink: #121213;
+  --color-art: #b8402f;
 }
 
 [data-color='signal'] {
@@ -65,6 +73,7 @@
   --color-panel-ink: #fbf1e4;
   --color-plate: #fbf1e4;
   --color-plate-ink: #8a231a;
+  --color-art: #f2a93b;
 }
 
 [data-color='rust'] {
@@ -72,6 +81,7 @@
   --color-panel-ink: #fbf0df;
   --color-plate: #fbf0df;
   --color-plate-ink: #6f3715;
+  --color-art: #e8c07d;
 }
 
 [data-color='mustard'] {
@@ -79,6 +89,7 @@
   --color-panel-ink: #231c08;
   --color-plate: #231c08;
   --color-plate-ink: #f0cd6a;
+  --color-art: #d5452f;
 }
 
 [data-color='moss'] {
@@ -86,6 +97,7 @@
   --color-panel-ink: #f1efdc;
   --color-plate: #f1efdc;
   --color-plate-ink: #363f1f;
+  --color-art: #b3a24a;
 }
 
 [data-color='teal'] {
@@ -93,6 +105,7 @@
   --color-panel-ink: #e8f4ef;
   --color-plate: #e8f4ef;
   --color-plate-ink: #114442;
+  --color-art: #e58b45;
 }
 
 [data-color='cobalt'] {
@@ -100,6 +113,7 @@
   --color-panel-ink: #eaf0fb;
   --color-plate: #eaf0fb;
   --color-plate-ink: #182f60;
+  --color-art: #f2b434;
 }
 
 [data-color='plum'] {
@@ -107,6 +121,7 @@
   --color-panel-ink: #f5e9f3;
   --color-plate: #f5e9f3;
   --color-plate-ink: #3b1f40;
+  --color-art: #d9628a;
 }
 
 [data-color='rose'] {
@@ -114,6 +129,7 @@
   --color-panel-ink: #2c1516;
   --color-plate: #2c1516;
   --color-plate-ink: #eccaca;
+  --color-art: #f1d3c4;
 }
 
 /*
