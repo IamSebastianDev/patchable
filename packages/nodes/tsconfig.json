@@ -1,0 +1,4 @@
+{
+  "files": [],
+  "references": [{ "path": "tsconfig.manifests.json" }, { "path": "tsconfig.factories.json" }]
+}

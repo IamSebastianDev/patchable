@@ -1,0 +1,27 @@
+{
+  "name": "@patchable/nodes",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/manifests/index.d.ts",
+      "default": "./dist/manifests/index.js"
+    },
+    "./factories": {
+      "types": "./dist/factories/index.d.ts",
+      "default": "./dist/factories/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@patchable/spec": "*"
+  }
+}

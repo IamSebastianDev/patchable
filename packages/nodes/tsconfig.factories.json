@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2024", "dom"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/factories.tsbuildinfo"
+  },
+  "include": ["src/factories"],
+  "references": [{ "path": "tsconfig.manifests.json" }]
+}

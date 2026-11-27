@@ -6,7 +6,7 @@ A Eurorack-inspired Web Audio framework.
 
 ```sh
 npm install
-npm run check   # format check, lint, build (type check), test
+npm run check   # format check, lint, build (type check), test; needs Google Chrome
 ```
 
 Packages live in `packages/*`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
