@@ -1,0 +1,21 @@
+import type { ModuleSpec, Wire } from '@patchable/spec';
+import { controlSpec } from './control-spec.js';
+import type { EndModel, ModuleModel } from './module-model.js';
+import { nodeSpec } from './node-spec.js';
+import { present } from './present.js';
+
+/** The name a spec gives to the end of a wire, as things are called now. */
+const endName = (end: EndModel) => ('node' in end ? `${end.node.id()}.${end.name}` : end.id());
+
+/** The module as plain data, as it is at this moment. */
+export const toSpec = (model: ModuleModel): ModuleSpec => {
+  const { name, title, description, category, hp, controls, nodes, wires } = model;
+
+  return {
+    name: name(),
+    ...present({ title: title(), description: description(), category: category(), hp: hp() }),
+    controls: controls().map((control) => controlSpec(control)),
+    nodes: nodes().map(nodeSpec),
+    wires: wires().map(({ from, to }): Wire => [endName(from), endName(to)]),
+  };
+};

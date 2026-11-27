@@ -1,5 +1,11 @@
 export { createEditor, type Editor } from './editor/create-editor.js';
 export type { Selection } from './editor/selection.js';
+export type { ControlModel, JackModel } from './model/control-model.js';
+export { createModel } from './model/create-model.js';
+export type { EndModel, ModuleModel, WireModel } from './model/module-model.js';
+export type { NodeModel, PortModel } from './model/node-model.js';
+export { toSpec } from './model/to-spec.js';
+export { watchSpec } from './model/watch-spec.js';
 export type { Part } from './transform/add-control.js';
 export { moveControl } from './transform/move-control.js';
 export { moveNode } from './transform/move-node.js';

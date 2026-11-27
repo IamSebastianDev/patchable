@@ -1,0 +1,47 @@
+import type { Control } from '@patchable/spec';
+import type { ControlModel } from './control-model.js';
+import { present } from './present.js';
+
+type Kind = Control['kind'];
+type ModelBy = { [K in Kind]: Extract<ControlModel, { kind: K }> };
+
+const base = ({ id, label, x, y }: Pick<ControlModel, 'id' | 'label' | 'x' | 'y'>) => ({
+  id: id(),
+  ...present({ label: label(), x: x(), y: y() }),
+});
+
+const range = ({ min, max, default: initial, curve, ...rest }: ModelBy['knob' | 'slider']) => ({
+  ...base(rest),
+  min: min(),
+  max: max(),
+  default: initial(),
+  ...present({ curve: curve() }),
+});
+
+/** How the spec of each kind of control is read back from its model. */
+const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
+  knob: (model) => ({ kind: 'knob', ...range(model) }),
+  slider: (model) => ({ kind: 'slider', ...range(model) }),
+  switch: (model) => ({
+    kind: 'switch',
+    ...base(model),
+    options: model.options(),
+    ...present({ labels: model.labels(), default: model.default() }),
+  }),
+  button: (model) => ({
+    kind: 'button',
+    ...base(model),
+    ...present({ mode: model.mode(), default: model.default() }),
+  }),
+  jack: (model) => ({
+    kind: 'jack',
+    ...base(model),
+    dir: model.dir(),
+    ...present({ gate: model.gate(), normal: model.normal()?.id() }),
+  }),
+  led: (model) => ({ kind: 'led', ...base(model) }),
+  scope: (model) => ({ kind: 'scope', ...base(model) }),
+};
+
+export const controlSpec = <K extends Kind>(model: ModelBy[K] & { kind: K }) =>
+  readers[model.kind](model);

@@ -1,0 +1,32 @@
+import { grain } from '@grainular/grains';
+import type { ModuleNode, NodeManifest } from '@patchable/spec';
+import type { NodeModel, PortModel } from './node-model.js';
+
+type Options = {
+  readonly spec: ModuleNode;
+  readonly manifest: NodeManifest;
+};
+
+/** The manifest decides which ports a node has, and which take a starting value. */
+export const createNodeModel = ({ spec, manifest }: Options) => {
+  const { id, type, x, y, params: values = {} } = spec;
+  const inputs = Object.entries(manifest.inputs);
+
+  const params = Object.fromEntries(
+    inputs
+      .filter(([, port]) => port.type !== 'sig')
+      .map(([name]) => [name, grain(values[name])] as const),
+  );
+  const ports: Record<string, PortModel> = {};
+  const node: NodeModel = { type, id: grain(id), x: grain(x), y: grain(y), params, ports };
+
+  // Ports point back at their node, so they can only be made once it exists.
+  inputs.forEach(([name, port]) => {
+    ports[name] = { node, name, role: 'target', type: port.type };
+  });
+  Object.entries(manifest.outputs).forEach(([name, port]) => {
+    ports[name] = { node, name, role: 'source', type: port.type };
+  });
+
+  return node;
+};

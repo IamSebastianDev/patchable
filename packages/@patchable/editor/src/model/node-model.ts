@@ -1,0 +1,21 @@
+import type { WritableGrain } from '@grainular/grains';
+import type { PortType } from '@patchable/spec';
+
+/** One port of one node. A wire holds on to this object, not to a name. */
+export type PortModel = {
+  readonly node: NodeModel;
+  readonly name: string;
+  readonly role: 'source' | 'target';
+  readonly type: PortType;
+};
+
+export type NodeModel = {
+  /** Fixed for the life of the object, and with it the ports and params. */
+  readonly type: string;
+  readonly id: WritableGrain<string>;
+  readonly x: WritableGrain<number | undefined>;
+  readonly y: WritableGrain<number | undefined>;
+  /** A starting value per input that can take one; `undefined` is the default. */
+  readonly params: Readonly<Record<string, WritableGrain<number | string | undefined>>>;
+  readonly ports: Readonly<Record<string, PortModel>>;
+};
