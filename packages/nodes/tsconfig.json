@@ -1,14 +1,6 @@
 {
-  "files": [],
-  "references": [
-    {
-      "path": "tsconfig.manifests.json"
-    },
-    {
-      "path": "tsconfig.factories.json"
-    },
-    {
-      "path": "test"
-    }
-  ]
+  "extends": "@repository/configs/tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2024", "dom"]
+  }
 }

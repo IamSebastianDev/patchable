@@ -13,11 +13,14 @@
     }
   },
   "scripts": {
-    "build": "tsc -b",
+    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json",
     "test": "vitest run"
   },
   "dependencies": {
     "@patchable/nodes": "*",
     "@patchable/spec": "*"
+  },
+  "devDependencies": {
+    "@repository/configs": "*"
   }
 }

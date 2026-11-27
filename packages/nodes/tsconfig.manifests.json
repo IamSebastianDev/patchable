@@ -1,9 +1,4 @@
 {
-  "extends": "../../tsconfig.base.json",
-  "compilerOptions": {
-    "rootDir": "src",
-    "outDir": "dist",
-    "tsBuildInfoFile": "dist/manifests.tsbuildinfo"
-  },
+  "extends": "@repository/configs/tsconfig.json",
   "include": ["src/manifests.ts", "src/**/*.manifest.ts"]
 }

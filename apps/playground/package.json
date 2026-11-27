@@ -12,6 +12,7 @@
     "@patchable/spec": "*"
   },
   "devDependencies": {
+    "@repository/configs": "*",
     "vite": "^8.4.0"
   }
 }
