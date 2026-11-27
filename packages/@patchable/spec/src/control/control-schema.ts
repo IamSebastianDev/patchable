@@ -3,6 +3,7 @@ import { blends } from '../look/blends.js';
 import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
+import { readouts } from '../look/readouts.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
 
@@ -23,6 +24,7 @@ const range = {
   default: NumberSchema,
   // How large it is drawn, in panel pixels: a knob across, a slider along.
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+  readout: v.optional(v.picklist(readouts)),
 };
 
 /** What can be placed and turned, and is only ever printed on the panel. */

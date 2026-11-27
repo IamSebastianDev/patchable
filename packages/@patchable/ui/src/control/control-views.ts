@@ -31,7 +31,7 @@ const labelOf = ({ id, label }: ControlModel) =>
 const range =
   (draw: typeof Knob) =>
   ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
-    const { min, max, curve, size } = control;
+    const { min, max, curve, size, readout } = control;
 
     return draw({
       label: labelOf(control),
@@ -45,6 +45,7 @@ const range =
       initial: control.default,
       style: positionStyle(at),
       size,
+      shown: readout,
     });
   };
 

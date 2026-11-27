@@ -52,6 +52,9 @@ An LED shows the signal wired into it while the rack is powered: as bright as it
 is strong (`level`), or on past a threshold (`gate`). It rises at once and fades,
 so short pulses are seen. Its `rounding` goes from square (0) to round (100).
 
+A knob or slider prints its value on hover or while in use, or `always`, or
+`never`, as its `readout` says.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

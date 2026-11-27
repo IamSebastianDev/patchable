@@ -1,0 +1,20 @@
+/*
+ * The value under a knob or slider. On hover it still takes its room, so nothing
+ * moves when it appears. `focus-within` keeps it there through a drag that leaves.
+ */
+.readout {
+  opacity: 0.7;
+
+  &[data-readout='hover'] {
+    opacity: 0;
+  }
+
+  &[data-readout='never'] {
+    visibility: hidden;
+  }
+}
+
+:hover > .readout[data-readout='hover'],
+:focus-within > .readout[data-readout='hover'] {
+  opacity: 0.7;
+}

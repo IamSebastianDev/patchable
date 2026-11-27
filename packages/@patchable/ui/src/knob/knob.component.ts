@@ -1,7 +1,9 @@
 import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
+import type { Readout } from '@patchable/spec';
 import { sizedStyle } from '../shared/sized-style.js';
 import { readout } from '../shared/readout.js';
+import '../shared/readout.css';
 import { createTurning, type Range } from './create-turning.js';
 import { turnable } from './turnable.directive.js';
 import './knob.component.css';
@@ -18,12 +20,15 @@ type KnobProps = {
   readonly style: Grain<string>;
   /** Across the dial. The lettering below stays the same size. */
   readonly size: Grain<number | undefined>;
+  /** When the value is printed; left out, on hover. */
+  readonly shown: Grain<Readout | undefined>;
 };
 
 /** A knob sweeps three quarters of a circle, from seven o'clock to five. */
 const SWEEP = 270;
 
-export const Knob = ({ label, value, range, initial, style, size }: KnobProps) => {
+export const Knob = (props: KnobProps) => {
+  const { label, value, range, initial, style, size, shown } = props;
   const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
@@ -48,7 +53,13 @@ export const Knob = ({ label, value, range, initial, style, size }: KnobProps) =
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
       <span class="text-label tracking-widest uppercase" data-part="knob-label">${label}</span>
-      <output class="text-label opacity-70" data-part="knob-value">${text}</output>
+      <output
+        class="readout text-label"
+        data-readout="${derived(shown, (when) => when || 'hover')}"
+        data-part="knob-value"
+      >
+        ${text}
+      </output>
     </div>
   `;
 };

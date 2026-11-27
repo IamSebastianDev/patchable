@@ -13,12 +13,12 @@ const base = ({ id, label, x, y }: Pick<ControlModel, 'id' | 'label' | 'x' | 'y'
 
 type Ranged = ModelBy['knob' | 'slider'];
 
-const range = ({ min, max, default: initial, curve, size, ...rest }: Ranged) => ({
+const range = ({ min, max, default: initial, curve, size, readout, ...rest }: Ranged) => ({
   ...base(rest),
   min: min(),
   max: max(),
   default: initial(),
-  ...present({ curve: curve(), size: size() }),
+  ...present({ curve: curve(), size: size(), readout: readout() }),
 });
 
 /** How the spec of each kind of control is read back from its model. */

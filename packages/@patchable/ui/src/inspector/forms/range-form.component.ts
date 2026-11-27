@@ -11,6 +11,12 @@ export const RangeForm = ({ control }: ControlFormProps<'knob' | 'slider'>) => h
   ${NumberRow({ name: 'default', value: control.default })}
   ${NumberRow({ name: 'size', value: control.size, placeholder: control.kind === 'slider' ? controlSizes.slider : controlSizes.knob })}
   ${PickRow({
+    name: 'readout',
+    value: control.readout,
+    options: ['', 'always', 'never'],
+    empty: 'on hover',
+  })}
+  ${PickRow({
     name: 'curve',
     value: control.curve,
     options: ['', 'exp', 'square'],

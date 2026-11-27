@@ -97,7 +97,7 @@ test('edits the module itself when nothing is selected', () => {
 });
 
 test.each([
-  ['tune', ['id', 'label', 'x', 'y', 'min', 'max', 'default', 'size', 'curve']],
+  ['tune', ['id', 'label', 'x', 'y', 'min', 'max', 'default', 'size', 'readout', 'curve']],
   ['out', ['id', 'label', 'x', 'y']],
 ])('shows the fields that %s has', (id, fields) => {
   const { handle, press, all } = mountWorkshop();
