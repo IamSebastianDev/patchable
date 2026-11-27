@@ -64,7 +64,7 @@ test('selects what it adds, and removes what is selected', () => {
   const { editor } = offlineEditor();
 
   editor.add('input');
-  expect(editor.selection()).toBe('in1');
+  expect(editor.selection()).toEqual({ part: 'control', id: 'in1' });
 
   editor.removeSelected();
   expect(editor.selection()).toBeUndefined();
@@ -73,9 +73,19 @@ test('selects what it adds, and removes what is selected', () => {
 
 test('keeps a control selected under its new name', () => {
   const { editor } = offlineEditor();
-  editor.select('tune');
+  editor.select({ part: 'control', id: 'tune' });
 
-  editor.rename({ from: 'tune', to: 'pitch' });
+  editor.rename({ part: 'control', from: 'tune', to: 'pitch' });
 
-  expect(editor.selection()).toBe('pitch');
+  expect(editor.selection()).toEqual({ part: 'control', id: 'pitch' });
+});
+
+test('adds a node, selects it and removes it again', () => {
+  const { editor } = offlineEditor();
+
+  editor.insert('biquadFilter');
+  expect(editor.selection()).toEqual({ part: 'node', id: 'biquadfilter1' });
+
+  editor.removeSelected();
+  expect(editor.draft.spec().nodes).toHaveLength(1);
 });
