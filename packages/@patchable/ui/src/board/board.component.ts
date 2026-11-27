@@ -5,6 +5,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import { layoutControls } from '../layout/layout-controls.js';
 import { panelWidth } from '../layout/panel-size.js';
 import { Chip } from './chip.component.js';
+import { createCarrying, ownerOf } from './create-carrying.js';
 import { createWiring } from './create-wiring.js';
 import { layoutBoard } from './layout-board.js';
 import { Pad } from './pad.component.js';
@@ -28,9 +29,16 @@ export const Board = ({ editor, spec }: BoardProps) => {
     onRewire: (change) => editor.draft.edit(rewire(change)),
   });
 
+  const carrying = createCarrying();
+  const { shift, follow } = carrying;
+
+  // Each trace follows its two ends, wherever a node being dragged takes them.
   const traces = spec.wires.map(([from, to]) => {
     const a = wiring.pin(from)!;
-    return { wire: `${from} ${to}`, type: a.type, path: tracePath(a, wiring.pin(to)!) };
+    const b = wiring.pin(to)!;
+    const path = follow(() => tracePath(shift(ownerOf(from), a), shift(ownerOf(to), b)));
+
+    return { type: a.type, path };
   });
 
   const held = derived(wiring.drag, (drag) => {
@@ -53,8 +61,8 @@ export const Board = ({ editor, spec }: BoardProps) => {
       ></div>
       ${spec.controls.map((control) => Pad({ editor, control, at: positions.get(control.id)! }))}
       ${traces.map(({ path, type }) => Wire({ path, type }))}
-      ${chips.map((chip) => Chip({ editor, pins, ...chip }))}
-      ${pins.map((pin) => Pin({ pin, wiring }))} ${Wire({ path: held })}
+      ${chips.map((chip) => Chip({ editor, pins, carrying, ...chip }))}
+      ${pins.map((pin) => Pin({ pin, wiring, carrying }))} ${Wire({ path: held })}
     </div>
   `;
 };

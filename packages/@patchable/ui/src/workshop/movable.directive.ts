@@ -5,18 +5,17 @@ import { scaleOf } from '../shared/scale-of.js';
 
 type Options = {
   readonly onGrab: () => void;
-  /** How far it was carried, in pixels. Not called for a mere click. */
-  readonly onMove: (by: Point) => void;
+  /** How far it has been carried so far, in pixels of the element's canvas. */
+  readonly onDrag: (by: Point) => void;
+  /** Let go. `undefined` for a mere click, or a gesture taken away. */
+  readonly onDrop: (by: Point | undefined) => void;
 };
 
 /** Below this, a press is a click that wobbled. */
 const THRESHOLD = 3;
 
-/**
- * Drags an element around. Only the element moves while dragging; the change is
- * reported once, on release.
- */
-export const movable = ({ onGrab, onMove }: Options) =>
+/** Lets an element be dragged. What moves, and when, is up to the caller. */
+export const movable = ({ onGrab, onDrag, onDrop }: Options) =>
   createDirective<HTMLElement>((element) => {
     const lifetime = new AbortController();
     let release: (() => void) | undefined;
@@ -25,31 +24,23 @@ export const movable = ({ onGrab, onMove }: Options) =>
       down.preventDefault();
       onGrab();
 
-      const offset = ({ clientX, clientY }: PointerEvent) => ({
-        x: clientX - down.clientX,
-        y: clientY - down.clientY,
-      });
-      const put = (transform: string) => {
-        element.style.transform = transform;
-      };
-
       // The pointer moves on screen, the element in the zoomed canvas.
       const scale = scaleOf(element);
-      const inside = ({ x, y }: Point) => ({ x: x / scale, y: y / scale });
+      const offset = ({ clientX, clientY }: PointerEvent) => ({
+        x: (clientX - down.clientX) / scale,
+        y: (clientY - down.clientY) / scale,
+      });
 
-      const move = (event: PointerEvent) => {
-        const { x, y } = inside(offset(event));
-        put(`translate(${x}px, ${y}px)`);
-      };
+      const move = (event: PointerEvent) => onDrag(offset(event));
       const end = (event: PointerEvent) => {
-        put('');
-
         const by = offset(event);
-        if (Math.hypot(by.x, by.y) >= THRESHOLD) onMove(inside(by));
+        const moved = Math.hypot(by.x, by.y) * scale >= THRESHOLD;
+
+        onDrop(moved ? by : undefined);
       };
 
       release?.();
-      release = followPointer({ move, end, cancel: () => put('') });
+      release = followPointer({ move, end, cancel: () => onDrop(undefined) });
     };
 
     element.addEventListener('pointerdown', start, { signal: lifetime.signal });

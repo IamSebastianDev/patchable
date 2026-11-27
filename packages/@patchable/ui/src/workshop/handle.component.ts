@@ -1,4 +1,4 @@
-import { derived } from '@grainular/grains';
+import { derived, grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { moveControl, type Editor } from '@patchable/editor';
 import type { Control } from '@patchable/spec';
@@ -37,22 +37,34 @@ export const Handle = ({ editor, control, at, panel }: HandleProps) => {
     selection,
     (current) => current?.part === 'control' && current.id === id,
   );
-  const onMove = (by: Point) =>
-    draft.edit(
-      moveControl({
-        id,
-        x: within(at.x + by.x, panel.width),
-        y: within(at.y + by.y, panel.height),
-      }),
-    );
+  // Only the handle moves while dragging; the control follows on release.
+  const offset = grain<Point>({ x: 0, y: 0 });
+
+  const onDrop = (by: Point | undefined) => {
+    offset.set({ x: 0, y: 0 });
+    if (!by) return;
+
+    const x = within(at.x + by.x, panel.width);
+    const y = within(at.y + by.y, panel.height);
+    draft.edit(moveControl({ id, x, y }));
+  };
+
+  const style = derived(
+    offset,
+    ({ x, y }) => `left: ${at.x}px; top: ${at.y}px; transform: translate(${x}px, ${y}px)`,
+  );
 
   return html`
     <div
       class="data-[selected=true]:border-accent hover:bg-accent/10 group-data-[powered=true]/stage:hidden absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${boxes[kind]}"
       data-handle="${id}"
       data-selected="${selected}"
-      style="left: ${at.x}px; top: ${at.y}px"
-      ${movable({ onGrab: () => select({ part: 'control', id }), onMove })}
+      style="${style}"
+      ${movable({
+        onGrab: () => select({ part: 'control', id }),
+        onDrag: offset.set,
+        onDrop,
+      })}
     ></div>
   `;
 };

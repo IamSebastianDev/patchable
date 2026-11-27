@@ -126,6 +126,25 @@ test.each([
   expect(editor.draft.spec().nodes[0]).toMatchObject({ x: before.x + 30, y: before.y + 20 });
 });
 
+test('takes its pins and wires along while being dragged', () => {
+  const { editor, chip, pin, all } = mountBoard();
+  const traces = () => all('[data-part="wire"]').map((wire) => wire.getAttribute('d'));
+  const before = { pin: pin('osc.out').style.left, traces: traces(), spec: editor.draft.spec() };
+
+  chip('osc').dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  window.dispatchEvent(new PointerEvent('pointermove', at(140, 130)));
+
+  expect(Number.parseFloat(pin('osc.out').style.left)).toBe(Number.parseFloat(before.pin) + 40);
+  // Both wires touch the node.
+  expect(traces()[0]).not.toBe(before.traces[0]);
+  expect(traces()[1]).not.toBe(before.traces[1]);
+  // The module itself changes only on release.
+  expect(editor.draft.spec()).toBe(before.spec);
+
+  window.dispatchEvent(new PointerEvent('pointercancel'));
+  expect(traces()).toEqual(before.traces);
+});
+
 test('shows where a node is after every move', () => {
   const { input, chip } = mountBoard();
   const move = () => {

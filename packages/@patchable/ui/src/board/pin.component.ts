@@ -1,5 +1,6 @@
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
+import { ownerOf, type Carrying } from './create-carrying.js';
 import type { Wiring } from './create-wiring.js';
 import type { Pin as PinPlace } from './layout-board.js';
 import { wirable } from './wirable.directive.js';
@@ -7,10 +8,15 @@ import { wirable } from './wirable.directive.js';
 type PinProps = {
   readonly pin: PinPlace;
   readonly wiring: Wiring;
+  readonly carrying: Carrying;
 };
 
-export const Pin = ({ pin, wiring }: PinProps) => {
-  const { name, type, role, x, y } = pin;
+export const Pin = ({ pin, wiring, carrying }: PinProps) => {
+  const { name, type, role } = pin;
+  const position = carrying.follow(() => {
+    const { x, y } = carrying.shift(ownerOf(name), pin);
+    return `left: ${x}px; top: ${y}px`;
+  });
 
   // While a wire is in the hand, every pin shows whether it could take it.
   const state = derived(wiring.drag, (drag) => {
@@ -28,7 +34,7 @@ export const Pin = ({ pin, wiring }: PinProps) => {
       data-type="${type}"
       data-role="${role}"
       data-state="${state}"
-      style="left: ${x}px; top: ${y}px"
+      style="${position}"
       ${wirable({ wiring, name })}
     ></button>
   `;
