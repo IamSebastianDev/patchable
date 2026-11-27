@@ -1,4 +1,5 @@
 import type { WritableGrain } from '@grainular/grains';
+import type { Color, Finish } from '@patchable/spec';
 import type { ControlModel } from './control-model.js';
 import type { NodeModel, PortModel } from './node-model.js';
 
@@ -22,6 +23,8 @@ export type ModuleModel = {
   readonly description: WritableGrain<string | undefined>;
   readonly category: WritableGrain<string | undefined>;
   readonly hp: WritableGrain<number | undefined>;
+  readonly color: WritableGrain<Color | undefined>;
+  readonly finish: WritableGrain<Finish | undefined>;
   readonly controls: WritableGrain<ControlModel[]>;
   readonly nodes: WritableGrain<NodeModel[]>;
   readonly wires: WritableGrain<WireModel[]>;

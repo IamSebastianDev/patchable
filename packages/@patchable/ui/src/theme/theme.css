@@ -3,9 +3,10 @@
  *
  * Colours and fonts are semantic tokens. Utilities such as `bg-panel` read them
  * as CSS variables, so a theme for a panel is just those variables set again on
- * an element around it, e.g. `[data-theme='light'] { --color-panel: ... }`.
+ * an element around it, as `colors.css` does for each module colour.
  */
 @import 'tailwindcss';
+@import './colors.css';
 
 /* Look for class names in the components next to this folder. */
 @source '..';

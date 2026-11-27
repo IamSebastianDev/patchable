@@ -3,6 +3,7 @@ import { $each, html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
+import { DEFAULT_COLOR } from '../../panel/default-color.js';
 import { PanelFrame } from '../../panel/panel-frame.component.js';
 import { Guides } from '../../snap/guides.component.js';
 import type { Guides as Lines } from '../../snap/snap.js';
@@ -23,6 +24,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
   const guides = grain<Lines>({});
 
   const title = derived(combined([model.title, model.name]), ([text, name]) => text || name);
+  const color = derived(model.color, (chosen) => chosen ?? DEFAULT_COLOR);
   const style = derived(layout.width, (width) => `width: ${width}px; height: ${PANEL_HEIGHT}px`);
 
   const control = (item: ControlModel) => html`
@@ -33,6 +35,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
   return PanelFrame({
     module: 'draft',
     title,
+    color,
     style,
     children: html`${$each(model.controls).$as(control)} ${Guides({ guides })}`,
   });

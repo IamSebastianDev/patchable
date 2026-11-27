@@ -1,0 +1,117 @@
+/*
+ * The module colours. Each sets the panel tokens again on whatever carries its
+ * name; what is drawn there reads them. `graphite` is what a module is without
+ * a colour of its own, and matches the defaults of the theme.
+ */
+
+[data-color='chalk'] {
+  --color-panel: #efede8;
+  --color-panel-ink: #1c1c1a;
+  --color-plate: #1c1c1a;
+  --color-plate-ink: #efede8;
+}
+
+[data-color='bone'] {
+  --color-panel: #e3dcca;
+  --color-panel-ink: #26241e;
+  --color-plate: #26241e;
+  --color-plate-ink: #e3dcca;
+}
+
+[data-color='linen'] {
+  --color-panel: #cdc5b4;
+  --color-panel-ink: #26231d;
+  --color-plate: #26231d;
+  --color-plate-ink: #e8e2d4;
+}
+
+[data-color='aluminium'] {
+  --color-panel: #b9bcbf;
+  --color-panel-ink: #17191b;
+  --color-plate: #17191b;
+  --color-plate-ink: #dfe1e3;
+}
+
+[data-color='pewter'] {
+  --color-panel: #7d8084;
+  --color-panel-ink: #f4f2ec;
+  --color-plate: #f4f2ec;
+  --color-plate-ink: #3a3c40;
+}
+
+[data-color='slate'] {
+  --color-panel: #4d5258;
+  --color-panel-ink: #f0ede5;
+  --color-plate: #e6e0d2;
+  --color-plate-ink: #2c3035;
+}
+
+[data-color='graphite'] {
+  --color-panel: #1f2124;
+  --color-panel-ink: #ece7db;
+  --color-plate: #e6e0d2;
+  --color-plate-ink: #1a1a19;
+}
+
+[data-color='coal'] {
+  --color-panel: #121213;
+  --color-panel-ink: #d9d5ca;
+  --color-plate: #d9d5ca;
+  --color-plate-ink: #121213;
+}
+
+[data-color='signal'] {
+  --color-panel: #b93a2f;
+  --color-panel-ink: #fbf1e4;
+  --color-plate: #fbf1e4;
+  --color-plate-ink: #8a231a;
+}
+
+[data-color='rust'] {
+  --color-panel: #a55a2c;
+  --color-panel-ink: #fbf0df;
+  --color-plate: #fbf0df;
+  --color-plate-ink: #6f3715;
+}
+
+[data-color='mustard'] {
+  --color-panel: #d2a62c;
+  --color-panel-ink: #231c08;
+  --color-plate: #231c08;
+  --color-plate-ink: #f0cd6a;
+}
+
+[data-color='moss'] {
+  --color-panel: #5d6b3a;
+  --color-panel-ink: #f1efdc;
+  --color-plate: #f1efdc;
+  --color-plate-ink: #363f1f;
+}
+
+[data-color='teal'] {
+  --color-panel: #1f6f6c;
+  --color-panel-ink: #e8f4ef;
+  --color-plate: #e8f4ef;
+  --color-plate-ink: #114442;
+}
+
+[data-color='cobalt'] {
+  --color-panel: #28509c;
+  --color-panel-ink: #eaf0fb;
+  --color-plate: #eaf0fb;
+  --color-plate-ink: #182f60;
+}
+
+[data-color='plum'] {
+  --color-panel: #5f3566;
+  --color-panel-ink: #f5e9f3;
+  --color-plate: #f5e9f3;
+  --color-plate-ink: #3b1f40;
+}
+
+[data-color='rose'] {
+  --color-panel: #d59a9a;
+  --color-panel-ink: #2c1516;
+  --color-plate: #2c1516;
+  --color-plate-ink: #eccaca;
+}

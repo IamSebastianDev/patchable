@@ -41,3 +41,7 @@ that `create`, not `grain`, or it will not undo.
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that
 gets unreadable. An app runs Tailwind and imports `@patchable/ui/theme.css`, which
 holds the theme tokens.
+
+A module names one of sixteen colours, picked in its properties. `theme/colors.css`
+sets the panel tokens for each on `[data-color]`. Its `finish` (`machined`, `print`
+or `lit`) is stored but not drawn yet.

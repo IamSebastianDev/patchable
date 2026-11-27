@@ -7,6 +7,8 @@ export const everything: ModuleSpec = {
   description: 'For round trips.',
   category: 'Test',
   hp: 12,
+  color: 'moss',
+  finish: 'print',
   controls: [
     {
       id: 'tune',

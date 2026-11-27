@@ -38,7 +38,7 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
     return port === undefined ? controls.get(id)! : nodes.get(id)!.ports[port]!;
   };
 
-  const { name, title, description, category, hp } = spec;
+  const { name, title, description, category, hp, color, finish } = spec;
 
   return {
     name: create(name),
@@ -46,6 +46,8 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
     description: create(description),
     category: create(category),
     hp: create(hp),
+    color: create(color),
+    finish: create(finish),
     controls: create([...controls.values()]),
     nodes: create([...nodes.values()]),
     wires: create(spec.wires.map(([from, to]) => ({ from: end(from), to: end(to) }))),
