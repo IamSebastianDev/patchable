@@ -3,6 +3,7 @@ import { html, on } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
 import { Redo2, Undo2 } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
+import './sidebar.component.css';
 
 type Action = {
   readonly part: string;
@@ -15,7 +16,7 @@ type Action = {
 const HistoryButton = ({ part, title, icon, can, run }: Action) => html`
   <button
     type="button"
-    class="text-muted hover:text-panel-ink disabled:text-muted cursor-pointer rounded-md border-0 bg-transparent p-2 disabled:cursor-default disabled:opacity-30"
+    class="rail-button"
     title="${title}"
     data-part="${part}"
     disabled="${derived(can, (able) => !able)}"

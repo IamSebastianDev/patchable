@@ -1,16 +1,10 @@
 import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import type { ControlModel, EndModel, ModuleModel, NodeModel } from '@patchable/editor';
 import { CHIP } from '../board/board-size.js';
+import { chipHeight } from '../board/chip-height.js';
 import { layoutControls } from './layout-controls.js';
 import { DEFAULT_HP, PANEL_HEIGHT, panelWidth } from './panel-size.js';
 import type { Point } from './point.js';
-
-export const chipHeight = ({ ports }: NodeModel) => {
-  const sources = Object.values(ports).filter(({ role }) => role === 'source').length;
-  const targets = Object.values(ports).length - sources;
-
-  return CHIP.header + Math.max(sources, targets, 1) * CHIP.row + 4;
-};
 
 /** Down a column, then into the next. */
 const stackNodes = (nodes: readonly NodeModel[], left: number) => {

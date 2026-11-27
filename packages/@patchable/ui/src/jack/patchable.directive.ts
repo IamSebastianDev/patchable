@@ -1,7 +1,7 @@
 import { createDirective } from '@grainular/nord';
 import type { Plug } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
-import { followPointer } from '../shared/follow-pointer.js';
+import { onPress } from '../shared/on-press.js';
 import { plugAt } from './plug-at.js';
 
 type Options = {
@@ -20,36 +20,25 @@ export const patchable = ({ patching, plug }: Options) => {
     if (deletes && patching.directionOf(plug) === 'in') patching.unplug(plug);
   };
 
-  return createDirective<HTMLElement>((jack) => {
-    const lifetime = new AbortController();
-    let release: (() => void) | undefined;
+  const end = ({ clientX, clientY }: PointerEvent) => patching.drop(plugAt(clientX, clientY));
 
+  return createDirective<HTMLElement>((jack) => {
     /** Pointer position in the coordinates the cables are drawn in. */
     const pointOf = ({ clientX, clientY }: PointerEvent) => {
       const { left, top } = jack.closest('[data-rail]')!.getBoundingClientRect();
 
       return { x: clientX - left, y: clientY - top };
     };
+    const move = (next: PointerEvent) =>
+      patching.move(pointOf(next), plugAt(next.clientX, next.clientY));
 
-    const start = (event: PointerEvent) => {
-      event.preventDefault();
+    const grab = (down: PointerEvent) => {
+      down.preventDefault();
+      patching.grab(plug, pointOf(down));
 
-      const move = (next: PointerEvent) =>
-        patching.move(pointOf(next), plugAt(next.clientX, next.clientY));
-      const end = ({ clientX, clientY }: PointerEvent) => patching.drop(plugAt(clientX, clientY));
-
-      release?.();
-      patching.grab(plug, pointOf(event));
-      release = followPointer({ move, end, cancel: patching.cancel });
+      return { move, end, cancel: patching.cancel };
     };
 
-    const { signal } = lifetime;
-    jack.addEventListener('pointerdown', start, { signal });
-    jack.addEventListener('keydown', press, { signal });
-
-    return () => {
-      release?.();
-      lifetime.abort();
-    };
+    return onPress(jack, { press: grab, keydown: press });
   });
 };

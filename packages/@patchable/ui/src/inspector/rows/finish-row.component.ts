@@ -8,7 +8,7 @@ import '../../workshop/workshop.component.css';
 const drawn: readonly Finish[] = ['machined', 'print'];
 
 export const FinishRow = ({ value }: { readonly value: WritableGrain<Finish | undefined> }) => html`
-  <div class="grid grid-cols-[5rem_1fr] items-center gap-2">
+  <div class="grid grid-fields items-center gap-2">
     <span class="text-muted text-xs">finish</span>
     <div class="grid grid-cols-2 gap-1.5">
       ${drawn.map(

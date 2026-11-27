@@ -14,6 +14,12 @@ type Options = {
   readonly repeat?: (tick: () => void) => () => void;
 };
 
+/** Runs the way to power off, which leaves none. */
+const powerOff = (stop: () => void) => {
+  stop();
+  return undefined;
+};
+
 /**
  * The state of a rack. Values live here and survive power cycles; the audio is
  * something derived from them that comes and goes.
@@ -55,13 +61,7 @@ export const createRack = ({
   };
 
   const togglePower = () => {
-    if (shutDown) {
-      shutDown();
-      shutDown = undefined;
-    } else {
-      shutDown = powerOn();
-    }
-
+    shutDown = shutDown ? powerOff(shutDown) : powerOn();
     powered.set(shutDown !== undefined);
   };
 

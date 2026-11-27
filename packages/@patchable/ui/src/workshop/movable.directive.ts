@@ -1,6 +1,6 @@
 import { createDirective } from '@grainular/nord';
 import type { Point } from '../layout/point.js';
-import { followPointer } from '../shared/follow-pointer.js';
+import { onPress } from '../shared/on-press.js';
 import { scaleOf } from '../shared/scale-of.js';
 
 export type Drag = {
@@ -25,10 +25,7 @@ const THRESHOLD = 3;
 /** Lets an element be dragged. What moves, and when, is up to the caller. */
 export const movable = ({ onGrab, onDrag, onDrop }: Options) =>
   createDirective<HTMLElement>((element) => {
-    const lifetime = new AbortController();
-    let release: (() => void) | undefined;
-
-    const start = (down: PointerEvent) => {
+    const press = (down: PointerEvent) => {
       down.preventDefault();
       onGrab();
 
@@ -48,14 +45,8 @@ export const movable = ({ onGrab, onDrag, onDrop }: Options) =>
         onDrop(moved ? drag : undefined);
       };
 
-      release?.();
-      release = followPointer({ move, end, cancel: () => onDrop(undefined) });
+      return { move, end, cancel: () => onDrop(undefined) };
     };
 
-    element.addEventListener('pointerdown', start, { signal: lifetime.signal });
-
-    return () => {
-      release?.();
-      lifetime.abort();
-    };
+    return onPress(element, { press });
   });

@@ -1,0 +1,26 @@
+/* The buttons of the rail, too alike and too long to spell out each time. */
+@reference '../theme/theme.css';
+
+.rail-button {
+  @apply text-muted relative cursor-pointer rounded-md border-0 bg-transparent p-2;
+
+  &:hover {
+    @apply text-panel-ink;
+  }
+
+  &[data-shown='true'] {
+    @apply bg-button text-accent;
+  }
+
+  &[data-part='remove'] {
+    @apply mt-auto;
+  }
+
+  &[data-part='remove']:hover {
+    @apply text-danger;
+  }
+
+  &:disabled {
+    @apply text-muted cursor-default opacity-30;
+  }
+}

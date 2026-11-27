@@ -1,6 +1,8 @@
 import { mount } from '@grainular/nord';
 import type { createDialog } from './create-dialog.js';
 
+type Dialog<T, R> = ReturnType<typeof createDialog<T, R>>;
+
 type DialogInit<T> = {
   readonly props: T;
   readonly caption: string;
@@ -10,10 +12,7 @@ type DialogInit<T> = {
  * Opens a dialog and resolves with its answer. It lives in a host of its own at
  * the end of the page, for exactly as long as it is open.
  */
-export const openDialog = <T, R>(
-  dialog: ReturnType<typeof createDialog<T, R>>,
-  { props, caption }: DialogInit<T>,
-) => {
+export const openDialog = <T, R>(dialog: Dialog<T, R>, { props, caption }: DialogInit<T>) => {
   const { promise, resolve } = Promise.withResolvers<R | null>();
   const host = document.body.appendChild(document.createElement('div'));
   let settled = false;

@@ -1,9 +1,14 @@
-import { combined, derived, grain, type Grain, type WritableGrain } from '@grainular/grains';
+import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
+import { sizedStyle } from '../shared/sized-style.js';
+import { readout } from '../shared/readout.js';
 import { createTurning, type Range } from '../knob/create-turning.js';
 import { turnable } from '../knob/turnable.directive.js';
-import { CAP_HEIGHT, SLIDER_SIZE } from './slider-size.js';
 import './slider.component.css';
+
+/** As tall as the cap is drawn, which the travel along the track leaves room for. */
+const CAP_HEIGHT = 12;
+import { controlSizes } from '../layout/control-sizes.js';
 
 type SliderProps = {
   readonly label: string | Grain<string>;
@@ -12,7 +17,7 @@ type SliderProps = {
   /** Where a double click puts it back to. */
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */
-  readonly style: string | Grain<string>;
+  readonly style: Grain<string>;
   /** The length of the track. The lettering below stays the same size. */
   readonly size: Grain<number | undefined>;
 };
@@ -20,19 +25,14 @@ type SliderProps = {
 /** A knob laid out straight: the same turning, shown and dragged along a track. */
 export const Slider = ({ label, value, range, initial, style, size }: SliderProps) => {
   const turning = createTurning({ value, range });
-  const length = () => size() || SLIDER_SIZE;
+  const length = () => size() || controlSizes.slider;
 
-  const placed = derived(
-    combined([typeof style === 'string' ? grain(style) : style, size]),
-    ([at, chosen]) => `${at}; --length: ${chosen || SLIDER_SIZE}px`,
-  );
+  const placed = sizedStyle({ style, size, property: '--length', fallback: controlSizes.slider });
   const position = derived(
     combined([value, range]),
     ([current]) => `--at: ${turning.positionOf(current)}`,
   );
-  const text = derived(value, (current) =>
-    Number.isFinite(current) ? String(Number(current.toPrecision(3))) : '',
-  );
+  const text = readout(value);
 
   // The given point is the middle of the track. The cap follows the pointer.
   return html`

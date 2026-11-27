@@ -9,7 +9,7 @@ type Lamp = {
   readonly threshold?: number | undefined;
 };
 
-/** An emptied field holds something that is not a number, hence `??` after it. */
+/** An emptied field holds nothing a number can be made of, hence the checks. */
 const behaviours: Readonly<Record<LedBehaviour, (lamp: Lamp) => number>> = {
   level: ({ level }) => level,
   gate: ({ level, threshold }) =>

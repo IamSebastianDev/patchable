@@ -5,7 +5,6 @@ import type { Patching } from '../cable/create-patching.js';
 import { decalPaths } from '../decal/decal-paths.js';
 import { decalStyle } from '../decal/decal-style.js';
 import { Decal } from '../decal/decal.component.js';
-import { IMAGE_SIZE } from '../decal/image-size.js';
 import { Picture } from '../decal/picture.component.js';
 import { cableState } from '../jack/cable-state.js';
 import { Jack } from '../jack/jack.component.js';
@@ -15,6 +14,7 @@ import { brightness } from '../led/brightness.js';
 import { Led } from '../led/led.component.js';
 import { Slider } from '../slider/slider.component.js';
 import type { RackModule } from './rack-module.js';
+import { controlSizes } from '../layout/control-sizes.js';
 
 type Kind = ControlSpec['kind'];
 
@@ -30,6 +30,8 @@ export type ControlProps<K extends Kind = Kind> = {
 };
 
 const at = (x: number, y: number) => `left: ${x}px; top: ${y}px`;
+/** The same, for what also takes a grain while a module is being designed. */
+const placed = (x: number, y: number) => grain(at(x, y));
 
 /** Knobs and sliders hold the same kind of value, and differ in how it is drawn. */
 const range =
@@ -42,7 +44,7 @@ const range =
       value: module.values[id]!,
       range: grain({ min, max, curve }),
       initial: () => initial,
-      style: at(x, y),
+      style: placed(x, y),
       size: grain(size),
     });
   };
@@ -78,7 +80,7 @@ const decal = ({ control, x, y }: ControlProps<'decal'>) => {
 };
 
 const image = ({ control, x, y }: ControlProps<'image'>) => {
-  const { source, size = IMAGE_SIZE, turn, blend } = control;
+  const { source, size = controlSizes.image, turn, blend } = control;
 
   return Picture({ source, style: decalStyle({ x, y, size, turn, blend }) });
 };
@@ -90,7 +92,7 @@ const led = ({ control, module, x, y }: ControlProps<'led'>) => {
     label,
     glow: derived(module.levels[id]!, (level) => brightness({ level, behaviour, threshold })),
     color: grain(color),
-    style: at(x, y),
+    style: placed(x, y),
     size: grain(size),
   });
 };

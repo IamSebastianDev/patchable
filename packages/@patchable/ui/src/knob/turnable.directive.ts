@@ -1,5 +1,5 @@
 import { createDirective } from '@grainular/nord';
-import { followPointer } from '../shared/follow-pointer.js';
+import { onPress } from '../shared/on-press.js';
 import type { Turning } from './create-turning.js';
 
 /** Pixels of vertical drag for the whole range; Shift makes it five times finer. */
@@ -18,7 +18,7 @@ const KEY_STEPS: Readonly<Record<string, number>> = {
  * on the window, so the pointer may leave the knob while turning it.
  */
 export const turnable = ({ moveBy }: Turning, travel: () => number = () => TRAVEL) => {
-  const press = (event: KeyboardEvent) => {
+  const nudge = (event: KeyboardEvent) => {
     const step = KEY_STEPS[event.key];
     if (step === undefined) return;
 
@@ -27,9 +27,6 @@ export const turnable = ({ moveBy }: Turning, travel: () => number = () => TRAVE
   };
 
   return createDirective<HTMLElement>((knob) => {
-    const lifetime = new AbortController();
-    let release: (() => void) | undefined;
-
     const drag = (start: PointerEvent) => {
       start.preventDefault();
       knob.focus({ preventScroll: true });
@@ -41,17 +38,9 @@ export const turnable = ({ moveBy }: Turning, travel: () => number = () => TRAVE
         last = clientY;
       };
 
-      release?.();
-      release = followPointer({ move, end: () => undefined });
+      return { move, end: () => undefined };
     };
 
-    const { signal } = lifetime;
-    knob.addEventListener('pointerdown', drag, { signal });
-    knob.addEventListener('keydown', press, { signal });
-
-    return () => {
-      release?.();
-      lifetime.abort();
-    };
+    return onPress(knob, { press: drag, keydown: nudge });
   });
 };

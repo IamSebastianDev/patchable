@@ -1,0 +1,22 @@
+/* A pad of the board, and how it shows whether it could take the wire in hand. */
+@reference '../theme/theme.css';
+
+.pin {
+  @apply border-board bg-pin absolute size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-crosshair touch-none rounded-full border-2 p-0;
+
+  &:focus-visible {
+    @apply outline-accent outline-2;
+  }
+
+  &[data-state='dim'] {
+    @apply opacity-25;
+  }
+
+  &[data-state='target'] {
+    @apply ring-accent ring-2;
+  }
+
+  &[data-state='over'] {
+    @apply ring-accent ring-4;
+  }
+}

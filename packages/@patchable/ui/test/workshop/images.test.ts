@@ -68,3 +68,14 @@ test('ignores a file that is no picture', async () => {
   expect(drop.defaultPrevented).toBe(true);
   expect(editor.spec().controls).toHaveLength(before);
 });
+
+test('does not let a file dropped beside the canvas open in place of the page', async () => {
+  const { part } = mountWorkshop();
+  await expect.poll(() => part('aside')).toBeTruthy();
+  const init = { dataTransfer: holding(await photo()), bubbles: true, cancelable: true };
+  const drop = new DragEvent('drop', init);
+
+  part('aside').dispatchEvent(drop);
+
+  expect(drop.defaultPrevented).toBe(true);
+});

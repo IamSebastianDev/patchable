@@ -40,7 +40,7 @@ export const ColorRow = ({ value, fallback, tone = 'bg-panel', unset }: ColorRow
     ></button>`;
 
   return html`
-    <div class="grid grid-cols-[5rem_1fr] items-start gap-2">
+    <div class="grid grid-fields items-start gap-2">
       <span class="text-muted text-xs">color</span>
       <div class="grid grid-cols-8 gap-1.5">
         ${none ?? ''}

@@ -5,6 +5,7 @@ import type { ModelLayout } from '../layout/layout-model.js';
 import { positionStyle } from '../layout/position-style.js';
 import type { Wiring } from './create-wiring.js';
 import { wirable } from './wirable.directive.js';
+import './pin.component.css';
 
 type PinProps = {
   readonly end: EndModel;
@@ -28,7 +29,7 @@ export const Pin = ({ end, name, layout, wiring }: PinProps) => {
   return html`
     <button
       type="button"
-      class="border-board data-[state=dim]:opacity-25 data-[state=over]:ring-accent data-[state=target]:ring-accent focus-visible:outline-accent bg-pin absolute size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-crosshair touch-none rounded-full border-2 p-0 focus-visible:outline-2 data-[state=over]:ring-4 data-[state=target]:ring-2"
+      class="pin"
       data-pin="${name}"
       data-type="${type}"
       data-role="${role}"

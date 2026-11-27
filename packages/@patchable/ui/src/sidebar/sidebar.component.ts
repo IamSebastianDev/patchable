@@ -8,6 +8,7 @@ import { newModuleDialog } from '../workshop/new-module.dialog.js';
 import { Collapsible } from './collapsible.component.js';
 import { HistoryButtons } from './history-buttons.component.js';
 import { sections } from './sections.js';
+import './sidebar.component.css';
 
 /**
  * A section, and a rail on the window's edge to pick it. Every section is kept and
@@ -47,7 +48,7 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
         <button
           type="button"
-          class="text-muted hover:text-panel-ink cursor-pointer rounded-md border-0 bg-transparent p-2"
+          class="rail-button"
           title="New module"
           data-part="new"
           ${on('click', () => void startNew())}
@@ -60,7 +61,7 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
           ({ name, title, icon }) => html`
             <button
               type="button"
-              class="text-muted hover:text-panel-ink data-[shown=true]:bg-button data-[shown=true]:text-accent relative cursor-pointer rounded-md border-0 bg-transparent p-2"
+              class="rail-button"
               title="${title}"
               data-section="${name}"
               data-shown="${derived(shown, (current) => current === name)}"
@@ -75,7 +76,7 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
         )}
         <button
           type="button"
-          class="text-muted hover:text-danger disabled:text-muted mt-auto cursor-pointer rounded-md border-0 bg-transparent p-2 disabled:cursor-default disabled:opacity-30"
+          class="rail-button"
           title="Delete the selection"
           data-part="remove"
           disabled="${derived(editor.selection, (selected) => selected === undefined)}"

@@ -3,7 +3,9 @@ import type { Control } from '@patchable/spec';
 import type { CreateGrain } from '../history/create-grain.js';
 import type { ControlModel } from './control-model.js';
 
-type SpecOf = { [K in Control['kind']]: Extract<Control, { kind: K }> };
+type Kind = Control['kind'];
+type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
+type SpecFor<K extends Kind> = SpecOf[K] & { kind: K };
 
 const base = ({ id, label, x, y }: Control, create: CreateGrain) => ({
   id: create(id),
@@ -83,7 +85,5 @@ const builders: {
   }),
 };
 
-export const createControlModel = <K extends Control['kind']>(
-  spec: SpecOf[K] & { kind: K },
-  create: CreateGrain = grain,
-) => builders[spec.kind](spec, create);
+export const createControlModel = <K extends Kind>(spec: SpecFor<K>, create: CreateGrain = grain) =>
+  builders[spec.kind](spec, create);

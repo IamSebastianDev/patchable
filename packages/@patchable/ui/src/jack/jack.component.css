@@ -1,6 +1,36 @@
 /* The ringed socket, which would be unreadable inline. */
 @reference '../theme/theme.css';
 
+.jack {
+  @apply absolute grid size-8.5 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none place-items-center rounded-full border-0 bg-transparent p-0;
+
+  &:focus-visible {
+    @apply outline-accent outline-2;
+  }
+
+  /* While a cable is in the hand: whether this one could take it. */
+  &[data-state='dim'] {
+    @apply opacity-35;
+  }
+
+  &[data-state='target'] .jack-socket {
+    @apply ring-accent ring-2;
+  }
+
+  &[data-state='over'] .jack-socket {
+    @apply ring-accent ring-4;
+  }
+
+  /* An output's name sits on an inverted plate. */
+  &[data-dir='out'] .jack-label {
+    @apply bg-plate text-plate-ink;
+  }
+}
+
+.jack-label {
+  @apply text-label pointer-events-none absolute bottom-8.25 rounded-sm px-1 py-px uppercase;
+}
+
 .jack-socket {
   @apply size-6 rounded-full;
   background: radial-gradient(

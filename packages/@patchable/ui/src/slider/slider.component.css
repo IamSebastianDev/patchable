@@ -15,7 +15,7 @@
   }
 }
 
-/* As tall as `CAP_HEIGHT`, so that it stops at the ends of the track. */
+/* As tall as the component takes it to be, so it stops at the track's ends. */
 .slider-cap {
   @apply bg-knob absolute inset-x-0 h-3 rounded-sm;
   top: calc((1 - var(--at)) * (var(--length) - --spacing(3)));

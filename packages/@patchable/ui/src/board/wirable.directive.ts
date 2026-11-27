@@ -1,6 +1,6 @@
 import { createDirective } from '@grainular/nord';
 import type { EndModel } from '@patchable/editor';
-import { followPointer } from '../shared/follow-pointer.js';
+import { onPress } from '../shared/on-press.js';
 import { scaleOf } from '../shared/scale-of.js';
 import type { Wiring } from './create-wiring.js';
 import { endAt, pinEnds } from './end-at.js';
@@ -16,38 +16,29 @@ export const wirable = ({ wiring, end }: Options) => {
     if (key === 'Delete' || key === 'Backspace') wiring.clear(end);
   };
 
+  const drop = ({ clientX, clientY }: PointerEvent) => wiring.drop(endAt(clientX, clientY));
+
   return createDirective<HTMLElement>((element) => {
     pinEnds.set(element, end);
-    const lifetime = new AbortController();
-    let release: (() => void) | undefined;
 
-    const start = (down: PointerEvent) => {
+    const pointOf = ({ clientX, clientY }: PointerEvent) => {
+      const board = element.closest<HTMLElement>('[data-board]')!;
+      const { left, top } = board.getBoundingClientRect();
+      const scale = scaleOf(board);
+
+      return { x: (clientX - left) / scale, y: (clientY - top) / scale };
+    };
+    const move = (event: PointerEvent) =>
+      wiring.move(pointOf(event), endAt(event.clientX, event.clientY));
+
+    const grab = (down: PointerEvent) => {
       down.preventDefault();
       element.focus({ preventScroll: true });
-
-      const pointOf = ({ clientX, clientY }: PointerEvent) => {
-        const board = element.closest<HTMLElement>('[data-board]')!;
-        const { left, top } = board.getBoundingClientRect();
-        const scale = scaleOf(board);
-
-        return { x: (clientX - left) / scale, y: (clientY - top) / scale };
-      };
-      const move = (event: PointerEvent) =>
-        wiring.move(pointOf(event), endAt(event.clientX, event.clientY));
-      const drop = ({ clientX, clientY }: PointerEvent) => wiring.drop(endAt(clientX, clientY));
-
-      release?.();
       wiring.grab(end, pointOf(down));
-      release = followPointer({ move, end: drop, cancel: wiring.cancel });
+
+      return { move, end: drop, cancel: wiring.cancel };
     };
 
-    const { signal } = lifetime;
-    element.addEventListener('pointerdown', start, { signal });
-    element.addEventListener('keydown', press, { signal });
-
-    return () => {
-      release?.();
-      lifetime.abort();
-    };
+    return onPress(element, { press: grab, keydown: press });
   });
 };

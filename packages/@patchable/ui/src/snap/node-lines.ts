@@ -1,6 +1,7 @@
 import { isWired, type ModuleModel, type NodeModel } from '@patchable/editor';
 import { CHIP } from '../board/board-size.js';
-import { chipHeight, type ModelLayout } from '../layout/layout-model.js';
+import type { ModelLayout } from '../layout/layout-model.js';
+import { chipHeight } from '../board/chip-height.js';
 
 type Options = {
   readonly node: NodeModel;

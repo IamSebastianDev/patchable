@@ -73,10 +73,12 @@ export const createHistory = () => {
      */
     quietly: <T>(work: () => T) => {
       muted = true;
-      const result = work();
-      muted = false;
-
-      return result;
+      // Work that throws must not leave everything after it unrecorded.
+      try {
+        return work();
+      } finally {
+        muted = false;
+      }
     },
   };
 };

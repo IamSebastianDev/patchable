@@ -1,9 +1,11 @@
-import { combined, derived, grain, type Grain, type WritableGrain } from '@grainular/grains';
+import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
+import { sizedStyle } from '../shared/sized-style.js';
+import { readout } from '../shared/readout.js';
 import { createTurning, type Range } from './create-turning.js';
-import { KNOB_SIZE } from './knob-size.js';
 import { turnable } from './turnable.directive.js';
 import './knob.component.css';
+import { controlSizes } from '../layout/control-sizes.js';
 
 type KnobProps = {
   /** Plain text in a rack, a grain while the module is being designed. */
@@ -13,7 +15,7 @@ type KnobProps = {
   /** Where a double click turns it back to. */
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */
-  readonly style: string | Grain<string>;
+  readonly style: Grain<string>;
   /** Across the dial. The lettering below stays the same size. */
   readonly size: Grain<number | undefined>;
 };
@@ -29,15 +31,9 @@ export const Knob = ({ label, value, range, initial, style, size }: KnobProps) =
     combined([value, range]),
     ([current]) => `--turn: ${turning.positionOf(current) * SWEEP - SWEEP / 2}deg`,
   );
-  const text = derived(value, (current) =>
-    Number.isFinite(current) ? String(Number(current.toPrecision(3))) : '',
-  );
+  const text = readout(value);
 
-  // Everything about the dial is drawn in proportion to this.
-  const placed = derived(
-    combined([typeof style === 'string' ? grain(style) : style, size]),
-    ([at, chosen]) => `${at}; --knob: ${chosen || KNOB_SIZE}px`,
-  );
+  const placed = sizedStyle({ style, size, property: '--knob', fallback: controlSizes.knob });
 
   // The given point is the centre of the dial, not of the whole group.
   return html`

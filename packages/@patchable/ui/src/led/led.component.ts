@@ -1,8 +1,9 @@
-import { combined, derived, grain, type Grain } from '@grainular/grains';
+import { derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
+import { sizedStyle } from '../shared/sized-style.js';
 import type { Color } from '@patchable/spec';
-import { LED_SIZE } from './led-size.js';
 import './led.component.css';
+import { controlSizes } from '../layout/control-sizes.js';
 
 type LedProps = {
   readonly label: string | Grain<string>;
@@ -11,16 +12,13 @@ type LedProps = {
   /** A colour of its own, rather than the theme's LED colour. */
   readonly color: Grain<Color | undefined>;
   /** Where on the panel it sits, as `left` and `top`. */
-  readonly style: string | Grain<string>;
+  readonly style: Grain<string>;
   readonly size: Grain<number | undefined>;
 };
 
 /** The given point is the centre of the lamp; its name hangs below. */
 export const Led = ({ label, glow, color, style, size }: LedProps) => {
-  const placed = derived(
-    combined([typeof style === 'string' ? grain(style) : style, size]),
-    ([at, chosen]) => `${at}; --lamp: ${chosen || LED_SIZE}px`,
-  );
+  const placed = sizedStyle({ style, size, property: '--lamp', fallback: controlSizes.led });
 
   return html`
     <div class="led absolute grid justify-items-center gap-1" style="${placed}">

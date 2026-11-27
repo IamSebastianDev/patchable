@@ -133,6 +133,9 @@ test('records every field of a module and its parts', async () => {
   expect(editor.importModule(JSON.stringify(everything))).toEqual([]);
   editor.add('knob');
   editor.insert('gain');
+  editor.add('led');
+  editor.decorate('star');
+  editor.illustrate('data:image/png;base64,iVBORw0KGgo=');
   await tick();
 
   const model = editor.model();

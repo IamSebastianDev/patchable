@@ -4,7 +4,6 @@ import type { ControlModel } from '@patchable/editor';
 import { decalPaths } from '../../decal/decal-paths.js';
 import { decalStyle } from '../../decal/decal-style.js';
 import { Decal } from '../../decal/decal.component.js';
-import { IMAGE_SIZE } from '../../decal/image-size.js';
 import { Picture } from '../../decal/picture.component.js';
 import { Jack } from '../../jack/jack.component.js';
 import { Knob } from '../../knob/knob.component.js';
@@ -12,6 +11,7 @@ import { Led } from '../../led/led.component.js';
 import { Slider } from '../../slider/slider.component.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { positionStyle } from '../../layout/position-style.js';
+import { controlSizes } from '../../layout/control-sizes.js';
 
 type Kind = ControlModel['kind'];
 type ModelBy = { [K in Kind]: Extract<ControlModel, { kind: K }> };
@@ -23,7 +23,7 @@ export type ViewProps<K extends Kind = Kind> = {
 
 /** A control shows its label, or its id when it has none. */
 const labelOf = ({ id, label }: ControlModel) =>
-  derived(combined([id, label]), ([name, text]) => text ?? name);
+  derived(combined([id, label]), ([name, text]) => text || name);
 
 const range =
   (draw: typeof Knob) =>
@@ -80,7 +80,7 @@ const image = ({ layout, control }: ViewProps<'image'>) => {
     style: derived(
       combined([layout.controlAt(control), size, turn, blend]),
       ([at, side, angle, mix]) =>
-        decalStyle({ ...at, size: side || IMAGE_SIZE, turn: angle, blend: mix }),
+        decalStyle({ ...at, size: side || controlSizes.image, turn: angle, blend: mix }),
     ),
   });
 };

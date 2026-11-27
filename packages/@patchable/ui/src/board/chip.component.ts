@@ -1,7 +1,8 @@
-import { combined, derived, type WritableGrain } from '@grainular/grains';
+import { derived, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { Editor, ModuleModel, NodeModel } from '@patchable/editor';
-import { chipHeight, type ModelLayout } from '../layout/layout-model.js';
+import type { ModelLayout } from '../layout/layout-model.js';
+import { chipHeight } from './chip-height.js';
 import type { Point } from '../layout/point.js';
 import { nodeLines } from '../snap/node-lines.js';
 import type { Guides } from '../snap/snap.js';
@@ -60,7 +61,7 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
         class="border-line h-5.5 truncate border-b px-2 text-label leading-5.5 font-bold uppercase"
         data-part="chip-name"
       >
-        ${derived(combined([node.id]), ([id]) => `${id} · ${node.type}`)}
+        ${derived(node.id, (id) => `${id} · ${node.type}`)}
       </div>
       ${ports.map(
         (port, index) => html`

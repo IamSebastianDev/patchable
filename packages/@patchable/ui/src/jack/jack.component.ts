@@ -19,7 +19,7 @@ type JackProps = {
 export const Jack = ({ label, dir, module, jack, style, state, behaviour }: JackProps) => html`
   <button
     type="button"
-    class="group data-[state=dim]:opacity-35 focus-visible:outline-accent absolute grid size-8.5 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none place-items-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-2"
+    class="jack"
     data-module="${module}"
     data-jack="${jack}"
     data-dir="${dir}"
@@ -27,14 +27,7 @@ export const Jack = ({ label, dir, module, jack, style, state, behaviour }: Jack
     style="${style}"
     ${behaviour}
   >
-    <span
-      class="group-data-[dir=out]:bg-plate group-data-[dir=out]:text-plate-ink pointer-events-none absolute bottom-8.25 rounded-sm px-1 py-px text-label uppercase"
-      data-part="jack-label"
-    >
-      ${label}
-    </span>
-    <span
-      class="jack-socket group-data-[state=over]:ring-accent group-data-[state=over]:ring-4 group-data-[state=target]:ring-accent group-data-[state=target]:ring-2"
-    ></span>
+    <span class="jack-label" data-part="jack-label"> ${label} </span>
+    <span class="jack-socket"></span>
   </button>
 `;
