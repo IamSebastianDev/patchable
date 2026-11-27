@@ -112,15 +112,7 @@ section[data-finish='print'] {
   box-shadow: 3px 3px 0 var(--color-art);
 }
 
-/* Flat ink on a faint print of the same shape, and no light. */
-[data-finish='print'] .meter[data-state='ok'] {
-  --fill: var(--color-panel-ink);
-}
-
-[data-finish='print'] .meter-light {
-  filter: none;
-}
-
-[data-finish='print'] .meter:not([data-look='circular']) .meter-track {
-  background: color-mix(in srgb, currentColor 18%, transparent);
+/* A module's lamp colour is often too pale for paper, so a meter prints in LED red. */
+[data-finish='print'] .meter[data-state='ok'] .led-lamp {
+  --led: var(--color-led);
 }
