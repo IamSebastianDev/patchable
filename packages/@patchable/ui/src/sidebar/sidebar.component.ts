@@ -7,7 +7,7 @@ import { Collapsible } from './collapsible.component.js';
 import { sections } from './sections.js';
 
 /**
- * A rail to pick a section, and the section beside it. Every section is kept and
+ * A section, and a rail on the window's edge to pick it. Every section is kept and
  * only hidden, so that what is folded, scrolled or typed in stays as it was.
  */
 export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
@@ -20,7 +20,21 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
       class="bg-surface border-line flex min-h-0 w-full border-t lg:w-96 lg:border-t-0 lg:border-l"
       data-part="aside"
     >
-      <nav class="border-line flex flex-col gap-1 border-r p-1.5">
+      <div class="flex min-w-0 flex-1 flex-col">
+        ${Actions({ editor })}
+        <div class="min-h-0 flex-1 overflow-y-auto">
+          ${sections.map(
+            ({ name, groups }) => html`
+              <div data-panel="${name}" hidden="${derived(shown, (current) => current !== name)}">
+                ${groups.map(({ title, content }) =>
+                  Collapsible({ title, children: content({ editor }) }),
+                )}
+              </div>
+            `,
+          )}
+        </div>
+      </div>
+      <nav class="border-line flex flex-col gap-1 border-l p-1.5">
         ${sections.map(
           ({ name, title, icon }) => html`
             <button
@@ -39,20 +53,6 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
           `,
         )}
       </nav>
-      <div class="flex min-w-0 flex-1 flex-col">
-        ${Actions({ editor })}
-        <div class="min-h-0 flex-1 overflow-y-auto">
-          ${sections.map(
-            ({ name, groups }) => html`
-              <div data-panel="${name}" hidden="${derived(shown, (current) => current !== name)}">
-                ${groups.map(({ title, content }) =>
-                  Collapsible({ title, children: content({ editor }) }),
-                )}
-              </div>
-            `,
-          )}
-        </div>
-      </div>
     </aside>
   `;
 };
