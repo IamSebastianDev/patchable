@@ -1,6 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 
-const SUPPORTED: ReadonlySet<string> = new Set(['knob', 'slider', 'jack']);
+const SUPPORTED: ReadonlySet<string> = new Set(['knob', 'slider', 'jack', 'decal']);
 
 /**
  * The runtime is being built slice by slice. A valid spec that needs more than

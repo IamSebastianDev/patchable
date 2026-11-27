@@ -1,6 +1,9 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { createDirective, html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
+import { decalPaths } from '../../decal/decal-paths.js';
+import { decalStyle } from '../../decal/decal-style.js';
+import { Decal } from '../../decal/decal.component.js';
 import { Jack } from '../../jack/jack.component.js';
 import { Knob } from '../../knob/knob.component.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
@@ -49,6 +52,17 @@ const jack = ({ layout, control }: ViewProps<'jack'>) =>
     behaviour: inert,
   });
 
+const decal = ({ layout, control }: ViewProps<'decal'>) => {
+  const { shape, size, turn } = control;
+
+  return Decal({
+    path: derived(shape, (name) => decalPaths[name]),
+    style: derived(combined([layout.controlAt(control), size, turn]), ([at, side, angle]) =>
+      decalStyle({ ...at, size: side, turn: angle }),
+    ),
+  });
+};
+
 const blank = () => html``;
 
 /** How each kind of control is drawn from its model. */
@@ -60,4 +74,5 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   button: blank,
   led: blank,
   scope: blank,
+  decal,
 };

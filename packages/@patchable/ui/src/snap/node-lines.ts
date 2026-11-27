@@ -1,4 +1,4 @@
-import type { ModuleModel, NodeModel } from '@patchable/editor';
+import { isWired, type ModuleModel, type NodeModel } from '@patchable/editor';
 import { CHIP } from '../board/board-size.js';
 import { chipHeight, type ModelLayout } from '../layout/layout-model.js';
 
@@ -36,7 +36,7 @@ export const nodeLines = ({ node, model, layout }: Options) => {
       {
         moving: heights(Object.values(node.ports)),
         targets: heights([
-          ...model.controls(),
+          ...model.controls().filter(isWired),
           ...others.flatMap((other) => Object.values(other.ports)),
         ]),
       },

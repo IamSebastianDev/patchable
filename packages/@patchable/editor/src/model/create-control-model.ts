@@ -56,6 +56,13 @@ const builders: {
   }),
   led: (spec, create) => ({ kind: 'led', ...base(spec, create) }),
   scope: (spec, create) => ({ kind: 'scope', ...base(spec, create) }),
+  decal: (spec, create) => ({
+    kind: 'decal',
+    ...base(spec, create),
+    shape: create(spec.shape),
+    size: create(spec.size),
+    turn: create(spec.turn),
+  }),
 };
 
 export const createControlModel = <K extends Control['kind']>(

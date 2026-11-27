@@ -1,4 +1,5 @@
 import * as v from 'valibot';
+import { decalShapes } from '../look/decal-shapes.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
 
@@ -51,6 +52,15 @@ export const ControlSchema = v.variant('kind', [
   }),
   v.strictObject({ kind: v.literal('led'), ...base }),
   v.strictObject({ kind: v.literal('scope'), ...base }),
+  // Printed on the panel and nothing else: no value, and nothing to wire to.
+  v.strictObject({
+    kind: v.literal('decal'),
+    ...base,
+    shape: v.picklist(decalShapes),
+    // Width and height in panel pixels, and how far it is turned in degrees.
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    turn: v.optional(NumberSchema),
+  }),
 ]);
 
 export type Control = v.InferOutput<typeof ControlSchema>;

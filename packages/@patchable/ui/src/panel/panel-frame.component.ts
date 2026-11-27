@@ -14,7 +14,10 @@ type PanelFrameProps = {
 /** A mounting hole in each corner. What goes in them is up to the rack. */
 const corners = ['top-1 left-1', 'top-1 right-1', 'bottom-1 left-1', 'bottom-1 right-1'];
 
-/** The faceplate itself, shared by the rack and the workshop. */
+/**
+ * The faceplate itself, shared by the rack and the workshop. Nothing is printed
+ * past its edges.
+ */
 export const PanelFrame = ({
   module,
   title,
@@ -24,13 +27,16 @@ export const PanelFrame = ({
   children,
 }: PanelFrameProps) => html`
   <section
-    class="bg-panel text-panel-ink ring-panel-edge relative flex-none ring-1 ring-inset"
+    class="bg-panel text-panel-ink ring-panel-edge relative isolate flex-none overflow-clip ring-1 ring-inset"
     data-module="${module}"
     data-color="${color}"
     data-finish="${finish}"
     style="${style}"
   >
-    <h2 class="pt-3.5 text-center text-title font-bold tracking-widest" data-part="panel-title">
+    <h2
+      class="pointer-events-none pt-3.5 text-center text-title font-bold tracking-widest"
+      data-part="panel-title"
+    >
       ${title}
     </h2>
     ${corners.map(

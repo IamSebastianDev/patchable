@@ -2,11 +2,12 @@ import { combined, derived, grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
 import {
   endRole,
-  type ControlModel,
+  isWired,
   type Editor,
   type ModuleModel,
   type NodeModel,
   type WireModel,
+  type WiredModel,
 } from '@patchable/editor';
 import type { ModelLayout } from '../layout/layout-model.js';
 import { Guides } from '../snap/guides.component.js';
@@ -29,7 +30,7 @@ export const Board = ({ editor, model, layout }: BoardProps) => {
   const guides = grain<Lines>({});
   const wiring = createWiring(model);
 
-  const control = (item: ControlModel) => html`
+  const control = (item: WiredModel) => html`
     ${Pad({ editor, layout, control: item })} ${Pin({ end: item, name: item.id, layout, wiring })}
   `;
 
@@ -71,8 +72,9 @@ export const Board = ({ editor, model, layout }: BoardProps) => {
         class="border-muted/40 absolute inset-y-0 left-0 border-r border-dashed"
         style="${edge}"
       ></div>
-      ${$each(model.controls).$as(control)} ${$each(model.wires).$as(wire)}
-      ${$each(model.nodes).$as(node)} ${Wire({ path: held })} ${Guides({ guides })}
+      ${$each(derived(model.controls, (all) => all.filter(isWired))).$as(control)}
+      ${$each(model.wires).$as(wire)} ${$each(model.nodes).$as(node)} ${Wire({ path: held })}
+      ${Guides({ guides })}
     </div>
   `;
 };

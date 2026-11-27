@@ -2,6 +2,9 @@ import { grain } from '@grainular/grains';
 import { html, type ComponentFragment } from '@grainular/nord';
 import type { Control as ControlSpec } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
+import { decalPaths } from '../decal/decal-paths.js';
+import { decalStyle } from '../decal/decal-style.js';
+import { Decal } from '../decal/decal.component.js';
 import { cableState } from '../jack/cable-state.js';
 import { Jack } from '../jack/jack.component.js';
 import { patchable } from '../jack/patchable.directive.js';
@@ -56,6 +59,9 @@ const jack = ({
   });
 };
 
+const decal = ({ control: { shape, size, turn }, x, y }: ControlProps<'decal'>) =>
+  Decal({ path: decalPaths[shape], style: decalStyle({ x, y, size, turn }) });
+
 /** Kinds the rack cannot play yet are left blank. */
 const blank = () => html``;
 
@@ -73,4 +79,5 @@ export const controlComponents: {
   button: blank,
   led: blank,
   scope: blank,
+  decal,
 };

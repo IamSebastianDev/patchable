@@ -38,7 +38,7 @@
   /* Output labels are set apart by an inverted plate. */
   --color-plate: #e6e0d2;
   --color-plate-ink: #1a1a19;
-  /* A second ink, for what is printed or lit beside the lettering. */
+  /* A second ink, for decals and whatever else is printed beside the lettering. */
   --color-art: #3a3d45;
 
   --color-knob: #1b1c1f;

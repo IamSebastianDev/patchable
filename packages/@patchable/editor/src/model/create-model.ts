@@ -3,6 +3,7 @@ import type { ManifestRegistry, ModuleSpec } from '@patchable/spec';
 import type { CreateGrain } from '../history/create-grain.js';
 import { createControlModel } from './create-control-model.js';
 import { createNodeModel } from './create-node-model.js';
+import { isWired } from './is-wired.js';
 import type { EndModel } from './module-model.js';
 
 type Options = {
@@ -35,7 +36,13 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
   const end = (name: string): EndModel => {
     const [id = '', port] = name.split('.', 2);
 
-    return port === undefined ? controls.get(id)! : nodes.get(id)!.ports[port]!;
+    if (port !== undefined) return nodes.get(id)!.ports[port]!;
+
+    // A validated spec wires no decal.
+    const control = controls.get(id)!;
+    if (!isWired(control)) throw new Error(`"${id}" cannot be wired.`);
+
+    return control;
   };
 
   const { name, title, description, category, hp, color, finish } = spec;

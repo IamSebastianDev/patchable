@@ -1,10 +1,10 @@
 import type { WritableGrain } from '@grainular/grains';
 import type { Color, Finish } from '@patchable/spec';
-import type { ControlModel } from './control-model.js';
+import type { ControlModel, WiredModel } from './control-model.js';
 import type { NodeModel, PortModel } from './node-model.js';
 
 /** What a wire can end on: a control of the panel, or a port of a node. */
-export type EndModel = ControlModel | PortModel;
+export type EndModel = WiredModel | PortModel;
 
 /** A wire never changes. Moving one end of it makes another wire. */
 export type WireModel = {

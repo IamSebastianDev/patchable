@@ -17,6 +17,9 @@ type Normalled = { readonly normal: WritableGrain<ControlModel | undefined> };
 
 export type JackModel = ModelOf<SpecOf['jack']> & Normalled;
 
+/** A control wires can end on, which a decal is not. */
+export type WiredModel = Exclude<ControlModel, { readonly kind: 'decal' }>;
+
 export type ControlModel =
   | { [K in Exclude<Kind, 'jack'>]: ModelOf<SpecOf[K]> }[Exclude<Kind, 'jack'>]
   | JackModel;

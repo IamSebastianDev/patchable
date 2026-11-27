@@ -51,5 +51,8 @@ sets the panel tokens for each on `[data-color]`.
 A finish says how a panel and its hardware are drawn: a style sheet in
 `theme/finishes`, scoped to `[data-finish]`, which changes no layout and takes its
 colours from the tokens. `machined`, the default, and
-`print` are drawn; `lit` is accepted but still looks plain. Print's motifs are
-background layers, so they never cover a control.
+`print` are drawn; `lit` is accepted but still looks plain. 
+
+Decals are geometric shapes placed on a panel like any control, in the colour's
+second ink. They lie behind everything else, take no part in wiring and work in
+every finish.

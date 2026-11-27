@@ -41,6 +41,12 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   }),
   led: (model) => ({ kind: 'led', ...base(model) }),
   scope: (model) => ({ kind: 'scope', ...base(model) }),
+  decal: (model) => ({
+    kind: 'decal',
+    ...base(model),
+    shape: model.shape(),
+    ...present({ size: model.size(), turn: model.turn() }),
+  }),
 };
 
 export const controlSpec = <K extends Kind>(model: ModelBy[K] & { kind: K }) =>

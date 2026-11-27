@@ -1,6 +1,7 @@
-import { derived, type WritableGrain } from '@grainular/grains';
+import { combined, derived, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
+import { decalStyle } from '../../decal/decal-style.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import type { Point } from '../../layout/point.js';
@@ -27,6 +28,8 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   button: 'size-9 -translate-y-1/2',
   led: 'size-5 -translate-y-1/2',
   scope: 'size-9 -translate-y-1/2',
+  // As big as the decal, which is a style, and behind the other handles as it is.
+  decal: '-z-10 -translate-y-1/2',
 };
 
 const clamp = (value: number, size: number) => Math.min(size, Math.max(0, value));
@@ -65,6 +68,11 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
     onGrab: () => select(control),
   });
 
+  const style =
+    control.kind === 'decal'
+      ? derived(combined([at, control.size]), ([point, size]) => decalStyle({ ...point, size }))
+      : positionStyle(at);
+
   return html`
     <div
       class="data-[selected=true]:border-accent hover:bg-accent/10 absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${
@@ -72,7 +80,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
       }"
       data-handle="${control.id}"
       data-selected="${derived(selection, (current) => current === control)}"
-      style="${positionStyle(at)}"
+      style="${style}"
       ${movable(dragging)}
     ></div>
   `;

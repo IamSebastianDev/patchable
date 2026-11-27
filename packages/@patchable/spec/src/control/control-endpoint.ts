@@ -6,7 +6,7 @@ import type { Control } from './control-schema.js';
  * jack: an input jack is where a signal comes from.
  */
 type Facing = {
-  readonly kind: Control['kind'];
+  readonly kind: Exclude<Control['kind'], 'decal'>;
   readonly dir?: 'in' | 'out' | undefined;
 };
 

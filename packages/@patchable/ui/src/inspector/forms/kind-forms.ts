@@ -1,6 +1,7 @@
 import { html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import type { ControlFormProps } from './control-form-props.js';
+import { DecalForm } from './decal-form.component.js';
 import { JackForm } from './jack-form.component.js';
 import { RangeForm } from './range-form.component.js';
 
@@ -22,4 +23,5 @@ export const kindForms: {
   button: nothingMore,
   led: nothingMore,
   scope: nothingMore,
+  decal: DecalForm,
 };

@@ -1,8 +1,14 @@
 import { derived, flattened, grain, readonly } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { manifests } from '@patchable/nodes';
-import { createValidator, type ManifestRegistry, type ModuleSpec } from '@patchable/spec';
+import {
+  createValidator,
+  type DecalShape,
+  type ManifestRegistry,
+  type ModuleSpec,
+} from '@patchable/spec';
 import { addControl, type Part } from '../action/add-control.js';
+import { addDecal } from '../action/add-decal.js';
 import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
@@ -73,6 +79,7 @@ export const createEditor = () => {
 
   // Whatever is added gets selected, so that it can be adjusted right away.
   const add = (part: Part) => select(addControl({ model: model(), part, create }));
+  const decorate = (shape: DecalShape) => select(addDecal({ model: model(), shape, create }));
   const insert = (type: string) =>
     select(addNode({ model: model(), manifest: registry[type]!, create }));
 
@@ -114,6 +121,7 @@ export const createEditor = () => {
     exportModule,
     flip,
     add,
+    decorate,
     insert,
     removeSelected,
   };
