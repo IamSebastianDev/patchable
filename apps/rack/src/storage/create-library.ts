@@ -20,7 +20,7 @@ export const createLibrary = (database: Database) => {
     modules.update((all) => [...all.filter(({ id }) => !ids.has(id)), ...entries].toSorted(byName));
   };
 
-  void database.all('modules').then((records) => keep(records.flatMap(readStored)));
+  const ready = database.all('modules').then((records) => keep(records.flatMap(readStored)));
 
   /** Writes a module and answers with the id it is kept under. */
   const save = async ({ id = crypto.randomUUID(), spec }: Saving) => {
@@ -31,5 +31,5 @@ export const createLibrary = (database: Database) => {
     return id;
   };
 
-  return { modules: readonly(modules), save };
+  return { modules: readonly(modules), ready, save };
 };

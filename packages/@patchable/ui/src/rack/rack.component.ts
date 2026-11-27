@@ -12,6 +12,8 @@ import { Icon } from '../shared/icon.component.js';
 import { remember } from '../shared/remember.js';
 import { addModuleDialog } from './add-module.dialog.js';
 import type { ModuleChoice } from './module-choice.js';
+import { PatchBar } from './patch-bar.component.js';
+import type { PatchFiles } from './patch-files.js';
 import { ScrewPicker } from './screw-picker.component.js';
 import { Slot } from './slot.component.js';
 
@@ -28,6 +30,7 @@ type RackProps = {
   readonly onPlug: (cable: CablePatch) => void;
   readonly onUnplug: (input: Plug) => void;
   readonly onScrews: (head: ScrewHead) => void;
+  readonly files: PatchFiles;
 };
 
 /**
@@ -36,7 +39,7 @@ type RackProps = {
  */
 export const Rack = (props: RackProps) => {
   const { modules, cables, powered, screws, onPower, onPlug, onUnplug, onScrews } = props;
-  const { choices, onAdd, onRemove } = props;
+  const { choices, onAdd, onRemove, files } = props;
 
   // Where the jacks are, worked out again only when the modules are others.
   const located = remember(modules, locateJacks);
@@ -54,7 +57,7 @@ export const Rack = (props: RackProps) => {
 
   return html`
     <main class="font-rack text-panel-ink grid justify-items-start gap-4 p-6">
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-4">
         <button
           type="button"
           class="border-button-edge bg-button data-[powered=true]:border-accent data-[powered=true]:text-accent min-h-10 cursor-pointer rounded-lg border px-4 tracking-widest uppercase"
@@ -73,7 +76,7 @@ export const Rack = (props: RackProps) => {
         >
           ${Icon({ src: Plus })}
         </button>
-        ${ScrewPicker({ value: screws, onPick: onScrews })}
+        ${ScrewPicker({ value: screws, onPick: onScrews })} ${PatchBar(files)}
       </div>
       <!-- The cables are positioned against the rail, so it must hug its panels. -->
       <!-- Room above the rail for the way to take a module out. -->

@@ -1,7 +1,9 @@
 const NAME = 'patchable';
-const VERSION = 1;
+const VERSION = 2;
 /** What the database holds, one object store each, keyed by `id`. */
-const STORES = ['modules'];
+const STORES = ['modules', 'patches', 'state'] as const;
+
+type Store = (typeof STORES)[number];
 
 const settled = <T>(request: IDBRequest<T>) =>
   new Promise<T>((resolve, reject) => {
@@ -15,18 +17,24 @@ const settled = <T>(request: IDBRequest<T>) =>
  */
 export const openDatabase = () => {
   const request = indexedDB.open(NAME, VERSION);
-  request.addEventListener('upgradeneeded', () =>
-    STORES.forEach((store) => request.result.createObjectStore(store, { keyPath: 'id' })),
-  );
+  request.addEventListener('upgradeneeded', () => {
+    const { objectStoreNames } = request.result;
+
+    STORES.filter((store) => !objectStoreNames.contains(store)).forEach((store) =>
+      request.result.createObjectStore(store, { keyPath: 'id' }),
+    );
+  });
   const database = settled(request);
 
-  const store = async (name: string, mode: IDBTransactionMode) =>
+  const store = async (name: Store, mode: IDBTransactionMode) =>
     (await database).transaction(name, mode).objectStore(name);
 
   return {
-    all: async (name: string): Promise<unknown[]> =>
+    all: async (name: Store): Promise<unknown[]> =>
       settled((await store(name, 'readonly')).getAll()),
-    put: async (name: string, record: { readonly id: string }) => {
+    get: async (name: Store, id: string): Promise<unknown> =>
+      settled((await store(name, 'readonly')).get(id)),
+    put: async (name: Store, record: { readonly id: string }) => {
       await settled((await store(name, 'readwrite')).put(record));
     },
   };

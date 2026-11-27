@@ -2,7 +2,10 @@
 
 A Eurorack-inspired Web Audio framework.
 
-The app keeps saved modules in the browser's IndexedDB (`apps/rack/src/storage`).
+The app keeps your modules, patches and preferences in the browser's IndexedDB
+(`apps/rack/src/storage`). Modules and patches are saved when you say; the rack
+you are working on and which module is open are kept as they change. A rack names
+library modules rather than copying them, and says so when one has changed.
 Nothing leaves the machine; export a module to move it elsewhere.
 
 ## Development

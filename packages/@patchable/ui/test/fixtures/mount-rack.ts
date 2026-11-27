@@ -6,6 +6,7 @@ import '../../src/theme/theme.css';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
+import { memoryPatches } from './patch-files.js';
 
 /** Mounts a rack into the page and gives tests handles on what they look at. */
 export const mountRack = () => {
@@ -18,6 +19,7 @@ export const mountRack = () => {
     { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
   ]);
   const presses: true[] = [];
+  const memory = memoryPatches();
 
   const host = document.createElement('div');
   document.body.replaceChildren(host);
@@ -27,6 +29,7 @@ export const mountRack = () => {
       Rack({
         modules,
         choices,
+        files: memory.files,
         onAdd: ({ spec }) =>
           modules.update((all) => [
             ...all,
@@ -63,6 +66,7 @@ export const mountRack = () => {
     powered,
     screws,
     presses,
+    memory,
     cables,
     tune: built[0]!.values.tune!,
     modules,

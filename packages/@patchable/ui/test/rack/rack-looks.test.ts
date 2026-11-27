@@ -4,6 +4,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import '../../src/theme/theme.css';
 import { Rack } from '../../src/rack/rack.component.js';
+import { memoryPatches } from '../fixtures/patch-files.js';
 
 /** Everything a rack draws besides knobs and jacks, with looks of its own. */
 const spec: ModuleSpec = {
@@ -31,6 +32,7 @@ test('draws a module in a rack as it was designed', () => {
       Rack({
         modules: grain([{ id: 'one', spec, values: { level }, levels: {} }]),
         choices: grain([]),
+        files: memoryPatches().files,
         onAdd: nothing,
         onRemove: nothing,
         cables: grain([]),

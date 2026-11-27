@@ -12,7 +12,7 @@ export const mayLeave = async ({ editor, onSave }: Pick<WorkshopProps, 'editor' 
   const canSave = !editor.issues().some(({ severity }) => severity === 'error');
   const answer = await openDialog(unsavedDialog, {
     caption: 'Unsaved changes',
-    props: { canSave },
+    props: { what: 'module', canSave },
   });
   if (answer !== 'save') return answer === 'leave';
 

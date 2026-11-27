@@ -3,19 +3,21 @@ import { createDialog } from '../dialog/create-dialog.js';
 import './workshop.component.css';
 
 type UnsavedProps = {
+  /** What has the changes. */
+  readonly what: 'module' | 'rack';
   /** A module with problems cannot be saved. */
   readonly canSave: boolean;
 };
 
 /** Asks what to do with changes that are about to be left behind. */
 export const unsavedDialog = createDialog<UnsavedProps, 'save' | 'leave'>(
-  ({ canSave }, close) => html`
+  ({ what, canSave }, close) => html`
     <div class="grid gap-4">
       <p class="text-muted text-xs">
         ${
           canSave
-            ? 'The module has changes that are not saved.'
-            : 'The module has problems, so its changes cannot be saved.'
+            ? `The ${what} has changes that are not saved.`
+            : `The ${what} has problems, so its changes cannot be saved.`
         }
       </p>
       <div class="grid grid-cols-3 gap-2">

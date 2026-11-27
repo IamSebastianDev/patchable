@@ -3,6 +3,7 @@ import { mount } from '@grainular/nord';
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { Rack } from '../../src/rack/rack.component.js';
+import { memoryPatches } from '../fixtures/patch-files.js';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const corner = () => getComputedStyle(lamp()).borderTopLeftRadius;
@@ -40,6 +41,7 @@ const mountLamp = (settings: Settings) => {
       Rack({
         modules: grain([{ id: 'one', spec, values: {}, levels: { lamp: level } }]),
         choices: grain([]),
+        files: memoryPatches().files,
         onAdd: nothing,
         onRemove: nothing,
         cables: grain([]),
