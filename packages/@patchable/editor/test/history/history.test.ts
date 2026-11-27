@@ -46,33 +46,13 @@ test('takes what happens in one tick as one step', () => {
   expect(editor.canUndo()).toBe(false);
 });
 
-test('takes everything held as one step', async () => {
+test('records nothing of work done quietly', async () => {
   const editor = createEditor();
 
-  editor.hold();
-  tune(editor).x.set(1);
+  editor.quietly(() => tune(editor).x.set(5));
   await tick();
-  tune(editor).x.set(2);
-  await tick();
-  editor.release();
-  editor.undo();
 
-  expect(tune(editor).x()).toBeUndefined();
-  expect(editor.canUndo()).toBe(false);
-});
-
-test('makes no step of a gesture that ends where it began', async () => {
-  const editor = createEditor();
-  editor.add('knob');
-  await tick();
-  editor.undo();
-
-  editor.hold();
-  tune(editor).x.set(5);
-  tune(editor).x.set(undefined);
-  editor.release();
-
-  expect([editor.canUndo(), editor.canRedo()]).toEqual([false, true]);
+  expect([tune(editor).x(), editor.canUndo()]).toEqual([5, false]);
 });
 
 test('forgets what could be redone once something new is changed', async () => {
@@ -171,15 +151,18 @@ test('records every field of a module and its parts', async () => {
   }
 });
 
-test('remembers only so many steps', () => {
+test('remembers only so many steps', async () => {
   const history = createHistory();
   const value = history.grain(0);
 
-  for (let next = 1; next <= 150; next += 1) {
-    history.hold();
+  /** One step per number, each in a tick of its own. */
+  const count = async (next: number): Promise<void> => {
+    if (next > 150) return;
     value.set(next);
-    history.release();
-  }
+    await tick();
+    await count(next + 1);
+  };
+  await count(1);
   while (history.canUndo()) history.undo();
 
   expect(value()).toBe(50);

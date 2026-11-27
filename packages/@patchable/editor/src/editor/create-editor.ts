@@ -95,13 +95,12 @@ export const createEditor = () => {
     if (current && ![...controls(), ...nodes()].includes(current)) select(undefined);
   };
 
-  const { canUndo, canRedo, hold, release } = history;
+  const { canUndo, canRedo, quietly } = history;
 
   return {
     canUndo,
     canRedo,
-    hold,
-    release,
+    quietly,
     undo: traverse(history.undo),
     redo: traverse(history.redo),
     model: readonly(model),

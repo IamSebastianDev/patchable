@@ -3,7 +3,7 @@ import type { Change } from './change.js';
 
 /**
  * Makes grains that report every write as its reverse. Whatever writes to one,
- * a bound input, a drag or an action, is recorded without knowing it.
+ * a bound input or an action, is recorded without knowing it.
  */
 export const trackedGrain =
   (record: (change: Change) => void) =>
@@ -15,11 +15,7 @@ export const trackedGrain =
       if (Object.is(previous, next)) return;
 
       // Reversing goes through `set` too, so it records its own way back.
-      record({
-        target: source,
-        reverse: () => set(previous),
-        differs: () => !Object.is(source(), previous),
-      });
+      record({ target: source, reverse: () => set(previous) });
       source.set(next);
     };
 

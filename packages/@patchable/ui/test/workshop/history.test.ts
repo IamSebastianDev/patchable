@@ -74,3 +74,19 @@ test('takes a whole drag as one step', async () => {
   expect(place()).toBeUndefined();
   expect(editor.canUndo()).toBe(false);
 });
+
+test.each([
+  ['cancelled', 'pointercancel', 130],
+  ['brought back to where it began', 'pointerup', 100],
+])('makes no step of a drag that is %s', async (_, type, x) => {
+  const { editor, handle } = mountWorkshop();
+  await expect.poll(() => handle('tune')).toBeTruthy();
+
+  handle('tune').dispatchEvent(new PointerEvent('pointerdown', at(100)));
+  window.dispatchEvent(new PointerEvent('pointermove', at(130)));
+  window.dispatchEvent(new PointerEvent(type, at(x)));
+  await Promise.resolve();
+
+  expect(editor.spec().controls[0]!.x).toBeUndefined();
+  expect(editor.canUndo()).toBe(false);
+});

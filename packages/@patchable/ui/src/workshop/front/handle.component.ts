@@ -56,6 +56,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
   });
 
   const dragging = createDragging({
+    editor,
     item: control,
     at,
     lines,

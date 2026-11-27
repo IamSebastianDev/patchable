@@ -32,8 +32,9 @@ then `openDialog(dialog, { caption, props })`, which resolves with the answer.
 
 Undo and redo sit on the rail, and on Cmd or Ctrl with Z (and Shift). The editor
 makes the model's grains, and each write to one records its reverse. What happens
-in one tick is one step, and so is a drag on the canvas. A new model field must be
-made with that `create`, not `grain`, or it will not undo.
+in one tick is one step. Whatever moves continuously, as a drag does, writes
+through `editor.quietly` until it is let go. A new model field must be made with
+that `create`, not `grain`, or it will not undo.
 
 ## Styling
 

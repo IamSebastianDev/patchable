@@ -9,8 +9,7 @@ type Step = readonly Change[];
 const LIMIT = 100;
 
 /**
- * Undo and redo by reverse actions. Changes made in the same tick are one step,
- * and so is everything between `hold` and `release`, as a drag is.
+ * Undo and redo by reverse actions. Changes made in the same tick are one step.
  */
 export const createHistory = () => {
   const past = grain<readonly Step[]>([]);
@@ -18,13 +17,12 @@ export const createHistory = () => {
 
   // The step being gathered.
   const open = new Map<object, Change>();
-  let held = false;
   // While a step is being undone, what it records belongs to the other stack.
   let replaying = false;
   let muted = false;
 
   const take = () => {
-    const step = [...open.values()].filter(({ differs }) => differs());
+    const step = [...open.values()];
     open.clear();
 
     return step;
@@ -39,19 +37,14 @@ export const createHistory = () => {
     future.set([]);
   };
 
-  const commitUnlessHeld = () => {
-    if (!held) commit();
-  };
-
   const record = (change: Change) => {
     if (muted) return;
-    if (open.size === 0 && !replaying) queueMicrotask(commitUnlessHeld);
+    if (open.size === 0 && !replaying) queueMicrotask(commit);
     if (!open.has(change.target)) open.set(change.target, change);
   };
 
   /** Undoes the latest step of one stack, putting the way back on the other. */
   const replay = (from: WritableGrain<readonly Step[]>, to: WritableGrain<readonly Step[]>) => {
-    held = false;
     commit();
 
     const step = from().at(-1);
@@ -74,16 +67,10 @@ export const createHistory = () => {
     undo: () => replay(past, future),
     redo: () => replay(future, past),
 
-    hold: () => {
-      commit();
-      held = true;
-    },
-    release: () => {
-      held = false;
-      commit();
-    },
-
-    /** Does work that is not to be undone, such as building a model. */
+    /**
+     * Does work that is not to be undone, such as building a model, or moving
+     * something that is still in the hand.
+     */
     quietly: <T>(work: () => T) => {
       muted = true;
       const result = work();

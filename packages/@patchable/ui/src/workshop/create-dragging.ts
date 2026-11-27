@@ -1,5 +1,5 @@
 import type { WritableGrain } from '@grainular/grains';
-import type { ControlModel, NodeModel } from '@patchable/editor';
+import type { ControlModel, Editor, NodeModel } from '@patchable/editor';
 import type { Point } from '../layout/point.js';
 import { REACH } from '../snap/reach.js';
 import { snap, type Guides, type Lines } from '../snap/snap.js';
@@ -7,6 +7,7 @@ import type { Drag } from './movable.directive.js';
 import { moveTo } from './move-to.js';
 
 type Options = {
+  readonly editor: Editor;
   readonly item: ControlModel | NodeModel;
   readonly at: () => Point;
   /** What there is to line up with, as things are when picked up. */
@@ -19,10 +20,11 @@ type Options = {
 
 /**
  * Moving something by hand writes its place as it goes, so everything that shows
- * it follows. A gesture that comes to nothing puts back what was there.
+ * it follows. Only letting go is a change to undo: from where it was picked up to
+ * where it was put. A gesture that comes to nothing puts back what was there.
  */
 export const createDragging = (options: Options) => {
-  const { item, at, lines, within, guides } = options;
+  const { editor, item, at, lines, within, guides } = options;
 
   const pickUp = () => ({ own: { x: item.x(), y: item.y() }, from: at(), lines: lines() });
   let held: ReturnType<typeof pickUp> | undefined;
@@ -36,18 +38,21 @@ export const createDragging = (options: Options) => {
     guides.set(snapped.guides);
   };
 
+  const putBack = () => {
+    item.x.set(held!.own.x);
+    item.y.set(held!.own.y);
+  };
+
   return {
     onGrab: () => {
       options.onGrab();
       held = pickUp();
     },
-    onDrag: place,
+    onDrag: (drag: Drag) => editor.quietly(() => place(drag)),
     onDrop: (drag: Drag | undefined) => {
+      // Back unrecorded first, so that the move that counts starts from there.
+      editor.quietly(putBack);
       if (drag) place(drag);
-      else {
-        item.x.set(held!.own.x);
-        item.y.set(held!.own.y);
-      }
 
       guides.set({});
       held = undefined;

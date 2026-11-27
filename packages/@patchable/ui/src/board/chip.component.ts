@@ -27,6 +27,7 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
   const height = chipHeight(node);
 
   const dragging = createDragging({
+    editor,
     item: node,
     at,
     lines: () => nodeLines({ node, model, layout }),
