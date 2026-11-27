@@ -1,0 +1,33 @@
+.rack {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 24px;
+  font-family: ui-monospace, Menlo, monospace;
+  color: #ece7db;
+
+  & .rack-power {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid #3a3c41;
+    border-radius: 8px;
+    background: #1a1b1f;
+    color: inherit;
+    font: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: #f08a4b;
+      color: #f08a4b;
+    }
+  }
+
+  /* The cables are positioned against the rail, so it must hug its panels. */
+  & .rack-rail {
+    position: relative;
+    display: flex;
+    background: #08090a;
+  }
+}

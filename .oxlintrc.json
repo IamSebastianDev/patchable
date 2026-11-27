@@ -24,6 +24,12 @@
         "object": true,
         "array": false
       }
+    ],
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css"]
+      }
     ]
   }
 }

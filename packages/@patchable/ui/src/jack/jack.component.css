@@ -1,0 +1,31 @@
+.jack {
+  position: absolute;
+  /* The given point is the centre of the socket. */
+  translate: -50% -12px;
+  width: 34px;
+  height: 24px;
+  display: grid;
+  justify-items: center;
+
+  & .jack-socket {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #000 30%, #2a2b2e 34%, #c4c6c9 40%, #77797d);
+  }
+
+  & .jack-label {
+    position: absolute;
+    bottom: 28px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9px;
+    text-transform: uppercase;
+  }
+
+  /* Outputs are set apart by an inverted label. */
+  &[data-dir='out'] .jack-label {
+    background: #e6e0d2;
+    color: #1a1a19;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@patchable/ui",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json && node --eval \"fs.cpSync('src', 'dist', { recursive: true, filter: (path) => !path.endsWith('.ts') })\"",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@grainular/grains": "^2.4.0",
+    "@grainular/nord": "^2.4.0",
+    "@patchable/spec": "*"
+  },
+  "devDependencies": {
+    "@patchable/modules": "*",
+    "@repository/configs": "*"
+  }
+}

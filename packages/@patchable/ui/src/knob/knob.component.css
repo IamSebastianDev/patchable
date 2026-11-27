@@ -1,0 +1,52 @@
+.knob {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  /* The given point is the centre of the dial, not of the whole group. */
+  translate: -50% -22px;
+
+  & .knob-dial {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid #0b0c0d;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, #4c4f54, #1b1c1f);
+    cursor: ns-resize;
+    touch-action: none;
+  }
+
+  & .knob-dial:focus-visible {
+    outline: 2px solid #f08a4b;
+    outline-offset: 2px;
+  }
+
+  & .knob-pointer {
+    position: absolute;
+    inset: 3px;
+    rotate: var(--turn);
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: calc(50% - 1px);
+      top: 0;
+      width: 2px;
+      height: 14px;
+      background: #f1ece0;
+    }
+  }
+
+  & .knob-label {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  & .knob-value {
+    font-size: 9px;
+    opacity: 0.7;
+  }
+}
