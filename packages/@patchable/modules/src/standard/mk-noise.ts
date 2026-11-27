@@ -92,5 +92,6 @@ export const mkNoise: ModuleSpec = {
     ['noise1.out', 'outnoise'],
     ['knoblfofreq', 'oscillator1.frequency'],
     ['oscillator1.out', 'outlfo'],
+    ['oscillator1.out', 'led1'],
   ],
 };
