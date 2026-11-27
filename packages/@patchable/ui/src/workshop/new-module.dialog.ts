@@ -12,7 +12,6 @@ type NewModuleProps = {
 export const newModuleDialog = createDialog<NewModuleProps, ModuleSpec>(
   ({ blank, existing }, close) => html`
     <div class="grid gap-4">
-      <p class="text-muted text-xs">This replaces the module you have open.</p>
       <button type="button" class="tool" data-start="blank" ${on('click', () => close(blank))}>
         Create a new module
       </button>

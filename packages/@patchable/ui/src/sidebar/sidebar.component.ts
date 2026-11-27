@@ -6,6 +6,7 @@ import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { newModuleDialog } from '../workshop/new-module.dialog.js';
 import { Collapsible } from './collapsible.component.js';
+import { HistoryButtons } from './history-buttons.component.js';
 import { sections } from './sections.js';
 
 /**
@@ -46,13 +47,15 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
         <button
           type="button"
-          class="text-muted hover:text-panel-ink border-line mb-1 cursor-pointer rounded-md border-0 border-b bg-transparent p-2"
+          class="text-muted hover:text-panel-ink cursor-pointer rounded-md border-0 bg-transparent p-2"
           title="New module"
           data-part="new"
           ${on('click', () => void startNew())}
         >
           ${Icon({ src: Plus })}
         </button>
+        ${HistoryButtons({ editor })}
+        <hr class="border-line m-0 mb-1 border-0 border-t" />
         ${sections.map(
           ({ name, title, icon }) => html`
             <button

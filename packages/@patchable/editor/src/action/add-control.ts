@@ -1,21 +1,31 @@
+import { grain } from '@grainular/grains';
+import type { CreateGrain } from '../history/create-grain.js';
 import { createControlModel } from '../model/create-control-model.js';
 import type { ModuleModel } from '../model/module-model.js';
 import { freeId } from './free-id.js';
 
 /** What can be put on a panel so far: the kinds the rack can play. */
 const templates = {
-  knob: (id: string) =>
-    createControlModel({ id, kind: 'knob', label: 'Knob', min: 0, max: 1, default: 0.5 }),
-  input: (id: string) => createControlModel({ id, kind: 'jack', label: 'In', dir: 'in' }),
-  output: (id: string) => createControlModel({ id, kind: 'jack', label: 'Out', dir: 'out' }),
+  knob: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'knob', label: 'Knob', min: 0, max: 1, default: 0.5 }, create),
+  input: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'jack', label: 'In', dir: 'in' }, create),
+  output: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'jack', label: 'Out', dir: 'out' }, create),
 };
 
 const prefixes = { knob: 'knob', input: 'in', output: 'out' };
 
 export type Part = keyof typeof templates;
 
-export const addControl = ({ controls }: ModuleModel, part: Part) => {
-  const control = templates[part](freeId(controls(), prefixes[part]));
+type Options = {
+  readonly model: ModuleModel;
+  readonly part: Part;
+  readonly create?: CreateGrain;
+};
+
+export const addControl = ({ model: { controls }, part, create = grain }: Options) => {
+  const control = templates[part](freeId(controls(), prefixes[part]), create);
   controls.update((all) => [...all, control]);
 
   return control;

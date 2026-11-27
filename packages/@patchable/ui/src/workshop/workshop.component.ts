@@ -1,6 +1,7 @@
 import { html } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
 import { Sidebar } from '../sidebar/sidebar.component.js';
+import { shortcuts } from './shortcuts.directive.js';
 import { Stage } from './stage.component.js';
 
 /**
@@ -8,7 +9,10 @@ import { Stage } from './stage.component.js';
  * beside it. On a narrow screen the sidebar moves below.
  */
 export const Workshop = ({ editor }: { readonly editor: Editor }) => html`
-  <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row">
+  <main
+    class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row"
+    ${shortcuts(editor)}
+  >
     ${Stage({ editor })} ${Sidebar({ editor })}
   </main>
 `;

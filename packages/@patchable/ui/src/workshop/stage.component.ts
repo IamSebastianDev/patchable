@@ -9,6 +9,7 @@ import type { Point } from '../layout/point.js';
 import { FlipButton } from './flip-button.component.js';
 import { Front } from './front/front.component.js';
 import { nudge } from './nudge.js';
+import { oneStep } from './one-step.directive.js';
 
 const arrows: Readonly<Record<string, Point>> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -86,6 +87,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
         tabindex="0"
         data-part="stage"
         ${pannable(camera)}
+        ${oneStep(editor)}
         ${on('pointerdown', takeFocus)}
         ${on('keydown', press)}
       >

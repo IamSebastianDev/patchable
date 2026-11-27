@@ -7,6 +7,7 @@ import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
 import { moduleFile } from '../file/module-file.js';
+import { createHistory } from '../history/create-history.js';
 import { readModule } from '../file/read-module.js';
 import { createModel } from '../model/create-model.js';
 import { watchSpec } from '../model/watch-spec.js';
@@ -15,12 +16,17 @@ import type { Selection } from './selection.js';
 const registry: ManifestRegistry = manifests;
 const validate = createValidator(registry);
 
-const modelOf = (spec: ModuleSpec) => createModel({ spec, manifests: registry });
-
 /** The state of the workshop: the module, what is selected, and which side shows. */
 export const createEditor = () => {
+  const history = createHistory();
+  const create = history.grain;
+
+  // Building a model is no change of its own; putting it in place is.
+  const modelOf = (spec: ModuleSpec) =>
+    history.quietly(() => createModel({ spec, manifests: registry, create }));
+
   // Work starts on a copy of the oscillator; anything else comes from a file.
-  const model = grain(modelOf(structuredClone(oscillator)));
+  const model = create(modelOf(structuredClone(oscillator)));
   const selection = grain<Selection | undefined>(undefined);
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
@@ -66,8 +72,9 @@ export const createEditor = () => {
   };
 
   // Whatever is added gets selected, so that it can be adjusted right away.
-  const add = (part: Part) => select(addControl(model(), part));
-  const insert = (type: string) => select(addNode(model(), registry[type]!));
+  const add = (part: Part) => select(addControl({ model: model(), part, create }));
+  const insert = (type: string) =>
+    select(addNode({ model: model(), manifest: registry[type]!, create }));
 
   const removeSelected = () => {
     const current = selection();
@@ -79,7 +86,24 @@ export const createEditor = () => {
     removeControl(model(), current);
   };
 
+  /** Undo can take away what is selected, which then no longer is. */
+  const traverse = (step: () => void) => () => {
+    step();
+
+    const { controls, nodes } = model();
+    const current = selection();
+    if (current && ![...controls(), ...nodes()].includes(current)) select(undefined);
+  };
+
+  const { canUndo, canRedo, hold, release } = history;
+
   return {
+    canUndo,
+    canRedo,
+    hold,
+    release,
+    undo: traverse(history.undo),
+    redo: traverse(history.redo),
     model: readonly(model),
     selection: readonly(selection),
     side: readonly(side),

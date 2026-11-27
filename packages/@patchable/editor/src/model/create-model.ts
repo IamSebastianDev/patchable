@@ -1,5 +1,6 @@
 import { grain } from '@grainular/grains';
 import type { ManifestRegistry, ModuleSpec } from '@patchable/spec';
+import type { CreateGrain } from '../history/create-grain.js';
 import { createControlModel } from './create-control-model.js';
 import { createNodeModel } from './create-node-model.js';
 import type { EndModel } from './module-model.js';
@@ -8,17 +9,18 @@ type Options = {
   /** A spec that has passed the validator, which is not checked again here. */
   readonly spec: ModuleSpec;
   readonly manifests: ManifestRegistry;
+  readonly create?: CreateGrain;
 };
 
 /** Turns a spec into a model, with names resolved into references. */
-export const createModel = ({ spec, manifests }: Options) => {
+export const createModel = ({ spec, manifests, create = grain }: Options) => {
   const controls = new Map(
-    spec.controls.map((control) => [control.id, createControlModel(control)]),
+    spec.controls.map((control) => [control.id, createControlModel(control, create)]),
   );
   const nodes = new Map(
     spec.nodes.map((node) => [
       node.id,
-      createNodeModel({ spec: node, manifest: manifests[node.type]! }),
+      createNodeModel({ spec: node, manifest: manifests[node.type]!, create }),
     ]),
   );
 
@@ -39,13 +41,13 @@ export const createModel = ({ spec, manifests }: Options) => {
   const { name, title, description, category, hp } = spec;
 
   return {
-    name: grain(name),
-    title: grain(title),
-    description: grain(description),
-    category: grain(category),
-    hp: grain(hp),
-    controls: grain([...controls.values()]),
-    nodes: grain([...nodes.values()]),
-    wires: grain(spec.wires.map(([from, to]) => ({ from: end(from), to: end(to) }))),
+    name: create(name),
+    title: create(title),
+    description: create(description),
+    category: create(category),
+    hp: create(hp),
+    controls: create([...controls.values()]),
+    nodes: create([...nodes.values()]),
+    wires: create(spec.wires.map(([from, to]) => ({ from: end(from), to: end(to) }))),
   };
 };
