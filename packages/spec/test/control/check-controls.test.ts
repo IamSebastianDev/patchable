@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { codes } from '../testing/codes.test.fixture.js';
+import { codes } from '../fixtures/codes.js';
 
 test.each([
   { id: 'k', kind: 'knob', min: 1, max: 1, default: 1 },

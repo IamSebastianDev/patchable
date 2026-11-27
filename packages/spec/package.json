@@ -3,8 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "files": [
-    "dist",
-    "!dist/**/*.test.*"
+    "dist"
   ],
   "type": "module",
   "exports": {
@@ -15,7 +14,7 @@
   },
   "scripts": {
     "build": "tsc -b",
-    "test": "vitest run --dir src"
+    "test": "vitest run --dir test"
   },
   "dependencies": {
     "@valibot/to-json-schema": "^1.8.0",

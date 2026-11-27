@@ -6,6 +6,7 @@ These apply to all code in this repository, including tests and configuration.
 
 - Group by domain first. Keep the code for a domain together. Within that domain, group by concern where it helps navigation.
 - One exported concern per file. A function and its related types belong together. Give unrelated exports their own files.
+- Keep tests out of `src`. They live in `./test` at the package root, mirroring the domain folders, with shared helpers in `test/fixtures`.
 
 ## Control flow
 

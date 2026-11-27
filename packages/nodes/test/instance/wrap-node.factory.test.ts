@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
-import { factories } from '../registry.factory.js';
-import { offline, SAMPLE_RATE } from '../testing/offline.factory.test.fixture.js';
-import { peak } from '../testing/peak.factory.test.fixture.js';
-import { render } from '../testing/render.factory.test.fixture.js';
-import { MAX_DELAY_SECONDS } from '../delay/max-delay-seconds.manifest.js';
+import { factories } from '../../src/registry.factory.js';
+import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
+import { peak } from '../fixtures/peak.js';
+import { render } from '../fixtures/render.js';
+import { MAX_DELAY_SECONDS } from '../../src/delay/max-delay-seconds.manifest.js';
 
 test('applies starting values', async () => {
   const context = offline();

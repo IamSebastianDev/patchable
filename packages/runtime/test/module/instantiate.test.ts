@@ -1,11 +1,11 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { cycles } from '../testing/cycles.test.fixture.js';
-import { offline } from '../testing/offline.test.fixture.js';
-import { peak } from '../testing/peak.test.fixture.js';
-import { render } from '../testing/render.test.fixture.js';
-import { tone } from '../testing/tone.test.fixture.js';
-import { instantiate } from './instantiate.js';
+import { cycles } from '../fixtures/cycles.js';
+import { offline } from '../fixtures/offline.js';
+import { peak } from '../fixtures/peak.js';
+import { render } from '../fixtures/render.js';
+import { tone } from '../fixtures/tone.js';
+import { instantiate } from '../../src/module/instantiate.js';
 
 test('plays a 440 Hz tone through its output jack', async () => {
   const context = offline();

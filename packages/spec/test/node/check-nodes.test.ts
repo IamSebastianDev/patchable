@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { codes } from '../testing/codes.test.fixture.js';
+import { codes } from '../fixtures/codes.js';
 
 const withNode = (node: object) => ({ name: 'x', controls: [], nodes: [node], wires: [] });
 

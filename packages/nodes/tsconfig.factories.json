@@ -7,11 +7,10 @@
     "tsBuildInfoFile": "dist/factories.tsbuildinfo"
   },
   "include": ["src"],
-  "exclude": [
-    "src/manifests.ts",
-    "src/**/*.manifest.ts",
-    "src/**/*.manifest.test.ts",
-    "src/**/*.manifest.test.fixture.ts"
-  ],
-  "references": [{ "path": "tsconfig.manifests.json" }]
+  "exclude": ["src/manifests.ts", "src/**/*.manifest.ts"],
+  "references": [
+    {
+      "path": "tsconfig.manifests.json"
+    }
+  ]
 }

@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
-import { codes } from '../testing/codes.test.fixture.js';
-import { manifests } from '../testing/manifests.test.fixture.js';
-import { vcf } from '../testing/vcf.test.fixture.js';
-import { createValidator } from '../validation/create-validator.js';
-import type { Wire } from './wire-schema.js';
+import { codes } from '../fixtures/codes.js';
+import { manifests } from '../fixtures/manifests.js';
+import { vcf } from '../fixtures/vcf.js';
+import { createValidator } from '../../src/validation/create-validator.js';
+import type { Wire } from '../../src/wire/wire-schema.js';
 
 const withWires = (...wires: Wire[]) => ({ ...vcf, wires });
 

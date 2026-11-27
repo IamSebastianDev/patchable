@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { moduleSpecJsonSchema } from './module-json-schema.js';
+import { moduleSpecJsonSchema } from '../../src/module/module-json-schema.js';
 
 test('describes the module shape and refuses unknown fields', () => {
   expect(moduleSpecJsonSchema()).toMatchObject({

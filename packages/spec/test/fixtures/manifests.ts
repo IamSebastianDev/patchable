@@ -1,4 +1,4 @@
-import type { ManifestRegistry } from '../node/node-manifest.js';
+import type { ManifestRegistry } from '../../src/node/node-manifest.js';
 
 export const manifests: ManifestRegistry = {
   filter: {

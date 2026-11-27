@@ -1,4 +1,4 @@
-import type { ModuleSpec } from '../module/module-schema.js';
+import type { ModuleSpec } from '../../src/module/module-schema.js';
 
 /** A complete filter module that every check accepts. */
 export const vcf: ModuleSpec = {

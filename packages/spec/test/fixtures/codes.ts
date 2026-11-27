@@ -1,5 +1,5 @@
-import { createValidator } from '../validation/create-validator.js';
-import { manifests } from './manifests.test.fixture.js';
+import { createValidator } from '../../src/validation/create-validator.js';
+import { manifests } from './manifests.js';
 
 const validate = createValidator(manifests);
 

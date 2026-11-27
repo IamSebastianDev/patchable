@@ -1,8 +1,8 @@
 import type { NodeManifest } from '@patchable/spec';
 import { describe, expect, test } from 'vitest';
-import { factories } from './registry.factory.js';
-import { manifests } from './registry.manifest.js';
-import { offline } from './testing/offline.factory.test.fixture.js';
+import { factories } from '../src/registry.factory.js';
+import { manifests } from '../src/registry.manifest.js';
+import { offline } from './fixtures/offline.js';
 
 // Manifests are written by hand, so these hold them against the real browser.
 const types = Object.values(manifests).map(({ type }) => type);

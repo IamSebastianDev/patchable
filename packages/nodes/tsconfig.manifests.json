@@ -5,10 +5,5 @@
     "outDir": "dist",
     "tsBuildInfoFile": "dist/manifests.tsbuildinfo"
   },
-  "include": [
-    "src/manifests.ts",
-    "src/**/*.manifest.ts",
-    "src/**/*.manifest.test.ts",
-    "src/**/*.manifest.test.fixture.ts"
-  ]
+  "include": ["src/manifests.ts", "src/**/*.manifest.ts"]
 }
