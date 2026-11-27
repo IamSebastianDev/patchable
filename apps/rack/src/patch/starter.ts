@@ -1,23 +1,31 @@
-import { oscillator, output, supplies } from '@patchable/modules';
+import { mkFltr, mkLoud, mkPwr, mkSnd } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
+import type { ModuleSpec } from '@patchable/spec';
 
-const vco = { spec: oscillator, source: `builtin:${oscillator.name}` };
+type Mounted = {
+  readonly id: string;
+  readonly spec: ModuleSpec;
+  /** How far along the first row, in HP. */
+  readonly x: number;
+};
 
-/**
- * One cable into the left input: the output plays that oscillator on both sides.
- * The second oscillator is left unpatched, ready to be plugged in for stereo.
- */
+const mounted = ({ id, spec, x }: Mounted) => ({
+  id,
+  spec,
+  source: `builtin:${spec.name}`,
+  at: { row: 0, x },
+});
+
+/** A sawtooth through the filter into the output, ready to be switched on. */
 export const starter: RackPatch = {
   modules: [
-    {
-      id: 'psu',
-      spec: supplies[0],
-      source: `builtin:${supplies[0].name}`,
-      at: { row: 0, x: 0 },
-    },
-    { id: 'vco', ...vco, at: { row: 0, x: 8 } },
-    { id: 'vco2', ...vco, at: { row: 0, x: 14 } },
-    { id: 'out', spec: output, source: `builtin:${output.name}`, at: { row: 0, x: 20 } },
+    mounted({ id: 'psu', spec: mkPwr, x: 0 }),
+    mounted({ id: 'vco', spec: mkSnd, x: 6 }),
+    mounted({ id: 'filter', spec: mkFltr, x: 16 }),
+    mounted({ id: 'out', spec: mkLoud, x: 24 }),
   ],
-  cables: [{ from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } }],
+  cables: [
+    { from: { module: 'vco', jack: 'outsaw' }, to: { module: 'filter', jack: 'in1' } },
+    { from: { module: 'filter', jack: 'out1' }, to: { module: 'out', jack: 'l' } },
+  ],
 };

@@ -1,0 +1,77 @@
+import type { ModuleSpec } from '@patchable/spec';
+
+/** A small power supply with a light of its own. */
+export const mkPwr: ModuleSpec = {
+  name: 'MK PWR',
+  title: 'MK PWR',
+  category: 'Power',
+  hp: 6,
+  color: 'graphite',
+  finish: 'machined',
+  controls: [
+    {
+      kind: 'meter',
+      id: 'load',
+      x: 45,
+      y: 129.5,
+      color: 'chalk',
+    },
+    {
+      kind: 'switch',
+      id: 'power',
+      x: 45,
+      y: 296,
+      options: ['off', 'on'],
+      labels: ['off', 'on'],
+    },
+    {
+      kind: 'label',
+      id: 'caption',
+      x: 45,
+      y: 342.5,
+      text: 'Power',
+    },
+    {
+      kind: 'label',
+      id: 'rating',
+      x: 45,
+      y: 75.5,
+      text: '200 mA',
+      plate: true,
+    },
+    {
+      kind: 'led',
+      id: 'led1',
+      x: 45,
+      y: 250.5,
+      behaviour: 'gate',
+      threshold: 0,
+      color: 'moss',
+    },
+    {
+      kind: 'decal',
+      id: 'decal1',
+      x: 45,
+      y: 380,
+      shape: 'half',
+      size: 308,
+      color: 'mustard',
+      blend: 'overlay',
+    },
+  ],
+  nodes: [
+    {
+      id: 'psu',
+      type: 'supply',
+      params: {
+        capacity: 200,
+        headers: 12,
+      },
+    },
+  ],
+  wires: [
+    ['psu.load', 'load'],
+    ['psu.load', 'led1'],
+    ['power', 'psu.on'],
+  ],
+};

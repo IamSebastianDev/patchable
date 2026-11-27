@@ -8,14 +8,23 @@ const [small, medium] = supplies;
 type Rack = ReturnType<typeof offlineRack>['rack'];
 
 const plugged = (rack: Rack) => rack.wired().filter(Boolean).length;
-const addOscillators = (rack: Rack, count: number) =>
-  Array.from({ length: count }, () => rack.add({ spec: oscillator }));
+/** Three oscillators to a module, one of them heard: 30 mA each. */
+const heavy = {
+  ...oscillator,
+  nodes: [
+    ...oscillator.nodes,
+    { id: 'second', type: 'oscillator' },
+    { id: 'third', type: 'oscillator' },
+  ],
+};
+const addHeavy = (rack: Rack, count: number) =>
+  Array.from({ length: count }, () => rack.add({ spec: heavy }));
 
 test('draws what its modules do, all plugged in to begin with', () => {
   const { rack } = offlineRack();
 
   // An oscillator; and a merger, a gain and the way out. The supply takes none.
-  expect([rack.load(), plugged(rack)]).toEqual([60, 2]);
+  expect([rack.load(), plugged(rack)]).toEqual([40, 2]);
 });
 
 test('is silent without a supply, and cannot be switched on', async () => {
@@ -34,7 +43,7 @@ test('is powered again by a supply added later', () => {
 
   rack.add({ spec: small });
 
-  expect([rack.load(), plugged(rack)]).toEqual([60, 2]);
+  expect([rack.load(), plugged(rack)]).toEqual([40, 2]);
 });
 
 test('has one supply, which another takes the place of', () => {
@@ -49,11 +58,11 @@ test('has one supply, which another takes the place of', () => {
 test('plugs a new module in, and trips when that is too much', () => {
   const { rack, closed } = offlineRack();
   rack.togglePower();
-  // 60 mA and six oscillators come to 240, within the 260 a small one bears.
-  addOscillators(rack, 6);
-  expect([rack.load(), rack.powered(), plugged(rack)]).toEqual([240, true, 8]);
+  // 40 mA and seven heavy modules come to 250, within the 260 a small one bears.
+  addHeavy(rack, 7);
+  expect([rack.load(), rack.powered(), plugged(rack)]).toEqual([250, true, 9]);
 
-  addOscillators(rack, 1);
+  addHeavy(rack, 1);
 
   expect([rack.powered(), rack.tripped(), closed.length]).toEqual([false, true, 1]);
 });
@@ -68,7 +77,7 @@ test('leaves a module unplugged when the headers are full', () => {
 
 test('stays tripped until there is less to feed', () => {
   const { rack } = offlineRack();
-  const added = addOscillators(rack, 7);
+  const added = addHeavy(rack, 8);
 
   rack.togglePower();
   expect([rack.powered(), rack.tripped()]).toEqual([false, true]);
@@ -83,9 +92,9 @@ test('bears more on a bigger supply', () => {
   rack.add({ spec: medium });
   rack.togglePower();
 
-  addOscillators(rack, 15);
+  addHeavy(rack, 15);
 
-  expect([rack.load(), rack.powered()]).toEqual([510, true]);
+  expect([rack.load(), rack.powered()]).toEqual([490, true]);
 });
 
 test('switches off when its supply is taken out', () => {
@@ -105,20 +114,20 @@ test('strains from over capacity up to where it trips', () => {
 
 test('browns out only while powered and over capacity', () => {
   const { rack } = offlineRack();
-  // 240 mA on a supply of 200.
-  addOscillators(rack, 6);
+  // 250 mA on a supply of 200.
+  addHeavy(rack, 7);
   expect(rack.brownout()).toBe(0);
 
   rack.togglePower();
-  expect(rack.brownout()).toBeCloseTo(2 / 3);
+  expect(rack.brownout()).toBeCloseTo(5 / 6);
 
   rack.remove(rack.modules().at(-1)!.id);
-  expect(rack.brownout()).toBeCloseTo(1 / 6);
+  expect(rack.brownout()).toBeCloseTo(1 / 3);
 });
 
 test('sounds flat while browning out', async () => {
   const { rack, listen } = offlineRack();
-  addOscillators(rack, 6);
+  addHeavy(rack, 7);
 
   rack.togglePower();
 
@@ -141,7 +150,7 @@ test('pulls whatever was in a header that is taken', () => {
   rack.connectPower('vco', header);
 
   expect([rack.wired().indexOf('vco'), rack.wired().includes('out')]).toEqual([header, false]);
-  expect(rack.load()).toBe(30);
+  expect(rack.load()).toBe(10);
 });
 
 test('leaves cables to you while it does not wire itself', () => {

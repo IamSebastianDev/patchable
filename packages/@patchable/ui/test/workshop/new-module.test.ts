@@ -42,16 +42,18 @@ test('starts a blank module', async () => {
 test('starts from an existing module', async () => {
   const { editor, all } = await asked();
 
-  choose('Output');
+  choose('VCA');
 
-  await expect.poll(() => editor.spec().name).toBe('Output');
+  await expect.poll(() => editor.spec().name).toBe('VCA');
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual([
-    'volume',
-    'l',
-    'r',
-    'volume_name',
-    'l_name',
-    'r_name',
+    'level',
+    'in',
+    'cv',
+    'out',
+    'level_name',
+    'out_name',
+    'in_name',
+    'cv_name',
   ]);
 });
 

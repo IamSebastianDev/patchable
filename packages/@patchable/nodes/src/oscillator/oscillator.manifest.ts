@@ -3,7 +3,7 @@ import type { NodeManifest } from '@patchable/spec';
 // Manifests are hand-written for now. Port names and enum values are Web Audio's own.
 export const oscillator = {
   type: 'oscillator',
-  draw: 30,
+  draw: 10,
   inputs: {
     frequency: { type: 'param', default: 440 },
     detune: { type: 'param', default: 0 },
