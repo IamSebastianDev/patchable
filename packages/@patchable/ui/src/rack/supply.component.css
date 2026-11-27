@@ -1,0 +1,31 @@
+/* The face of the power supply. */
+@reference '../theme/theme.css';
+
+.supply {
+  @apply flex flex-col items-center gap-3 pb-6;
+}
+
+/* A column that fills as the load grows. */
+.supply-meter {
+  @apply bg-jack-hole relative mt-2 w-4 flex-1 overflow-hidden rounded-sm;
+
+  & span {
+    @apply bg-trace-value absolute inset-x-0 bottom-0;
+  }
+}
+
+.supply[data-state='over'] .supply-meter span {
+  @apply bg-accent;
+}
+
+.supply[data-state='tripped'] .supply-meter span {
+  @apply bg-led;
+}
+
+.supply-trip {
+  @apply text-led invisible tracking-widest uppercase;
+}
+
+.supply[data-state='tripped'] .supply-trip {
+  @apply visible;
+}

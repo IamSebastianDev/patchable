@@ -16,7 +16,11 @@ const blinking = () => {
   let tick: (() => void) | undefined;
 
   const rack = createRack({
-    patch: { modules: [{ id: 'one', spec: blinker }], cables: [] },
+    patch: {
+      modules: [{ id: 'one', spec: blinker }],
+      cables: [],
+      supply: { size: 'small', at: { row: 1, x: 0 } },
+    },
     openAudio: () => ({ context, close: () => undefined }),
     repeat: (next) => {
       tick = next;

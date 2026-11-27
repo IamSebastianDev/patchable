@@ -1,6 +1,15 @@
-import type { Grain } from '@grainular/grains';
+import { derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Cable, CaseSize, Color, Plug, ScrewHead } from '@patchable/spec';
+import {
+  supplies,
+  type Cable,
+  type CaseSize,
+  type Color,
+  type Plug,
+  type ScrewHead,
+  type Supply,
+  type SupplySize,
+} from '@patchable/spec';
 import { Plus } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
@@ -16,13 +25,13 @@ import '../sidebar/sidebar.component.css';
 import './rack.component.css';
 
 export type RackSidebarProps = {
-  readonly powered: Grain<boolean>;
+  readonly supply: Grain<Supply | undefined>;
+  readonly onSupply: (size: SupplySize) => void;
   readonly screws: Grain<ScrewHead>;
   readonly size: Grain<CaseSize>;
   /** What can be added to the rack. */
   readonly choices: Grain<readonly ModuleChoice[]>;
   readonly files: PatchFiles;
-  readonly onPower: () => void;
   readonly onAdd: (choice: ModuleChoice) => void;
   readonly onScrews: (head: ScrewHead) => void;
   readonly onResize: (size: CaseSize) => void;
@@ -33,10 +42,12 @@ export type RackSidebarProps = {
 };
 
 /** What is set up about a rack, and the rail with what is done to it. */
+const sizes: readonly SupplySize[] = ['small', 'medium', 'large'];
+
 export const RackSidebar = (
   props: RackSidebarProps & { readonly picked: Grain<Cable | undefined> },
 ) => {
-  const { powered, screws, size, choices, files, onPower, onAdd, onScrews, onResize } = props;
+  const { supply, screws, size, choices, files, onSupply, onAdd, onScrews, onResize } = props;
 
   const addModule = async () => {
     const chosen = await openDialog(addModuleDialog, {
@@ -60,18 +71,28 @@ export const RackSidebar = (
             ${ScrewPicker({ value: screws, onPick: onScrews })}
           </div>`,
         })}
+        ${Collapsible({
+          title: 'Power',
+          children: html`<div class="grid grid-cols-3 gap-1">
+            ${sizes.map(
+              (name) => html`
+                <button
+                  type="button"
+                  class="tool data-[selected=true]:outline-accent data-[selected=true]:outline-2"
+                  title="${supplies[name].capacity} mA, ${supplies[name].headers} headers"
+                  data-supply="${name}"
+                  data-selected="${derived(supply, (unit) => unit?.size === name)}"
+                  ${on('click', () => onSupply(name))}
+                >
+                  ${name}
+                </button>
+              `,
+            )}
+          </div>`,
+        })}
         ${Collapsible({ title: 'Cables', children: CableSettings(props) })}
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
-        <button
-          type="button"
-          class="power"
-          data-powered="${powered}"
-          data-part="power"
-          ${on('click', onPower)}
-        >
-          Power
-        </button>
         <button
           type="button"
           class="rail-button"

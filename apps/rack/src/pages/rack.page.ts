@@ -14,39 +14,35 @@ const announce = () => {
 };
 
 export const RackPage = () => {
-  const { modules, cables, powered, screws, size, move: onMove, resize: onResize } = rack;
-  const { togglePower: onPower, plug: onPlug, unplug: onUnplug, setScrews: onScrews } = rack;
-  const {
-    add: onAdd,
-    remove: onRemove,
-    cableColor,
-    setCableColor: onCableColor,
-    recolor: onRecolor,
-  } = rack;
-  const props = {
-    modules,
-    choices,
-    cables,
-    powered,
-    screws,
-    size,
-    files,
-    onMove,
-    onResize,
-    cableColor,
-  };
+  const { modules, cables, powered, screws, size, cableColor, supply, wired, load, tripped } = rack;
 
   queueMicrotask(announce);
 
   return Rack({
-    ...props,
-    onPower,
-    onPlug,
-    onUnplug,
-    onScrews,
-    onAdd,
-    onRemove,
-    onCableColor,
-    onRecolor,
+    modules,
+    cables,
+    powered,
+    screws,
+    size,
+    cableColor,
+    supply,
+    wired,
+    load,
+    tripped,
+    choices,
+    files,
+    onPower: rack.togglePower,
+    onPlug: rack.plug,
+    onUnplug: rack.unplug,
+    onScrews: rack.setScrews,
+    onAdd: rack.add,
+    onRemove: rack.remove,
+    onMove: rack.move,
+    onResize: rack.resize,
+    onCableColor: rack.setCableColor,
+    onRecolor: rack.recolor,
+    onSupply: rack.setSupply,
+    onMoveSupply: rack.moveSupply,
+    onRemoveSupply: rack.removeSupply,
   });
 };

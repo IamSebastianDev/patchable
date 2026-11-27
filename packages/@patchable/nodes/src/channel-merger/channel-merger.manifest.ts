@@ -6,6 +6,7 @@ import type { NodeManifest } from '@patchable/spec';
  */
 export const channelMerger = {
   type: 'channelMerger',
+  draw: 5,
   inputs: {
     left: { type: 'sig' },
     right: { type: 'sig' },

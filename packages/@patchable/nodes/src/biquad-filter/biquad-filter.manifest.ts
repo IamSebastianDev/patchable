@@ -2,6 +2,7 @@ import type { NodeManifest } from '@patchable/spec';
 
 export const biquadFilter = {
   type: 'biquadFilter',
+  draw: 20,
   inputs: {
     in: { type: 'sig' },
     frequency: { type: 'param', default: 350 },

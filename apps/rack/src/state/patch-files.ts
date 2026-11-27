@@ -19,7 +19,13 @@ const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
 /** Swaps the rack for a saved patch, or for an empty one. */
 const onOpen: PatchFiles['onOpen'] = (id) => {
   const found = saved.patches().find((patch) => patch.id === id);
-  const empty = { modules: [], cables: [], screws: rack.screws() };
+  // A new rack comes with the small supply.
+  const empty = {
+    modules: [],
+    cables: [],
+    screws: rack.screws(),
+    supply: { size: 'small', at: { row: 0, x: 0 } },
+  } as const;
 
   rack.replace(found ? fromKept(found.rack) : empty);
   session.set({ patch: found?.id, saved: JSON.stringify(toKept(rack.patch())) });

@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@grainular/grains": "^2.4.0",
+    "@patchable/nodes": "*",
     "@patchable/runtime": "*",
     "@patchable/spec": "*"
   },

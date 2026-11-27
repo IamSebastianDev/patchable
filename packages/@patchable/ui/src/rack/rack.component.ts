@@ -1,6 +1,6 @@
 import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
+import { type Cable as CablePatch, type Place, type Plug, type SupplySize } from '@patchable/spec';
 import { Cable } from '../cable/cable.component.js';
 import { createPatching } from '../cable/create-patching.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
@@ -12,6 +12,7 @@ import type { RackModule } from '../panel/rack-module.js';
 import { caseGeometry } from './case-geometry.js';
 import { RackSidebar, type RackSidebarProps } from './rack-sidebar.component.js';
 import { Slot } from './slot.component.js';
+import { PowerSupply } from './supply.component.js';
 import '../workshop/workshop.component.css';
 import './rack.component.css';
 
@@ -21,6 +22,14 @@ type RackProps = RackSidebarProps & {
   readonly onPlug: (cable: CablePatch) => void;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
+  readonly powered: Grain<boolean>;
+  readonly tripped: Grain<boolean>;
+  /** The modules plugged into the supply. */
+  readonly wired: Grain<readonly string[]>;
+  readonly load: Grain<number>;
+  readonly onPower: () => void;
+  readonly onMoveSupply: (place: Place) => void;
+  readonly onRemoveSupply: () => void;
 };
 
 /** What a cable is known by: its input, which takes only the one. */
@@ -33,6 +42,22 @@ const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
 export const Rack = (props: RackProps) => {
   const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
+  const { supply, powered, tripped, wired, load, onPower, onMoveSupply, onRemoveSupply } = props;
+
+  // Drawn anew only for a supply of another size.
+  const unit = derived(supply, (fitted) => (fitted ? [fitted.size] : []));
+  const supplyAt = derived(supply, (fitted) => fitted?.at ?? { row: 0, x: 0 });
+  const unitOf = (fitted: SupplySize) =>
+    PowerSupply({
+      size: fitted,
+      at: supplyAt,
+      powered,
+      tripped,
+      load,
+      onPower,
+      onMove: onMoveSupply,
+      onRemove: onRemoveSupply,
+    });
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
   const jacks = derived(modules, locateJacks);
@@ -103,8 +128,15 @@ export const Rack = (props: RackProps) => {
                 (top) =>
                   html`<div class="case-rail h-3" style="top: ${top}px" data-part="strip"></div>`,
               )}
+              ${$each(unit).$as(unitOf)}
               ${$each(derived(modules, (all) => [...all])).$as((module) =>
-                Slot({ module, patching, onMove, onRemove }),
+                Slot({
+                  module,
+                  patching,
+                  plugged: derived(wired, (ids) => ids.includes(module.id)),
+                  onMove,
+                  onRemove,
+                }),
               )}
               ${$each(derived(cables, (all) => [...all])).$as(drawn)}
               ${Cable({ ends: held, color: cableColor })}

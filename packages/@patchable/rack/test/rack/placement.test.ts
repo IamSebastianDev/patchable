@@ -38,6 +38,7 @@ test('resizes no smaller than what holds the modules', () => {
 
 test('fills gaps first, and adds a row when the case is full', () => {
   const { rack } = offlineRack();
+  rack.removeSupply();
   rack.resize({ hp: 12, rows: 2 });
   rack.resize({ hp: 12, rows: 1 });
 

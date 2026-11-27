@@ -19,7 +19,7 @@ type Options = {
 };
 
 /** A running module, and the way to take it down again. */
-const build = ({ spec, values }: EngineModule, context: BaseAudioContext) => {
+const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext) => {
   const instance = instantiate(spec, context);
 
   const subscriptions = Object.entries(values).map(([control, value]) => {
@@ -31,6 +31,8 @@ const build = ({ spec, values }: EngineModule, context: BaseAudioContext) => {
   const dispose = () => {
     subscriptions.forEach((unsubscribe) => unsubscribe());
     instance.dispose();
+    // Without power nothing is lit.
+    Object.values(levels).forEach((level) => level.set(0));
   };
 
   return { instance, dispose };
@@ -65,12 +67,18 @@ export const startEngine = ({ modules, cables, context, repeat }: Options) => {
         instances.set(module.id, built.instance);
       });
   };
-  syncModules(modules());
-
   const syncCables = followCables(instances);
-  syncCables(cables());
 
-  const subscriptions = [modules.subscribe(syncModules), cables.subscribe(syncCables)];
+  // A cable to a module without power is left alone until both ends have it.
+  const sync = () => {
+    syncModules(modules());
+    syncCables(
+      cables().filter(({ from, to }) => instances.has(from.module) && instances.has(to.module)),
+    );
+  };
+  sync();
+
+  const subscriptions = [modules.subscribe(sync), cables.subscribe(sync)];
   const unfollow = followLeds({ modules, instances, repeat });
 
   return () => {

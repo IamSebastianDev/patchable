@@ -21,6 +21,10 @@ panel to any free place; power and adding are on the rail beside it, with the
 patch, the case size and the screws. Cables are plain lines in any of the sixteen
 colours: the rack has a usual one, and a clicked cable can be given its own.
 
+A power supply in the case carries the switch and a meter of what the modules
+draw. It comes in three sizes and can be moved or taken out; a module without a
+header, or in a rack without a supply, shows that it has no power.
+
 ## Patching
 
 Drag from jack to jack, either way round. Grab a patched input to move its cable,

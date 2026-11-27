@@ -30,6 +30,21 @@
   }
 }
 
+/* A module without power: dull, and saying so. */
+.slot-unplugged {
+  @apply bg-surface text-muted border-line text-label pointer-events-none absolute inset-x-2 top-1/2 hidden rounded-sm border py-1 text-center tracking-widest uppercase;
+}
+
+[data-unplugged='true'] {
+  & > section {
+    filter: brightness(0.6) saturate(0.4);
+  }
+
+  & > .slot-unplugged {
+    @apply block;
+  }
+}
+
 .group:hover > .slot-remove {
   @apply opacity-100;
 }

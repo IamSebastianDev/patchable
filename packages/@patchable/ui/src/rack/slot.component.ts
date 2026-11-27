@@ -1,4 +1,4 @@
-import { derived } from '@grainular/grains';
+import { derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { Place } from '@patchable/spec';
 import { X } from 'lucide';
@@ -13,12 +13,14 @@ import { caseGeometry } from './case-geometry.js';
 type SlotProps = {
   readonly module: RackModule;
   readonly patching: Patching;
+  /** Whether it has power. */
+  readonly plugged: Grain<boolean>;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
 };
 
 /** A module in its place in the case, with the way to take it out. */
-export const Slot = ({ module, patching, onMove, onRemove }: SlotProps) => {
+export const Slot = ({ module, patching, plugged, onMove, onRemove }: SlotProps) => {
   const { id, spec, at } = module;
   const style = derived(at, ({ row, x }) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px`);
 
@@ -26,10 +28,12 @@ export const Slot = ({ module, patching, onMove, onRemove }: SlotProps) => {
     <div
       class="group absolute cursor-grab touch-none active:cursor-grabbing"
       data-slot="${id}"
+      data-unplugged="${derived(plugged, (has) => !has)}"
       style="${style}"
       ${carried({ at, onMove: (place) => onMove(id, place) })}
     >
       ${Panel({ module, patching })}
+      <span class="slot-unplugged">no power</span>
       <button
         type="button"
         class="slot-remove"
