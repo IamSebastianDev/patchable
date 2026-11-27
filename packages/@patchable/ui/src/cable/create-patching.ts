@@ -53,9 +53,10 @@ export const createPatching = ({ cables, locate, onPlug, onUnplug }: Options) =>
     drag.set(undefined);
     if (!current || !over || !fits(current.anchor, over)) return;
 
-    const { anchor } = current;
+    const { anchor, pulled } = current;
     const [from, to] = directionOf(anchor) === 'out' ? [anchor, over] : [over, anchor];
-    onPlug({ from, to });
+    // A cable that was moved is the same cable, and keeps its looks.
+    onPlug(pulled?.look ? { from, to, look: pulled.look } : { from, to });
   };
 
   /** The gesture was taken away from the user, so put things back. */

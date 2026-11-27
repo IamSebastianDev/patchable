@@ -1,11 +1,12 @@
 import type { Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { CaseSize, ScrewHead } from '@patchable/spec';
+import type { Cable, CableLook, CaseSize, Plug, ScrewHead } from '@patchable/spec';
 import { Plus } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
 import { addModuleDialog } from './add-module.dialog.js';
+import { CableSettings } from './cable-settings.component.js';
 import { CaseSizeFields } from './case-size.component.js';
 import type { ModuleChoice } from './module-choice.js';
 import { PatchBar } from './patch-bar.component.js';
@@ -25,10 +26,16 @@ export type RackSidebarProps = {
   readonly onAdd: (choice: ModuleChoice) => void;
   readonly onScrews: (head: ScrewHead) => void;
   readonly onResize: (size: CaseSize) => void;
+  readonly look: Grain<CableLook>;
+  readonly onLook: (changes: Partial<CableLook>) => void;
+  readonly onRestyle: (cable: Cable, changes: Partial<CableLook>) => void;
+  readonly onUnplug: (input: Plug) => void;
 };
 
 /** What is set up about a rack, and the rail with what is done to it. */
-export const RackSidebar = (props: RackSidebarProps) => {
+export const RackSidebar = (
+  props: RackSidebarProps & { readonly picked: Grain<Cable | undefined> },
+) => {
   const { powered, screws, size, choices, files, onPower, onAdd, onScrews, onResize } = props;
 
   const addModule = async () => {
@@ -53,6 +60,7 @@ export const RackSidebar = (props: RackSidebarProps) => {
             ${ScrewPicker({ value: screws, onPick: onScrews })}
           </div>`,
         })}
+        ${Collapsible({ title: 'Cables', children: CableSettings(props) })}
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
         <button

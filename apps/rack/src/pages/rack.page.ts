@@ -16,10 +16,20 @@ const announce = () => {
 export const RackPage = () => {
   const { modules, cables, powered, screws, size, move: onMove, resize: onResize } = rack;
   const { togglePower: onPower, plug: onPlug, unplug: onUnplug, setScrews: onScrews } = rack;
-  const { add: onAdd, remove: onRemove } = rack;
-  const props = { modules, choices, cables, powered, screws, size, files, onMove, onResize };
+  const { add: onAdd, remove: onRemove, look, setLook: onLook, restyle: onRestyle } = rack;
+  const props = { modules, choices, cables, powered, screws, size, files, onMove, onResize, look };
 
   queueMicrotask(announce);
 
-  return Rack({ ...props, onPower, onPlug, onUnplug, onScrews, onAdd, onRemove });
+  return Rack({
+    ...props,
+    onPower,
+    onPlug,
+    onUnplug,
+    onScrews,
+    onAdd,
+    onRemove,
+    onLook,
+    onRestyle,
+  });
 };

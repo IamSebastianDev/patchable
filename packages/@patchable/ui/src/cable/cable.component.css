@@ -1,0 +1,90 @@
+/*
+ * Patch cables. The body takes the colour of the cable, as `data-color` sets it;
+ * each material is what is laid over that.
+ */
+@reference '../theme/theme.css';
+
+.cable {
+  @apply pointer-events-none absolute inset-0 z-20 size-full overflow-visible;
+
+  & path {
+    fill: none;
+    stroke-linecap: round;
+  }
+}
+
+/* How close a click has to be. It is tested, never in the way. */
+.cable-hit {
+  stroke: transparent;
+  stroke-width: 12;
+}
+
+.cable-shadow {
+  stroke: var(--color-shade);
+  stroke-width: 7;
+  opacity: 0.35;
+  translate: 3px 7px;
+}
+
+.cable-body {
+  stroke: var(--color-panel);
+  stroke-width: 6;
+}
+
+.cable[data-selected='true'] .cable-body {
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+
+/* Glossy: a thin highlight along the top. */
+.cable[data-material='plastic'] .cable-surface {
+  stroke: var(--color-light);
+  stroke-width: 1.5;
+  opacity: 0.5;
+  translate: -1px -1px;
+}
+
+/* Matte and thick, with no shine to speak of. */
+.cable[data-material='rubber'] {
+  & .cable-body {
+    stroke-width: 8;
+  }
+
+  & .cable-surface {
+    stroke: var(--color-shade);
+    stroke-width: 2;
+    opacity: 0.25;
+    translate: 1px 2px;
+  }
+}
+
+/* A sleeve of crossing strands, seen as light and dark in turn. */
+.cable[data-material='braided'] .cable-surface {
+  stroke: var(--color-shade);
+  stroke-width: 6;
+  stroke-dasharray: 3 3;
+  stroke-linecap: butt;
+  opacity: 0.45;
+}
+
+/* Cloth: a finer, paler weave. */
+.cable[data-material='woven'] .cable-surface {
+  stroke: var(--color-light);
+  stroke-width: 6;
+  stroke-dasharray: 1 2;
+  stroke-linecap: butt;
+  opacity: 0.35;
+}
+
+/* A thin core with the turns of a coil around it. */
+.cable[data-material='coiled'] {
+  & .cable-body {
+    stroke-width: 3;
+  }
+
+  & .cable-surface {
+    stroke: var(--color-panel);
+    stroke-width: 11;
+    stroke-dasharray: 2 3;
+    stroke-linecap: butt;
+  }
+}

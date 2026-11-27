@@ -1,9 +1,11 @@
-import { combined, derived, flattened, type Grain } from '@grainular/grains';
+import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import type { Cable as CablePatch, Place, Plug } from '@patchable/spec';
+import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
 import { Cable } from '../cable/cable.component.js';
-import { createCableShapes } from '../cable/create-cable-shapes.js';
 import { createPatching } from '../cable/create-patching.js';
+import { hang } from '../cable/hang.js';
+import { lookOf } from '../cable/look-of.js';
+import { picksCables } from '../cable/picks-cables.directive.js';
 import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
 import { locateJacks } from '../jack/locate-jacks.js';
@@ -19,17 +21,19 @@ type RackProps = RackSidebarProps & {
   readonly modules: Grain<readonly RackModule[]>;
   readonly cables: Grain<readonly CablePatch[]>;
   readonly onPlug: (cable: CablePatch) => void;
-  readonly onUnplug: (input: Plug) => void;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
 };
+
+/** What a cable is known by: its input, which takes only the one. */
+const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
 
 /**
  * The rack: the case on a canvas, and what is set up about it beside it. It only
  * shows state and reports what the user does; it knows nothing about audio.
  */
 export const Rack = (props: RackProps) => {
-  const { modules, cables, size, screws, onPlug, onUnplug, onMove, onRemove } = props;
+  const { modules, cables, size, screws, look, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
@@ -39,11 +43,37 @@ export const Rack = (props: RackProps) => {
     derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
   );
   const patching = createPatching({ cables, locate, onPlug, onUnplug });
-  const { patched, held } = createCableShapes({
-    cables,
-    modules: moved,
-    drag: patching.drag,
-    locate,
+
+  // The cable clicked on.
+  const clicked = grain<string | undefined>(undefined);
+  const picked = derived(combined([cables, clicked]), ([all, input]) =>
+    all.find(({ to }) => nameOf(to) === input),
+  );
+
+  // A module's cables are let go before it, but their drawing is torn down a
+  // moment later, and may be asked for once more with an end already gone.
+  const there = ({ module }: Plug) => modules().some(({ id }) => id === module);
+
+  const drawn = (cable: CablePatch) => {
+    const { from, to } = cable;
+
+    return Cable({
+      path: derived(combined([moved]), () =>
+        there(from) && there(to) ? hang(locate(from), locate(to)) : '',
+      ),
+      look: derived(look, (usual) => lookOf(cable, usual)),
+      selected: derived(picked, (current) => current === cable),
+      input: nameOf(to),
+    });
+  };
+
+  // The cable in the hand is one more, with an empty path while there is none.
+  const held = derived(patching.drag, (drag) => {
+    if (!drag) return '';
+
+    // Over a fitting jack the loose end snaps to it.
+    const { anchor, over, pointer } = drag;
+    return hang(locate(anchor), over ? locate(over) : pointer);
   });
 
   const world = derived(
@@ -70,6 +100,7 @@ export const Rack = (props: RackProps) => {
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
           data-part="stage"
           ${pannable(camera)}
+          ${picksCables((input) => clicked.set(input))}
         >
           <div class="absolute top-6 left-6 origin-top-left" style="${world}" data-world>
             <div class="case" style="${dimensions}" data-rail data-screws="${screws}">
@@ -80,7 +111,7 @@ export const Rack = (props: RackProps) => {
               ${$each(derived(modules, (all) => [...all])).$as((module) =>
                 Slot({ module, patching, onMove, onRemove }),
               )}
-              ${$each(patched).$as((path) => Cable({ path }))} ${Cable({ path: held })}
+              ${$each(derived(cables, (all) => [...all])).$as(drawn)} ${Cable({ path: held, look })}
             </div>
           </div>
         </div>
@@ -94,7 +125,7 @@ export const Rack = (props: RackProps) => {
           ${percent}
         </button>
       </div>
-      ${RackSidebar(props)}
+      ${RackSidebar({ ...props, picked })}
     </main>
   `;
 };

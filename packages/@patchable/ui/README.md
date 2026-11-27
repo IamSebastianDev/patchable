@@ -18,7 +18,9 @@ jacks take cables; while designing, nothing is connected.
 
 The rack is a case on a canvas that pans and zooms. Modules are carried by their
 panel to any free place; power and adding are on the rail beside it, with the
-patch, the case size and the screws.
+patch, the case size and the screws. Cables are `plastic`, `rubber`, `braided`,
+`woven` or `coiled` in any of the sixteen colours: the rack has a usual one, and
+a clicked cable can be given its own.
 
 ## Patching
 
