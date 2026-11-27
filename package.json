@@ -2,7 +2,7 @@
   "name": "patchable",
   "private": true,
   "workspaces": [
-    "packages/*",
+    "packages/@patchable/*",
     "packages/@repository/*",
     "apps/*"
   ],
