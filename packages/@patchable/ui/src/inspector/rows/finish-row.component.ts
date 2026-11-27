@@ -7,12 +7,12 @@ import '../../workshop/workshop.component.css';
 export const FinishRow = ({ value }: { readonly value: WritableGrain<Finish | undefined> }) => html`
   <div class="grid grid-fields items-center gap-2">
     <span class="text-muted text-xs">finish</span>
-    <div class="grid grid-cols-3 gap-1.5">
+    <div class="flex gap-1.5">
       ${finishes.map(
         (finish) => html`
           <button
             type="button"
-            class="tool data-[selected=true]:outline-accent data-[selected=true]:outline-2"
+            class="tool data-[selected=true]:outline-accent flex-auto px-1! data-[selected=true]:outline-2"
             data-finish-pick="${finish}"
             data-selected="${derived(value, (chosen) => (chosen ?? DEFAULT_FINISH) === finish)}"
             ${on('click', () => value.set(finish))}
