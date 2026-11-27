@@ -1,0 +1,28 @@
+{
+  "name": "@patchable/rack",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@grainular/grains": "^2.4.0",
+    "@patchable/runtime": "*",
+    "@patchable/spec": "*"
+  },
+  "devDependencies": {
+    "@patchable/modules": "*",
+    "@repository/configs": "*"
+  }
+}
