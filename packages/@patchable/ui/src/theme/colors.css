@@ -115,3 +115,28 @@
   --color-plate: #2c1516;
   --color-plate-ink: #eccaca;
 }
+
+/*
+ * Knob caps that stand out against the panel. The theme's own cap is black,
+ * which the colours not named here keep.
+ */
+[data-color='pewter'],
+[data-color='slate'],
+[data-color='signal'],
+[data-color='rust'],
+[data-color='moss'],
+[data-color='teal'],
+[data-color='cobalt'],
+[data-color='plum'] {
+  --color-knob: #ded5bf;
+  --color-knob-highlight: #fffaf0;
+  --color-knob-edge: #8d836c;
+  --color-knob-pointer: #1c1b18;
+}
+
+[data-color='coal'] {
+  --color-knob: #b9bdc3;
+  --color-knob-highlight: #ffffff;
+  --color-knob-edge: #62666d;
+  --color-knob-pointer: #17181a;
+}

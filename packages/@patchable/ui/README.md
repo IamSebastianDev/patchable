@@ -43,5 +43,9 @@ gets unreadable. An app runs Tailwind and imports `@patchable/ui/theme.css`, whi
 holds the theme tokens.
 
 A module names one of sixteen colours, picked in its properties. `theme/colors.css`
-sets the panel tokens for each on `[data-color]`. Its `finish` (`machined`, `print`
-or `lit`) is stored but not drawn yet.
+sets the panel tokens for each on `[data-color]`. 
+
+A finish says how a panel and its hardware are drawn: a style sheet in
+`theme/finishes`, scoped to `[data-finish]`, which changes no layout and takes its
+colours from the tokens. `machined` is drawn, and is the default; `print` and
+`lit` are accepted but still look plain.

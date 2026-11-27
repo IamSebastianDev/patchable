@@ -4,6 +4,7 @@ import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import { DEFAULT_COLOR } from '../../panel/default-color.js';
+import { DEFAULT_FINISH } from '../../panel/default-finish.js';
 import { PanelFrame } from '../../panel/panel-frame.component.js';
 import { Guides } from '../../snap/guides.component.js';
 import type { Guides as Lines } from '../../snap/snap.js';
@@ -25,6 +26,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
 
   const title = derived(combined([model.title, model.name]), ([text, name]) => text || name);
   const color = derived(model.color, (chosen) => chosen ?? DEFAULT_COLOR);
+  const finish = derived(model.finish, (chosen) => chosen ?? DEFAULT_FINISH);
   const style = derived(layout.width, (width) => `width: ${width}px; height: ${PANEL_HEIGHT}px`);
 
   const control = (item: ControlModel) => html`
@@ -36,6 +38,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
     module: 'draft',
     title,
     color,
+    finish,
     style,
     children: html`${$each(model.controls).$as(control)} ${Guides({ guides })}`,
   });
