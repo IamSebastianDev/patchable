@@ -31,8 +31,9 @@
     --glow: min(1, var(--level) * 50);
     height: --spacing(16);
 
+    /* Only the lit part is as tall as the level, so that the glow closes round it. */
     &::after {
-      clip-path: inset(calc((1 - var(--level)) * 100%) -1rem -1rem);
+      top: calc((1 - var(--level)) * 100%);
     }
   }
 }
