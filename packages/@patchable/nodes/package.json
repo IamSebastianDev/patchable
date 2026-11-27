@@ -8,10 +8,12 @@
   "type": "module",
   "exports": {
     ".": {
+      "source": "./src/manifests.ts",
       "types": "./dist/manifests.d.ts",
       "default": "./dist/manifests.js"
     },
     "./factories": {
+      "source": "./src/factories.ts",
       "types": "./dist/factories.d.ts",
       "default": "./dist/factories.js"
     }
