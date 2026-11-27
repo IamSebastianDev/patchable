@@ -11,10 +11,12 @@
     "@grainular/nord": "^2.4.0",
     "@patchable/modules": "*",
     "@patchable/rack": "*",
-    "@patchable/ui": "*"
+    "@patchable/ui": "*",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@repository/configs": "*",
+    "@tailwindcss/vite": "^4.3.5",
     "vite": "^8.4.0"
   }
 }

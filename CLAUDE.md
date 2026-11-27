@@ -34,3 +34,9 @@ These apply to all code in this repository, including tests and configuration.
 - Model code as a flow of data through processors to an end result. Prefer declarative over imperative wherever possible.
 - Give code rhythm. Code should read like poetry. Use names, whitespace, and logical blocks to make the sequence feel natural.
 - Document the thought process. Write freely about intent, assumptions, and tradeoffs. Document logical blocks so the reader can follow the reasoning. Let the code explain individual lines.
+
+## Styling
+
+- Use Tailwind utilities inline. Where that gets unreadable, move to a CSS file beside the component and use `@apply`.
+- Colours and fonts are theme tokens in `@patchable/ui/theme.css`; don't hard-code them in components. Panels, knobs and LEDs will be themeable by overriding tokens.
+

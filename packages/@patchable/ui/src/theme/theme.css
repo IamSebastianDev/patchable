@@ -1,0 +1,41 @@
+/*
+ * The look of the rack. Import this once in an app.
+ *
+ * Colours and fonts are semantic tokens. Utilities such as `bg-panel` read them
+ * as CSS variables, so a theme for a panel is just those variables set again on
+ * an element around it, e.g. `[data-theme='light'] { --color-panel: ... }`.
+ */
+@import 'tailwindcss';
+
+/* Look for class names in the components next to this folder. */
+@source '..';
+
+@theme {
+  --font-rack: ui-monospace, Menlo, monospace;
+
+  --color-rack: #0d0e10;
+  --color-rail: #08090a;
+
+  --color-panel: #1f2124;
+  --color-panel-ink: #ece7db;
+  --color-panel-edge: #000000;
+  /* Output labels are set apart by an inverted plate. */
+  --color-plate: #e6e0d2;
+  --color-plate-ink: #1a1a19;
+
+  --color-knob: #1b1c1f;
+  --color-knob-highlight: #4c4f54;
+  --color-knob-edge: #0b0c0d;
+  --color-knob-pointer: #f1ece0;
+
+  --color-jack: #c4c6c9;
+  --color-jack-shade: #77797d;
+  --color-jack-ring: #2a2b2e;
+  --color-jack-hole: #000000;
+
+  --color-button: #1a1b1f;
+  --color-button-edge: #3a3c41;
+
+  --color-accent: #f08a4b;
+  --color-cable: #f0884a;
+}

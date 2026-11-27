@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions, defineConfig } from 'vite';
 
 /**
@@ -6,6 +7,7 @@ import { defaultClientConditions, defineConfig } from 'vite';
  * Production builds use what the packages actually ship.
  */
 export default defineConfig(({ command }) => ({
+  plugins: [tailwindcss()],
   resolve: {
     conditions:
       command === 'serve' ? ['source', ...defaultClientConditions] : [...defaultClientConditions],

@@ -1,5 +1,6 @@
 import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
+import '../../src/theme/theme.css';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
 

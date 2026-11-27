@@ -11,6 +11,10 @@
       "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./theme.css": {
+      "source": "./src/theme/theme.css",
+      "default": "./dist/theme/theme.css"
     }
   },
   "scripts": {
@@ -20,10 +24,12 @@
   "dependencies": {
     "@grainular/grains": "^2.4.0",
     "@grainular/nord": "^2.4.0",
-    "@patchable/spec": "*"
+    "@patchable/spec": "*",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@patchable/modules": "*",
-    "@repository/configs": "*"
+    "@repository/configs": "*",
+    "@tailwindcss/vite": "^4.3.5"
   }
 }
