@@ -27,7 +27,8 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   slider: '',
   jack: 'size-9 -translate-y-1/2',
   switch: 'h-10 w-8 -translate-y-1/2',
-  meter: 'h-28 w-10 -translate-y-1/2',
+  // A ring takes less height than a column.
+  meter: 'h-28 w-10 -translate-y-1/2 data-[look=circular]:size-16',
   button: 'size-9 -translate-y-1/2',
   led: '-translate-y-1/2',
   // Small, so above whatever else it lies near.
@@ -89,6 +90,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
         boxes[control.kind]
       }"
       data-handle="${control.id}"
+      data-look="${control.kind === 'meter' ? control.style : ''}"
       data-selected="${derived(selection, (current) => current === control)}"
       style="${style}"
       ${movable(dragging)}

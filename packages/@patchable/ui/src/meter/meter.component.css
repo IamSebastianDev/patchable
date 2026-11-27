@@ -1,24 +1,57 @@
-/* A column that fills from the bottom, and what is said about it. */
+/* A gauge that fills by its --level, in one of its looks, and what is said about it. */
 @reference '../theme/theme.css';
 
 .meter {
-  @apply absolute flex h-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1;
+  --fill: var(--color-trace-value);
+  @apply absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1;
 }
 
-.meter-column {
-  @apply bg-jack-hole relative w-4 flex-1 overflow-hidden rounded-sm;
+.meter[data-state='over'] {
+  --fill: var(--color-accent);
+}
 
-  & span {
-    @apply bg-trace-value absolute inset-x-0 bottom-0;
+.meter[data-state='tripped'] {
+  --fill: var(--color-led);
+}
+
+/* A column that fills from the bottom. */
+.meter-gauge {
+  @apply bg-jack-hole relative h-24 w-4 overflow-hidden rounded-sm;
+}
+
+.meter-fill {
+  @apply absolute inset-x-0 bottom-0;
+  height: calc(var(--level) * 100%);
+  background: var(--fill);
+}
+
+/* The column cut into ten, which light one whole segment at a time. */
+.meter[data-look='segmented'] {
+  & .meter-gauge {
+    mask-image: repeating-linear-gradient(to top, black 0 8%, transparent 8% 10%);
+  }
+
+  & .meter-fill {
+    height: round(var(--level) * 100%, 10%);
   }
 }
 
-.meter[data-state='over'] .meter-column span {
-  @apply bg-accent;
-}
+/* A ring that fills clockwise over the same sweep as a knob. */
+.meter[data-look='circular'] {
+  & .meter-gauge {
+    @apply size-12 rounded-full;
+    background: conic-gradient(
+      from 225deg,
+      var(--fill) calc(var(--level) * 270deg),
+      var(--color-jack-hole) 0 270deg,
+      transparent 0
+    );
+    mask-image: radial-gradient(closest-side, transparent 62%, black 64%);
+  }
 
-.meter[data-state='tripped'] .meter-column span {
-  @apply bg-led;
+  & .meter-fill {
+    @apply hidden;
+  }
 }
 
 .meter-text {

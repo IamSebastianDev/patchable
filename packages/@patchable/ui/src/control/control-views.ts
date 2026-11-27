@@ -97,7 +97,7 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) =>
   Switch({ ...host.toggle(control), style: positionStyle(at) });
 
 const meter = ({ control, at, host }: ViewProps<'meter'>) =>
-  Meter({ ...host.meter(control), style: positionStyle(at) });
+  Meter({ ...host.meter(control), look: control.style, style: positionStyle(at) });
 
 /** Kinds there is no drawing for yet are left blank. */
 const blank = () => html``;

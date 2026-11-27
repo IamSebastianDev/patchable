@@ -6,6 +6,7 @@ import { ImageForm } from './image-form.component.js';
 import { LabelForm } from './label-form.component.js';
 import { JackForm } from './jack-form.component.js';
 import { LedForm } from './led-form.component.js';
+import { MeterForm } from './meter-form.component.js';
 import { RangeForm } from './range-form.component.js';
 
 const nothingMore = () => html``;
@@ -25,7 +26,7 @@ export const kindForms: {
   switch: nothingMore,
   button: nothingMore,
   led: LedForm,
-  meter: nothingMore,
+  meter: MeterForm,
   scope: nothingMore,
   decal: DecalForm,
   image: ImageForm,
