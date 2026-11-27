@@ -36,14 +36,13 @@ export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
     target.value = '';
   };
 
-  // Two rows whichever side is shown, so that nothing below moves on a switch.
   return html`
-    <div class="grid gap-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <select class="tool" data-part="open" ${on('change', pick)}>
-          <option value="">Open a copy of…</option>
-          ${library.map((name) => html`<option value="${name}">${name}</option>`)}
-        </select>
+    <div class="grid gap-3">
+      <select class="tool w-full" data-part="open" ${on('change', pick)}>
+        <option value="">Open a copy of…</option>
+        ${library.map((name) => html`<option value="${name}">${name}</option>`)}
+      </select>
+      <div class="grid grid-cols-2 gap-2">
         ${sides.map(
           ([name, text]) => html`
             <button
@@ -57,7 +56,6 @@ export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
             </button>
           `,
         )}
-        ${tool({ part: 'remove', text: 'Delete', onClick: removeSelected })}
         <button
           type="button"
           class="tool"
@@ -67,9 +65,10 @@ export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
         >
           Test sound
         </button>
+        ${tool({ part: 'remove', text: 'Delete', onClick: removeSelected })}
       </div>
       <!-- The front takes panel parts, the back takes nodes. -->
-      <div class="flex flex-wrap items-center gap-2" data-part="palette">
+      <div class="border-line grid grid-cols-2 gap-2 border-t pt-3" data-part="palette">
         ${$if(derived(side, (current) => current === 'front'))
           .$then(
             () =>

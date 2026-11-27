@@ -13,6 +13,10 @@ const mountBoard = () => {
 
 const at = (clientX: number, clientY: number) => ({ clientX, clientY, bubbles: true });
 const findIn = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+const box = (selector: string) => {
+  const { x, y, width, height } = findIn(selector).getBoundingClientRect();
+  return { x, y, width, height };
+};
 const path = (wires: Element[]) => wires.filter((wire) => wire.getAttribute('d'));
 
 test('draws the nodes, a pin per endpoint and a trace per wire', () => {
@@ -118,17 +122,16 @@ test('moves a node by its name', () => {
   expect(editor.draft.spec().nodes[0]).toMatchObject({ x: before.x + 30, y: before.y + 20 });
 });
 
-test('keeps the stage the same size on both sides', () => {
+test('keeps the stage and the panel in place on a flip', () => {
   const { part } = mountWorkshop();
-  const size = () => {
-    const { width, height } = part('stage').getBoundingClientRect();
-    return { width, height };
-  };
-  const front = size();
+  const stage = box('[data-part="stage"]');
+  const panel = box('[data-module="draft"]');
 
   part('side-back').click();
   part('insert-biquadFilter').click();
   part('insert-oscillator').click();
 
-  expect(size()).toEqual(front);
+  expect(box('[data-part="stage"]')).toMatchObject({ width: stage.width, height: stage.height });
+  // The board grows to the right of where the panel was.
+  expect(box('[data-board]')).toMatchObject({ x: panel.x, y: panel.y });
 });

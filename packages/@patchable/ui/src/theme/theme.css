@@ -43,6 +43,10 @@
   --color-muted: #a6a297;
   --color-danger: #ff9a7a;
 
+  /* The bench the workshop's drawing lies on. */
+  --color-canvas: #101114;
+  --color-canvas-dot: #26282d;
+
   /* The logic board behind a panel. */
   --color-board: #123d2b;
   --color-chip: #151515;
@@ -61,4 +65,11 @@
 /* Tailwind has no utility for the ends of a stroke. */
 @utility stroke-round {
   stroke-linecap: round;
+}
+
+/* A dotted texture, for surfaces that things are laid out on. */
+@utility bg-textured {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(var(--color-canvas-dot) 1px, transparent 1.3px);
+  background-size: 20px 20px;
 }

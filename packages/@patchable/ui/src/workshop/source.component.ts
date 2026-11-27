@@ -15,7 +15,7 @@ export const Source = ({ editor: { draft } }: { readonly editor: Editor }) => {
   return html`
     <section class="grid gap-2">
       <textarea
-        class="input h-96 resize-y py-2"
+        class="input h-80 resize-y py-2"
         data-part="source"
         spellcheck="false"
         ${bind(draft.source)}

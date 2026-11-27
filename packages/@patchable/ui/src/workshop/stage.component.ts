@@ -2,6 +2,7 @@ import { combined, derived } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
 import { Board } from '../board/board.component.js';
+import { panelWidth } from '../layout/panel-size.js';
 import type { Point } from '../layout/point.js';
 import { Design } from './design.component.js';
 import { nudge } from './nudge.js';
@@ -53,17 +54,29 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
     if (current) nudge({ editor, selection: current, by: { x: by.x * step, y: by.y * step } });
   };
 
+  /*
+   * Both faces are placed by the width of the panel alone, so the panel stays put
+   * on a flip, and the board grows to its right.
+   */
+  const place = (shown: ReturnType<typeof bench.shown> & { facing: 'front' | 'back' }) => html`
+    <div
+      class="w-max pr-8 pb-8"
+      style="margin-left: max(2rem, calc(33% - ${panelWidth(shown.spec.hp) / 2}px))"
+    >
+      ${faces[shown.facing](shown)}
+    </div>
+  `;
+
   return html`
     <div
-      class="group/stage bg-rail focus-visible:outline-accent flex h-110 w-lg max-w-full self-start overflow-auto rounded-lg p-6 select-none focus-visible:outline-2"
+      class="group/stage bg-textured focus-visible:outline-accent min-h-120 min-w-0 flex-1 overflow-auto bg-local pt-12 select-none focus-visible:-outline-offset-2 focus-visible:outline-2 lg:min-h-0"
       tabindex="0"
       data-part="stage"
       data-powered="${bench.powered}"
       ${on('pointerdown', takeFocus)}
       ${on('keydown', press)}
     >
-      <!-- Auto margins centre what fits, and keep all of a larger drawing scrollable. -->
-      <div class="m-auto">${$each(drawing).$as((shown) => faces[shown.facing](shown))}</div>
+      ${$each(drawing).$as(place)}
     </div>
   `;
 };
