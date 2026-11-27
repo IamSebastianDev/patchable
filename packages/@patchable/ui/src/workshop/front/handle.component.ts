@@ -1,8 +1,6 @@
 import { combined, derived, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
-import { decalStyle } from '../../decal/decal-style.js';
-import { IMAGE_SIZE } from '../../decal/image-size.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import type { Point } from '../../layout/point.js';
@@ -11,6 +9,8 @@ import { controlLines } from '../../snap/control-lines.js';
 import type { Guides } from '../../snap/snap.js';
 import { createDragging } from '../create-dragging.js';
 import { movable } from '../movable.directive.js';
+import { handleStyle } from './handle-style.js';
+import { isResizable } from './is-resizable.js';
 
 type HandleProps = {
   readonly editor: Editor;
@@ -22,8 +22,9 @@ type HandleProps = {
 
 /** How much room each kind takes up, around the point it is placed by. */
 const boxes: Readonly<Record<ControlModel['kind'], string>> = {
-  knob: 'h-21 w-14 -translate-y-7',
-  slider: 'h-21 w-14 -translate-y-7',
+  // As big as the knob and its lettering, which is a style.
+  knob: '',
+  slider: '',
   jack: 'size-9 -translate-y-1/2',
   switch: 'size-9 -translate-y-1/2',
   button: 'size-9 -translate-y-1/2',
@@ -71,12 +72,10 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
     onGrab: () => select(control),
   });
 
-  const style =
-    control.kind === 'decal' || control.kind === 'image'
-      ? derived(combined([at, control.size]), ([point, size]) =>
-          decalStyle({ ...point, size: size || (control.kind === 'image' ? IMAGE_SIZE : size) }),
-        )
-      : positionStyle(at);
+  // Handles whose box follows a size are styled; the rest have it as classes.
+  const style = isResizable(control)
+    ? derived(combined([at, control.size]), ([point, size]) => handleStyle(control, point, size))
+    : positionStyle(at);
 
   return html`
     <div

@@ -39,6 +39,8 @@ that `create`, not `grain`, or it will not undo.
 Panels have mounting holes. The rack picks the screws that fill them, `slit`,
 `phillips` or `knurled`, so a module on its own in the workshop shows bare holes.
 
+Knobs have a size too, resized the same way; jacks are all one size.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

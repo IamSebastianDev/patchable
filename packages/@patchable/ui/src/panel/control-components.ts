@@ -30,7 +30,7 @@ const at = (x: number, y: number) => `left: ${x}px; top: ${y}px`;
 
 /** Knobs and sliders hold the same kind of value, and are both drawn as knobs. */
 const rangeKnob = ({ control, module, x, y }: ControlProps<'knob' | 'slider'>) => {
-  const { id, label = id, min, max, curve, default: initial } = control;
+  const { id, label = id, min, max, curve, default: initial, size } = control;
 
   return Knob({
     label,
@@ -38,6 +38,7 @@ const rangeKnob = ({ control, module, x, y }: ControlProps<'knob' | 'slider'>) =
     range: grain({ min, max, curve }),
     initial: () => initial,
     style: at(x, y),
+    size: grain(size),
   });
 };
 

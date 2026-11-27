@@ -35,12 +35,13 @@ section[data-finish='machined'] {
     var(--color-knob-edge) 0 4.5deg,
     color-mix(in srgb, var(--color-knob) 70%, var(--color-knob-highlight)) 0 9deg
   );
-  box-shadow: 3px 5px 7px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  box-shadow: calc(var(--knob) * 0.07) calc(var(--knob) * 0.11) calc(var(--knob) * 0.16)
+    color-mix(in srgb, var(--color-shade) 45%, transparent);
 
   &::before {
     content: '';
     position: absolute;
-    inset: 4px;
+    inset: calc(var(--knob) * 0.09);
     border-radius: 50%;
     background: linear-gradient(
       135deg,
@@ -55,7 +56,7 @@ section[data-finish='machined'] {
   &::after {
     content: '';
     position: absolute;
-    inset: -7px;
+    inset: calc(var(--knob) * -0.16);
     border-radius: 50%;
     pointer-events: none;
     background: repeating-conic-gradient(from 224.2deg, currentColor 0 1.6deg, transparent 0 27deg);

@@ -1,39 +1,35 @@
 import { combined, derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import type { ControlModel, Editor } from '@patchable/editor';
-import { DECAL_SIZE } from '../../decal/decal-size.js';
-import { IMAGE_SIZE } from '../../decal/image-size.js';
+import type { Editor } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import { movable, type Drag } from '../movable.directive.js';
+import type { Resizable } from './is-resizable.js';
+import { sizeLimits } from './size-limits.js';
 
 type ResizeGripProps = {
   readonly editor: Editor;
   readonly layout: ModelLayout;
-  readonly control: Extract<ControlModel, { kind: 'decal' | 'image' }>;
+  readonly control: Resizable;
 };
 
-const fallbacks = { decal: DECAL_SIZE, image: IMAGE_SIZE };
-
-/** Nothing gets so small that it cannot be found again. */
-const SMALLEST = 8;
 /** Half the grip, which stays this far inside the panel's edges. */
 const INSET = 6;
 
 const within = (value: number, size: number) => Math.min(size - INSET, Math.max(INSET, value));
 
 /**
- * The corner of the selected decal or picture, dragged to make it larger or
+ * The corner of the selected knob, decal or picture, dragged to make it larger or
  * smaller. As with moving, only letting go is a change to undo.
  */
 export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
   const { selection, quietly } = editor;
   const { size, kind } = control;
+  const { fallback, smallest } = sizeLimits[kind];
   let from: number | undefined;
 
   // It grows from its middle, so the corner moves half as far as it grows.
-  const sized = ({ by }: Drag) =>
-    Math.max(SMALLEST, Math.round((from || fallbacks[kind]) + by.x + by.y));
+  const sized = ({ by }: Drag) => Math.max(smallest, Math.round((from || fallback) + by.x + by.y));
 
   const resizing = {
     onGrab: () => {
@@ -50,7 +46,7 @@ export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
   const style = derived(
     combined([layout.controlAt(control), size, layout.width]),
     ([{ x, y }, side, width]) => {
-      const half = (side || fallbacks[kind]) / 2;
+      const half = (side || fallback) / 2;
 
       return `left: ${within(x + half, width)}px; top: ${within(y + half, PANEL_HEIGHT)}px`;
     },

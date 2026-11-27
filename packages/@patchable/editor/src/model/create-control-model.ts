@@ -25,6 +25,7 @@ const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) =
   max: create(spec.max),
   default: create(spec.default),
   curve: create(spec.curve),
+  size: create(spec.size),
 });
 
 /** How the model of each kind of control is built from its spec. */

@@ -33,12 +33,12 @@ section[data-finish='print'] {
 [data-finish='print'] .knob-dial {
   border: 0;
   background: var(--color-knob);
-  box-shadow: 3px 3px 0 var(--color-art);
+  box-shadow: calc(var(--knob) * 0.07) calc(var(--knob) * 0.07) 0 var(--color-art);
 
   &::after {
     content: '';
     position: absolute;
-    inset: -7px;
+    inset: calc(var(--knob) * -0.16);
     border-radius: 50%;
     pointer-events: none;
     background: repeating-conic-gradient(
@@ -57,7 +57,7 @@ section[data-finish='print'] {
   inset: 0;
 
   &::after {
-    width: 4px;
+    width: calc(var(--knob) * 0.09);
     height: 50%;
   }
 }

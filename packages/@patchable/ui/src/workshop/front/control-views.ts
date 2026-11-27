@@ -37,6 +37,7 @@ const knob = ({ layout, control }: ViewProps<'knob' | 'slider'>) => {
     })),
     initial: control.default,
     style: positionStyle(layout.controlAt(control)),
+    size: control.size,
   });
 };
 

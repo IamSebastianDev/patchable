@@ -20,6 +20,8 @@ const range = {
   max: NumberSchema,
   curve: v.optional(v.picklist(['linear', 'exp', 'square'])),
   default: NumberSchema,
+  // How large it is drawn, in panel pixels: a knob across, a slider along.
+  size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
 };
 
 /** What can be placed and turned, and is only ever printed on the panel. */

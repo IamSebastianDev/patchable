@@ -1,7 +1,14 @@
 /* The drawing of the knob itself, which would be unreadable inline. */
 @reference '../theme/theme.css';
 
+/* Centred on its place by the dial, however large that is. */
+.knob {
+  translate: -50% calc(var(--knob) / -2);
+}
+
 .knob-dial {
+  width: var(--knob);
+  height: var(--knob);
   background: radial-gradient(
     circle at 40% 30%,
     var(--color-knob-highlight),
@@ -10,11 +17,14 @@
 }
 
 .knob-pointer {
-  @apply absolute inset-0.75;
+  @apply absolute;
+  inset: calc(var(--knob) * 0.07);
   rotate: var(--turn);
 
   &::after {
-    @apply bg-knob-pointer absolute top-0 left-1/2 h-3.5 w-0.5 -translate-x-1/2;
+    @apply bg-knob-pointer absolute top-0 left-1/2 -translate-x-1/2;
+    width: calc(var(--knob) * 0.045);
+    height: calc(var(--knob) * 0.32);
     content: '';
   }
 }

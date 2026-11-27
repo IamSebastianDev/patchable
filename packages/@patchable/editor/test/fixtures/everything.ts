@@ -20,6 +20,7 @@ export const everything: ModuleSpec = {
       max: 200,
       curve: 'exp',
       default: 100,
+      size: 60,
     },
     { id: 'level', kind: 'slider', min: 0, max: 1, default: 0.5 },
     {
