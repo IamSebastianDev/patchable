@@ -1,6 +1,7 @@
-import { instantiate, patch } from '@patchable/runtime';
-import type { WritableGrain } from '@grainular/grains';
-import type { RackPatch } from '../patch/rack-patch.js';
+import { instantiate } from '@patchable/runtime';
+import type { Grain, WritableGrain } from '@grainular/grains';
+import type { Cable } from '../patch/rack-patch.js';
+import { followCables } from './follow-cables.js';
 
 type Options = {
   readonly modules: readonly {
@@ -8,34 +9,33 @@ type Options = {
     readonly spec: unknown;
     readonly values: Readonly<Record<string, WritableGrain<number>>>;
   }[];
-  readonly cables: RackPatch['cables'];
+  readonly cables: Grain<readonly Cable[]>;
   readonly context: BaseAudioContext;
 };
 
 /**
- * Builds the audio for a rack and keeps it following the rack's values. Returns
- * the way to take it all down again.
+ * Builds the audio for a rack and keeps it following the rack's values and
+ * cables. The engine only listens: changing the rack is nothing but setting its
+ * grains. Returns the way to take it all down again.
  */
 export const startEngine = ({ modules, cables, context }: Options) => {
   const instances = new Map(modules.map(({ id, spec }) => [id, instantiate(spec, context)]));
 
-  cables.forEach(({ from, to }) =>
-    patch({
-      from: { module: instances.get(from.module)!, jack: from.jack },
-      to: { module: instances.get(to.module)!, jack: to.jack },
+  const sync = followCables(instances);
+  sync(cables());
+
+  const subscriptions = [
+    cables.subscribe(sync),
+    ...modules.flatMap(({ id, values }) => {
+      const { set } = instances.get(id)!;
+
+      return Object.entries(values).map(([control, value]) => {
+        set(control, value());
+
+        return value.subscribe((next) => set(control, next));
+      });
     }),
-  );
-
-  // The engine only listens: turning a knob is nothing but setting its grain.
-  const subscriptions = modules.flatMap(({ id, values }) => {
-    const { set } = instances.get(id)!;
-
-    return Object.entries(values).map(([control, value]) => {
-      set(control, value());
-
-      return value.subscribe((next) => set(control, next));
-    });
-  });
+  ];
 
   return () => {
     subscriptions.forEach((unsubscribe) => unsubscribe());
