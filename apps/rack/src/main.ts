@@ -6,6 +6,8 @@ import '@patchable/ui/theme.css';
 
 // The one place where state and view meet.
 const rack = createRack({ patch: starter, openAudio: openLiveAudio });
-const { modules, cables, powered, togglePower: onPower } = rack;
+const { modules, cables, powered, togglePower: onPower, plug: onPlug, unplug: onUnplug } = rack;
 
-mount(() => Rack({ modules, cables, powered, onPower }), { to: document.querySelector('#app') });
+mount(() => Rack({ modules, cables, powered, onPower, onPlug, onUnplug }), {
+  to: document.querySelector('#app'),
+});

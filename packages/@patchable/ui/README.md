@@ -10,6 +10,11 @@ mount(() => Rack({ modules, cables, powered, onPower }), { to });
 `slider` controls are drawn as knobs; switches, buttons, LEDs and scopes are not
 drawn yet.
 
+## Patching
+
+Drag from jack to jack, either way round. Grab a patched input to move its cable,
+or drop it on nothing to unplug; Delete unplugs a focused input.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

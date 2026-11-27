@@ -1,5 +1,6 @@
 import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
+import type { Cable } from '../../src/cable/cable.js';
 import '../../src/theme/theme.css';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
@@ -8,6 +9,9 @@ import { createModules } from './modules.js';
 export const mountRack = () => {
   const modules = createModules();
   const powered = grain(false);
+  const cables = grain<readonly Cable[]>([
+    { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
+  ]);
   const presses: true[] = [];
 
   const host = document.createElement('div');
@@ -17,9 +21,16 @@ export const mountRack = () => {
     () =>
       Rack({
         modules,
-        cables: [{ from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } }],
+        cables,
         powered,
         onPower: () => void presses.push(true),
+        onPlug: (cable) =>
+          cables.update((current) => [
+            ...current.filter(({ to }) => to.jack !== cable.to.jack),
+            cable,
+          ]),
+        onUnplug: (input) =>
+          cables.update((current) => current.filter(({ to }) => to.jack !== input.jack)),
       }),
     { to: host },
   );
@@ -32,7 +43,9 @@ export const mountRack = () => {
     all,
     powered,
     presses,
+    cables,
     tune: modules[0]!.values.tune!,
     dial: () => find('[data-module="vco"] [role="slider"]'),
+    jack: (module: string, jack: string) => find(`[data-module="${module}"][data-jack="${jack}"]`),
   };
 };

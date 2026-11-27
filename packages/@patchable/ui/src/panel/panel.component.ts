@@ -1,11 +1,17 @@
 import { html } from '@grainular/nord';
+import type { Patching } from '../cable/create-patching.js';
 import { layoutControls } from '../layout/layout-controls.js';
 import { PANEL_HEIGHT, panelWidth } from '../layout/panel-size.js';
 import { Control } from './control.component.js';
 import type { RackModule } from './rack-module.js';
 
+type PanelProps = {
+  readonly module: RackModule;
+  readonly patching: Patching;
+};
+
 /** The front of a module, drawn entirely from its spec. */
-export const Panel = ({ id, spec, values }: RackModule) => {
+export const Panel = ({ module: { id, spec, values }, patching }: PanelProps) => {
   const { controls, name, title = name, hp } = spec;
   const positions = layoutControls(spec);
 
@@ -20,7 +26,13 @@ export const Panel = ({ id, spec, values }: RackModule) => {
         ${title}
       </h2>
       ${controls.map((control) =>
-        Control({ control, value: values[control.id], ...positions.get(control.id)! }),
+        Control({
+          module: id,
+          patching,
+          control,
+          value: values[control.id],
+          ...positions.get(control.id)!,
+        }),
       )}
     </section>
   `;

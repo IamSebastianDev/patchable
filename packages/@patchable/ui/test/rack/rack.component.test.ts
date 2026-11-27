@@ -13,7 +13,7 @@ test('draws a panel per module, with the controls of its spec', () => {
 test('draws cables as real SVG', () => {
   const { all } = mountRack();
   // Only a path parsed in the SVG namespace is one of these, and has a length.
-  const lengths = all('[data-part="cable"]').map((path) =>
+  const lengths = all('[data-part="cable"]:not([d=""])').map((path) =>
     path instanceof SVGPathElement ? path.getTotalLength() > 0 : false,
   );
 
