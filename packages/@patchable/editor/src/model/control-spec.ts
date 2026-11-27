@@ -6,9 +6,9 @@ import { present } from './present.js';
 type Kind = Control['kind'];
 type ModelBy = { [K in Kind]: Extract<ControlModel, { kind: K }> };
 
-const base = ({ id, label, x, y }: Pick<ControlModel, 'id' | 'label' | 'x' | 'y'>) => ({
+const base = ({ id, x, y }: Pick<ControlModel, 'id' | 'x' | 'y'>) => ({
   id: id(),
-  ...present({ label: label(), x: x(), y: y() }),
+  ...present({ x: x(), y: y() }),
 });
 
 type Ranged = ModelBy['knob' | 'slider'];
@@ -71,6 +71,18 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...base(model),
     source: model.source(),
     ...present({ size: model.size(), turn: model.turn(), blend: model.blend() }),
+  }),
+  label: (model) => ({
+    kind: 'label',
+    ...base(model),
+    text: model.text(),
+    ...present({
+      size: model.size(),
+      turn: model.turn(),
+      color: model.color(),
+      // Unticked is the same as never ticked.
+      plate: model.plate() || undefined,
+    }),
   }),
 };
 

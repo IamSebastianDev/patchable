@@ -73,23 +73,6 @@ section[data-finish='print'] {
   );
 }
 
-/* An output is set apart by a block of ink behind both name and socket. */
-[data-finish='print'] [data-jack][data-dir='out'] {
-  color: var(--color-plate-ink);
-
-  &::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -20px -6px -4px;
-    background: var(--color-plate);
-  }
-
-  & .jack-socket {
-    --color-panel: var(--color-plate);
-  }
-}
-
 /* A solid bar of ink and a flat block, printed a little off the second colour. */
 [data-finish='print'] .slider-track::before {
   background: currentColor;

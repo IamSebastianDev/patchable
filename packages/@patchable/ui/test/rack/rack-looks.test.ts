@@ -45,7 +45,6 @@ test('draws a module in a rack as it was designed', () => {
 
   expect([panel.dataset['color'], panel.dataset['finish']]).toEqual(['bone', 'print']);
   expect(find('[data-part="slider-track"]').offsetHeight).toBe(90);
-  expect(find('[data-part="slider-label"]').textContent.trim()).toBe('level');
   expect(find('[data-part="decal"]').style.width).toBe('40px');
   expect(find('[data-part="picture"]').style.rotate).toBe('15deg');
 

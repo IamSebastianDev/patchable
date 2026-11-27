@@ -7,21 +7,26 @@ import { freeId } from './free-id.js';
 /** What can be put on a panel so far: the kinds the rack can play. */
 const templates = {
   knob: (id: string, create: CreateGrain) =>
-    createControlModel({ id, kind: 'knob', label: 'Knob', min: 0, max: 1, default: 0.5 }, create),
+    createControlModel({ id, kind: 'knob', min: 0, max: 1, default: 0.5 }, create),
   slider: (id: string, create: CreateGrain) =>
-    createControlModel(
-      { id, kind: 'slider', label: 'Slider', min: 0, max: 1, default: 0.5 },
-      create,
-    ),
-  led: (id: string, create: CreateGrain) =>
-    createControlModel({ id, kind: 'led', label: 'LED' }, create),
+    createControlModel({ id, kind: 'slider', min: 0, max: 1, default: 0.5 }, create),
+  led: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'led' }, create),
+  label: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'label', text: 'Label' }, create),
   input: (id: string, create: CreateGrain) =>
-    createControlModel({ id, kind: 'jack', label: 'In', dir: 'in' }, create),
+    createControlModel({ id, kind: 'jack', dir: 'in' }, create),
   output: (id: string, create: CreateGrain) =>
-    createControlModel({ id, kind: 'jack', label: 'Out', dir: 'out' }, create),
+    createControlModel({ id, kind: 'jack', dir: 'out' }, create),
 };
 
-const prefixes = { knob: 'knob', slider: 'slider', led: 'led', input: 'in', output: 'out' };
+const prefixes = {
+  knob: 'knob',
+  slider: 'slider',
+  led: 'led',
+  label: 'label',
+  input: 'in',
+  output: 'out',
+};
 
 export type Part = keyof typeof templates;
 

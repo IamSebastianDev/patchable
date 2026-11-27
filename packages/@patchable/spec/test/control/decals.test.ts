@@ -45,3 +45,13 @@ test('takes a way to blend what is printed', () => {
   expect(validate(module({ controls: [{ ...image, blend: 'multiply' }] })).ok).toBe(true);
   expect(validate(module({ controls: [{ ...decal, blend: 'dissolve' }] })).ok).toBe(false);
 });
+
+test('takes a label, and no name on a control itself', () => {
+  const label = { id: 'name', kind: 'label', text: 'Out', plate: true, color: 'teal', size: 12 };
+  const named = { id: 'out', kind: 'jack', dir: 'out', label: 'Out' };
+
+  expect(validate(module({ controls: [label] })).ok).toBe(true);
+  expect(validate(module({ controls: [{ ...label, text: undefined }] })).ok).toBe(false);
+  expect(validate(module({ controls: [named] })).ok).toBe(false);
+  expect(validate(module({ controls: [label], wires: [['name', 'name']] })).ok).toBe(false);
+});

@@ -8,9 +8,8 @@ type Kind = Control['kind'];
 type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
 type SpecFor<K extends Kind> = SpecOf[K] & { kind: K };
 
-const base = ({ id, label, x, y }: Control, create: CreateGrain) => ({
+const base = ({ id, x, y }: Control, create: CreateGrain) => ({
   id: create(id),
-  label: create(label),
   x: create(x),
   y: create(y),
 });
@@ -85,6 +84,15 @@ const builders: {
     size: create(spec.size),
     turn: create(spec.turn),
     blend: create(spec.blend),
+  }),
+  label: (spec, create) => ({
+    kind: 'label',
+    ...base(spec, create),
+    text: create(spec.text),
+    size: create(spec.size),
+    turn: create(spec.turn),
+    color: create(spec.color),
+    plate: create(spec.plate),
   }),
 };
 

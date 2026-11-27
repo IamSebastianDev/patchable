@@ -12,9 +12,12 @@ export const output: ModuleSpec = {
   category: 'Utility',
   hp: 6,
   controls: [
-    { id: 'volume', kind: 'knob', label: 'Volume', min: 0, max: 1, curve: 'square', default: 0.2 },
-    { id: 'l', kind: 'jack', label: 'L', dir: 'in' },
-    { id: 'r', kind: 'jack', label: 'R', dir: 'in', normal: 'l' },
+    { id: 'volume', kind: 'knob', min: 0, max: 1, curve: 'square', default: 0.2 },
+    { id: 'l', kind: 'jack', dir: 'in' },
+    { id: 'r', kind: 'jack', dir: 'in', normal: 'l' },
+    { id: 'volume_name', kind: 'label', text: 'Volume', x: 45, y: 60 },
+    { id: 'l_name', kind: 'label', text: 'L', x: 22.5, y: 313 },
+    { id: 'r_name', kind: 'label', text: 'R', x: 67.5, y: 313 },
   ],
   nodes: [
     { id: 'stereo', type: 'channelMerger' },

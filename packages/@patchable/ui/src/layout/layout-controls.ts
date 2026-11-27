@@ -1,4 +1,4 @@
-import type { Control } from '@patchable/spec';
+import { isPrinted, type Control } from '@patchable/spec';
 import { PANEL_HEIGHT, panelWidth } from './panel-size.js';
 
 const KNOB = { top: 96, step: 84 };
@@ -11,7 +11,6 @@ type Laid = {
 };
 
 const isJack = ({ kind }: Laid['controls'][number]) => kind === 'jack';
-const isPrinted = ({ kind }: Laid['controls'][number]) => kind === 'decal' || kind === 'image';
 
 /**
  * Where each control sits on its panel. A spec may say so itself; whatever it
@@ -21,7 +20,7 @@ const isPrinted = ({ kind }: Laid['controls'][number]) => kind === 'decal' || ki
 export const layoutControls = ({ controls, hp }: Laid) => {
   const width = panelWidth(hp);
 
-  // Decals and pictures are put wherever they look best, and push nothing along.
+  // What is printed is put wherever it looks best, and pushes nothing along.
   const printed = controls.filter(isPrinted);
   const knobs = controls.filter((control) => !isJack(control) && !isPrinted(control));
   const jacks = controls.filter(isJack);

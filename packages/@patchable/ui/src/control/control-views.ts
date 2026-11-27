@@ -11,6 +11,8 @@ import { controlSizes } from '../layout/control-sizes.js';
 import type { Point } from '../layout/point.js';
 import { positionStyle } from '../layout/position-style.js';
 import { Led } from '../led/led.component.js';
+import { labelStyle } from '../label/label-style.js';
+import { Label } from '../label/label.component.js';
 import { Slider } from '../slider/slider.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
 
@@ -23,10 +25,6 @@ export type ViewProps<K extends Kind = Kind> = {
   readonly host: ControlHost;
 };
 
-/** A control shows its label, or its id when it has none. */
-const labelOf = ({ id, label }: ControlModel) =>
-  derived(combined([id, label]), ([name, text]) => text || name);
-
 /** Knobs and sliders hold the same kind of value, and differ in how it is drawn. */
 const range =
   (draw: typeof Knob) =>
@@ -34,7 +32,6 @@ const range =
     const { min, max, curve, size, readout } = control;
 
     return draw({
-      label: labelOf(control),
       value: host.value(control),
       range: derived(combined([min, max, curve]), ([low, high, bend]) => ({
         min: low,
@@ -51,7 +48,6 @@ const range =
 
 const jack = ({ control, at, host }: ViewProps<'jack'>) =>
   Jack({
-    label: labelOf(control),
     dir: control.dir(),
     module: host.module,
     jack: control.id,
@@ -61,7 +57,6 @@ const jack = ({ control, at, host }: ViewProps<'jack'>) =>
 
 const led = ({ control, at, host }: ViewProps<'led'>) =>
   Led({
-    label: labelOf(control),
     glow: host.glow(control),
     color: control.color,
     style: positionStyle(at),
@@ -86,6 +81,16 @@ const image = ({ control: { source, size, turn, blend }, at }: ViewProps<'image'
     ),
   });
 
+const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'label'>) =>
+  Label({
+    text,
+    color,
+    plate,
+    style: derived(combined([at, size, turn]), ([point, height, angle]) =>
+      labelStyle({ ...point, size: height, turn: angle }),
+    ),
+  });
+
 /** Kinds there is no drawing for yet are left blank. */
 const blank = () => html``;
 
@@ -103,4 +108,5 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   scope: blank,
   decal,
   image,
+  label,
 };

@@ -3,6 +3,7 @@ import type { ControlModel } from '@patchable/editor';
 import type { ControlFormProps } from './control-form-props.js';
 import { DecalForm } from './decal-form.component.js';
 import { ImageForm } from './image-form.component.js';
+import { LabelForm } from './label-form.component.js';
 import { JackForm } from './jack-form.component.js';
 import { LedForm } from './led-form.component.js';
 import { RangeForm } from './range-form.component.js';
@@ -27,4 +28,5 @@ export const kindForms: {
   scope: nothingMore,
   decal: DecalForm,
   image: ImageForm,
+  label: LabelForm,
 };

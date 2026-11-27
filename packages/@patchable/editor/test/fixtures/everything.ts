@@ -13,7 +13,6 @@ export const everything: ModuleSpec = {
     {
       id: 'tune',
       kind: 'knob',
-      label: 'Tune',
       x: 20,
       y: 30,
       min: 20,
@@ -63,6 +62,17 @@ export const everything: ModuleSpec = {
       size: 40,
       turn: 5,
       blend: 'multiply',
+    },
+    {
+      id: 'name',
+      kind: 'label',
+      text: 'Tune',
+      x: 20,
+      y: 10,
+      size: 12,
+      turn: 90,
+      color: 'rust',
+      plate: true,
     },
   ],
   nodes: [

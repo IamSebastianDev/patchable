@@ -1,4 +1,4 @@
-import { combined, derived, type WritableGrain } from '@grainular/grains';
+import { combined, derived, grain, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
@@ -28,7 +28,9 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   jack: 'size-9 -translate-y-1/2',
   switch: 'size-9 -translate-y-1/2',
   button: 'size-9 -translate-y-1/2',
-  led: '',
+  led: '-translate-y-1/2',
+  // Small, so above whatever else it lies near.
+  label: 'z-1 -translate-y-1/2',
   scope: 'size-9 -translate-y-1/2',
   // As big as what is printed, which is a style, and behind the other handles as
   // it is behind the other controls.
@@ -73,8 +75,11 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
   });
 
   // Handles whose box follows a size are styled; the rest have it as classes.
+  const text = control.kind === 'label' ? control.text : grain('');
   const style = isResizable(control)
-    ? derived(combined([at, control.size]), ([point, size]) => handleStyle(control, point, size))
+    ? derived(combined([at, control.size, text]), ([point, size, written]) =>
+        handleStyle({ control, point, size, letters: written.length }),
+      )
     : positionStyle(at);
 
   return html`

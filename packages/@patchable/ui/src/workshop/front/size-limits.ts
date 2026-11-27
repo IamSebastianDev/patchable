@@ -23,6 +23,13 @@ export const sizeLimits = {
   knob: { ...square, fallback: controlSizes.knob, smallest: 20 },
   slider: { ...upright, fallback: controlSizes.slider, smallest: 24 },
   led: { ...square, fallback: controlSizes.led, smallest: 4 },
+  label: {
+    // As wide as its text, which is not known here, so a guess to the side.
+    corner: (height: number): Point => ({ x: height * 2, y: height * 0.8 }),
+    growth: ({ x, y }: Point) => (x + y) / 4,
+    fallback: controlSizes.label,
+    smallest: 6,
+  },
   decal: { ...square, fallback: controlSizes.decal, smallest: 8 },
   image: { ...square, fallback: controlSizes.image, smallest: 8 },
 };

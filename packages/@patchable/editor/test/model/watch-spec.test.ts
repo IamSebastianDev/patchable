@@ -47,7 +47,7 @@ test('follows what is added, and lets go of what is removed', () => {
   model.controls.update((all) => [...all, view]);
   seen.length = 0;
   view.id.set('back');
-  lamp.label.set('Lamp');
+  lamp.x.set(14);
   expect(seen).toHaveLength(2);
 });
 

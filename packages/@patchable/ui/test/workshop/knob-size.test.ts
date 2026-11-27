@@ -3,7 +3,7 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const at = (x: number) => ({ clientX: x, clientY: x, bubbles: true });
 const dial = () => document.querySelector<HTMLElement>('[data-part="knob-dial"]')!;
-const label = () => document.querySelector<HTMLElement>('[data-part="knob-label"]')!;
+const label = () => document.querySelector<HTMLElement>('[data-part="knob-value"]')!;
 const centre = () => {
   const { left, top, width, height } = dial().getBoundingClientRect();
 

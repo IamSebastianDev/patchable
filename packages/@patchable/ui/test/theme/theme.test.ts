@@ -22,7 +22,7 @@ test('takes lettering sizes and stroke ends from the theme', () => {
   const style = (selector: string) => getComputedStyle(find(selector));
 
   expect(style('[data-part="panel-title"]').fontSize).toBe('13px');
-  expect(style('[data-part="knob-label"]').fontSize).toBe('9px');
+  expect(style('[data-part="label"]').fontSize).toBe('9px');
   expect(style('[data-part="cable"]').strokeLinecap).toBe('round');
 });
 

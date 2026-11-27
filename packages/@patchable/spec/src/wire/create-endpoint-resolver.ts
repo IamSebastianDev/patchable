@@ -1,4 +1,5 @@
 import { controlEndpoint } from '../control/control-endpoint.js';
+import { isPrinted } from '../control/is-printed.js';
 import type { ModuleSpec } from '../module/module-schema.js';
 import type { ManifestRegistry } from '../node/node-manifest.js';
 import { getOwn } from '../shared/get-own.js';
@@ -18,7 +19,7 @@ export const createEndpointResolver = ({ spec, manifests }: Context) => {
     const found = spec.controls.find((candidate) => candidate.id === id);
 
     // What is only printed has no such end to wire to.
-    if (!found || found.kind === 'decal' || found.kind === 'image') return undefined;
+    if (!found || isPrinted(found)) return undefined;
 
     return controlEndpoint(found);
   };

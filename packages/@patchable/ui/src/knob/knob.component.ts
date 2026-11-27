@@ -10,15 +10,13 @@ import './knob.component.css';
 import { controlSizes } from '../layout/control-sizes.js';
 
 type KnobProps = {
-  /** Plain text in a rack, a grain while the module is being designed. */
-  readonly label: string | Grain<string>;
   readonly value: WritableGrain<number>;
   readonly range: Grain<Range>;
   /** Where a double click turns it back to. */
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
-  /** Across the dial. The lettering below stays the same size. */
+  /** Across the dial. The value below stays the same size. */
   readonly size: Grain<number | undefined>;
   /** When the value is printed; left out, on hover. */
   readonly shown: Grain<Readout | undefined>;
@@ -28,7 +26,7 @@ type KnobProps = {
 const SWEEP = 270;
 
 export const Knob = (props: KnobProps) => {
-  const { label, value, range, initial, style, size, shown } = props;
+  const { value, range, initial, style, size, shown } = props;
   const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
@@ -52,7 +50,6 @@ export const Knob = (props: KnobProps) => {
       >
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
-      <span class="text-label tracking-widest uppercase" data-part="knob-label">${label}</span>
       <output
         class="readout text-label"
         data-readout="${derived(shown, (when) => when || 'hover')}"

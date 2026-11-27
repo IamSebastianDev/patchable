@@ -1,0 +1,20 @@
+/* Lettering, plain or on a plate, in the panel's ink or a colour of its own. */
+@reference '../theme/theme.css';
+
+.label {
+  @apply pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 leading-none tracking-widest whitespace-nowrap uppercase;
+
+  &[data-tinted='true'] {
+    color: var(--color-panel);
+  }
+
+  &[data-plate='true'] {
+    @apply bg-plate text-plate-ink rounded-sm px-1 py-0.5;
+  }
+
+  /* A coloured plate takes the colour's own lettering on it. */
+  &[data-plate='true'][data-tinted='true'] {
+    background: var(--color-panel);
+    color: var(--color-panel-ink);
+  }
+}

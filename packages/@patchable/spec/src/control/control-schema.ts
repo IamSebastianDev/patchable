@@ -10,7 +10,6 @@ import { NumberSchema } from '../shared/number-schema.js';
 /** Layout is optional, so a module can be written before it has a panel. */
 const base = {
   id: IdSchema,
-  label: v.optional(v.string()),
   x: v.optional(NumberSchema),
   y: v.optional(NumberSchema),
 };
@@ -100,6 +99,18 @@ export const ControlSchema = v.variant('kind', [
     color: v.optional(v.picklist(colors)),
   }),
   v.strictObject({ kind: v.literal('image'), ...printed, source: picture }),
+  // Lettering, wherever it is wanted. No control draws a name of its own.
+  v.strictObject({
+    kind: v.literal('label'),
+    ...base,
+    text: v.string(),
+    // The height of the lettering in panel pixels, and how far it is turned.
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    turn: v.optional(NumberSchema),
+    color: v.optional(v.picklist(colors)),
+    // Set on a filled plate, as outputs are marked.
+    plate: v.optional(v.boolean()),
+  }),
 ]);
 
 export type Control = v.InferOutput<typeof ControlSchema>;

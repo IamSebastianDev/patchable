@@ -10,6 +10,7 @@ const parts: readonly (readonly [Part, string])[] = [
   ['knob', '+ Knob'],
   ['slider', '+ Slider'],
   ['led', '+ LED'],
+  ['label', '+ Label'],
   ['input', '+ Input'],
   ['output', '+ Output'],
 ];

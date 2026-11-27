@@ -20,15 +20,6 @@
   &[data-state='over'] .jack-socket {
     @apply ring-accent ring-4;
   }
-
-  /* An output's name sits on an inverted plate. */
-  &[data-dir='out'] .jack-label {
-    @apply bg-plate text-plate-ink;
-  }
-}
-
-.jack-label {
-  @apply text-label pointer-events-none absolute bottom-8.25 rounded-sm px-1 py-px uppercase;
 }
 
 .jack-socket {

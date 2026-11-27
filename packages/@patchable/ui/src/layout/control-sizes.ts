@@ -6,6 +6,8 @@ export const controlSizes = {
   knob: 44,
   slider: 56,
   led: 10,
+  // The height of a label's lettering.
+  label: 9,
   decal: 48,
   // Most of a narrow panel.
   image: 80,

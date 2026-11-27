@@ -1,12 +1,13 @@
 import type { Endpoint } from '../wire/endpoint.js';
 import type { Control } from './control-schema.js';
+import type { PrintedKind } from './is-printed.js';
 
 /**
  * How a control looks from inside its module. This flips the direction of a
  * jack: an input jack is where a signal comes from.
  */
 type Facing = {
-  readonly kind: Exclude<Control['kind'], 'decal' | 'image'>;
+  readonly kind: Exclude<Control['kind'], PrintedKind>;
   readonly dir?: 'in' | 'out' | undefined;
 };
 

@@ -43,7 +43,14 @@ test('starts from an existing module', async () => {
   choose('Output');
 
   await expect.poll(() => editor.spec().name).toBe('Output');
-  expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual(['volume', 'l', 'r']);
+  expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual([
+    'volume',
+    'l',
+    'r',
+    'volume_name',
+    'l_name',
+    'r_name',
+  ]);
 });
 
 test.each([

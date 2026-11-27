@@ -10,7 +10,12 @@ const front = () => document.querySelector('[data-module="draft"]')!;
 test('starts on a copy of the oscillator, with a handle per control', () => {
   const { all, input } = mountWorkshop();
 
-  expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual(['tune', 'out']);
+  expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual([
+    'tune',
+    'out',
+    'tune_name',
+    'out_name',
+  ]);
   expect(shownJson()).toContain('"Oscillator"');
   expect(input('name').value).toBe('Oscillator');
 });
@@ -20,7 +25,7 @@ test('adds a part, draws it and inspects it', () => {
 
   part('add-knob').click();
 
-  expect(all('[data-part="knob-label"]').map((node) => node.textContent)).toContain('Knob');
+  expect(all('[data-part="knob-dial"]')).toHaveLength(2);
   expect(input('id').value).toBe('knob1');
   expect(shownJson()).toContain('"knob1"');
 });
@@ -31,7 +36,7 @@ test('leaves the drawing in place while the module changes', () => {
   const tune = handle('tune');
   press(tune);
 
-  change(input('label'), 'Pitch');
+  change(input('default'), '100');
   part('add-input').click();
 
   expect(front()).toBe(panel);
@@ -40,14 +45,13 @@ test('leaves the drawing in place while the module changes', () => {
 
 test('binds its fields straight to the module', () => {
   const { handle, press, input, change, control, all } = mountWorkshop();
-  press(handle('tune'));
+  press(handle('tune_name'));
 
-  change(input('label'), 'Pitch');
-  change(input('default'), '0');
+  change(input('text'), 'Pitch');
 
-  expect(handle('tune').dataset['selected']).toBe('true');
-  expect(control('tune')).toMatchObject({ label: 'Pitch', default: 0 });
-  expect(all('[data-part="knob-label"]')[0]?.textContent).toBe('Pitch');
+  expect(handle('tune_name').dataset['selected']).toBe('true');
+  expect(control('tune_name')).toMatchObject({ text: 'Pitch' });
+  expect(all('[data-part="label"]')[0]?.textContent?.trim()).toBe('Pitch');
 });
 
 test('treats an emptied place as automatic again', () => {
@@ -97,8 +101,8 @@ test('edits the module itself when nothing is selected', () => {
 });
 
 test.each([
-  ['tune', ['id', 'label', 'x', 'y', 'min', 'max', 'default', 'size', 'readout', 'curve']],
-  ['out', ['id', 'label', 'x', 'y']],
+  ['tune', ['id', 'x', 'y', 'min', 'max', 'default', 'size', 'readout', 'curve']],
+  ['out', ['id', 'x', 'y']],
 ])('shows the fields that %s has', (id, fields) => {
   const { handle, press, all } = mountWorkshop();
 
@@ -142,7 +146,8 @@ test.each(['tune', 'out'])('takes the %s control along while dragging', (id) => 
   const before = drawn();
 
   handle(id).dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
-  window.dispatchEvent(new PointerEvent('pointermove', at(110, 60)));
+  // Alt, so that nothing it passes pulls it in.
+  window.dispatchEvent(new PointerEvent('pointermove', { ...at(110, 60), altKey: true }));
   expect([drawn().x - before.x, drawn().y - before.y]).toEqual([10, -40]);
 
   // A gesture taken away puts it back, with no place of its own.
@@ -167,7 +172,7 @@ test('nudges and deletes the selection with the keyboard', () => {
   expect(control('tune')).toMatchObject({ x: 45, y: 97 });
 
   part('stage').dispatchEvent(key('Delete'));
-  expect(all('[data-handle]')).toHaveLength(1);
+  expect(all('[data-handle]')).toHaveLength(3);
 });
 
 test('flips with the button beside the module', () => {
@@ -195,6 +200,6 @@ test('deletes the selection with the button on the rail', () => {
   press(handle('tune'));
   remove().click();
 
-  expect(all('[data-handle]')).toHaveLength(1);
+  expect(all('[data-handle]')).toHaveLength(3);
   expect(remove().hasAttribute('disabled')).toBe(true);
 });

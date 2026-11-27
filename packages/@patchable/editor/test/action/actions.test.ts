@@ -12,7 +12,7 @@ import { modelOf, validate } from '../fixtures/model-of.js';
 
 const issues = (model: Parameters<typeof toSpec>[0]) => validate(toSpec(model)).issues;
 
-test.each(['knob', 'slider', 'led', 'input', 'output'] as const)(
+test.each(['knob', 'slider', 'led', 'label', 'input', 'output'] as const)(
   'adds a valid %s with a free id',
   (part) => {
     const { model } = modelOf(everything);

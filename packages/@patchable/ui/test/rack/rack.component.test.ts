@@ -6,8 +6,7 @@ test('draws a panel per module, with the controls of its spec', () => {
   const texts = (selector: string) => all(selector).map((node) => node.textContent?.trim());
 
   expect(texts('[data-part="panel-title"]')).toEqual(['VCO', 'OUT']);
-  expect(texts('[data-part="knob-label"]')).toEqual(['Tune', 'Volume']);
-  expect(texts('[data-part="jack-label"]')).toEqual(['Out', 'L', 'R']);
+  expect(texts('[data-part="label"]')).toEqual(['Tune', 'Out', 'Volume', 'L', 'R']);
 });
 
 test('draws cables as real SVG', () => {

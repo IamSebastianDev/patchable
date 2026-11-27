@@ -13,14 +13,13 @@ const CAP_HEIGHT = 12;
 import { controlSizes } from '../layout/control-sizes.js';
 
 type SliderProps = {
-  readonly label: string | Grain<string>;
   readonly value: WritableGrain<number>;
   readonly range: Grain<Range>;
   /** Where a double click puts it back to. */
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
-  /** The length of the track. The lettering below stays the same size. */
+  /** The length of the track. The value below stays the same size. */
   readonly size: Grain<number | undefined>;
   /** When the value is printed; left out, on hover. */
   readonly shown: Grain<Readout | undefined>;
@@ -28,7 +27,7 @@ type SliderProps = {
 
 /** A knob laid out straight: the same turning, shown and dragged along a track. */
 export const Slider = (props: SliderProps) => {
-  const { label, value, range, initial, style, size, shown } = props;
+  const { value, range, initial, style, size, shown } = props;
   const turning = createTurning({ value, range });
   const length = () => size() || controlSizes.slider;
 
@@ -51,7 +50,6 @@ export const Slider = (props: SliderProps) => {
       >
         <span class="slider-cap" style="${position}" data-part="slider-cap"></span>
       </button>
-      <span class="text-label tracking-widest uppercase" data-part="slider-label">${label}</span>
       <output
         class="readout text-label"
         data-readout="${derived(shown, (when) => when || 'hover')}"

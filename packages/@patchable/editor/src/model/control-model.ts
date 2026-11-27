@@ -1,5 +1,5 @@
 import type { WritableGrain } from '@grainular/grains';
-import type { Control } from '@patchable/spec';
+import type { Control, PrintedKind } from '@patchable/spec';
 
 type Kind = Control['kind'];
 type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
@@ -18,10 +18,7 @@ type Normalled = { readonly normal: WritableGrain<ControlModel | undefined> };
 export type JackModel = ModelOf<SpecOf['jack']> & Normalled;
 
 /** A control wires can end on, which what is only printed is not. */
-export type WiredModel = Exclude<
-  ControlModel,
-  { readonly kind: 'decal' } | { readonly kind: 'image' }
->;
+export type WiredModel = Exclude<ControlModel, { readonly kind: PrintedKind }>;
 
 export type ControlModel =
   | { [K in Exclude<Kind, 'jack'>]: ModelOf<SpecOf[K]> }[Exclude<Kind, 'jack'>]

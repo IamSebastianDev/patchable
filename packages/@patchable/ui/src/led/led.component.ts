@@ -6,7 +6,6 @@ import './led.component.css';
 import { controlSizes } from '../layout/control-sizes.js';
 
 type LedProps = {
-  readonly label: string | Grain<string>;
   /** How lit it is, from 0 to 1. */
   readonly glow: Grain<number>;
   /** A colour of its own, rather than the theme's LED colour. */
@@ -18,9 +17,9 @@ type LedProps = {
   readonly rounding: Grain<number | undefined>;
 };
 
-/** The given point is the centre of the lamp; its name hangs below. */
+/** The given point is the centre of the lamp. */
 export const Led = (props: LedProps) => {
-  const { label, glow, color, style, size, rounding } = props;
+  const { glow, color, style, size, rounding } = props;
 
   const placed = sizedStyle({ style, size, property: '--lamp', fallback: controlSizes.led });
 
@@ -37,7 +36,6 @@ export const Led = (props: LedProps) => {
           ([lit, round = 100]) => `--glow: ${Math.round(lit * 100) / 100}; --corner: ${round / 2}%`,
         )}"
       ></span>
-      <span class="text-label tracking-widest uppercase" data-part="led-label">${label}</span>
     </div>
   `;
 };

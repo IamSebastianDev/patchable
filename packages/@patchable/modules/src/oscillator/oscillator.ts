@@ -7,8 +7,10 @@ export const oscillator: ModuleSpec = {
   category: 'Sources',
   hp: 6,
   controls: [
-    { id: 'tune', kind: 'knob', label: 'Tune', min: 20, max: 2000, curve: 'exp', default: 440 },
-    { id: 'out', kind: 'jack', label: 'Out', dir: 'out' },
+    { id: 'tune', kind: 'knob', min: 20, max: 2000, curve: 'exp', default: 440 },
+    { id: 'out', kind: 'jack', dir: 'out' },
+    { id: 'tune_name', kind: 'label', text: 'Tune', x: 45, y: 60 },
+    { id: 'out_name', kind: 'label', text: 'Out', plate: true, x: 45, y: 313 },
   ],
   nodes: [{ id: 'osc', type: 'oscillator' }],
   wires: [

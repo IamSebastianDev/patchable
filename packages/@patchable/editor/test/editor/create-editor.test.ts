@@ -1,4 +1,4 @@
-import { output } from '@patchable/modules';
+import { oscillator, output } from '@patchable/modules';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
 import { blankModule } from '../../src/starter/blank-module.js';
@@ -22,7 +22,7 @@ test('selects what it adds, and removes what is selected', () => {
   editor.removeSelected();
 
   expect(editor.selection()).toBeUndefined();
-  expect(editor.spec().controls).toHaveLength(2);
+  expect(editor.spec().controls).toHaveLength(oscillator.controls.length);
   expect(editor.spec().nodes).toHaveLength(1);
 });
 

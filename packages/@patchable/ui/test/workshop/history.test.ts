@@ -21,10 +21,10 @@ test('undoes and redoes from the rail, which is idle with nothing to do', async 
   await expect.poll(() => idle(undo)).toBe(false);
   undo.click();
 
-  expect(editor.spec().controls).toHaveLength(2);
+  expect(editor.spec().controls).toHaveLength(4);
   expect(idle(redo)).toBe(false);
   redo.click();
-  expect(editor.spec().controls).toHaveLength(3);
+  expect(editor.spec().controls).toHaveLength(5);
 });
 
 test('shows an undone value in its field again', async () => {
@@ -46,12 +46,12 @@ test('undoes with the keyboard, but leaves typing to the browser', async () => {
   await expect.poll(() => input('title')).toBeTruthy();
 
   shortcut(input('title'));
-  expect(editor.spec().controls).toHaveLength(3);
+  expect(editor.spec().controls).toHaveLength(5);
 
   shortcut(document.body);
-  expect(editor.spec().controls).toHaveLength(2);
+  expect(editor.spec().controls).toHaveLength(4);
   shortcut(document.body, true);
-  expect(editor.spec().controls).toHaveLength(3);
+  expect(editor.spec().controls).toHaveLength(5);
 });
 
 test('takes a whole drag as one step', async () => {

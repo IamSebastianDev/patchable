@@ -3,7 +3,6 @@ import { html, type Fragment } from '@grainular/nord';
 import './jack.component.css';
 
 type JackProps = {
-  readonly label: string | Grain<string>;
   readonly dir: 'in' | 'out';
   /** Which jack of which module this is, for whoever drops a cable on it. */
   readonly module: string;
@@ -16,7 +15,7 @@ type JackProps = {
 };
 
 /** The given point is the centre of the socket. */
-export const Jack = ({ label, dir, module, jack, style, state, behaviour }: JackProps) => html`
+export const Jack = ({ dir, module, jack, style, state, behaviour }: JackProps) => html`
   <button
     type="button"
     class="jack"
@@ -27,7 +26,6 @@ export const Jack = ({ label, dir, module, jack, style, state, behaviour }: Jack
     style="${style}"
     ${behaviour}
   >
-    <span class="jack-label" data-part="jack-label"> ${label} </span>
     <span class="jack-socket"></span>
   </button>
 `;
