@@ -6,6 +6,7 @@ import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
 import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import type { Point } from '../layout/point.js';
+import { FlipButton } from './flip-button.component.js';
 import { Front } from './front/front.component.js';
 import { nudge } from './nudge.js';
 
@@ -26,7 +27,7 @@ const takeFocus = ({ currentTarget }: Event) => {
  * module is drawn anew.
  */
 export const Stage = ({ editor }: { readonly editor: Editor }) => {
-  const { bench, side, selection, removeSelected } = editor;
+  const { side, selection, removeSelected } = editor;
   const camera = createCamera();
 
   // The layout in use, for the keyboard.
@@ -39,7 +40,8 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
     const anchor = derived(layout.width, (width) => `margin-left: -${width / 2}px`);
 
     return html`
-      <div class="w-max" style="${anchor}">
+      <div class="relative w-max" style="${anchor}">
+        ${FlipButton({ editor })}
         <div hidden="${derived(side, (facing) => facing !== 'front')}">
           ${Front({ editor, model, layout })}
         </div>
@@ -53,11 +55,9 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
   const press = (event: KeyboardEvent) => {
     const by = arrows[event.key];
     const deletes = event.key === 'Delete' || event.key === 'Backspace';
-    // While testing, the front's arrow keys belong to its knobs.
-    const testing = bench.powered() && side() === 'front';
     // A focused pin has its own use for Delete.
     const onPin = event.target instanceof HTMLElement && 'pin' in event.target.dataset;
-    if (testing || onPin || (!by && !deletes)) return;
+    if (onPin || (!by && !deletes)) return;
 
     event.preventDefault();
     if (!by) return removeSelected();
@@ -81,11 +81,10 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
   return html`
     <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
       <div
-        class="group/stage bg-textured focus-visible:outline-accent absolute inset-0 cursor-grab touch-none overflow-hidden select-none active:cursor-grabbing focus-visible:-outline-offset-2 focus-visible:outline-2"
+        class="bg-textured focus-visible:outline-accent absolute inset-0 cursor-grab touch-none overflow-hidden select-none active:cursor-grabbing focus-visible:-outline-offset-2 focus-visible:outline-2"
         style="${texture}"
         tabindex="0"
         data-part="stage"
-        data-powered="${bench.powered}"
         ${pannable(camera)}
         ${on('pointerdown', takeFocus)}
         ${on('keydown', press)}

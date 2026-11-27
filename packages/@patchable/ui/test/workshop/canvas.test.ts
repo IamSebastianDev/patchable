@@ -77,7 +77,7 @@ test('moves a control by the right amount while zoomed', () => {
 
 test('draws the wire in hand where the pointer is while zoomed', () => {
   const { part, pin, all } = mountWorkshop();
-  part('side-back').click();
+  part('flip').click();
   zoom(part('stage'), Math.log(2) * 100);
 
   grab(pin('tune')).moveOver(pin('osc.detune'));
@@ -91,7 +91,7 @@ test('keeps the view on a flip', () => {
   drag(part('stage'), 30, 10);
   const front = rect(panel());
 
-  part('side-back').click();
+  part('flip').click();
 
   const board = rect(document.querySelector('[data-board]')!);
   expect([board.x, board.y]).toEqual([front.x, front.y]);

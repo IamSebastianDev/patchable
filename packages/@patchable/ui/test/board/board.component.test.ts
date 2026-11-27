@@ -5,7 +5,7 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 /** A workshop turned to its back. */
 const mountBoard = () => {
   const workshop = mountWorkshop();
-  workshop.part('side-back').click();
+  workshop.part('flip').click();
   // Drag gestures need their targets on screen.
   workshop.part('stage').scrollIntoView();
   return workshop;
@@ -98,7 +98,7 @@ test('moves a wire by its wired end, and unwires it on bare board', () => {
   expect(wires()).toContainEqual(['tune', 'osc.detune']);
   expect(wires()).not.toContainEqual(['tune', 'osc.frequency']);
 
-  grab(pin('osc.detune')).dropOn(part('side-back'));
+  grab(pin('osc.detune')).dropOn(part('flip'));
   expect(wires()).toEqual([['osc.out', 'out']]);
 });
 
@@ -177,7 +177,7 @@ test('keeps the stage and the panel in place on a flip', () => {
   const stage = box('[data-part="stage"]');
   const panel = box('[data-module="draft"]');
 
-  part('side-back').click();
+  part('flip').click();
   part('insert-biquadFilter').click();
   part('insert-oscillator').click();
 

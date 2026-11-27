@@ -5,8 +5,6 @@ import { addControl, type Part } from '../action/add-control.js';
 import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
-import { createBench } from '../bench/create-bench.js';
-import { createValues } from '../bench/create-values.js';
 import { moduleFile } from '../file/module-file.js';
 import { readModule } from '../file/read-module.js';
 import { library } from '../library/library.js';
@@ -17,47 +15,19 @@ import type { Selection } from './selection.js';
 const registry: ManifestRegistry = manifests;
 const validate = createValidator(registry);
 
-type Options = {
-  readonly openAudio: Parameters<typeof createBench>[0]['openAudio'];
-};
-
 const modelOf = (spec: ModuleSpec) => createModel({ spec, manifests: registry });
 const fromLibrary = (name: string) => modelOf(structuredClone(library[name]!));
 
-/** The state of the workshop: the module, what is selected, and the test bench. */
-export const createEditor = ({ openAudio }: Options) => {
+/** The state of the workshop: the module, what is selected, and which side shows. */
+export const createEditor = () => {
   const model = grain(fromLibrary('oscillator'));
   const selection = grain<Selection | undefined>(undefined);
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
 
-  // Read-only views of the model, for showing, checking, hearing and saving.
+  // Read-only views of the model, for showing, checking and saving.
   const spec = flattened(derived(model, watchSpec));
   const issues = derived(spec, (current) => validate(current).issues);
-
-  const knobValue = createValues();
-  // The spec being heard may be older than the model, while that is invalid, so
-  // its knobs are matched up by id.
-  const valuesOf = ({ controls }: ModuleSpec) =>
-    Object.fromEntries(
-      controls.flatMap((heard) => {
-        if (heard.kind !== 'knob' && heard.kind !== 'slider') return [];
-
-        const found = model()
-          .controls()
-          .find(({ id }) => id() === heard.id);
-        const turned = found?.kind === 'knob' || found?.kind === 'slider' ? found : undefined;
-
-        return [[heard.id, turned ? knobValue(turned) : grain(heard.default)] as const];
-      }),
-    );
-
-  const bench = createBench({
-    spec,
-    isValid: (next) => validate(next).ok,
-    valuesOf,
-    openAudio,
-  });
 
   const select = (next: Selection | undefined) => selection.set(next);
 
@@ -86,9 +56,10 @@ export const createEditor = ({ openAudio }: Options) => {
     return validate(current).ok ? moduleFile(current) : undefined;
   };
 
-  const show = (next: 'front' | 'back') => {
+  /** Turns the module over. */
+  const flip = () => {
     select(undefined);
-    side.set(next);
+    side.update((current) => (current === 'front' ? 'back' : 'front'));
   };
 
   // Whatever is added gets selected, so that it can be adjusted right away.
@@ -111,14 +82,12 @@ export const createEditor = ({ openAudio }: Options) => {
     side: readonly(side),
     spec,
     issues,
-    knobValue,
-    bench,
     library: Object.keys(library),
     select,
     open,
     importModule,
     exportModule,
-    show,
+    flip,
     add,
     insert,
     removeSelected,

@@ -18,11 +18,7 @@ export const createRack = ({
   patch: { modules: entries, cables: initial },
   openAudio,
 }: Options) => {
-  const modules = entries.map(({ id, spec, values = createValues(spec) }) => ({
-    id,
-    spec,
-    values,
-  }));
+  const modules = entries.map(({ id, spec }) => ({ id, spec, values: createValues(spec) }));
   const cables = grain(initial);
   const powered = grain(false);
 

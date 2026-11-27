@@ -1,6 +1,6 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { createDirective, html, type ComponentFragment } from '@grainular/nord';
-import type { ControlModel, Editor } from '@patchable/editor';
+import type { ControlModel } from '@patchable/editor';
 import { Jack } from '../../jack/jack.component.js';
 import { Knob } from '../../knob/knob.component.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
@@ -10,7 +10,6 @@ type Kind = ControlModel['kind'];
 type ModelBy = { [K in Kind]: Extract<ControlModel, { kind: K }> };
 
 export type ViewProps<K extends Kind = Kind> = {
-  readonly editor: Editor;
   readonly layout: ModelLayout;
   readonly control: ModelBy[K];
 };
@@ -19,12 +18,12 @@ export type ViewProps<K extends Kind = Kind> = {
 const labelOf = ({ id, label }: ControlModel) =>
   derived(combined([id, label]), ([name, text]) => text ?? name);
 
-const knob = ({ editor, layout, control }: ViewProps<'knob' | 'slider'>) => {
+const knob = ({ layout, control }: ViewProps<'knob' | 'slider'>) => {
   const { min, max, curve } = control;
 
   return Knob({
     label: labelOf(control),
-    value: editor.knobValue(control),
+    value: control.default,
     range: derived(combined([min, max, curve]), ([low, high, bend]) => ({
       min: low,
       max: high,

@@ -4,14 +4,6 @@ import { moduleFile } from '../../src/file/module-file.js';
 import { readModule } from '../../src/file/read-module.js';
 import { everything } from '../fixtures/everything.js';
 
-const editorOffline = () =>
-  createEditor({
-    openAudio: () => ({
-      context: new OfflineAudioContext(2, 4800, 48_000),
-      close: () => undefined,
-    }),
-  });
-
 test.each([
   ['My Filter', 'my-filter.json'],
   ['VCO #2 (beta)', 'vco-2-beta.json'],
@@ -36,7 +28,7 @@ test.each([
 });
 
 test('exports the module as it is, and imports it again', () => {
-  const editor = editorOffline();
+  const editor = createEditor();
   editor.model().name.set('Mine');
   const file = editor.exportModule()!;
   editor.open('output');
@@ -48,7 +40,7 @@ test('exports the module as it is, and imports it again', () => {
 });
 
 test('keeps what is open when a file is refused', () => {
-  const editor = editorOffline();
+  const editor = createEditor();
   const before = editor.model();
   editor.add('knob');
 
@@ -59,7 +51,7 @@ test('keeps what is open when a file is refused', () => {
 });
 
 test('has nothing to export while the module is invalid', () => {
-  const editor = editorOffline();
+  const editor = createEditor();
 
   editor.model().name.set('');
 

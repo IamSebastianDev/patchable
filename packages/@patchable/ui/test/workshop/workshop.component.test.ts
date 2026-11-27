@@ -169,13 +169,33 @@ test('nudges and deletes the selection with the keyboard', () => {
   expect(all('[data-handle]')).toHaveLength(1);
 });
 
-test('steps the handles aside while testing the sound', () => {
-  const { part, handle } = mountWorkshop();
+test('flips with the button beside the module', () => {
+  const { part } = mountWorkshop();
+  const button = part('flip').getBoundingClientRect();
 
-  part('test').click();
+  // The icon at its full size, in a button beside the module and not on it.
+  expect(part('flip').querySelector('svg')!.getBoundingClientRect().width).toBe(20);
+  expect(button.right).toBeLessThan(front().getBoundingClientRect().left);
 
-  expect(part('test').dataset['powered']).toBe('true');
-  expect(getComputedStyle(handle('tune')).display).toBe('none');
+  part('flip').click();
+  expect(front().getBoundingClientRect().width).toBe(0);
+  expect(part('flip').getBoundingClientRect().x).toBe(button.x);
+
+  part('flip').click();
+  expect(front().getBoundingClientRect().width).toBeGreaterThan(0);
+});
+
+test('deletes the selection with the button on the rail', () => {
+  const { part, handle, press, all } = mountWorkshop();
+  const remove = () => part('remove');
+  expect(remove().closest('nav')).not.toBeNull();
+  expect(remove().hasAttribute('disabled')).toBe(true);
+
+  press(handle('tune'));
+  remove().click();
+
+  expect(all('[data-handle]')).toHaveLength(1);
+  expect(remove().hasAttribute('disabled')).toBe(true);
 });
 
 test('opens another module from the library', () => {

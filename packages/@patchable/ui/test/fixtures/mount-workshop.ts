@@ -3,11 +3,6 @@ import { createEditor } from '@patchable/editor';
 import '../../src/theme/theme.css';
 import { Workshop } from '../../src/workshop/workshop.component.js';
 
-const openAudio = () => ({
-  context: new OfflineAudioContext(2, 4800, 48_000),
-  close: () => undefined,
-});
-
 /** A press and release in one place. */
 const press = (element: Element) => {
   const at = { clientX: 100, clientY: 100, bubbles: true };
@@ -21,9 +16,9 @@ const change = (element: HTMLInputElement | HTMLSelectElement, value: string) =>
   element.dispatchEvent(new Event('change', { bubbles: true }));
 };
 
-/** Mounts a workshop whose test sound goes nowhere audible. */
+/** Mounts a workshop into the page. */
 export const mountWorkshop = () => {
-  const editor = createEditor({ openAudio });
+  const editor = createEditor();
 
   const host = document.createElement('div');
   document.body.replaceChildren(host);

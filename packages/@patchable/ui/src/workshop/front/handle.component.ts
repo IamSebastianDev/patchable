@@ -32,8 +32,8 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
 const clamp = (value: number, size: number) => Math.min(size, Math.max(0, value));
 
 /**
- * Lies over a control while arranging, so that pressing it selects and drags
- * instead of turning or patching.
+ * Lies over a control, so that pressing it selects and drags instead of turning
+ * or patching.
  */
 export const Handle = ({ editor, model, layout, control, guides }: HandleProps) => {
   const { selection, select } = editor;
@@ -66,7 +66,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
 
   return html`
     <div
-      class="data-[selected=true]:border-accent hover:bg-accent/10 group-data-[powered=true]/stage:hidden absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${
+      class="data-[selected=true]:border-accent hover:bg-accent/10 absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${
         boxes[control.kind]
       }"
       data-handle="${control.id}"

@@ -56,7 +56,7 @@ test('places freely while Alt is held', () => {
 
 test('lines a node up with another node', () => {
   const { part, chip, node } = mountWorkshop();
-  part('side-back').click();
+  part('flip').click();
   part('insert-gain').click();
   const left = (id: string) => chip(id).offsetLeft;
   const target = left('osc');

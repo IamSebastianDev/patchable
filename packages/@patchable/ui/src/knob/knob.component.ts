@@ -26,7 +26,9 @@ export const Knob = ({ label, value, range, initial, style }: KnobProps) => {
     combined([value, range]),
     ([current]) => `--turn: ${turning.positionOf(current) * SWEEP - SWEEP / 2}deg`,
   );
-  const text = derived(value, (current) => String(Number(current.toPrecision(3))));
+  const text = derived(value, (current) =>
+    Number.isFinite(current) ? String(Number(current.toPrecision(3))) : '',
+  );
 
   // The given point is the centre of the dial, not of the whole group.
   return html`

@@ -26,7 +26,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
   const style = derived(layout.width, (width) => `width: ${width}px; height: ${PANEL_HEIGHT}px`);
 
   const control = (item: ControlModel) => html`
-    ${view(item.kind, { editor, layout, control: item })}
+    ${view(item.kind, { layout, control: item })}
     ${Handle({ editor, model, layout, control: item, guides })}
   `;
 

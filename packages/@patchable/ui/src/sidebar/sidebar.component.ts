@@ -1,8 +1,8 @@
 import { derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
+import { Trash2 } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
-import { Actions } from './actions.component.js';
 import { Collapsible } from './collapsible.component.js';
 import { sections } from './sections.js';
 
@@ -21,7 +21,6 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
       data-part="aside"
     >
       <div class="flex min-w-0 flex-1 flex-col">
-        ${Actions({ editor })}
         <div class="min-h-0 flex-1 overflow-y-auto">
           ${sections.map(
             ({ name, groups }) => html`
@@ -52,6 +51,16 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
             </button>
           `,
         )}
+        <button
+          type="button"
+          class="text-muted hover:text-danger disabled:text-muted mt-auto cursor-pointer rounded-md border-0 bg-transparent p-2 disabled:cursor-default disabled:opacity-30"
+          title="Delete the selection"
+          data-part="remove"
+          disabled="${derived(editor.selection, (selected) => selected === undefined)}"
+          ${on('click', editor.removeSelected)}
+        >
+          ${Icon({ src: Trash2 })}
+        </button>
       </nav>
     </aside>
   `;
