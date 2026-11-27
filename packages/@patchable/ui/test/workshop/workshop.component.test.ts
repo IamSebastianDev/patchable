@@ -2,6 +2,8 @@ import { expect, test } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const key = (name: string) => new KeyboardEvent('keydown', { key: name, bubbles: true });
+/** Nørd notices removed elements a moment after they are gone. */
+const settled = () => new Promise((resolve) => setTimeout(resolve, 20));
 const at = (clientX: number, clientY: number) => ({ clientX, clientY, bubbles: true });
 
 test('starts on a copy of the oscillator, with a handle per control', () => {
@@ -44,13 +46,30 @@ test('keeps the form in place while its values change', () => {
   expect(field.value).toBe('1000');
 });
 
-test('puts back a value that was refused', () => {
-  const { handle, press, input, change } = mountWorkshop();
+test('says what is wrong with a value, and does not write it', () => {
+  const { handle, press, input, change, control, all } = mountWorkshop();
   press(handle('tune'));
+  const errors = () => all('[data-error="max"]').map((node) => node.textContent);
 
   change(input('max'), 'lots');
 
-  expect(input('max').value).toBe('2000');
+  expect(errors()).toEqual(['Enter a number.']);
+  expect(input('max').value).toBe('lots');
+  expect(control('tune')).toMatchObject({ max: 2000 });
+
+  change(input('max'), '1000');
+  expect(errors()).toEqual([]);
+  expect(control('tune')).toMatchObject({ max: 1000 });
+});
+
+test('refuses an id that is taken', () => {
+  const { handle, press, input, change, control, all } = mountWorkshop();
+  press(handle('tune'));
+
+  change(input('id'), 'out');
+
+  expect(all('[data-error="id"]')[0]?.textContent).toBe('Another control has this id.');
+  expect(control('tune')).toBeDefined();
 });
 
 test('follows a rename', () => {
@@ -122,15 +141,29 @@ test('opens another module from the library', () => {
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual(['volume', 'l', 'r']);
 });
 
-test('keeps the rows that two selections share, and shows the new values', () => {
+test('gives each selection its own form', () => {
   const { handle, press, input } = mountWorkshop();
   press(handle('tune'));
   const label = input('label');
 
   press(handle('out'));
 
-  expect(input('label')).toBe(label);
-  expect(label.value).toBe('Out');
+  expect(input('label')).not.toBe(label);
+  expect(input('label').value).toBe('Out');
+});
+
+test('follows changes made to the module elsewhere, without writing them back', () => {
+  const { editor, handle, press, input, write, control } = mountWorkshop();
+  press(handle('tune'));
+  const spec = editor.draft.spec();
+  const controls = spec.controls.map((found) =>
+    found.id === 'tune' ? { ...found, label: 'Pitch', max: 900, default: 100 } : found,
+  );
+
+  write(JSON.stringify({ ...spec, controls }));
+
+  expect([input('label').value, input('max').value]).toEqual(['Pitch', '900']);
+  expect(control('tune')).toMatchObject({ label: 'Pitch', max: 900, default: 100 });
 });
 
 test('offers the normals of the selected jack', async () => {
@@ -146,4 +179,34 @@ test('offers the normals of the selected jack', async () => {
   press(handle('l'));
   expect(offered()).toEqual(['none', 'r']);
   await expect.poll(() => input('normal').value).toBe('');
+});
+
+test('leaves no subscription behind when one form replaces another', async () => {
+  const { editor, handle, press } = mountWorkshop();
+  const { spec } = editor.draft;
+  const { subscribe } = spec;
+  // Counts the subscriptions to the spec that are made from here on and not ended.
+  let live = 0;
+  spec.subscribe = (subscriber) => {
+    live += 1;
+    const unsubscribe = subscribe(subscriber);
+    return () => {
+      live -= 1;
+      unsubscribe();
+    };
+  };
+  const visit = () => {
+    press(handle('out'));
+    press(handle('tune'));
+  };
+
+  visit();
+  await settled();
+  const afterOnce = live;
+  visit();
+  visit();
+  visit();
+  await settled();
+
+  expect(live).toBe(afterOnce);
 });

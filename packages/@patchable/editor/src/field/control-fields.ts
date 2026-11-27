@@ -1,7 +1,9 @@
-import type { Control, ModuleSpec } from '@patchable/spec';
+import { IdSchema, type Control, type ModuleSpec } from '@patchable/spec';
+import * as v from 'valibot';
 import { renameControl } from '../transform/rename-control.js';
 import { updateControl } from '../transform/update-control.js';
 import type { Field } from './field.js';
+import { numberRule } from './number-rule.js';
 import { parseNumber } from './parse-number.js';
 
 type Position = {
@@ -18,13 +20,14 @@ type Options<K extends Control['kind']> = {
 };
 
 /** Builds the fields that every control has, and the means to add more. */
-const fieldsOf = (control: Control) => {
+const fieldsOf = (control: Control, others: readonly Control[] = []) => {
   const { id } = control;
   const change = (next: (current: Control) => Control) => updateControl({ id, change: next });
 
   const number = (name: 'min' | 'max' | 'default' | 'x' | 'y', value?: number): Field => ({
     name,
     value: value === undefined ? '' : String(value),
+    rules: [numberRule],
     write: (text: string) => {
       const parsed = parseNumber(text);
 
@@ -35,7 +38,21 @@ const fieldsOf = (control: Control) => {
   });
 
   const common: Field[] = [
-    { name: 'id', value: id, write: (to) => renameControl({ from: id, to }) },
+    {
+      name: 'id',
+      value: id,
+      rules: [
+        {
+          message: 'Lowercase letters, digits and _, starting with a letter.',
+          passes: (text) => v.is(IdSchema, text),
+        },
+        {
+          message: 'Another control has this id.',
+          passes: (text) => !others.some((other) => other !== control && other.id === text),
+        },
+      ],
+      write: (to) => renameControl({ from: id, to }),
+    },
     {
       name: 'label',
       value: control.label ?? '',
@@ -46,8 +63,8 @@ const fieldsOf = (control: Control) => {
   return { change, number, common };
 };
 
-const range = ({ control }: Options<'knob' | 'slider'>): readonly Field[] => {
-  const { change, number, common } = fieldsOf(control);
+const range = ({ control, spec }: Options<'knob' | 'slider'>): readonly Field[] => {
+  const { change, number, common } = fieldsOf(control, spec.controls);
   const curves = ['linear', 'exp', 'square'] as const;
 
   return [
@@ -69,7 +86,7 @@ const range = ({ control }: Options<'knob' | 'slider'>): readonly Field[] => {
 
 const jack = ({ control, spec }: Options<'jack'>): readonly Field[] => {
   const { id, dir, normal = '' } = control;
-  const { change, common } = fieldsOf(control);
+  const { change, common } = fieldsOf(control, spec.controls);
 
   // Only inputs can be normalled, and only to other inputs.
   const sources = spec.controls.flatMap((other) =>
@@ -92,7 +109,8 @@ const jack = ({ control, spec }: Options<'jack'>): readonly Field[] => {
   return dir === 'in' ? [...common, normalled] : common;
 };
 
-const basic = ({ control }: Options<Control['kind']>) => fieldsOf(control).common;
+const basic = ({ control, spec }: Options<Control['kind']>) =>
+  fieldsOf(control, spec.controls).common;
 
 const byKind: { readonly [K in Control['kind']]: (options: Options<K>) => readonly Field[] } = {
   knob: range,

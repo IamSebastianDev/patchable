@@ -37,3 +37,14 @@ test('edits the module itself', () => {
   expect(hp.write('8')(spec).hp).toBe(8);
   expect(hp.write('0')(spec)).toBe(spec);
 });
+
+test.each([
+  ['max', '1.5', true],
+  ['max', '-', false],
+  ['id', 'pitch', true],
+  ['id', 'amount', true],
+  ['id', 'l', false],
+  ['id', 'No', false],
+])('says whether %s may become "%s"', (name, text, allowed) => {
+  expect(field(0, name).rules?.every(({ passes }) => passes(text))).toBe(allowed);
+});
