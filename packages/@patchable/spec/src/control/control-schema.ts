@@ -95,6 +95,8 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('meter'),
     ...base,
     style: v.optional(v.picklist(meterStyles)),
+    // Left out, its LEDs take the lamp colour of the module.
+    color: v.optional(v.picklist(colors)),
   }),
   v.strictObject({ kind: v.literal('scope'), ...base }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.

@@ -1,6 +1,6 @@
 import { derived, type Grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
-import type { MeterStyle } from '@patchable/spec';
+import type { Color, MeterStyle } from '@patchable/spec';
 import type { MeterReading } from './meter-reading.js';
 import '../led/led.component.css';
 import './meter.component.css';
@@ -8,6 +8,8 @@ import './meter.component.css';
 type MeterProps = MeterReading & {
   /** How it is drawn; left out, as one elongated LED. */
   readonly look: Grain<MeterStyle | undefined>;
+  /** A colour of its own, rather than the lamp colour of the module. */
+  readonly color: Grain<Color | undefined>;
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
 };
@@ -15,13 +17,18 @@ type MeterProps = MeterReading & {
 /** How many LEDs each style is made of. */
 const lamps: Readonly<Record<MeterStyle, number>> = { full: 1, segmented: 8, circular: 9 };
 
-/** One LED of the meter; `step` counts up from the one that lights first. */
-const lamp = (step: number) => html`
-  <span class="led-lamp" data-tinted="true" style="--step: ${step}"></span>
-`;
+/**
+ * Binds the colour once, and draws one LED of the meter; `step` counts up from the
+ * one that lights first.
+ */
+const lamp = (color: Grain<string>) => (step: number) =>
+  html`
+    <span class="led-lamp" data-color="${color}" data-tinted="true" style="--step: ${step}"></span>
+  `;
 
 /** LEDs that light one after another with the level, centred on its place. */
-export const Meter = ({ level, text, state, look, style }: MeterProps) => {
+export const Meter = ({ level, text, state, look, color, style }: MeterProps) => {
+  const tone = derived(color, (picked) => picked || 'theme');
   const chosen = derived(look, (picked) => picked || 'full');
   const steps = derived(chosen, (name) => Array.from({ length: lamps[name] }, (_, step) => step));
 
@@ -34,7 +41,7 @@ export const Meter = ({ level, text, state, look, style }: MeterProps) => {
       style="${style}"
     >
       <div class="meter-gauge" style="${derived(level, (full) => `--level: ${Math.min(1, full)}`)}">
-        ${$each(steps).$as(lamp)}
+        ${$each(steps).$as(lamp(tone))}
       </div>
       <output class="meter-text text-label" data-part="meter-text">${text}</output>
     </div>

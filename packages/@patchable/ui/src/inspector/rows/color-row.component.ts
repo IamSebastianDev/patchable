@@ -13,7 +13,7 @@ type ColorRowProps = {
   readonly unset?: {
     readonly title: string;
     /** The utility that fills the swatch with it. */
-    readonly fill: 'bg-art' | 'bg-led' | 'bg-panel-ink';
+    readonly fill: 'bg-art' | 'bg-glow' | 'bg-led' | 'bg-panel-ink';
     /** The colour of the module, which decides what that is. */
     readonly of: Grain<Color | undefined>;
   };

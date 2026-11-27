@@ -112,7 +112,7 @@ section[data-finish='print'] {
   box-shadow: 3px 3px 0 var(--color-art);
 }
 
-/* A module's lamp colour is often too pale for paper, so a meter prints in LED red. */
-[data-finish='print'] .meter[data-state='ok'] .led-lamp {
+/* A module's lamp colour is often too pale for paper, so unless told, red it is. */
+[data-finish='print'] .meter .led-lamp[data-color='theme'] {
   --led: var(--color-led);
 }

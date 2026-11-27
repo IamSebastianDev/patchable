@@ -15,12 +15,13 @@
   --glow: clamp(0, var(--level) * var(--count) - var(--step), 1);
 }
 
-.meter[data-state='over'] .led-lamp {
-  --led: var(--color-accent);
+/* A supply asked for too much browns out: its LEDs keep their colour and dim. */
+.meter[data-state='over'] .meter-gauge {
+  filter: brightness(0.65) saturate(0.7);
 }
 
-.meter[data-state='tripped'] .led-lamp {
-  --led: var(--color-led);
+.meter[data-state='tripped'] .meter-gauge {
+  filter: brightness(0.35) saturate(0.5);
 }
 
 /* One elongated LED, lit from the bottom as far as the level reaches. */

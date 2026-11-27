@@ -57,7 +57,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   meter: (model) => ({
     kind: 'meter',
     ...base(model),
-    ...present({ style: model.style() }),
+    ...present({ style: model.style(), color: model.color() }),
   }),
   scope: (model) => ({ kind: 'scope', ...base(model) }),
   decal: (model) => ({

@@ -44,7 +44,7 @@ export const everything: ModuleSpec = {
       rounding: 30,
     },
     { id: 'view', kind: 'scope' },
-    { id: 'vu', kind: 'meter', x: 40, y: 200, style: 'circular' },
+    { id: 'vu', kind: 'meter', x: 40, y: 200, style: 'circular', color: 'teal' },
     {
       id: 'dot',
       kind: 'decal',
