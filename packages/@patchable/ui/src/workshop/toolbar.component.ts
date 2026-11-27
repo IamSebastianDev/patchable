@@ -1,6 +1,5 @@
 import type { Editor, Part } from '@patchable/editor';
 import { html, on } from '@grainular/nord';
-import { isFormControl } from '../shared/is-form-control.js';
 import './workshop.component.css';
 
 const parts: readonly (readonly [Part, string])[] = [
@@ -13,7 +12,7 @@ export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
   const { bench, library, open, add, removeSelected } = editor;
 
   const pick = ({ target }: Event) => {
-    if (!isFormControl(target)) return;
+    if (!(target instanceof HTMLSelectElement)) return;
 
     open(target.value);
     // Back to the prompt, so that the same module can be opened again.

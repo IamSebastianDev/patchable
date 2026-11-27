@@ -4,23 +4,22 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 const key = (name: string) => new KeyboardEvent('keydown', { key: name, bubbles: true });
 const at = (clientX: number, clientY: number) => ({ clientX, clientY, bubbles: true });
 
-test('starts on a copy of the oscillator, with a handle per control', async () => {
+test('starts on a copy of the oscillator, with a handle per control', () => {
   const { all, input, area } = mountWorkshop();
 
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual(['tune', 'out']);
-  // Form values are filled in once mounted, a moment after rendering.
-  await expect.poll(() => area().value).toContain('"Oscillator"');
-  await expect.poll(() => input('name').value).toBe('Oscillator');
+  expect(area().value).toContain('"Oscillator"');
+  expect(input('name').value).toBe('Oscillator');
 });
 
-test('adds a part, draws it and inspects it', async () => {
+test('adds a part, draws it and inspects it', () => {
   const { all, part, input, area } = mountWorkshop();
 
   part('add-knob').click();
 
   expect(all('[data-part="knob-label"]').map((node) => node.textContent)).toContain('Knob');
-  await expect.poll(() => input('id').value).toBe('knob1');
-  await expect.poll(() => area().value).toContain('"knob1"');
+  expect(input('id').value).toBe('knob1');
+  expect(area().value).toContain('"knob1"');
 });
 
 test('selects by pressing a control and edits its fields', () => {
@@ -45,24 +44,23 @@ test('keeps the form in place while its values change', () => {
   expect(field.value).toBe('1000');
 });
 
-test('puts back a value that was refused', async () => {
+test('puts back a value that was refused', () => {
   const { handle, press, input, change } = mountWorkshop();
   press(handle('tune'));
-  await expect.poll(() => input('max').value).toBe('2000');
 
   change(input('max'), 'lots');
 
   expect(input('max').value).toBe('2000');
 });
 
-test('follows a rename', async () => {
+test('follows a rename', () => {
   const { handle, press, input, change, control } = mountWorkshop();
   press(handle('tune'));
 
   change(input('id'), 'pitch');
 
   expect(control('pitch')).toBeDefined();
-  await expect.poll(() => input('id').value).toBe('pitch');
+  expect(input('id').value).toBe('pitch');
 });
 
 test('moves a control by dragging its handle', () => {
@@ -122,4 +120,30 @@ test('opens another module from the library', () => {
   change(picker(), 'output');
 
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual(['volume', 'l', 'r']);
+});
+
+test('keeps the rows that two selections share, and shows the new values', () => {
+  const { handle, press, input } = mountWorkshop();
+  press(handle('tune'));
+  const label = input('label');
+
+  press(handle('out'));
+
+  expect(input('label')).toBe(label);
+  expect(label.value).toBe('Out');
+});
+
+test('offers the normals of the selected jack', async () => {
+  const { editor, handle, press, input, all } = mountWorkshop();
+  editor.open('output');
+  const offered = () => all('[data-field="normal"] option').map((option) => option.textContent);
+
+  press(handle('r'));
+  expect(offered()).toEqual(['none', 'l']);
+  // A select is filled a microtask later, once its options are there.
+  await expect.poll(() => input('normal').value).toBe('l');
+
+  press(handle('l'));
+  expect(offered()).toEqual(['none', 'r']);
+  await expect.poll(() => input('normal').value).toBe('');
 });
