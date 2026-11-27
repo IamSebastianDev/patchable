@@ -10,6 +10,7 @@ import { Guides } from '../../snap/guides.component.js';
 import type { Guides as Lines } from '../../snap/snap.js';
 import { controlViews, type ViewProps } from './control-views.js';
 import { Handle } from './handle.component.js';
+import { ResizeGrip } from './resize-grip.component.js';
 
 type FrontProps = {
   readonly editor: Editor;
@@ -32,6 +33,11 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
   const control = (item: ControlModel) => html`
     ${view(item.kind, { layout, control: item })}
     ${Handle({ editor, model, layout, control: item, guides })}
+    ${
+      item.kind === 'decal' || item.kind === 'image'
+        ? ResizeGrip({ editor, layout, control: item })
+        : ''
+    }
   `;
 
   return PanelFrame({

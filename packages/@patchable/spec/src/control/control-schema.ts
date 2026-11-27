@@ -1,4 +1,5 @@
 import * as v from 'valibot';
+import { blends } from '../look/blends.js';
 import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
 import { IdSchema } from '../shared/id-schema.js';
@@ -27,6 +28,7 @@ const printed = {
   // Width and height in panel pixels, and how far it is turned in degrees.
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   turn: v.optional(NumberSchema),
+  blend: v.optional(v.picklist(blends)),
 };
 
 /**

@@ -40,3 +40,8 @@ test('takes an image only as data it carries itself', () => {
     expect(validate(module({ controls: [{ ...image, source }] })).ok).toBe(false),
   );
 });
+
+test('takes a way to blend what is printed', () => {
+  expect(validate(module({ controls: [{ ...image, blend: 'multiply' }] })).ok).toBe(true);
+  expect(validate(module({ controls: [{ ...decal, blend: 'dissolve' }] })).ok).toBe(false);
+});

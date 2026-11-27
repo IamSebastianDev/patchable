@@ -16,7 +16,7 @@ export const ImageButton = ({ editor: { illustrate } }: { readonly editor: Edito
   };
 
   return html`
-    <label class="tool col-span-2 text-center">
+    <label class="tool col-span-2 flex items-center justify-center">
       + Image
       <input
         class="sr-only"

@@ -1,6 +1,7 @@
 export { controlEndpoint } from './control/control-endpoint.js';
 export { type Control, ControlSchema } from './control/control-schema.js';
 export { moduleSpecJsonSchema } from './module/module-json-schema.js';
+export { type Blend, blends } from './look/blends.js';
 export { type Color, colors } from './look/colors.js';
 export { type DecalShape, decalShapes } from './look/decal-shapes.js';
 export { type Finish, finishes } from './look/finishes.js';

@@ -61,15 +61,21 @@ const jack = ({
   });
 };
 
-const decal = ({ control: { shape, size, turn, color }, x, y }: ControlProps<'decal'>) =>
-  Decal({
+const decal = ({ control, x, y }: ControlProps<'decal'>) => {
+  const { shape, size, turn, blend, color } = control;
+
+  return Decal({
     path: decalPaths[shape],
-    style: decalStyle({ x, y, size, turn }),
+    style: decalStyle({ x, y, size, turn, blend }),
     color: grain(color),
   });
+};
 
-const image = ({ control: { source, size = IMAGE_SIZE, turn }, x, y }: ControlProps<'image'>) =>
-  Picture({ source, style: decalStyle({ x, y, size, turn }) });
+const image = ({ control, x, y }: ControlProps<'image'>) => {
+  const { source, size = IMAGE_SIZE, turn, blend } = control;
+
+  return Picture({ source, style: decalStyle({ x, y, size, turn, blend }) });
+};
 
 /** Kinds the rack cannot play yet are left blank. */
 const blank = () => html``;

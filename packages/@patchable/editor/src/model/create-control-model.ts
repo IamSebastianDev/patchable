@@ -63,6 +63,7 @@ const builders: {
     size: create(spec.size),
     turn: create(spec.turn),
     color: create(spec.color),
+    blend: create(spec.blend),
   }),
   image: (spec, create) => ({
     kind: 'image',
@@ -70,6 +71,7 @@ const builders: {
     source: create(spec.source),
     size: create(spec.size),
     turn: create(spec.turn),
+    blend: create(spec.blend),
   }),
 };
 

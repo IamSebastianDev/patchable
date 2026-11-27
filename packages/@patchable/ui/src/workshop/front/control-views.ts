@@ -55,24 +55,27 @@ const jack = ({ layout, control }: ViewProps<'jack'>) =>
   });
 
 const decal = ({ layout, control }: ViewProps<'decal'>) => {
-  const { shape, size, turn, color } = control;
+  const { shape, size, turn, blend, color } = control;
 
   return Decal({
     path: derived(shape, (name) => decalPaths[name]),
-    style: derived(combined([layout.controlAt(control), size, turn]), ([at, side, angle]) =>
-      decalStyle({ ...at, size: side, turn: angle }),
+    style: derived(
+      combined([layout.controlAt(control), size, turn, blend]),
+      ([at, side, angle, mix]) => decalStyle({ ...at, size: side, turn: angle, blend: mix }),
     ),
     color,
   });
 };
 
 const image = ({ layout, control }: ViewProps<'image'>) => {
-  const { source, size, turn } = control;
+  const { source, size, turn, blend } = control;
 
   return Picture({
     source,
-    style: derived(combined([layout.controlAt(control), size, turn]), ([at, side, angle]) =>
-      decalStyle({ ...at, size: side || IMAGE_SIZE, turn: angle }),
+    style: derived(
+      combined([layout.controlAt(control), size, turn, blend]),
+      ([at, side, angle, mix]) =>
+        decalStyle({ ...at, size: side || IMAGE_SIZE, turn: angle, blend: mix }),
     ),
   });
 };
