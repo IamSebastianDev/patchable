@@ -4,11 +4,13 @@ The rack drawn with Nørd. It renders panels from module specs, shows grains and
 reports what the user does. No Web Audio.
 
 ```ts
-mount(() => Rack({ modules, cables, powered, onPower }), { to });
+mount(() => Rack({ modules, cables, powered, screws, onPower, onPlug, onUnplug, onScrews }), {
+  to,
+});
 ```
 
-`slider` controls are drawn as knobs; switches, buttons, LEDs and scopes are not
-drawn yet.
+Knobs, sliders, jacks, LEDs, decals and pictures are drawn. Switches, buttons and
+scopes are not drawn yet.
 
 ## Patching
 
@@ -17,8 +19,8 @@ or drop it on nothing to unplug; Delete unplugs a focused input.
 
 ## Workshop
 
-`Workshop({ editor })` arranges a module's panel, shows its fields in an
-inspector and its spec as JSON, and plays it through the editor's test bench.
+`Workshop({ editor })` arranges a module's panel on the front and wires its nodes
+on the back, with an inspector, the file actions and the spec as JSON beside it.
 
 Dragging snaps controls and nodes into line, with guides; hold Alt to place
 freely.
@@ -39,8 +41,8 @@ that `create`, not `grain`, or it will not undo.
 Panels have mounting holes. The rack picks the screws that fill them, `slit`,
 `phillips` or `knurled`, so a module on its own in the workshop shows bare holes.
 
-Knobs and sliders have a size too, a dial's width or a track's length, resized the
-same way; jacks are all one size.
+Knobs, sliders and LEDs have a size too, a dial's or lamp's width or a track's
+length, resized the same way; jacks are all one size.
 
 An LED shows the signal wired into it while the rack is powered: as bright as it
 is strong (`level`), or on past a threshold (`gate`). It rises at once and fades,
@@ -53,12 +55,12 @@ gets unreadable. An app runs Tailwind and imports `@patchable/ui/theme.css`, whi
 holds the theme tokens.
 
 A module names one of sixteen colours, picked in its properties. `theme/colors.css`
-sets the panel tokens for each on `[data-color]`. 
+sets the panel tokens for each on `[data-color]`.
 
 A finish says how a panel and its hardware are drawn: a style sheet in
 `theme/finishes`, scoped to `[data-finish]`, which changes no layout and takes its
 colours from the tokens. `machined`, the default, and
-`print` are drawn; `lit` is accepted but still looks plain. 
+`print` are drawn; `lit` is accepted but still looks plain.
 
 Decals are geometric shapes placed on a panel like any control, in the colour's
 second ink, or in a colour of their own. A picture can be placed the same way,

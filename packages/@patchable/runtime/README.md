@@ -16,5 +16,8 @@ unpatch();
 oscillator.dispose();
 ```
 
-So far: native nodes, knobs, sliders, jacks with normals, and one cable per input
-jack. Switches, buttons, LEDs and scopes are refused.
+An LED only listens: `level('led')` is the peak of the signal into it right now.
+
+So far: native nodes, knobs, sliders, LEDs, jacks with normals, and one cable per
+input jack. Switches, buttons and scopes are refused. Decals and images are only
+looks, and are ignored.
