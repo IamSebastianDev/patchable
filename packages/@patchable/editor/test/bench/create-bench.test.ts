@@ -70,3 +70,12 @@ test('selects what it adds, and removes what is selected', () => {
   expect(editor.selection()).toBeUndefined();
   expect(editor.draft.spec().controls.map(({ id }) => id)).toEqual(['tune', 'out']);
 });
+
+test('keeps a control selected under its new name', () => {
+  const { editor } = offlineEditor();
+  editor.select('tune');
+
+  editor.rename({ from: 'tune', to: 'pitch' });
+
+  expect(editor.selection()).toBe('pitch');
+});

@@ -1,6 +1,6 @@
 import { html } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
-import { Inspector } from './inspector.component.js';
+import { Inspector } from '../inspector/inspector.component.js';
 import { Source } from './source.component.js';
 import { Stage } from './stage.component.js';
 import { Toolbar } from './toolbar.component.js';

@@ -1,10 +1,10 @@
 import { grain, readonly } from '@grainular/grains';
 import { createBench } from '../bench/create-bench.js';
 import { createDraft } from '../draft/create-draft.js';
-import type { Field } from '../field/field.js';
 import { library } from '../library/library.js';
 import { addControl, type Part } from '../transform/add-control.js';
 import { removeControl } from '../transform/remove-control.js';
+import { renameControl } from '../transform/rename-control.js';
 
 type Options = {
   readonly openAudio: Parameters<typeof createBench>[0]['openAudio'];
@@ -41,12 +41,10 @@ export const createEditor = ({ openAudio }: Options) => {
     draft.edit(removeControl(id));
   };
 
-  /** An inspector field being filled in. The selection follows a rename. */
-  const writeField = ({ field, text }: { readonly field: Field; readonly text: string }) => {
-    draft.edit(field.write(text));
-
-    const renamed = field.name === 'id' && draft.spec().controls.some(({ id }) => id === text);
-    if (renamed) select(text);
+  /** Renames a control, keeping it selected under its new name. */
+  const rename = ({ from, to }: { readonly from: string; readonly to: string }) => {
+    draft.edit(renameControl({ from, to }));
+    if (draft.spec().controls.some(({ id }) => id === to)) select(to);
   };
 
   return {
@@ -58,7 +56,7 @@ export const createEditor = ({ openAudio }: Options) => {
     open,
     add,
     removeSelected,
-    writeField,
+    rename,
   };
 };
 

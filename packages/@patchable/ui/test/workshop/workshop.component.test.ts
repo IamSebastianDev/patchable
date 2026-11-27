@@ -51,10 +51,10 @@ test('says what is wrong with a value, and does not write it', () => {
   press(handle('tune'));
   const errors = () => all('[data-error="max"]').map((node) => node.textContent);
 
-  change(input('max'), 'lots');
+  change(input('max'), '');
 
   expect(errors()).toEqual(['Enter a number.']);
-  expect(input('max').value).toBe('lots');
+  expect(input('max').value).toBe('');
   expect(control('tune')).toMatchObject({ max: 2000 });
 
   change(input('max'), '1000');
@@ -209,4 +209,26 @@ test('leaves no subscription behind when one form replaces another', async () =>
   await settled();
 
   expect(live).toBe(afterOnce);
+});
+
+test('takes zero as a number', () => {
+  const { handle, press, input, change, control, all } = mountWorkshop();
+  press(handle('tune'));
+
+  change(input('default'), '0');
+  change(input('x'), '0');
+
+  expect(all('[data-error]')).toEqual([]);
+  expect(control('tune')).toMatchObject({ default: 0, x: 0 });
+});
+
+test.each([
+  ['tune', ['id', 'label', 'x', 'y', 'min', 'max', 'default', 'curve']],
+  ['out', ['id', 'label', 'x', 'y']],
+])('shows the fields that %s has', (id, fields) => {
+  const { handle, press, all } = mountWorkshop();
+
+  press(handle(id));
+
+  expect(all('[data-field]').map((node) => node.dataset['field'])).toEqual(fields);
 });
