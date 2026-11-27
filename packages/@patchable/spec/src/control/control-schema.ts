@@ -1,4 +1,5 @@
 import * as v from 'valibot';
+import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
@@ -19,6 +20,26 @@ const range = {
   curve: v.optional(v.picklist(['linear', 'exp', 'square'])),
   default: NumberSchema,
 };
+
+/** What can be placed and turned, and is only ever printed on the panel. */
+const printed = {
+  ...base,
+  // Width and height in panel pixels, and how far it is turned in degrees.
+  size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+  turn: v.optional(NumberSchema),
+};
+
+/**
+ * A picture carried inside the module. Only the image itself, never an address,
+ * so that opening someone's module asks nothing of any server.
+ */
+const picture = v.pipe(
+  v.string(),
+  v.regex(
+    /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/,
+    'An image is a PNG, JPEG or WebP data URL.',
+  ),
+);
 
 /**
  * Objects are strict throughout the format: a misspelled field from a person or
@@ -55,12 +76,12 @@ export const ControlSchema = v.variant('kind', [
   // Printed on the panel and nothing else: no value, and nothing to wire to.
   v.strictObject({
     kind: v.literal('decal'),
-    ...base,
+    ...printed,
     shape: v.picklist(decalShapes),
-    // Width and height in panel pixels, and how far it is turned in degrees.
-    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
-    turn: v.optional(NumberSchema),
+    // Left out, it takes the second ink of the module's colour.
+    color: v.optional(v.picklist(colors)),
   }),
+  v.strictObject({ kind: v.literal('image'), ...printed, source: picture }),
 ]);
 
 export type Control = v.InferOutput<typeof ControlSchema>;

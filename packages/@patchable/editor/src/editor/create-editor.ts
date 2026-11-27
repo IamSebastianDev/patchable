@@ -9,6 +9,7 @@ import {
 } from '@patchable/spec';
 import { addControl, type Part } from '../action/add-control.js';
 import { addDecal } from '../action/add-decal.js';
+import { addImage } from '../action/add-image.js';
 import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
@@ -80,6 +81,8 @@ export const createEditor = () => {
   // Whatever is added gets selected, so that it can be adjusted right away.
   const add = (part: Part) => select(addControl({ model: model(), part, create }));
   const decorate = (shape: DecalShape) => select(addDecal({ model: model(), shape, create }));
+  const illustrate = (source: string, at?: { x: number; y: number }) =>
+    select(addImage({ model: model(), source, at, create }));
   const insert = (type: string) =>
     select(addNode({ model: model(), manifest: registry[type]!, create }));
 
@@ -122,6 +125,7 @@ export const createEditor = () => {
     flip,
     add,
     decorate,
+    illustrate,
     insert,
     removeSelected,
   };

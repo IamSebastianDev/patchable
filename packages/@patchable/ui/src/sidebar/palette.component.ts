@@ -4,6 +4,7 @@ import type { Editor, Part } from '@patchable/editor';
 import { manifests } from '@patchable/nodes';
 import '../workshop/workshop.component.css';
 import { DecalPalette } from './decal-palette.component.js';
+import { ImageButton } from './image-button.component.js';
 
 const parts: readonly (readonly [Part, string])[] = [
   ['knob', '+ Knob'],
@@ -33,7 +34,7 @@ export const Palette = ({ editor }: { readonly editor: Editor }) => {
             html`${parts.map(([part, text]) =>
               tool({ part: `add-${part}`, text, onClick: () => add(part) }),
             )}
-            ${DecalPalette({ editor })}`,
+            ${DecalPalette({ editor })} ${ImageButton({ editor })}`,
         )
         .$else(
           () =>

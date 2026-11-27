@@ -54,5 +54,7 @@ colours from the tokens. `machined`, the default, and
 `print` are drawn; `lit` is accepted but still looks plain. 
 
 Decals are geometric shapes placed on a panel like any control, in the colour's
-second ink. They lie behind everything else, take no part in wiring and work in
-every finish.
+second ink, or in a colour of their own. A picture can be placed the same way,
+picked from the parts or dropped on the panel: it is redrawn no larger than 768
+pixels and carried in the module as a data URL. Both lie behind everything else,
+take no part in wiring and work in every finish.

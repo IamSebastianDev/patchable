@@ -35,7 +35,8 @@ export const everything: ModuleSpec = {
     { id: 'out', kind: 'jack', dir: 'out' },
     { id: 'lamp', kind: 'led' },
     { id: 'view', kind: 'scope' },
-    { id: 'dot', kind: 'decal', shape: 'ring', x: 10, y: 20, size: 30, turn: 15 },
+    { id: 'dot', kind: 'decal', shape: 'ring', x: 10, y: 20, size: 30, turn: 15, color: 'rust' },
+    { id: 'art', kind: 'image', source: 'data:image/png;base64,iVBORw0KGgo=', size: 40, turn: 5 },
   ],
   nodes: [
     { id: 'osc', type: 'oscillator', x: 150, y: 10, params: { type: 'sine', detune: 0 } },

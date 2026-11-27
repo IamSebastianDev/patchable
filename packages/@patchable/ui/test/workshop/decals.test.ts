@@ -2,6 +2,7 @@ import { decalShapes } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
+const fill = () => getComputedStyle(decal()).fill;
 const decal = () => document.querySelector<SVGElement>('[data-part="decal"]')!;
 
 test('puts a decal of the picked shape on the panel, which undo takes off', async () => {
@@ -59,4 +60,18 @@ test('is cut off at the edge of the panel', async () => {
   await expect.poll(() => find('[data-module="draft"]')).toBeTruthy();
 
   expect(getComputedStyle(find('[data-module="draft"]')).overflow).toBe('clip');
+});
+
+test('fills a decal with a colour of its own, or the module ink', async () => {
+  const { editor, part, find } = mountWorkshop();
+  part('add-decal-square').click();
+  await expect.poll(() => find('[data-swatch="signal"]')).toBeTruthy();
+  const ink = fill();
+
+  find('[data-swatch="signal"]').click();
+
+  expect(fill()).toBe('rgb(185, 58, 47)');
+  expect(editor.spec().controls.at(-1)).toMatchObject({ color: 'signal' });
+  find('[data-swatch="ink"]').click();
+  expect(fill()).toBe(ink);
 });

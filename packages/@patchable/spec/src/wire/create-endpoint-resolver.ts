@@ -17,8 +17,10 @@ export const createEndpointResolver = ({ spec, manifests }: Context) => {
   const control = (id: string) => {
     const found = spec.controls.find((candidate) => candidate.id === id);
 
-    // A decal is only printed, so there is no such end to wire to.
-    return found && found.kind !== 'decal' ? controlEndpoint(found) : undefined;
+    // What is only printed has no such end to wire to.
+    if (!found || found.kind === 'decal' || found.kind === 'image') return undefined;
+
+    return controlEndpoint(found);
   };
 
   // An input is where wires arrive, so it is a target; an output is a source.

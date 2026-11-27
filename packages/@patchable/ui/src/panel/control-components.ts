@@ -5,6 +5,8 @@ import type { Patching } from '../cable/create-patching.js';
 import { decalPaths } from '../decal/decal-paths.js';
 import { decalStyle } from '../decal/decal-style.js';
 import { Decal } from '../decal/decal.component.js';
+import { IMAGE_SIZE } from '../decal/image-size.js';
+import { Picture } from '../decal/picture.component.js';
 import { cableState } from '../jack/cable-state.js';
 import { Jack } from '../jack/jack.component.js';
 import { patchable } from '../jack/patchable.directive.js';
@@ -59,8 +61,15 @@ const jack = ({
   });
 };
 
-const decal = ({ control: { shape, size, turn }, x, y }: ControlProps<'decal'>) =>
-  Decal({ path: decalPaths[shape], style: decalStyle({ x, y, size, turn }) });
+const decal = ({ control: { shape, size, turn, color }, x, y }: ControlProps<'decal'>) =>
+  Decal({
+    path: decalPaths[shape],
+    style: decalStyle({ x, y, size, turn }),
+    color: grain(color),
+  });
+
+const image = ({ control: { source, size = IMAGE_SIZE, turn }, x, y }: ControlProps<'image'>) =>
+  Picture({ source, style: decalStyle({ x, y, size, turn }) });
 
 /** Kinds the rack cannot play yet are left blank. */
 const blank = () => html``;
@@ -80,4 +89,5 @@ export const controlComponents: {
   led: blank,
   scope: blank,
   decal,
+  image,
 };

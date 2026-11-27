@@ -4,6 +4,8 @@ import type { ControlModel } from '@patchable/editor';
 import { decalPaths } from '../../decal/decal-paths.js';
 import { decalStyle } from '../../decal/decal-style.js';
 import { Decal } from '../../decal/decal.component.js';
+import { IMAGE_SIZE } from '../../decal/image-size.js';
+import { Picture } from '../../decal/picture.component.js';
 import { Jack } from '../../jack/jack.component.js';
 import { Knob } from '../../knob/knob.component.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
@@ -53,12 +55,24 @@ const jack = ({ layout, control }: ViewProps<'jack'>) =>
   });
 
 const decal = ({ layout, control }: ViewProps<'decal'>) => {
-  const { shape, size, turn } = control;
+  const { shape, size, turn, color } = control;
 
   return Decal({
     path: derived(shape, (name) => decalPaths[name]),
     style: derived(combined([layout.controlAt(control), size, turn]), ([at, side, angle]) =>
       decalStyle({ ...at, size: side, turn: angle }),
+    ),
+    color,
+  });
+};
+
+const image = ({ layout, control }: ViewProps<'image'>) => {
+  const { source, size, turn } = control;
+
+  return Picture({
+    source,
+    style: derived(combined([layout.controlAt(control), size, turn]), ([at, side, angle]) =>
+      decalStyle({ ...at, size: side || IMAGE_SIZE, turn: angle }),
     ),
   });
 };
@@ -75,4 +89,5 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   led: blank,
   scope: blank,
   decal,
+  image,
 };

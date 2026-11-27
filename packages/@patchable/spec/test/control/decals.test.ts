@@ -22,3 +22,21 @@ test('has nothing there to wire to', () => {
 
   expect(validate(wired).ok).toBe(false);
 });
+
+const image = { id: 'art', kind: 'image', source: 'data:image/png;base64,iVBORw0KGgo=' };
+
+test('takes a colour for a decal', () => {
+  expect(validate(module({ controls: [{ ...decal, color: 'signal' }] })).ok).toBe(true);
+  expect(validate(module({ controls: [{ ...decal, color: '#ff0000' }] })).ok).toBe(false);
+});
+
+test('takes an image only as data it carries itself', () => {
+  expect(validate(module({ controls: [image] })).ok).toBe(true);
+  [
+    'https://example.test/a.png',
+    'data:image/svg+xml;base64,PHN2Zz4=',
+    'data:image/png;base64,',
+  ].forEach((source) =>
+    expect(validate(module({ controls: [{ ...image, source }] })).ok).toBe(false),
+  );
+});

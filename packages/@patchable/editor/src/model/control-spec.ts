@@ -45,6 +45,12 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     kind: 'decal',
     ...base(model),
     shape: model.shape(),
+    ...present({ size: model.size(), turn: model.turn(), color: model.color() }),
+  }),
+  image: (model) => ({
+    kind: 'image',
+    ...base(model),
+    source: model.source(),
     ...present({ size: model.size(), turn: model.turn() }),
   }),
 };

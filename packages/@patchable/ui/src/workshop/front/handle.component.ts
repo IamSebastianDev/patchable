@@ -2,6 +2,7 @@ import { combined, derived, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
 import { decalStyle } from '../../decal/decal-style.js';
+import { IMAGE_SIZE } from '../../decal/image-size.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import type { Point } from '../../layout/point.js';
@@ -28,8 +29,10 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   button: 'size-9 -translate-y-1/2',
   led: 'size-5 -translate-y-1/2',
   scope: 'size-9 -translate-y-1/2',
-  // As big as the decal, which is a style, and behind the other handles as it is.
+  // As big as what is printed, which is a style, and behind the other handles as
+  // it is behind the other controls.
   decal: '-z-10 -translate-y-1/2',
+  image: '-z-10 -translate-y-1/2',
 };
 
 const clamp = (value: number, size: number) => Math.min(size, Math.max(0, value));
@@ -69,8 +72,10 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
   });
 
   const style =
-    control.kind === 'decal'
-      ? derived(combined([at, control.size]), ([point, size]) => decalStyle({ ...point, size }))
+    control.kind === 'decal' || control.kind === 'image'
+      ? derived(combined([at, control.size]), ([point, size]) =>
+          decalStyle({ ...point, size: size || (control.kind === 'image' ? IMAGE_SIZE : size) }),
+        )
       : positionStyle(at);
 
   return html`
