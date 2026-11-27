@@ -1,4 +1,4 @@
-import { derived, type Grain } from '@grainular/grains';
+import { combined, derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import './switch.component.css';
 
@@ -17,9 +17,10 @@ export const Switch = ({ throwAt, onPress, style }: SwitchProps) => html`
     class="switch"
     data-part="switch"
     data-on="${derived(throwAt, (at) => at > 0)}"
-    style="${style}"
+    style="${derived(combined([style, throwAt]), ([placed, at]) => `${placed}; --throw: ${at}`)}"
     ${on('click', onPress)}
   >
-    <span class="switch-lever" style="${derived(throwAt, (at) => `--throw: ${at}`)}"></span>
+    <span class="switch-lever"></span>
+    <span class="switch-tip"></span>
   </button>
 `;

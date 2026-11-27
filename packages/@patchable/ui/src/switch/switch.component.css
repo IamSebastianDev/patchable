@@ -1,17 +1,29 @@
-/* A lever that rides up its slot. */
+/*
+ * A tip that rides from the bottom of the switch, at --throw 0, to the top at 1.
+ * Plain here; each finish makes its own hardware of the parts.
+ */
 @reference '../theme/theme.css';
 
 .switch {
-  @apply border-knob-edge bg-jack-hole absolute h-10 w-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 p-0;
+  @apply absolute h-11 w-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer border-0 bg-transparent p-0;
+
+  &::before {
+    @apply border-knob-edge bg-jack-hole absolute inset-x-0.5 inset-y-0 rounded-full border-2;
+    content: '';
+  }
 }
 
-.switch-lever {
-  @apply bg-knob-edge absolute left-1/2 size-4 -translate-x-1/2 rounded-full shadow-md;
-  /* From the bottom of the slot at 0 to its top at 1. */
-  bottom: calc(--spacing(0.5) + var(--throw) * --spacing(4));
-  transition: bottom 100ms ease-out;
+.switch-lever,
+.switch-tip {
+  @apply absolute left-1/2 -translate-x-1/2;
 }
 
-.switch[data-on='true'] .switch-lever {
+.switch-tip {
+  @apply bg-knob-edge size-4 rounded-full;
+  top: calc(50% - --spacing(2) + (0.5 - var(--throw)) * --spacing(5));
+  transition: top 90ms ease-in;
+}
+
+.switch[data-on='true'] .switch-tip {
   @apply bg-led;
 }

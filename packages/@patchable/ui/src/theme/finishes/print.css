@@ -94,3 +94,43 @@ section[data-finish='print'] {
     box-shadow: none;
   }
 }
+
+/* An outlined slot with a block of ink in it, printed a little off like the rest. */
+[data-finish='print'] .switch::before {
+  border: 3px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+}
+
+[data-finish='print'] .switch-tip,
+[data-finish='print'] .switch[data-on='true'] .switch-tip {
+  width: 20px;
+  height: 18px;
+  top: calc(50% - 9px + (0.5 - var(--throw)) * 24px);
+  border-radius: 0;
+  background: var(--color-panel-ink);
+  box-shadow: 3px 3px 0 var(--color-art);
+}
+
+/* Ink in an outline, with the second colour behind. */
+[data-finish='print'] .meter[data-state='ok'] {
+  --fill: var(--color-panel-ink);
+}
+
+[data-finish='print'] .meter-gauge {
+  background: transparent;
+  box-shadow:
+    0 0 0 2px currentColor,
+    4px 4px 0 1px var(--color-art);
+}
+
+/* Dark segments are printed faintly, or an empty meter would not be there at all. */
+[data-finish='print'] .meter[data-look='segmented'] .meter-gauge {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+[data-finish='print'] .meter[data-look='circular'] .meter-gauge {
+  background: conic-gradient(from 225deg, var(--fill) calc(var(--level) * 270deg), transparent 0);
+  box-shadow: none;
+  border: 2px solid currentColor;
+}
