@@ -1,0 +1,51 @@
+/* The case, its rails and the things that sit around them. */
+@reference '../theme/theme.css';
+
+/* A cabinet the rows are set into. */
+.case {
+  @apply bg-rail relative box-content rounded-lg border-8 shadow-2xl select-none;
+  border-color: var(--color-case);
+}
+
+/* A mounting strip, with its row of threaded holes. */
+.case-rail {
+  @apply pointer-events-none absolute inset-x-0;
+  background:
+    radial-gradient(circle, var(--color-shade) 2px, transparent 2.5px) 0 0 / 15px 100% repeat-x,
+    linear-gradient(var(--color-jack), var(--color-jack-shade));
+}
+
+.slot-remove {
+  @apply border-button-edge bg-button text-muted absolute -top-3 left-1/2 z-10 grid size-6 -translate-x-1/2 cursor-pointer place-items-center rounded-full border p-0 opacity-0;
+
+  &:hover {
+    @apply text-danger opacity-100;
+  }
+
+  &:focus-visible {
+    @apply outline-accent opacity-100 outline-2;
+  }
+}
+
+.group:hover > .slot-remove {
+  @apply opacity-100;
+}
+
+/* The one control that matters most: a lamp over the word. */
+.power {
+  @apply border-button-edge bg-button text-muted grid cursor-pointer justify-items-center gap-1 rounded-lg border px-1 py-2 text-label tracking-widest uppercase;
+
+  &::before {
+    @apply bg-jack-hole size-2.5 rounded-full;
+    content: '';
+  }
+
+  &[data-powered='true'] {
+    @apply border-accent text-accent;
+
+    &::before {
+      background: var(--color-accent);
+      box-shadow: 0 0 8px 2px var(--color-accent);
+    }
+  }
+}

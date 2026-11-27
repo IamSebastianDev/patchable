@@ -17,6 +17,13 @@ export type {
 } from './node/node-manifest.js';
 export { type ModuleNode, NodeSchema } from './node/node-schema.js';
 export type { Cable, Plug } from './patch/cable.js';
+export {
+  type CableLook,
+  type CableMaterial,
+  cableMaterials,
+  DEFAULT_CABLE_LOOK,
+} from './patch/cable-look.js';
+export { type CaseSize, DEFAULT_CASE, DEFAULT_HP, type Place } from './patch/case-size.js';
 export { isSamePlug } from './patch/is-same-plug.js';
 export { type ScrewHead, screwHeads } from './patch/screw-heads.js';
 export { ID_PATTERN, IdSchema } from './shared/id-schema.js';

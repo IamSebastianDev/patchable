@@ -31,6 +31,8 @@
 
   --color-rack: #0d0e10;
   --color-rail: #08090a;
+  /* The cabinet around the rails. */
+  --color-case: #3a2a1e;
 
   --color-panel: #1f2124;
   --color-panel-ink: #ece7db;

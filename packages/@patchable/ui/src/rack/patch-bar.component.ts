@@ -50,8 +50,8 @@ export const PatchBar = ({ patches, current, unsaved, onSave, onOpen }: PatchFil
   });
 
   return html`
-    <div class="flex items-center gap-2">
-      <span class="text-muted text-xs" data-part="patch-title">${title}</span>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-panel-ink w-full text-xs" data-part="patch-title">${title}</span>
       <button type="button" class="tool" data-part="save-patch" ${on('click', () => void save())}>
         Save
       </button>

@@ -15,6 +15,7 @@ export const mountRack = () => {
   const choices = grain([{ source: 'spare', spec: oscillator, custom: false }]);
   const powered = grain(false);
   const screws = grain<ScrewHead>('slit');
+  const size = grain({ hp: 30, rows: 2 });
   const cables = grain<readonly Cable[]>([
     { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
   ]);
@@ -33,7 +34,13 @@ export const mountRack = () => {
         onAdd: ({ spec }) =>
           modules.update((all) => [
             ...all,
-            { id: `added${all.length}`, spec, values: { tune: grain(440) }, levels: {} },
+            {
+              id: `added${all.length}`,
+              spec,
+              at: grain({ row: 1, x: 0 }),
+              values: { tune: grain(440) },
+              levels: {},
+            },
           ]),
         onRemove: (id) => {
           cables.update((all) =>
@@ -44,6 +51,9 @@ export const mountRack = () => {
         cables,
         powered,
         screws,
+        size,
+        onResize: (next) => size.set(next),
+        onMove: (id, place) => built.find((module) => module.id === id)?.at.set(place),
         onScrews: (head) => screws.set(head),
         onPower: () => void presses.push(true),
         onPlug: (cable) =>
@@ -65,6 +75,7 @@ export const mountRack = () => {
     all,
     powered,
     screws,
+    size,
     presses,
     memory,
     cables,

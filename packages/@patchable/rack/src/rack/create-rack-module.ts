@@ -1,12 +1,17 @@
+import { grain } from '@grainular/grains';
+import type { Place } from '@patchable/spec';
 import type { PatchModule } from '../patch/rack-patch.js';
 import { createLevels } from './create-levels.js';
 import { createValues } from './create-values.js';
 
-/** A module as it sits in a rack: its spec, with the state of its panel. */
-export const createRackModule = ({ id, spec, source, values }: PatchModule) => ({
+type Placed = PatchModule & { readonly at: Place };
+
+/** A module as it sits in a rack: its spec, its place and the state of its panel. */
+export const createRackModule = ({ id, spec, source, values, at }: Placed) => ({
   id,
   spec,
   source,
+  at: grain(at),
   values: createValues({ spec, kept: values }),
   levels: createLevels(spec),
 });

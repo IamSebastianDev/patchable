@@ -16,6 +16,10 @@ Rack and workshop draw every control with the same views, from the same model. A
 `ControlHost` supplies what differs: in a rack, knobs turn the rack's values and
 jacks take cables; while designing, nothing is connected.
 
+The rack is a case on a canvas that pans and zooms. Modules are carried by their
+panel to any free place; power and adding are on the rail beside it, with the
+patch, the case size and the screws.
+
 ## Patching
 
 Drag from jack to jack, either way round. Grab a patched input to move its cable,

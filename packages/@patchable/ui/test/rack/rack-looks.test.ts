@@ -30,7 +30,9 @@ test('draws a module in a rack as it was designed', () => {
   mount(
     () =>
       Rack({
-        modules: grain([{ id: 'one', spec, values: { level }, levels: {} }]),
+        modules: grain([
+          { id: 'one', spec, at: grain({ row: 0, x: 0 }), values: { level }, levels: {} },
+        ]),
         choices: grain([]),
         files: memoryPatches().files,
         onAdd: nothing,
@@ -38,6 +40,9 @@ test('draws a module in a rack as it was designed', () => {
         cables: grain([]),
         powered: grain(false),
         screws: grain('slit'),
+        size: grain({ hp: 30, rows: 1 }),
+        onResize: nothing,
+        onMove: nothing,
         onPower: nothing,
         onPlug: nothing,
         onUnplug: nothing,

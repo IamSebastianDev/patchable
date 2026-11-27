@@ -2,6 +2,7 @@ import { createDirective } from '@grainular/nord';
 import type { Plug } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { onPress } from '../shared/on-press.js';
+import { scaleOf } from '../shared/scale-of.js';
 import { plugAt } from './plug-at.js';
 
 type Options = {
@@ -25,9 +26,12 @@ export const patchable = ({ patching, plug }: Options) => {
   return createDirective<HTMLElement>((jack) => {
     /** Pointer position in the coordinates the cables are drawn in. */
     const pointOf = ({ clientX, clientY }: PointerEvent) => {
-      const { left, top } = jack.closest('[data-rail]')!.getBoundingClientRect();
+      const rail = jack.closest<HTMLElement>('[data-rail]')!;
+      const { left, top } = rail.getBoundingClientRect();
+      // The case may be zoomed on its canvas.
+      const scale = scaleOf(rail);
 
-      return { x: clientX - left, y: clientY - top };
+      return { x: (clientX - left) / scale, y: (clientY - top) / scale };
     };
     const move = (next: PointerEvent) =>
       patching.move(pointOf(next), plugAt(next.clientX, next.clientY));

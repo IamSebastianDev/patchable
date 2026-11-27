@@ -1,94 +1,100 @@
-import { derived, type Grain } from '@grainular/grains';
+import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import type { Cable as CablePatch, Plug, ScrewHead } from '@patchable/spec';
-import { Plus } from 'lucide';
+import type { Cable as CablePatch, Place, Plug } from '@patchable/spec';
 import { Cable } from '../cable/cable.component.js';
 import { createCableShapes } from '../cable/create-cable-shapes.js';
 import { createPatching } from '../cable/create-patching.js';
+import { createCamera } from '../canvas/create-camera.js';
+import { pannable } from '../canvas/pannable.directive.js';
 import { locateJacks } from '../jack/locate-jacks.js';
+import { HP } from '../layout/panel-size.js';
 import type { RackModule } from '../panel/rack-module.js';
-import { openDialog } from '../dialog/open-dialog.js';
-import { Icon } from '../shared/icon.component.js';
-import { addModuleDialog } from './add-module.dialog.js';
-import type { ModuleChoice } from './module-choice.js';
-import { PatchBar } from './patch-bar.component.js';
-import type { PatchFiles } from './patch-files.js';
-import { ScrewPicker } from './screw-picker.component.js';
+import { caseGeometry } from './case-geometry.js';
+import { RackSidebar, type RackSidebarProps } from './rack-sidebar.component.js';
 import { Slot } from './slot.component.js';
+import '../workshop/workshop.component.css';
+import './rack.component.css';
 
-type RackProps = {
+type RackProps = RackSidebarProps & {
   readonly modules: Grain<readonly RackModule[]>;
-  /** What can be added to the rack. */
-  readonly choices: Grain<readonly ModuleChoice[]>;
-  readonly onAdd: (choice: ModuleChoice) => void;
-  readonly onRemove: (id: string) => void;
   readonly cables: Grain<readonly CablePatch[]>;
-  readonly powered: Grain<boolean>;
-  readonly screws: Grain<ScrewHead>;
-  readonly onPower: () => void;
   readonly onPlug: (cable: CablePatch) => void;
   readonly onUnplug: (input: Plug) => void;
-  readonly onScrews: (head: ScrewHead) => void;
-  readonly files: PatchFiles;
+  readonly onMove: (id: string, place: Place) => void;
+  readonly onRemove: (id: string) => void;
 };
 
 /**
- * The rack as seen from the front. It only shows state and reports what the user
- * does; it knows nothing about audio.
+ * The rack: the case on a canvas, and what is set up about it beside it. It only
+ * shows state and reports what the user does; it knows nothing about audio.
  */
 export const Rack = (props: RackProps) => {
-  const { modules, cables, powered, screws, onPower, onPlug, onUnplug, onScrews } = props;
-  const { choices, onAdd, onRemove, files } = props;
+  const { modules, cables, size, screws, onPlug, onUnplug, onMove, onRemove } = props;
+  const camera = createCamera();
 
-  // Where the jacks are, in whichever modules the rack holds.
+  // Where the jacks are, in whichever modules the rack holds, wherever they sit.
   const jacks = derived(modules, locateJacks);
   const locate = (plug: Plug) => jacks()(plug);
+  const moved = flattened(
+    derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
+  );
   const patching = createPatching({ cables, locate, onPlug, onUnplug });
-  const { patched, held } = createCableShapes({ cables, modules, drag: patching.drag, locate });
+  const { patched, held } = createCableShapes({
+    cables,
+    modules: moved,
+    drag: patching.drag,
+    locate,
+  });
 
-  const addModule = async () => {
-    const chosen = await openDialog(addModuleDialog, {
-      caption: 'Add a module',
-      props: { choices },
-    });
-    if (chosen) onAdd(chosen);
-  };
+  const world = derived(
+    camera.view,
+    ({ x, y, zoom }) => `transform: translate(${x}px, ${y}px) scale(${zoom})`,
+  );
+  const dimensions = derived(
+    size,
+    ({ hp, rows }) => `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px`,
+  );
+  // Two strips to a row, just above and just below its panels.
+  const strips = derived(size, ({ rows }) =>
+    Array.from({ length: rows }, (_, row) => [
+      caseGeometry.top(row) - caseGeometry.rail,
+      caseGeometry.top(row) + caseGeometry.pitch - caseGeometry.rail * 3 + 2,
+    ]).flat(),
+  );
+  const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
 
   return html`
-    <main class="font-rack text-panel-ink grid justify-items-start gap-4 p-6">
-      <div class="flex flex-wrap items-center gap-4">
+    <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row">
+      <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
+        <div
+          class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
+          data-part="stage"
+          ${pannable(camera)}
+        >
+          <div class="absolute top-6 left-6 origin-top-left" style="${world}" data-world>
+            <div class="case" style="${dimensions}" data-rail data-screws="${screws}">
+              ${$each(strips).$as(
+                (top) =>
+                  html`<div class="case-rail h-3" style="top: ${top}px" data-part="strip"></div>`,
+              )}
+              ${$each(derived(modules, (all) => [...all])).$as((module) =>
+                Slot({ module, patching, onMove, onRemove }),
+              )}
+              ${$each(patched).$as((path) => Cable({ path }))} ${Cable({ path: held })}
+            </div>
+          </div>
+        </div>
         <button
           type="button"
-          class="border-button-edge bg-button data-[powered=true]:border-accent data-[powered=true]:text-accent min-h-10 cursor-pointer rounded-lg border px-4 tracking-widest uppercase"
-          data-powered="${powered}"
-          data-part="power"
-          ${on('click', onPower)}
+          class="tool absolute right-3 bottom-3"
+          title="Reset the view"
+          data-part="reset-view"
+          ${on('click', camera.reset)}
         >
-          Power
+          ${percent}
         </button>
-        <button
-          type="button"
-          class="border-button-edge bg-button grid size-10 cursor-pointer place-items-center rounded-lg border p-0"
-          title="Add a module"
-          data-part="add-module"
-          ${on('click', () => void addModule())}
-        >
-          ${Icon({ src: Plus })}
-        </button>
-        ${ScrewPicker({ value: screws, onPick: onScrews })} ${PatchBar(files)}
       </div>
-      <!-- The cables are positioned against the rail, so it must hug its panels. -->
-      <!-- Room above the rail for the way to take a module out. -->
-      <div
-        class="bg-rail relative mt-4 flex min-h-95 min-w-90 select-none"
-        data-rail
-        data-screws="${screws}"
-      >
-        ${$each(derived(modules, (all) => [...all])).$as((module) =>
-          Slot({ module, patching, onRemove }),
-        )}
-        ${$each(patched).$as((path) => Cable({ path }))} ${Cable({ path: held })}
-      </div>
+      ${RackSidebar(props)}
     </main>
   `;
 };

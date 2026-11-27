@@ -1,28 +1,44 @@
+import { derived } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
+import type { Place } from '@patchable/spec';
 import { X } from 'lucide';
 import type { Patching } from '../cable/create-patching.js';
+import { HP } from '../layout/panel-size.js';
 import { Panel } from '../panel/panel.component.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { Icon } from '../shared/icon.component.js';
+import { carried } from './carried.directive.js';
+import { caseGeometry } from './case-geometry.js';
 
 type SlotProps = {
   readonly module: RackModule;
   readonly patching: Patching;
+  readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
 };
 
-/** A module in its place on the rail, with the way to take it out above it. */
-export const Slot = ({ module, patching, onRemove }: SlotProps) => html`
-  <div class="group relative flex-none" data-slot="${module.id}">
-    ${Panel({ module, patching })}
-    <button
-      type="button"
-      class="border-button-edge bg-button text-muted hover:text-danger focus-visible:outline-accent absolute -top-7 left-1/2 grid size-6 -translate-x-1/2 cursor-pointer place-items-center rounded-full border p-0 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 hover:opacity-100"
-      title="Take ${module.spec.name} out"
-      data-part="take-out"
-      ${on('click', () => onRemove(module.id))}
+/** A module in its place in the case, with the way to take it out. */
+export const Slot = ({ module, patching, onMove, onRemove }: SlotProps) => {
+  const { id, spec, at } = module;
+  const style = derived(at, ({ row, x }) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px`);
+
+  return html`
+    <div
+      class="group absolute cursor-grab touch-none active:cursor-grabbing"
+      data-slot="${id}"
+      style="${style}"
+      ${carried({ at, onMove: (place) => onMove(id, place) })}
     >
-      ${Icon({ src: X, size: 16 })}
-    </button>
-  </div>
-`;
+      ${Panel({ module, patching })}
+      <button
+        type="button"
+        class="slot-remove"
+        title="Take ${spec.name} out"
+        data-part="take-out"
+        ${on('click', () => onRemove(id))}
+      >
+        ${Icon({ src: X, size: 16 })}
+      </button>
+    </div>
+  `;
+};

@@ -14,10 +14,10 @@ const announce = () => {
 };
 
 export const RackPage = () => {
-  const { modules, cables, powered, screws } = rack;
+  const { modules, cables, powered, screws, size, move: onMove, resize: onResize } = rack;
   const { togglePower: onPower, plug: onPlug, unplug: onUnplug, setScrews: onScrews } = rack;
   const { add: onAdd, remove: onRemove } = rack;
-  const props = { modules, choices, cables, powered, screws, files };
+  const props = { modules, choices, cables, powered, screws, size, files, onMove, onResize };
 
   queueMicrotask(announce);
 

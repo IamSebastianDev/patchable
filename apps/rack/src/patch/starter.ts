@@ -9,9 +9,9 @@ const vco = { spec: oscillator, source: `builtin:${oscillator.name}` };
  */
 export const starter: RackPatch = {
   modules: [
-    { id: 'vco', ...vco },
-    { id: 'vco2', ...vco },
-    { id: 'out', spec: output, source: `builtin:${output.name}` },
+    { id: 'vco', ...vco, at: { row: 0, x: 0 } },
+    { id: 'vco2', ...vco, at: { row: 0, x: 6 } },
+    { id: 'out', spec: output, source: `builtin:${output.name}`, at: { row: 0, x: 12 } },
   ],
   cables: [{ from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } }],
 };

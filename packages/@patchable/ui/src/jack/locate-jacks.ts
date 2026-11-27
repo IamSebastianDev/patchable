@@ -1,6 +1,7 @@
 import type { Plug } from '@patchable/spec';
 import { layoutControls } from '../layout/layout-controls.js';
-import { panelWidth } from '../layout/panel-size.js';
+import { HP } from '../layout/panel-size.js';
+import { caseGeometry } from '../rack/case-geometry.js';
 import type { RackModule } from '../panel/rack-module.js';
 
 /**
@@ -10,18 +11,17 @@ import type { RackModule } from '../panel/rack-module.js';
  */
 export const locateJacks = (modules: readonly RackModule[]) => {
   const jacks = new Map(
-    modules.flatMap(({ id, spec }, index) => {
-      // Modules sit side by side: a left edge is the sum of the widths before it.
-      const left = modules
-        .slice(0, index)
-        .reduce((sum, module) => sum + panelWidth(module.spec.hp), 0);
+    modules.flatMap(({ id, spec, at }) => {
+      const { row, x: along } = at();
+      const left = along * HP;
+      const top = caseGeometry.top(row);
       const positions = layoutControls(spec);
 
       return spec.controls.flatMap((control) => {
         if (control.kind !== 'jack') return [];
 
         const { x, y } = positions.get(control.id)!;
-        return [[`${id}.${control.id}`, { dir: control.dir, x: left + x, y }] as const];
+        return [[`${id}.${control.id}`, { dir: control.dir, x: left + x, y: top + y }] as const];
       });
     }),
   );

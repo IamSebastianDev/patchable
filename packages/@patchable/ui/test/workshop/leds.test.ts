@@ -39,7 +39,9 @@ const mountLamp = (settings: Settings) => {
   mount(
     () =>
       Rack({
-        modules: grain([{ id: 'one', spec, values: {}, levels: { lamp: level } }]),
+        modules: grain([
+          { id: 'one', spec, at: grain({ row: 0, x: 0 }), values: {}, levels: { lamp: level } },
+        ]),
         choices: grain([]),
         files: memoryPatches().files,
         onAdd: nothing,
@@ -47,6 +49,9 @@ const mountLamp = (settings: Settings) => {
         cables: grain([]),
         powered: grain(true),
         screws: grain('slit'),
+        size: grain({ hp: 30, rows: 1 }),
+        onResize: nothing,
+        onMove: nothing,
         onPower: nothing,
         onPlug: nothing,
         onUnplug: nothing,

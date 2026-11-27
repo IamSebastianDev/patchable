@@ -14,6 +14,10 @@ rack.patch(); // all of it as plain data, kept current
 rack.replace(otherPatch);
 ```
 
+Modules sit anywhere in a case of `size.rows` rows, each `size.hp` wide. `move`
+refuses a place without room, `resize` never shrinks below what is in the case,
+and `add` takes the first free place, adding a row to a full case.
+
 `revise({ source, spec })` gives the modules from one source a new spec, keeping
 knob positions and the cables that still have their jacks.
 

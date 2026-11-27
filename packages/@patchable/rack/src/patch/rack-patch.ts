@@ -1,4 +1,4 @@
-import type { Cable, ModuleSpec, ScrewHead } from '@patchable/spec';
+import type { Cable, CableLook, CaseSize, ModuleSpec, Place, ScrewHead } from '@patchable/spec';
 
 /** One module in a rack, as plain data. */
 export type PatchModule = {
@@ -9,11 +9,19 @@ export type PatchModule = {
   readonly source?: string;
   /** Where its knobs and sliders stand, where not at their defaults. */
   readonly values?: Readonly<Record<string, number>>;
+  /** Where in the case it sits; left out, wherever there is room. */
+  readonly at?: Place | undefined;
 };
 
-/** What is in a rack, as plain data: which modules, how they are cabled and screwed in. */
+/**
+ * What is in a rack, as plain data: which modules and where, how they are cabled
+ * and screwed in, and the case that holds them.
+ */
 export type RackPatch = {
   readonly modules: readonly PatchModule[];
   readonly cables: readonly Cable[];
   readonly screws?: ScrewHead;
+  readonly size?: CaseSize | undefined;
+  /** What a cable looks like unless it says otherwise. */
+  readonly look?: CableLook | undefined;
 };
