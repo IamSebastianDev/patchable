@@ -1,0 +1,31 @@
+{
+  "name": "@patchable/editor",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@grainular/grains": "^2.4.0",
+    "@patchable/modules": "*",
+    "@patchable/nodes": "*",
+    "@patchable/rack": "*",
+    "@patchable/spec": "*",
+    "valibot": "^1.5.0"
+  },
+  "devDependencies": {
+    "@repository/configs": "*"
+  }
+}
