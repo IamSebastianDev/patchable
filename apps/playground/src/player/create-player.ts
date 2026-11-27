@@ -1,22 +1,24 @@
-import { instantiate } from '@patchable/runtime';
+import { instantiate, patch } from '@patchable/runtime';
 import type { ModuleSpec } from '@patchable/spec';
 
 type Options = {
-  readonly spec: ModuleSpec;
-  readonly volume: number;
+  readonly source: ModuleSpec;
+  readonly output: ModuleSpec;
 };
 
-/** Binds what to play and how loud, and returns `play`, which returns `stop`. */
+/** Binds the two modules to play, and returns `play`, which returns `stop`. */
 export const createPlayer =
-  ({ spec, volume }: Options) =>
+  ({ source, output }: Options) =>
   () => {
     // Browsers only let audio start from a user gesture, hence a context per play.
     const context = new AudioContext();
-    const master = new GainNode(context, { gain: volume });
-    master.connect(context.destination);
 
-    instantiate(spec, context).connect('out', master);
+    // One cable into the left input: the output plays it on both sides.
+    patch({
+      from: { module: instantiate(source, context), jack: 'out' },
+      to: { module: instantiate(output, context), jack: 'l' },
+    });
 
-    // Closing the context releases the module and everything else in it.
+    // Closing the context releases the modules and everything else in it.
     return () => void context.close();
   };
