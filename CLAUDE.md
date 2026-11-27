@@ -14,6 +14,7 @@ These apply to all code in this repository, including tests and configuration.
 - Treat `if/else` as a smell. Nested branches often mean a function owns too many decisions. When the domain has distinct states or variants, model them in the data and branch on those. Use guard clauses to keep the main path flat. Keep an `else` when it makes the logic clearer.
 - Keep functions focused. A function with eight unrelated outcomes probably owns too much control flow. Split it into named steps. Keep helpers local when they belong to one flow, and move them to module scope when they stand on their own.
 - Keep it lean. Handle edge cases as they arise. Validate input at the boundary, then trust the validated data downstream.
+- The less code, the better. Fix what breaks; don't necessarily defend against everything, or optimise, up front.
 - Default to immutability. Prefer `const` and avoid mutating existing values where practical. Use `let` when reassignment makes the logic clearer.
 
 ## Composition

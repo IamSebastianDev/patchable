@@ -9,7 +9,6 @@ import { locateJacks } from '../jack/locate-jacks.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
-import { remember } from '../shared/remember.js';
 import { addModuleDialog } from './add-module.dialog.js';
 import type { ModuleChoice } from './module-choice.js';
 import { PatchBar } from './patch-bar.component.js';
@@ -41,9 +40,9 @@ export const Rack = (props: RackProps) => {
   const { modules, cables, powered, screws, onPower, onPlug, onUnplug, onScrews } = props;
   const { choices, onAdd, onRemove, files } = props;
 
-  // Where the jacks are, worked out again only when the modules are others.
-  const located = remember(modules, locateJacks);
-  const locate = (plug: Plug) => located()(plug);
+  // Where the jacks are, in whichever modules the rack holds.
+  const jacks = derived(modules, locateJacks);
+  const locate = (plug: Plug) => jacks()(plug);
   const patching = createPatching({ cables, locate, onPlug, onUnplug });
   const { patched, held } = createCableShapes({ cables, modules, drag: patching.drag, locate });
 
