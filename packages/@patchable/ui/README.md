@@ -69,6 +69,10 @@ app that is about to switch away.
 Both plus dialogs show modules as small panels, yours and the built-in ones on
 two shelves behind a switch.
 
+Layers, on the rail, lists what the module is made of: the panel's parts and what
+is printed behind them, or the nodes on the back. A click selects; dragging a row
+restacks.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

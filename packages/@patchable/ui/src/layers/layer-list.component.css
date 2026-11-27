@@ -1,0 +1,18 @@
+/* A row of the list of everything in a module. */
+@reference '../theme/theme.css';
+
+.layer {
+  @apply text-panel-ink border-line bg-rack flex cursor-pointer items-center gap-2 rounded-md border px-2 py-1 text-left text-xs;
+
+  & span {
+    @apply truncate;
+  }
+
+  &:hover {
+    @apply border-button-edge;
+  }
+
+  &[data-selected='true'] {
+    @apply border-accent text-accent;
+  }
+}

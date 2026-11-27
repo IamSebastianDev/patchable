@@ -13,6 +13,7 @@ import { addImage } from '../action/add-image.js';
 import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
+import { reorder as moved } from '../action/reorder.js';
 import { moduleFile } from '../file/module-file.js';
 import { createHistory } from '../history/create-history.js';
 import { readModule } from '../file/read-module.js';
@@ -112,6 +113,17 @@ export const createEditor = () => {
   const insert = (type: string) =>
     select(addNode({ model: model(), manifest: registry[type]!, create }));
 
+  /** Restacks: puts a control, or a node, where another of its sort is. */
+  const reorder = (item: Selection, target: Selection) => {
+    const { controls, nodes } = model();
+
+    if ('ports' in item) {
+      if ('ports' in target) nodes.update((all) => moved(all, item, target));
+      return;
+    }
+    if (!('ports' in target)) controls.update((all) => moved(all, item, target));
+  };
+
   const removeSelected = () => {
     const current = selection();
     if (!current) return;
@@ -157,6 +169,7 @@ export const createEditor = () => {
     illustrate,
     insert,
     removeSelected,
+    reorder,
   };
 };
 

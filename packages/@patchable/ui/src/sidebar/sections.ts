@@ -1,7 +1,8 @@
 import type { WorkshopProps } from '../workshop/workshop-props.js';
 import type { ComponentFragment } from '@grainular/nord';
-import { Braces, PencilRuler, type IconNode } from 'lucide';
+import { Braces, Layers, PencilRuler, type IconNode } from 'lucide';
 import { Inspector } from '../inspector/inspector.component.js';
+import { LayerList } from '../layers/layer-list.component.js';
 import { Files } from '../workshop/files.component.js';
 import { Problems } from '../workshop/problems.component.js';
 import { Source } from '../workshop/source.component.js';
@@ -29,6 +30,12 @@ export const sections: readonly Section[] = [
       { title: 'Parts', content: Palette },
       { title: 'Properties', content: Inspector },
     ],
+  },
+  {
+    name: 'layers',
+    title: 'Layers',
+    icon: Layers,
+    groups: [{ title: 'Layers', content: LayerList }],
   },
   {
     name: 'source',
