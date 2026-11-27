@@ -1,0 +1,34 @@
+# Coding principles
+
+These apply to all code in this repository, including tests and configuration.
+
+## Organization
+
+- Group by domain first. Keep the code for a domain together. Within that domain, group by concern where it helps navigation.
+- One exported concern per file. A function and its related types belong together. Give unrelated exports their own files.
+
+## Control flow
+
+- Treat `if/else` as a smell. Nested branches often mean a function owns too many decisions. When the domain has distinct states or variants, model them in the data and branch on those. Use guard clauses to keep the main path flat. Keep an `else` when it makes the logic clearer.
+- Keep functions focused. A function with eight unrelated outcomes probably owns too much control flow. Split it into named steps. Keep helpers local when they belong to one flow, and move them to module scope when they stand on their own.
+- Keep it lean. Handle edge cases as they arise. Validate input at the boundary, then trust the validated data downstream.
+- Default to immutability. Prefer `const` and avoid mutating existing values where practical. Use `let` when reassignment makes the logic clearer.
+
+## Composition
+
+- Compose small pieces. Build functions and objects that can be combined to extend behavior. Prefer composition over inheritance.
+- Use higher-order functions. Bind configuration, state, or behavior once and return the handler, predicate, or cleanup function the caller needs.
+- Prefer named arrow exports for ordinary functions: `export const name = (...) => ...`.
+
+## TypeScript
+
+- Prefer `type` aliases over interfaces.
+- Let TypeScript infer. Type inputs and contracts that need to be declared. Let local variables and return types infer, including on exported functions.
+- Keep parameters on one line. If the formatter wraps the parameter list, switch to an explicitly typed options object and destructure it in the signature.
+- Lean on destructuring and property shorthand. Pull out the values you need and use shorthand when constructing objects.
+
+## Readability and documentation
+
+- Model code as a flow of data through processors to an end result. Prefer declarative over imperative wherever possible.
+- Give code rhythm. Code should read like poetry. Use names, whitespace, and logical blocks to make the sequence feel natural.
+- Document the thought process. Write freely about intent, assumptions, and tradeoffs. Document logical blocks so the reader can follow the reasoning. Let the code explain individual lines.
