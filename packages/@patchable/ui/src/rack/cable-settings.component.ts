@@ -1,27 +1,24 @@
 import { combined, derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Cable, CableLook, Plug } from '@patchable/spec';
-import { lookOf } from '../cable/look-of.js';
-import { LookPicker } from '../cable/look-picker.component.js';
+import type { Cable, Color, Plug } from '@patchable/spec';
+import { CableColorPicker } from '../cable/cable-color-picker.component.js';
 import '../workshop/workshop.component.css';
 
 type CableSettingsProps = {
-  /** The usual cable of the rack. */
-  readonly look: Grain<CableLook>;
+  /** The usual colour of the rack's cables. */
+  readonly cableColor: Grain<Color>;
   /** The cable that was clicked, if one is. */
   readonly picked: Grain<Cable | undefined>;
-  readonly onLook: (changes: Partial<CableLook>) => void;
-  readonly onRestyle: (cable: Cable, changes: Partial<CableLook>) => void;
+  readonly onCableColor: (color: Color) => void;
+  readonly onRecolor: (cable: Cable, color: Color) => void;
   readonly onUnplug: (input: Plug) => void;
 };
 
-/** The usual cable, and below it whichever one is picked. */
+/** The usual colour, and below it that of whichever cable is picked. */
 export const CableSettings = (props: CableSettingsProps) => {
-  const { look, picked, onLook, onRestyle, onUnplug } = props;
-  const own = derived(combined([picked, look]), ([cable, usual]) =>
-    cable ? lookOf(cable, usual) : usual,
-  );
-  const withPicked = (act: (cable: Cable) => void) => () => {
+  const { cableColor, picked, onCableColor, onRecolor, onUnplug } = props;
+  const own = derived(combined([picked, cableColor]), ([cable, usual]) => cable?.color ?? usual);
+  const withPicked = (act: (cable: Cable) => void) => {
     const cable = picked();
     if (cable) act(cable);
   };
@@ -30,7 +27,7 @@ export const CableSettings = (props: CableSettingsProps) => {
     <div class="grid gap-3">
       <div class="grid gap-2" data-part="usual-cable">
         <span class="text-muted text-xs">Every cable, unless it says otherwise</span>
-        ${LookPicker({ value: look, onPick: onLook })}
+        ${CableColorPicker({ value: cableColor, onPick: onCableColor })}
       </div>
       <div
         class="border-line grid gap-2 border-t pt-3"
@@ -38,18 +35,15 @@ export const CableSettings = (props: CableSettingsProps) => {
         hidden="${derived(picked, (cable) => !cable)}"
       >
         <span class="text-muted text-xs">The cable you picked</span>
-        ${LookPicker({
+        ${CableColorPicker({
           value: own,
-          onPick: (changes) => withPicked((cable) => onRestyle(cable, changes))(),
+          onPick: (color) => withPicked((cable) => onRecolor(cable, color)),
         })}
         <button
           type="button"
           class="tool"
           data-part="unplug"
-          ${on(
-            'click',
-            withPicked(({ to }) => onUnplug(to)),
-          )}
+          ${on('click', () => withPicked(({ to }) => onUnplug(to)))}
         >
           Unplug
         </button>

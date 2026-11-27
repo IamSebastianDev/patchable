@@ -16,8 +16,25 @@ const announce = () => {
 export const RackPage = () => {
   const { modules, cables, powered, screws, size, move: onMove, resize: onResize } = rack;
   const { togglePower: onPower, plug: onPlug, unplug: onUnplug, setScrews: onScrews } = rack;
-  const { add: onAdd, remove: onRemove, look, setLook: onLook, restyle: onRestyle } = rack;
-  const props = { modules, choices, cables, powered, screws, size, files, onMove, onResize, look };
+  const {
+    add: onAdd,
+    remove: onRemove,
+    cableColor,
+    setCableColor: onCableColor,
+    recolor: onRecolor,
+  } = rack;
+  const props = {
+    modules,
+    choices,
+    cables,
+    powered,
+    screws,
+    size,
+    files,
+    onMove,
+    onResize,
+    cableColor,
+  };
 
   queueMicrotask(announce);
 
@@ -29,7 +46,7 @@ export const RackPage = () => {
     onScrews,
     onAdd,
     onRemove,
-    onLook,
-    onRestyle,
+    onCableColor,
+    onRecolor,
   });
 };

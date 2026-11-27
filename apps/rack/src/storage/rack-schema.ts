@@ -1,11 +1,9 @@
-import { cableMaterials, colors, screwHeads } from '@patchable/spec';
+import { colors, screwHeads } from '@patchable/spec';
 import * as v from 'valibot';
 
 const plug = v.object({ module: v.string(), jack: v.string() });
 const place = v.object({ row: v.number(), x: v.number() });
-// A material there no longer is becomes the usual one, rather than losing the rack.
-const material = v.fallback(v.picklist(cableMaterials), cableMaterials[0]);
-const look = { material, color: v.picklist(colors) };
+const color = v.optional(v.picklist(colors));
 
 /**
  * A rack as it is kept. Modules are named by where their spec comes from, not
@@ -25,11 +23,11 @@ export const RackSchema = v.object({
     v.object({
       from: plug,
       to: plug,
-      look: v.optional(v.partial(v.object(look))),
+      color,
     }),
   ),
   size: v.optional(v.object({ hp: v.number(), rows: v.number() })),
-  look: v.optional(v.object(look)),
+  cableColor: color,
 });
 
 export type KeptRack = v.InferOutput<typeof RackSchema>;

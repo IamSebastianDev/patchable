@@ -1,6 +1,6 @@
 import type { Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Cable, CableLook, CaseSize, Plug, ScrewHead } from '@patchable/spec';
+import type { Cable, CaseSize, Color, Plug, ScrewHead } from '@patchable/spec';
 import { Plus } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
@@ -26,9 +26,9 @@ export type RackSidebarProps = {
   readonly onAdd: (choice: ModuleChoice) => void;
   readonly onScrews: (head: ScrewHead) => void;
   readonly onResize: (size: CaseSize) => void;
-  readonly look: Grain<CableLook>;
-  readonly onLook: (changes: Partial<CableLook>) => void;
-  readonly onRestyle: (cable: Cable, changes: Partial<CableLook>) => void;
+  readonly cableColor: Grain<Color>;
+  readonly onCableColor: (color: Color) => void;
+  readonly onRecolor: (cable: Cable, color: Color) => void;
   readonly onUnplug: (input: Plug) => void;
 };
 

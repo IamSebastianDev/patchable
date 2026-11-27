@@ -1,4 +1,4 @@
-import type { Cable, CableLook, CaseSize, ModuleSpec, Place, ScrewHead } from '@patchable/spec';
+import type { Cable, CaseSize, Color, ModuleSpec, Place, ScrewHead } from '@patchable/spec';
 
 /** One module in a rack, as plain data. */
 export type PatchModule = {
@@ -22,6 +22,6 @@ export type RackPatch = {
   readonly cables: readonly Cable[];
   readonly screws?: ScrewHead;
   readonly size?: CaseSize | undefined;
-  /** What a cable looks like unless it says otherwise. */
-  readonly look?: CableLook | undefined;
+  /** The colour of a cable that does not name one. */
+  readonly cableColor?: Color | undefined;
 };

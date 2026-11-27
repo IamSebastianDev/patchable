@@ -3,7 +3,6 @@ import { $each, html, on } from '@grainular/nord';
 import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
 import { Cable } from '../cable/cable.component.js';
 import { createPatching } from '../cable/create-patching.js';
-import { lookOf } from '../cable/look-of.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
 import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
@@ -32,7 +31,7 @@ const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
  * shows state and reports what the user does; it knows nothing about audio.
  */
 export const Rack = (props: RackProps) => {
-  const { modules, cables, size, screws, look, onPlug, onUnplug, onMove, onRemove } = props;
+  const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
@@ -60,7 +59,7 @@ export const Rack = (props: RackProps) => {
       ends: derived(combined([moved]), () =>
         there(from) && there(to) ? { a: locate(from), b: locate(to) } : undefined,
       ),
-      look: derived(look, (usual) => lookOf(cable, usual)),
+      color: derived(cableColor, (usual) => cable.color ?? usual),
       selected: derived(picked, (current) => current === cable),
       input: nameOf(to),
     });
@@ -110,7 +109,8 @@ export const Rack = (props: RackProps) => {
               ${$each(derived(modules, (all) => [...all])).$as((module) =>
                 Slot({ module, patching, onMove, onRemove }),
               )}
-              ${$each(derived(cables, (all) => [...all])).$as(drawn)} ${Cable({ ends: held, look })}
+              ${$each(derived(cables, (all) => [...all])).$as(drawn)}
+              ${Cable({ ends: held, color: cableColor })}
             </div>
           </div>
         </div>

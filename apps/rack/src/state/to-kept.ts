@@ -9,20 +9,20 @@ const keptModule = ({ id, source = '', values = {}, at }: PatchModule) => ({
   ...(at && { at: { ...at } }),
 });
 
-const keptCable = ({ from, to, look }: Cable) => ({
+const keptCable = ({ from, to, color }: Cable) => ({
   from: { ...from },
   to: { ...to },
-  ...(look && { look: { ...look } }),
+  ...(color && { color }),
 });
 
 /** A rack as it is kept: modules by source, without their specs. */
 export const toKept = (patch: RackPatch): KeptRack => {
-  const { modules, cables, screws = screwHeads[0], size, look } = patch;
+  const { modules, cables, screws = screwHeads[0], size, cableColor } = patch;
 
   return {
     screws,
     ...(size && { size: { ...size } }),
-    ...(look && { look: { ...look } }),
+    ...(cableColor && { cableColor }),
     modules: modules.map(keptModule),
     cables: cables.map(keptCable),
   };

@@ -22,33 +22,34 @@ const clickCable = (find: (selector: string) => Element) => {
 /** The cable that is patched, not the one in the hand. */
 const mounted = () => {
   const rack = mountRack();
-  const cable = () => rack.find('.cable');
   const stroke = () => getComputedStyle(rack.find('[data-part="cable"]')).stroke;
 
-  return { ...rack, cable, stroke, picked: () => rack.find('[data-part="picked-cable"]') };
+  return { ...rack, stroke, picked: () => rack.find('[data-part="picked-cable"]') };
 };
 
-test('draws cables as the rack usually has them', () => {
-  const { find, cable, stroke } = mounted();
-  expect([cable().dataset['material'], stroke()]).toEqual(['plastic', 'rgb(165, 90, 44)']);
+const swatch = (group: string, color: string) =>
+  `[data-part="${group}-cable"] [data-cable-color="${color}"]`;
 
-  find('[data-part="usual-cable"] [data-material-pick="braided"]').click();
-  find('[data-part="usual-cable"] [data-cable-color="teal"]').click();
+test('draws cables in the usual colour of the rack, with a plug at each end', () => {
+  const { find, all, stroke } = mounted();
+  expect(stroke()).toBe('rgb(165, 90, 44)');
+  expect(all('.cable')[0]!.querySelectorAll('[data-part="plug"]')).toHaveLength(2);
 
-  expect([cable().dataset['material'], stroke()]).toEqual(['braided', 'rgb(31, 111, 108)']);
+  find(swatch('usual', 'teal')).click();
+
+  expect(stroke()).toBe('rgb(31, 111, 108)');
 });
 
-test('gives a clicked cable a look of its own, which the usual leaves alone', () => {
-  const { find, cable, picked, cables, look } = mounted();
+test('gives a clicked cable a colour of its own, which the usual leaves alone', () => {
+  const { find, stroke, picked, cables, cableColor } = mounted();
   expect(picked().hidden).toBe(true);
 
   clickCable(find);
   expect(picked().hidden).toBe(false);
-  find('[data-part="picked-cable"] [data-material-pick="abstract"]').click();
-  look.set({ material: 'rubber', color: 'plum' });
+  find(swatch('picked', 'plum')).click();
+  cableColor.set('teal');
 
-  expect([cable().dataset['material'], cable().dataset['color']]).toEqual(['abstract', 'plum']);
-  expect(cables()[0]!.look).toEqual({ material: 'abstract' });
+  expect([stroke(), cables()[0]!.color]).toEqual(['rgb(95, 53, 102)', 'plum']);
 });
 
 test('unplugs the clicked cable, and lets go of it on a click elsewhere', () => {
@@ -73,30 +74,14 @@ test('never keeps the jack under a cable out of reach', () => {
   expect(hit?.closest('[data-jack]')).toBe(target);
 });
 
-test('keeps a cable its own look when it is moved to another jack', () => {
+test('keeps a cable its own colour when it is moved to another jack', () => {
   const { find, jack, cables } = mounted();
   clickCable(find);
-  find('[data-part="picked-cable"] [data-material-pick="abstract"]').click();
+  find(swatch('picked', 'plum')).click();
 
   grab(jack('out', 'l')).dropOn(jack('out', 'r'));
 
   expect(cables()).toEqual([
-    {
-      from: { module: 'vco', jack: 'out' },
-      to: { module: 'out', jack: 'r' },
-      look: { material: 'abstract' },
-    },
+    { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'r' }, color: 'plum' },
   ]);
-});
-
-test('ends in a plug at each jack, and a plain dot when abstract', () => {
-  const { find, all } = mounted();
-  const plugs = () => all('.cable')[0]!.querySelectorAll('[data-part="plug"]');
-  const collar = () => getComputedStyle(plugs()[0]!.querySelector('.plug-collar')!).display;
-  expect(plugs()).toHaveLength(2);
-  expect(collar()).not.toBe('none');
-
-  find('[data-part="usual-cable"] [data-material-pick="abstract"]').click();
-
-  expect(collar()).toBe('none');
 });

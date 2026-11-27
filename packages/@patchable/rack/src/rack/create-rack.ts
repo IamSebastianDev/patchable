@@ -1,11 +1,11 @@
 import { combined, derived, flattened, grain, readonly } from '@grainular/grains';
 import {
-  DEFAULT_CABLE_LOOK,
+  DEFAULT_CABLE_COLOR,
   isSamePlug,
   screwHeads,
   type Cable,
-  type CableLook,
   type CaseSize,
+  type Color,
   type Place,
   type Plug,
   type ScrewHead,
@@ -37,7 +37,7 @@ type State = {
   readonly cables: readonly Cable[];
   readonly screws: ScrewHead;
   readonly size: CaseSize;
-  readonly look: CableLook;
+  readonly cableColor: Color;
 };
 
 /** The rack as plain data, as it is at this moment. */
@@ -61,7 +61,7 @@ const opened = (patch: RackPatch) => {
     cables: fittingCables(patch),
     screws: patch.screws ?? screwHeads[0],
     size,
-    look: patch.look ?? DEFAULT_CABLE_LOOK,
+    cableColor: patch.cableColor ?? DEFAULT_CABLE_COLOR,
   };
 };
 
@@ -75,7 +75,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const cables = grain<readonly Cable[]>(start.cables);
   const screws = grain<ScrewHead>(start.screws);
   const size = grain<CaseSize>(start.size);
-  const look = grain<CableLook>(start.look);
+  const cableColor = grain<Color>(start.cableColor);
   const powered = grain(false);
 
   // Follows every knob and place of every module there is, whichever those are.
@@ -85,13 +85,13 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     ),
   );
   /** The rack as plain data, kept current: what to save. */
-  const patch = derived(combined([modules, cables, screws, size, look, states]), () =>
+  const patch = derived(combined([modules, cables, screws, size, cableColor, states]), () =>
     written({
       modules: modules(),
       cables: cables(),
       screws: screws(),
       size: size(),
-      look: look(),
+      cableColor: cableColor(),
     }),
   );
 
@@ -133,13 +133,9 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     size.set({ hp: Math.max(least.hp, hp), rows: Math.max(least.rows, rows) });
   };
 
-  /** Gives one cable a look of its own. */
-  const restyle = (cable: Cable, changes: Partial<CableLook>) =>
-    cables.update((all) =>
-      all.map((other) =>
-        other === cable ? { ...cable, look: { ...cable.look, ...changes } } : other,
-      ),
-    );
+  /** Gives one cable a colour of its own. */
+  const recolor = (cable: Cable, color: Color) =>
+    cables.update((all) => all.map((other) => (other === cable ? { ...cable, color } : other)));
 
   /** Takes a module out, its cables first, so none is left without an end. */
   const remove = (id: string) => {
@@ -170,7 +166,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     modules.set(state.modules);
     cables.set(state.cables);
     screws.set(state.screws);
-    look.set(state.look);
+    cableColor.set(state.cableColor);
   };
 
   // Holding the way to power off is what being powered means.
@@ -197,13 +193,13 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     powered: readonly(powered),
     screws: readonly(screws),
     size: readonly(size),
-    look: readonly(look),
+    cableColor: readonly(cableColor),
     patch,
     setScrews: (head: ScrewHead) => screws.set(head),
-    setLook: (changes: Partial<CableLook>) => look.update((now) => ({ ...now, ...changes })),
+    setCableColor: (color: Color) => cableColor.set(color),
     move,
     resize,
-    restyle,
+    recolor,
     togglePower,
     plug,
     unplug,

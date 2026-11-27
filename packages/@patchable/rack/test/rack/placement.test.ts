@@ -47,14 +47,13 @@ test('fills gaps first, and adds a row when the case is full', () => {
   expect(rack.size().rows).toBe(2);
 });
 
-test('gives one cable a look of its own, and the rest the default', () => {
+test('gives one cable a colour of its own, and the rest the usual one', () => {
   const { rack } = offlineRack();
   const [cable] = rack.cables();
 
-  rack.setLook({ material: 'braided' });
-  rack.restyle(cable!, { color: 'teal' });
+  rack.setCableColor('moss');
+  rack.recolor(cable!, 'teal');
 
-  expect(rack.look()).toEqual({ material: 'braided', color: 'rust' });
-  expect(rack.cables()[0]!.look).toEqual({ color: 'teal' });
-  expect(rack.patch().cables[0]!.look).toEqual({ color: 'teal' });
+  expect([rack.cableColor(), rack.cables()[0]!.color]).toEqual(['moss', 'teal']);
+  expect(rack.patch().cables[0]!.color).toBe('teal');
 });

@@ -1,4 +1,4 @@
-import type { CableLook } from './cable-look.js';
+import type { Color } from '../look/colors.js';
 
 /** A jack of one module among several. */
 export type Plug = {
@@ -10,6 +10,6 @@ export type Plug = {
 export type Cable = {
   readonly from: Plug;
   readonly to: Plug;
-  /** Where it differs from the rack's usual cable. */
-  readonly look?: { readonly [K in keyof CableLook]?: CableLook[K] | undefined } | undefined;
+  /** Where it differs from the rack's usual colour. */
+  readonly color?: Color | undefined;
 };
