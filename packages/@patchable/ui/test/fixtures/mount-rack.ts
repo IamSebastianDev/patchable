@@ -45,7 +45,7 @@ export const mountRack = () => {
     presses,
     cables,
     tune: modules[0]!.values.tune!,
-    dial: () => find('[data-module="vco"] [role="slider"]'),
+    dial: () => find('[data-module="vco"] [data-part="knob-dial"]'),
     jack: (module: string, jack: string) => find(`[data-module="${module}"][data-jack="${jack}"]`),
   };
 };

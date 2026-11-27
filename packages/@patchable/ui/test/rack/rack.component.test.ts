@@ -25,8 +25,8 @@ test('reports a press of the power button and shows the state it is given', () =
 
   find('[data-part="power"]').click();
   expect(presses).toHaveLength(1);
-  expect(find('[data-part="power"]').getAttribute('aria-pressed')).toBe('false');
+  expect(find('[data-part="power"]').dataset['powered']).toBe('false');
 
   powered.set(true);
-  expect(find('[data-part="power"]').getAttribute('aria-pressed')).toBe('true');
+  expect(find('[data-part="power"]').dataset['powered']).toBe('true');
 });

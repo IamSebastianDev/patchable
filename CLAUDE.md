@@ -39,4 +39,12 @@ These apply to all code in this repository, including tests and configuration.
 
 - Use Tailwind utilities inline. Where that gets unreadable, move to a CSS file beside the component and use `@apply`.
 - Colours and fonts are theme tokens in `@patchable/ui/theme.css`; don't hard-code them in components. Panels, knobs and LEDs will be themeable by overriding tokens.
+- Avoid arbitrary values such as `text-[13px]`. Use the scale, or add the value to the theme when there is a good reason to deviate.
+
+## Nørd
+
+- Don't add `$withKey` when items already have stable identities; returning the item itself only repeats what `$each` does.
+- Pick between components with a dictionary lookup rather than a `switch`.
+- Skip ARIA attributes.
+- Directives are the home for DOM behaviour such as turning and patching.
 

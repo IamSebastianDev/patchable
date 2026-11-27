@@ -49,9 +49,8 @@ test('resets on double click', () => {
 });
 
 test('shows its value, however it was changed', () => {
-  const { tune, find, dial } = mountRack();
+  const { tune, find } = mountRack();
   tune.set(220.4);
 
   expect(find('[data-module="vco"] [data-part="knob-value"]').textContent).toBe('220');
-  expect(dial().getAttribute('aria-valuetext')).toBe('220');
 });

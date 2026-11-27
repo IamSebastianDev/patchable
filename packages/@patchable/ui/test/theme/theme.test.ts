@@ -17,6 +17,15 @@ test('re-themes one panel by setting a token on it', () => {
   expect(background(find('[data-module="out"]'))).toBe('rgb(31, 33, 36)');
 });
 
+test('takes lettering sizes and stroke ends from the theme', () => {
+  const { find } = mountRack();
+  const style = (selector: string) => getComputedStyle(find(selector));
+
+  expect(style('[data-part="panel-title"]').fontSize).toBe('13px');
+  expect(style('[data-part="knob-label"]').fontSize).toBe('9px');
+  expect(style('[data-part="cable"]').strokeLinecap).toBe('round');
+});
+
 test('applies the component style sheets', () => {
   const { find } = mountRack();
 

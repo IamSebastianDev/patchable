@@ -11,7 +11,8 @@ type PanelProps = {
 };
 
 /** The front of a module, drawn entirely from its spec. */
-export const Panel = ({ module: { id, spec, values }, patching }: PanelProps) => {
+export const Panel = ({ module, patching }: PanelProps) => {
+  const { id, spec } = module;
   const { controls, name, title = name, hp } = spec;
   const positions = layoutControls(spec);
 
@@ -19,20 +20,13 @@ export const Panel = ({ module: { id, spec, values }, patching }: PanelProps) =>
     <section
       class="bg-panel text-panel-ink ring-panel-edge relative flex-none ring-1 ring-inset"
       data-module="${id}"
-      aria-label="${name}"
       style="width: ${panelWidth(hp)}px; height: ${PANEL_HEIGHT}px"
     >
-      <h2 class="pt-3.5 text-center text-[13px] font-bold tracking-widest" data-part="panel-title">
+      <h2 class="pt-3.5 text-center text-title font-bold tracking-widest" data-part="panel-title">
         ${title}
       </h2>
       ${controls.map((control) =>
-        Control({
-          module: id,
-          patching,
-          control,
-          value: values[control.id],
-          ...positions.get(control.id)!,
-        }),
+        Control(control.kind, { control, module, patching, ...positions.get(control.id)! }),
       )}
     </section>
   `;

@@ -13,6 +13,10 @@
 @theme {
   --font-rack: ui-monospace, Menlo, monospace;
 
+  /* Panel lettering is smaller than anything on Tailwind's own scale. */
+  --text-label: 9px;
+  --text-title: 13px;
+
   --color-rack: #0d0e10;
   --color-rail: #08090a;
 
@@ -38,4 +42,9 @@
 
   --color-accent: #f08a4b;
   --color-cable: #f0884a;
+}
+
+/* Tailwind has no utility for the ends of a stroke. */
+@utility stroke-round {
+  stroke-linecap: round;
 }

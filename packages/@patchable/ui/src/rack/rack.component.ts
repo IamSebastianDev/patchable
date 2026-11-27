@@ -42,8 +42,8 @@ export const Rack = ({ modules, cables, powered, onPower, onPlug, onUnplug }: Ra
     <main class="font-rack text-panel-ink grid justify-items-start gap-4 p-6">
       <button
         type="button"
-        class="border-button-edge bg-button aria-pressed:border-accent aria-pressed:text-accent min-h-10 cursor-pointer rounded-lg border px-4 tracking-[0.14em] uppercase"
-        aria-pressed="${powered}"
+        class="border-button-edge bg-button data-[powered=true]:border-accent data-[powered=true]:text-accent min-h-10 cursor-pointer rounded-lg border px-4 tracking-widest uppercase"
+        data-powered="${powered}"
         data-part="power"
         ${on('click', onPower)}
       >
@@ -52,11 +52,7 @@ export const Rack = ({ modules, cables, powered, onPower, onPlug, onUnplug }: Ra
       <!-- The cables are positioned against the rail, so it must hug its panels. -->
       <div class="bg-rail relative flex" data-rail>
         ${modules.map((module) => Panel({ module, patching }))}
-        <!-- A path is the identity of a cable's drawing: a moved cable is redrawn. -->
-        ${$each(shapes)
-          .$withKey((path) => path)
-          .$as((path) => Cable({ path }))}
-        ${Cable({ path: held })}
+        ${$each(shapes).$as((path) => Cable({ path }))} ${Cable({ path: held })}
       </div>
     </main>
   `;

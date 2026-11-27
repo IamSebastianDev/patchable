@@ -6,9 +6,9 @@ import { html } from '@grainular/nord';
  * template to be parsed as SVG.
  */
 export const Cable = ({ path }: { readonly path: string | Grain<string> }) => html`
-  <svg class="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true">
+  <svg class="pointer-events-none absolute inset-0 size-full overflow-visible">
     <path
-      class="stroke-cable fill-none stroke-6 opacity-90 [stroke-linecap:round]"
+      class="stroke-cable fill-none stroke-6 opacity-90 stroke-round"
       d="${path}"
       data-part="cable"
     ></path>

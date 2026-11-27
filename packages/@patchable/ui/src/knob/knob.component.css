@@ -10,11 +10,11 @@
 }
 
 .knob-pointer {
-  @apply absolute inset-[3px];
+  @apply absolute inset-0.75;
   rotate: var(--turn);
 
   &::after {
-    @apply bg-knob-pointer absolute top-0 left-[calc(50%-1px)] h-3.5 w-0.5;
+    @apply bg-knob-pointer absolute top-0 left-1/2 h-3.5 w-0.5 -translate-x-1/2;
     content: '';
   }
 }

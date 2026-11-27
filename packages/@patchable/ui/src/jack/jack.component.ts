@@ -28,8 +28,7 @@ export const Jack = ({ label, dir, plug, patching, x, y }: JackProps) => {
   return html`
     <button
       type="button"
-      class="group data-[state=dim]:opacity-35 focus-visible:outline-accent absolute grid size-[34px] -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none place-items-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-2"
-      aria-label="${label} ${dir === 'in' ? 'input' : 'output'}"
+      class="group data-[state=dim]:opacity-35 focus-visible:outline-accent absolute grid size-8.5 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none place-items-center rounded-full border-0 bg-transparent p-0 focus-visible:outline-2"
       data-module="${plug.module}"
       data-jack="${plug.jack}"
       data-dir="${dir}"
@@ -38,7 +37,7 @@ export const Jack = ({ label, dir, plug, patching, x, y }: JackProps) => {
       ${patchable({ patching, plug })}
     >
       <span
-        class="group-data-[dir=out]:bg-plate group-data-[dir=out]:text-plate-ink pointer-events-none absolute bottom-[33px] rounded-sm px-1 py-px text-[9px] uppercase"
+        class="group-data-[dir=out]:bg-plate group-data-[dir=out]:text-plate-ink pointer-events-none absolute bottom-8.25 rounded-sm px-1 py-px text-label uppercase"
         data-part="jack-label"
       >
         ${label}
