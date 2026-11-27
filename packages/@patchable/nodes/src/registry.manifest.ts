@@ -1,7 +1,9 @@
 import type { ManifestRegistry } from '@patchable/spec';
 import { biquadFilter } from './biquad-filter/biquad-filter.manifest.js';
+import { channelMerger } from './channel-merger/channel-merger.manifest.js';
 import { constantSource } from './constant-source/constant-source.manifest.js';
 import { delay } from './delay/delay.manifest.js';
+import { destination } from './destination/destination.manifest.js';
 import { gain } from './gain/gain.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 
@@ -12,6 +14,8 @@ export const manifests = {
   gain,
   constantSource,
   delay,
+  channelMerger,
+  destination,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;
