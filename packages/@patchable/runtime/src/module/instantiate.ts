@@ -1,3 +1,4 @@
+import { createButtons } from '../button/create-buttons.js';
 import { createSetters } from '../control/create-setters.js';
 import { createJacks } from '../jack/create-jacks.js';
 import { createLeds } from '../led/create-leds.js';
@@ -19,8 +20,11 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
   const jacks = createJacks({ spec, context });
   const leds = createLeds({ spec, context });
   const lamps = new Map([...leds].map(([id, { node }]) => [id, node]));
-  connectWires({ spec, nodes, jacks: jacks.nodes, lamps });
-  const setters = createSetters({ spec, nodes, context });
+  const buttons = createButtons({ spec, context });
+  connectWires({ spec, nodes, jacks: jacks.nodes, buttons, lamps });
+  const setters = createSetters({ spec, nodes, buttons, context });
+  /** Settles when every node is complete: nothing needs waiting for but a processor. */
+  const ready = Promise.all([...nodes.values()].map((node) => node.ready ?? Promise.resolve()));
 
   let disposed = false;
 
@@ -28,10 +32,13 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     if (disposed) throw new Error('The module has been disposed.');
   };
 
-  /** Turns a knob or slider, in real units, or a switch, to an option's number. */
+  /**
+   * Turns a knob or slider, in real units, or a switch, to an option's number, or
+   * presses a button with 1 and lets go with 0.
+   */
   const set = (control: string, value: number) => {
     const setter = setters.get(control);
-    if (!setter) throw new Error(`No knob, slider or switch "${control}".`);
+    if (!setter) throw new Error(`No knob, slider, switch or button "${control}".`);
 
     setter(value);
   };
@@ -90,9 +97,13 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     nodes.forEach((node) => node.dispose());
     jacks.nodes.forEach((jack) => jack.disconnect());
     lamps.forEach((lamp) => lamp.disconnect());
+    buttons.forEach((button) => {
+      button.stop();
+      button.disconnect();
+    });
   };
 
-  return { set, connect, inlet, level, drift, dispose };
+  return { set, connect, inlet, level, drift, ready, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

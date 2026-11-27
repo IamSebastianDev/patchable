@@ -1,0 +1,14 @@
+/* A cap that sinks into its collar. Plain here; each finish makes it its own. */
+@reference '../theme/theme.css';
+
+.push {
+  @apply border-knob-edge bg-jack-hole absolute grid size-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer touch-none place-items-center rounded-full border-2 p-0;
+}
+
+.push-cap {
+  @apply bg-knob size-5 rounded-full;
+}
+
+.push[data-down='true'] .push-cap {
+  @apply scale-90 brightness-75;
+}

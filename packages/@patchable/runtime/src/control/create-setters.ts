@@ -5,17 +5,19 @@ type Options = {
   readonly spec: ModuleSpec;
   readonly nodes: ReadonlyMap<string, NodeInstance>;
   readonly context: BaseAudioContext;
+  readonly buttons: ReadonlyMap<string, ConstantSourceNode>;
 };
 
 /**
- * One setter per knob, slider and switch, driving every input it is wired to.
+ * One setter per knob, slider, switch and button. The first three drive every input
+ * they are wired to; a button is a signal of its own, and takes 0 or 1.
  * Knobs and sliders take real units, kept within their range; a switch takes the
  * number of an option. Each starts at its default.
  *
  * While audio is running a turn glides, so it does not click. Before that there
  * is nothing to hear, and the value applies at once.
  */
-export const createSetters = ({ spec: { controls, wires }, nodes, context }: Options) => {
+export const createSetters = ({ spec: { controls, wires }, nodes, buttons, context }: Options) => {
   const inputs = new Map<string, InputBinding>(
     [...nodes].flatMap(([id, node]) =>
       Object.entries(node.inputs).map(([port, input]) => [`${id}.${port}`, input] as const),
@@ -35,6 +37,15 @@ export const createSetters = ({ spec: { controls, wires }, nodes, context }: Opt
 
   return new Map(
     controls.flatMap((control) => {
+      if (control.kind === 'button') {
+        const { offset } = buttons.get(control.id)!;
+        const set = (value: number) => {
+          offset.value = value > 0 ? 1 : 0;
+        };
+
+        return [[control.id, set] as const];
+      }
+
       if (control.kind === 'switch') {
         const { id, options, default: initial = options[0]! } = control;
         const targets = wiredTo(id);

@@ -3,6 +3,7 @@ import { createChannelMerger } from './channel-merger/channel-merger.factory.js'
 import { createConstantSource } from './constant-source/constant-source.factory.js';
 import { createDelay } from './delay/delay.factory.js';
 import { createDestination } from './destination/destination.factory.js';
+import { createEnvelope } from './envelope/envelope.factory.js';
 import { createGain } from './gain/gain.factory.js';
 import type { NodeFactory } from './instance/node-instance.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
@@ -14,6 +15,7 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   oscillator: createOscillator,
   biquadFilter: createBiquadFilter,
   gain: createGain,
+  envelope: createEnvelope,
   constantSource: createConstantSource,
   delay: createDelay,
   channelMerger: createChannelMerger,

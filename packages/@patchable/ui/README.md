@@ -9,8 +9,8 @@ mount(() => Rack({ modules, cables, powered, screws, onPower, onPlug, onUnplug, 
 });
 ```
 
-Knobs, sliders, switches, meters, jacks, LEDs, decals and pictures are drawn. Buttons and
-scopes are not drawn yet.
+Knobs, sliders, switches, buttons, meters, jacks, LEDs, decals and pictures are
+drawn. Only scopes are not yet.
 
 Rack and workshop draw every control with the same views, from the same model. A
 `ControlHost` supplies what differs: in a rack, knobs turn the rack's values and

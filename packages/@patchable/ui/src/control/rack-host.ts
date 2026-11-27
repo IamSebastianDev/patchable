@@ -47,6 +47,19 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         onPress: () => value.update((index) => (index + 1) % options().length),
       };
     },
+    // A toggle changes over with each push; any other is down while it is held.
+    push: ({ id, mode }) => {
+      const value = module.values[id()]!;
+      const latching = () => mode() === 'toggle';
+
+      return {
+        down: derived(value, (held) => held > 0),
+        onDown: () => value.update((held) => (latching() && held > 0 ? 0 : 1)),
+        onUp: () => {
+          if (!latching()) value.set(0);
+        },
+      };
+    },
     meter: ({ id }) =>
       supply?.meters.includes(id())
         ? loadMeter({ ...power, capacity: supply.capacity })

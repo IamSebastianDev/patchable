@@ -21,6 +21,11 @@ export const designHost: ControlHost = {
     ),
     onPress: () => undefined,
   }),
+  push: ({ default: initial }) => ({
+    down: derived(initial, (on) => Boolean(on)),
+    onDown: () => undefined,
+    onUp: () => undefined,
+  }),
   meter: () => ({ level: grain(0.6), text: grain(''), state: grain('ok') }),
   jack: () => ({ state: grain('idle'), behaviour: inert }),
 };

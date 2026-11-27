@@ -4,6 +4,7 @@ import { channelMerger } from './channel-merger/channel-merger.manifest.js';
 import { constantSource } from './constant-source/constant-source.manifest.js';
 import { delay } from './delay/delay.manifest.js';
 import { destination } from './destination/destination.manifest.js';
+import { envelope } from './envelope/envelope.manifest.js';
 import { gain } from './gain/gain.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { supply } from './supply/supply.manifest.js';
@@ -13,6 +14,7 @@ export const manifests = {
   oscillator,
   biquadFilter,
   gain,
+  envelope,
   constantSource,
   delay,
   channelMerger,

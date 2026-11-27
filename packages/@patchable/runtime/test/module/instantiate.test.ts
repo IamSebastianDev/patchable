@@ -119,3 +119,47 @@ test('pulls the pitch by what drifts it, and lets go again', async () => {
 
   expect(Math.abs(cycles(await render(context)) - 220)).toBeLessThanOrEqual(1);
 });
+
+test('sends 1 while a button is down and 0 while it is up', async () => {
+  const context = offline();
+  const keyed: ModuleSpec = {
+    name: 'Key',
+    controls: [
+      { id: 'key', kind: 'button' },
+      { id: 'out', kind: 'jack', dir: 'out' },
+    ],
+    nodes: [],
+    wires: [['key', 'out']],
+  };
+  const instance = instantiate(keyed, context);
+  instance.connect('out', context.destination);
+
+  instance.set('key', 1);
+
+  expect(peak(await render(context))).toBe(1);
+});
+
+test('shapes a gate with an envelope', async () => {
+  const context = offline();
+  const shaped: ModuleSpec = {
+    name: 'Shaped',
+    controls: [
+      { id: 'key', kind: 'button', default: true },
+      { id: 'out', kind: 'jack', dir: 'out' },
+    ],
+    nodes: [{ id: 'env', type: 'envelope', params: { attack: 0.5, decay: 0.1, sustain: 0.25 } }],
+    wires: [
+      ['key', 'env.gate'],
+      ['env.out', 'out'],
+    ],
+  };
+  const instance = instantiate(shaped, context);
+  instance.connect('out', context.destination);
+  await instance.ready;
+
+  const samples = await render(context);
+  const at = (seconds: number) => Math.round(samples[Math.round(seconds * 48_000)]! * 100) / 100;
+
+  // Half way up, all the way up, then down to what it holds.
+  expect([at(0.25), at(0.5), at(0.9)]).toEqual([0.5, 1, 0.25]);
+});

@@ -1,6 +1,7 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
 import type { Fragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
+import type { ButtonHandling } from '../button/button-handling.js';
 import type { MeterReading } from '../meter/meter-reading.js';
 
 type Kind = ControlModel['kind'];
@@ -24,6 +25,8 @@ export type ControlHost = {
     readonly throwAt: Grain<number>;
     readonly onPress: () => void;
   };
+  /** Whether a button is down, and what pushing and letting go do. */
+  readonly push: (control: ModelBy['button']) => ButtonHandling;
   /** What a meter shows. */
   readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */

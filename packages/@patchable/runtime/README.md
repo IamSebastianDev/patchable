@@ -18,6 +18,7 @@ oscillator.dispose();
 
 An LED only listens: `level('led')` is the peak of the signal into it right now.
 
-So far: native nodes, knobs, sliders, switches, meters, LEDs, jacks with normals, and one cable per
-input jack. Buttons and scopes are refused. Decals and images are only
+So far: native nodes, knobs, sliders, switches, buttons, meters, LEDs, jacks with normals, and one cable per
+input jack. Scopes are refused. An instance's `ready` settles once every node is complete,
+which only an envelope makes you wait for. Decals and images are only
 looks, and are ignored.

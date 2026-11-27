@@ -234,3 +234,30 @@ section[data-finish='machined'] {
     ),
     color-mix(in srgb, var(--led) 25%, var(--color-jack-hole));
 }
+
+/* A metal collar, and in it a domed cap standing proud until it is pushed in. */
+[data-finish='machined'] .push {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--color-jack-hole) 58%,
+    var(--color-jack-shade) 62%,
+    var(--color-jack) 80%,
+    var(--color-jack-shade)
+  );
+  box-shadow: 2px 3px 4px color-mix(in srgb, var(--color-shade) 40%, transparent);
+}
+
+[data-finish='machined'] .push-cap {
+  background: linear-gradient(
+    135deg,
+    var(--color-knob-highlight),
+    var(--color-knob) 55%,
+    var(--color-knob-edge)
+  );
+  box-shadow: 1px 2px 3px color-mix(in srgb, var(--color-shade) 70%, transparent);
+}
+
+[data-finish='machined'] .push[data-down='true'] .push-cap {
+  box-shadow: inset 1px 2px 4px color-mix(in srgb, var(--color-shade) 60%, transparent);
+}

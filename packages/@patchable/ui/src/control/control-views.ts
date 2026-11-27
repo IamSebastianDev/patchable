@@ -5,6 +5,7 @@ import { decalPaths } from '../decal/decal-paths.js';
 import { decalStyle } from '../decal/decal-style.js';
 import { Decal } from '../decal/decal.component.js';
 import { Picture } from '../decal/picture.component.js';
+import { Button } from '../button/button.component.js';
 import { Jack } from '../jack/jack.component.js';
 import { Knob } from '../knob/knob.component.js';
 import { controlSizes } from '../layout/control-sizes.js';
@@ -96,6 +97,9 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
 const toggle = ({ control, at, host }: ViewProps<'switch'>) =>
   Switch({ ...host.toggle(control), style: positionStyle(at) });
 
+const button = ({ control, at, host }: ViewProps<'button'>) =>
+  Button({ ...host.push(control), style: positionStyle(at) });
+
 const meter = ({ control, at, host }: ViewProps<'meter'>) =>
   Meter({
     ...host.meter(control),
@@ -117,7 +121,7 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   jack,
   switch: toggle,
   meter,
-  button: blank,
+  button,
   led,
   scope: blank,
   decal,

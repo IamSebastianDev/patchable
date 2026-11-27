@@ -116,3 +116,19 @@ section[data-finish='print'] {
 [data-finish='print'] .meter .led-lamp[data-color='theme'] {
   --led: var(--color-led);
 }
+
+/* A disc of ink in a ring, printed off its second colour until it is pushed onto it. */
+[data-finish='print'] .push {
+  border: 3px solid currentColor;
+  background: transparent;
+}
+
+[data-finish='print'] .push-cap {
+  background: var(--color-panel-ink);
+  box-shadow: 2px 2px 0 var(--color-art);
+}
+
+[data-finish='print'] .push[data-down='true'] .push-cap {
+  translate: 2px 2px;
+  box-shadow: none;
+}
