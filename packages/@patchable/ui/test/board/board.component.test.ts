@@ -117,3 +117,18 @@ test('moves a node by its name', () => {
 
   expect(editor.draft.spec().nodes[0]).toMatchObject({ x: before.x + 30, y: before.y + 20 });
 });
+
+test('keeps the stage the same size on both sides', () => {
+  const { part } = mountWorkshop();
+  const size = () => {
+    const { width, height } = part('stage').getBoundingClientRect();
+    return { width, height };
+  };
+  const front = size();
+
+  part('side-back').click();
+  part('insert-biquadFilter').click();
+  part('insert-oscillator').click();
+
+  expect(size()).toEqual(front);
+});

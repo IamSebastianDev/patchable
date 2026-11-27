@@ -55,14 +55,15 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
 
   return html`
     <div
-      class="group/stage bg-rail focus-visible:outline-accent flex max-w-full justify-center self-start overflow-auto rounded-lg p-6 select-none focus-visible:outline-2"
+      class="group/stage bg-rail focus-visible:outline-accent flex h-110 w-lg max-w-full self-start overflow-auto rounded-lg p-6 select-none focus-visible:outline-2"
       tabindex="0"
       data-part="stage"
       data-powered="${bench.powered}"
       ${on('pointerdown', takeFocus)}
       ${on('keydown', press)}
     >
-      ${$each(drawing).$as((shown) => faces[shown.facing](shown))}
+      <!-- Auto margins centre what fits, and keep all of a larger drawing scrollable. -->
+      <div class="m-auto">${$each(drawing).$as((shown) => faces[shown.facing](shown))}</div>
     </div>
   `;
 };

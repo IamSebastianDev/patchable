@@ -36,47 +36,54 @@ export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
     target.value = '';
   };
 
+  // Two rows whichever side is shown, so that nothing below moves on a switch.
   return html`
-    <div class="flex flex-wrap items-center gap-2">
-      <select class="tool" data-part="open" ${on('change', pick)}>
-        <option value="">Open a copy of…</option>
-        ${library.map((name) => html`<option value="${name}">${name}</option>`)}
-      </select>
-      ${sides.map(
-        ([name, text]) => html`
-          <button
-            type="button"
-            class="tool"
-            data-part="side-${name}"
-            data-powered="${derived(side, (current) => current === name)}"
-            ${on('click', () => show(name))}
-          >
-            ${text}
-          </button>
-        `,
-      )}
-      <!-- The front takes panel parts, the back takes nodes. -->
-      ${$if(derived(side, (current) => current === 'front'))
-        .$then(
-          () =>
-            html`${parts.map(([part, text]) => tool({ part: `add-${part}`, text, onClick: () => add(part) }))}`,
-        )
-        .$else(
-          () =>
-            html`${Object.keys(manifests).map((type) =>
-              tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
-            )}`,
+    <div class="grid gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <select class="tool" data-part="open" ${on('change', pick)}>
+          <option value="">Open a copy of…</option>
+          ${library.map((name) => html`<option value="${name}">${name}</option>`)}
+        </select>
+        ${sides.map(
+          ([name, text]) => html`
+            <button
+              type="button"
+              class="tool"
+              data-part="side-${name}"
+              data-powered="${derived(side, (current) => current === name)}"
+              ${on('click', () => show(name))}
+            >
+              ${text}
+            </button>
+          `,
         )}
-      ${tool({ part: 'remove', text: 'Delete', onClick: removeSelected })}
-      <button
-        type="button"
-        class="tool"
-        data-part="test"
-        data-powered="${bench.powered}"
-        ${on('click', bench.togglePower)}
-      >
-        Test sound
-      </button>
+        ${tool({ part: 'remove', text: 'Delete', onClick: removeSelected })}
+        <button
+          type="button"
+          class="tool"
+          data-part="test"
+          data-powered="${bench.powered}"
+          ${on('click', bench.togglePower)}
+        >
+          Test sound
+        </button>
+      </div>
+      <!-- The front takes panel parts, the back takes nodes. -->
+      <div class="flex flex-wrap items-center gap-2" data-part="palette">
+        ${$if(derived(side, (current) => current === 'front'))
+          .$then(
+            () =>
+              html`${parts.map(([part, text]) =>
+                tool({ part: `add-${part}`, text, onClick: () => add(part) }),
+              )}`,
+          )
+          .$else(
+            () =>
+              html`${Object.keys(manifests).map((type) =>
+                tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
+              )}`,
+          )}
+      </div>
     </div>
   `;
 };
