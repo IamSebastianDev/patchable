@@ -3,7 +3,9 @@ import * as v from 'valibot';
 
 const plug = v.object({ module: v.string(), jack: v.string() });
 const place = v.object({ row: v.number(), x: v.number() });
-const look = { material: v.picklist(cableMaterials), color: v.picklist(colors) };
+// A material there no longer is becomes the usual one, rather than losing the rack.
+const material = v.fallback(v.picklist(cableMaterials), cableMaterials[0]);
+const look = { material, color: v.picklist(colors) };
 
 /**
  * A rack as it is kept. Modules are named by where their spec comes from, not

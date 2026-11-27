@@ -3,7 +3,6 @@ import { $each, html, on } from '@grainular/nord';
 import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
 import { Cable } from '../cable/cable.component.js';
 import { createPatching } from '../cable/create-patching.js';
-import { hang } from '../cable/hang.js';
 import { lookOf } from '../cable/look-of.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
 import { createCamera } from '../canvas/create-camera.js';
@@ -58,8 +57,8 @@ export const Rack = (props: RackProps) => {
     const { from, to } = cable;
 
     return Cable({
-      path: derived(combined([moved]), () =>
-        there(from) && there(to) ? hang(locate(from), locate(to)) : '',
+      ends: derived(combined([moved]), () =>
+        there(from) && there(to) ? { a: locate(from), b: locate(to) } : undefined,
       ),
       look: derived(look, (usual) => lookOf(cable, usual)),
       selected: derived(picked, (current) => current === cable),
@@ -67,13 +66,13 @@ export const Rack = (props: RackProps) => {
     });
   };
 
-  // The cable in the hand is one more, with an empty path while there is none.
+  // The cable in the hand is one more, which is nowhere while there is none.
   const held = derived(patching.drag, (drag) => {
-    if (!drag) return '';
+    if (!drag) return undefined;
 
     // Over a fitting jack the loose end snaps to it.
     const { anchor, over, pointer } = drag;
-    return hang(locate(anchor), over ? locate(over) : pointer);
+    return { a: locate(anchor), b: over ? locate(over) : pointer };
   });
 
   const world = derived(
@@ -111,7 +110,7 @@ export const Rack = (props: RackProps) => {
               ${$each(derived(modules, (all) => [...all])).$as((module) =>
                 Slot({ module, patching, onMove, onRemove }),
               )}
-              ${$each(derived(cables, (all) => [...all])).$as(drawn)} ${Cable({ path: held, look })}
+              ${$each(derived(cables, (all) => [...all])).$as(drawn)} ${Cable({ ends: held, look })}
             </div>
           </div>
         </div>

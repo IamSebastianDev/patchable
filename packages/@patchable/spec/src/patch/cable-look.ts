@@ -1,7 +1,10 @@
 import type { Color } from '../look/colors.js';
 
-/** What a patch cable can be made of. The first is the one a rack starts with. */
-export const cableMaterials = ['plastic', 'rubber', 'braided', 'woven', 'coiled'] as const;
+/**
+ * What a patch cable can be made of, or `abstract`: a plain line, with no
+ * pretence of being a thing. The first is the one a rack starts with.
+ */
+export const cableMaterials = ['plastic', 'rubber', 'braided', 'abstract'] as const;
 
 export type CableMaterial = (typeof cableMaterials)[number];
 
