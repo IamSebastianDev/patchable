@@ -1,15 +1,17 @@
-export { type Endpoint, resolveEndpoint } from './endpoint.js';
-export { moduleSpecJsonSchema } from './json-schema.js';
-export type { InputPort, ManifestRegistry, NodeManifest, OutputPort } from './manifest.js';
-export { canConnect, type PortType } from './ports.js';
-export {
-  type Control,
-  ControlSchema,
-  type ModuleNode,
-  type ModuleSpec,
-  ModuleSpecSchema,
-  NodeSchema,
-  type Wire,
-  WireSchema,
-} from './schema.js';
-export { type Issue, type IssueCode, validate, type ValidationResult } from './validate.js';
+export { type Control, ControlSchema } from './control/control-schema.js';
+export { moduleSpecJsonSchema } from './module/module-json-schema.js';
+export { type ModuleSpec, ModuleSpecSchema } from './module/module-schema.js';
+export type {
+  InputPort,
+  ManifestRegistry,
+  NodeManifest,
+  OutputPort,
+} from './node/node-manifest.js';
+export { type ModuleNode, NodeSchema } from './node/node-schema.js';
+export { canConnect } from './port/can-connect.js';
+export type { PortType } from './port/port-type.js';
+export { createValidator, type ValidationResult } from './validation/create-validator.js';
+export type { Issue, IssueCode } from './validation/issue.js';
+export { createEndpointResolver } from './wire/create-endpoint-resolver.js';
+export type { Endpoint } from './wire/endpoint.js';
+export { type Wire, WireSchema } from './wire/wire-schema.js';

@@ -1,0 +1,62 @@
+import { expect, test } from 'vitest';
+import { codes } from '../testing/codes.test.fixture.js';
+import { manifests } from '../testing/manifests.test.fixture.js';
+import { vcf } from '../testing/vcf.test.fixture.js';
+import { createValidator } from '../validation/create-validator.js';
+import type { Wire } from './wire-schema.js';
+
+const withWires = (...wires: Wire[]) => ({ ...vcf, wires });
+
+test.each<[Wire, string]>([
+  [['missing', 'f.in'], 'unknown-endpoint'],
+  [['in', 'f.constructor'], 'unknown-endpoint'],
+  [['out', 'f.in'], 'wrong-direction'],
+  [['in', 'f.out'], 'wrong-direction'],
+  [['cutoff', 'f.in'], 'incompatible-types'],
+  [['in', 'f.type'], 'incompatible-types'],
+])('rejects the wire %j as %s', (wire, code) => {
+  expect(codes(withWires(wire))).toEqual([code]);
+});
+
+test('rejects a switch whose options the target does not know', () => {
+  const controls = [{ id: 'mode', kind: 'switch', options: ['lowpass', 'LP'] }];
+  const spec = { ...vcf, controls, wires: [['mode', 'f.type']] };
+
+  expect(codes(spec)).toEqual(['incompatible-options']);
+});
+
+test('rejects a repeated wire', () => {
+  expect(codes(withWires(['in', 'f.in'], ['in', 'f.in']))).toEqual(['duplicate-wire']);
+});
+
+test('sums signals silently', () => {
+  expect(codes(withWires(['in', 'f.in'], ['cv', 'f.in']))).toEqual([]);
+});
+
+test('warns when two controls set one target', () => {
+  const spec = withWires(['cutoff', 'f.frequency'], ['res', 'f.frequency']);
+
+  expect(createValidator(manifests)(spec)).toMatchObject({
+    ok: true,
+    issues: [{ severity: 'warning', code: 'ambiguous-fan-in' }],
+  });
+});
+
+test('lets buttons and gate jacks patch like any signal', () => {
+  const spec = {
+    name: 'x',
+    controls: [
+      { id: 'push', kind: 'button' },
+      { id: 'trig', kind: 'jack', dir: 'in', gate: true },
+      { id: 'lamp', kind: 'led' },
+    ],
+    nodes: [{ id: 'g', type: 'gain' }],
+    wires: [
+      ['push', 'g.in'],
+      ['trig', 'g.gain'],
+      ['g.out', 'lamp'],
+    ],
+  };
+
+  expect(codes(spec)).toEqual([]);
+});

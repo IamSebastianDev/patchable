@@ -9,12 +9,12 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/manifests/index.d.ts",
-      "default": "./dist/manifests/index.js"
+      "types": "./dist/manifests.d.ts",
+      "default": "./dist/manifests.js"
     },
     "./factories": {
-      "types": "./dist/factories/index.d.ts",
-      "default": "./dist/factories/index.js"
+      "types": "./dist/factories.d.ts",
+      "default": "./dist/factories.js"
     }
   },
   "scripts": {

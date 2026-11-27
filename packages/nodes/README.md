@@ -8,4 +8,6 @@ The node types, in two entry points:
 Nodes: `oscillator`, `biquadFilter`, `gain`, `constantSource`, `delay`. Port names
 and enum values are Web Audio's own. `delayTime` is limited to 2 seconds.
 
+Factories expect params that already passed the spec validator.
+
 Factory tests run headless in the installed Google Chrome.

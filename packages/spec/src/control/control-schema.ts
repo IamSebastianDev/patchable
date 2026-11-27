@@ -1,0 +1,54 @@
+import * as v from 'valibot';
+import { IdSchema } from '../shared/id-schema.js';
+import { NumberSchema } from '../shared/number-schema.js';
+
+/** Layout is optional, so a module can be written before it has a panel. */
+const base = {
+  id: IdSchema,
+  label: v.optional(v.string()),
+  x: v.optional(NumberSchema),
+  y: v.optional(NumberSchema),
+};
+
+/** Knobs and sliders differ only in looks. All their numbers are real units. */
+const range = {
+  ...base,
+  min: NumberSchema,
+  max: NumberSchema,
+  curve: v.optional(v.picklist(['linear', 'exp', 'square'])),
+  default: NumberSchema,
+};
+
+/**
+ * Objects are strict throughout the format: a misspelled field from a person or
+ * an agent should fail loudly instead of being dropped.
+ */
+export const ControlSchema = v.variant('kind', [
+  v.strictObject({ kind: v.literal('knob'), ...range }),
+  v.strictObject({ kind: v.literal('slider'), ...range }),
+  v.strictObject({
+    kind: v.literal('switch'),
+    ...base,
+    options: v.pipe(v.array(v.string()), v.minLength(2)),
+    // Panel text per option, for when it differs from the value.
+    labels: v.optional(v.array(v.string())),
+    default: v.optional(v.string()),
+  }),
+  v.strictObject({
+    kind: v.literal('button'),
+    ...base,
+    mode: v.optional(v.picklist(['momentary', 'toggle'])),
+    default: v.optional(v.boolean()),
+  }),
+  v.strictObject({
+    kind: v.literal('jack'),
+    ...base,
+    dir: v.picklist(['in', 'out']),
+    // A hint for whoever draws the jack. It does not restrict patching.
+    gate: v.optional(v.boolean()),
+  }),
+  v.strictObject({ kind: v.literal('led'), ...base }),
+  v.strictObject({ kind: v.literal('scope'), ...base }),
+]);
+
+export type Control = v.InferOutput<typeof ControlSchema>;

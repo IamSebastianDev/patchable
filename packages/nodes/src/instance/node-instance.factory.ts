@@ -1,0 +1,18 @@
+import type { InputBinding } from './input-binding.factory.js';
+
+/** A created node, addressed by the port names of its manifest. */
+export type NodeInstance = {
+  readonly inputs: Readonly<Record<string, InputBinding>>;
+  readonly outputs: Readonly<Record<string, AudioNode>>;
+  /** Stops and disconnects the node. Safe to call twice. */
+  readonly dispose: () => void;
+};
+
+/** Starting values for `param`, `value` and `enum` inputs. */
+export type Params = Readonly<Record<string, number | string>>;
+
+/**
+ * Params are expected to have passed the spec validator, which is the boundary;
+ * factories do not check them a second time.
+ */
+export type NodeFactory = (context: BaseAudioContext, params?: Params) => NodeInstance;

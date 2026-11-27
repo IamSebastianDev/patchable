@@ -3,7 +3,7 @@
 Turns a module spec into running Web Audio.
 
 ```ts
-const tone = instantiate(spec, context);
+const tone = instantiate(spec, context); // throws a `SpecError` with `issues`
 tone.connect('out', context.destination);
 tone.dispose();
 ```

@@ -3,7 +3,8 @@
   "compilerOptions": {
     "lib": ["es2024", "dom"],
     "rootDir": "src",
-    "outDir": "dist"
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
   },
   "include": ["src"]
 }

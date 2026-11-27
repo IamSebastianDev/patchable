@@ -14,5 +14,5 @@
       "persistent": true
     }
   },
-  "globalDependencies": ["tsconfig.base.json"]
+  "globalDependencies": ["tsconfig.base.json", "vitest.chrome.ts"]
 }

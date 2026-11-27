@@ -1,1 +1,1 @@
-export { instantiate, type ModuleInstance, SpecError } from './instantiate.js';
+export { instantiate, type ModuleInstance } from './module/instantiate.js';

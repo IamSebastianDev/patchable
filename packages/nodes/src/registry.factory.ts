@@ -1,0 +1,16 @@
+import { createBiquadFilter } from './biquad-filter/biquad-filter.factory.js';
+import { createConstantSource } from './constant-source/constant-source.factory.js';
+import { createDelay } from './delay/delay.factory.js';
+import { createGain } from './gain/gain.factory.js';
+import type { NodeFactory } from './instance/node-instance.factory.js';
+import { createOscillator } from './oscillator/oscillator.factory.js';
+import type { NodeType } from './registry.manifest.js';
+
+/** One factory per manifest. The type makes a missing one a compile error. */
+export const factories: Readonly<Record<NodeType, NodeFactory>> = {
+  oscillator: createOscillator,
+  biquadFilter: createBiquadFilter,
+  gain: createGain,
+  constantSource: createConstantSource,
+  delay: createDelay,
+};

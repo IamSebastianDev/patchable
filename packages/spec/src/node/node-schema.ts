@@ -1,0 +1,15 @@
+import * as v from 'valibot';
+import { IdSchema } from '../shared/id-schema.js';
+import { NumberSchema } from '../shared/number-schema.js';
+
+export const NodeSchema = v.strictObject({
+  id: IdSchema,
+  // Which types exist is up to the manifests, so any name passes the shape check.
+  type: v.pipe(v.string(), v.minLength(1)),
+  // Starting values for `param`, `value` and `enum` inputs.
+  params: v.optional(v.record(v.string(), v.union([NumberSchema, v.string()]))),
+  x: v.optional(NumberSchema),
+  y: v.optional(NumberSchema),
+});
+
+export type ModuleNode = v.InferOutput<typeof NodeSchema>;
