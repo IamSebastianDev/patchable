@@ -3,10 +3,18 @@
 Turns a module spec into running Web Audio.
 
 ```ts
-const tone = instantiate(spec, context); // throws a `SpecError` with `issues`
-tone.connect('out', context.destination);
-tone.dispose();
+const oscillator = instantiate(oscillatorSpec, context); // throws a `SpecError` with `issues`
+const output = instantiate(outputSpec, context);
+
+const unpatch = patch({
+  from: { module: oscillator, jack: 'out' },
+  to: { module: output, jack: 'l' },
+});
+
+oscillator.set('tune', 220);
+unpatch();
+oscillator.dispose();
 ```
 
-So far: native nodes, output jacks, and wires from node outputs into signal
-inputs, params and jacks. Anything else throws.
+So far: native nodes, knobs, sliders, jacks with normals, and one cable per input
+jack. Switches, buttons, LEDs and scopes are refused.

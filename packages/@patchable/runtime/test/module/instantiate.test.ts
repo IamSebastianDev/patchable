@@ -66,11 +66,11 @@ test('connects a node into a param', async () => {
 });
 
 test('says so when a valid spec needs something not built yet', () => {
-  const withKnob: ModuleSpec = {
+  const withSwitch: ModuleSpec = {
     ...tone,
-    controls: [...tone.controls, { id: 'tune', kind: 'knob', min: 20, max: 2000, default: 440 }],
-    wires: [...tone.wires, ['tune', 'osc.frequency']],
+    controls: [...tone.controls, { id: 'wave', kind: 'switch', options: ['sine', 'square'] }],
+    wires: [...tone.wires, ['wave', 'osc.type']],
   };
 
-  expect(() => instantiate(withKnob, offline())).toThrow('only output jacks');
+  expect(() => instantiate(withSwitch, offline())).toThrow('a switch is not supported yet');
 });

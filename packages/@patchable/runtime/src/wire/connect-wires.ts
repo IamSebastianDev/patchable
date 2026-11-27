@@ -8,15 +8,18 @@ type Options = {
 };
 
 /**
- * Wiring in two steps: first name everything that can send or receive the way a
- * spec names it, then every wire is a plain lookup on both ends.
+ * Wires up the signals. Everything that can send or receive is first named the
+ * way a spec names it; a wire is then a plain lookup on both ends. Wires from
+ * knobs carry no signal and are left to the setters.
  */
 export const connectWires = ({ spec: { wires }, nodes, jacks }: Options) => {
-  const sources = new Map<string, AudioNode>(
-    [...nodes].flatMap(([id, { outputs }]) =>
+  // Seen from inside, an input jack is a source like any node output.
+  const sources = new Map<string, AudioNode>([
+    ...jacks,
+    ...[...nodes].flatMap(([id, { outputs }]) =>
       Object.entries(outputs).map(([port, node]) => [`${id}.${port}`, node] as const),
     ),
-  );
+  ]);
 
   const nodeSinks = [...nodes].flatMap(([id, { inputs }]) =>
     Object.entries(inputs).map(([port, { connect }]) => [`${id}.${port}`, connect] as const),
@@ -26,5 +29,8 @@ export const connectWires = ({ spec: { wires }, nodes, jacks }: Options) => {
   );
   const sinks = new Map<string, InputBinding['connect']>([...nodeSinks, ...jackSinks]);
 
-  wires.forEach(([from, to]) => sinks.get(to)!(sources.get(from)!));
+  wires.forEach(([from, to]) => {
+    const source = sources.get(from);
+    if (source) sinks.get(to)!(source);
+  });
 };

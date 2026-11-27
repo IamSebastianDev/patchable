@@ -1,3 +1,4 @@
+import { createSetters } from '../control/create-setters.js';
 import { createJacks } from '../jack/create-jacks.js';
 import { createNodes } from '../node/create-nodes.js';
 import { connectWires } from '../wire/connect-wires.js';
@@ -15,28 +16,58 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
 
   const nodes = createNodes({ spec, context });
   const jacks = createJacks({ spec, context });
-  connectWires({ spec, nodes, jacks });
+  connectWires({ spec, nodes, jacks: jacks.nodes });
+  const setters = createSetters({ spec, nodes });
 
   let disposed = false;
 
-  /** Sends the signal of an output jack to a destination. */
-  const connect = (jack: string, destination: AudioNode) => {
+  const assertRunning = () => {
     if (disposed) throw new Error('The module has been disposed.');
+  };
 
-    const outlet = jacks.get(jack);
+  /** Turns a knob or slider, in real units. */
+  const set = (control: string, value: number) => {
+    const setter = setters.get(control);
+    if (!setter) throw new Error(`No knob or slider "${control}".`);
+
+    setter(value);
+  };
+
+  /** Sends an output jack to a destination, and returns the way to undo that. */
+  const connect = (jack: string, destination: AudioNode) => {
+    assertRunning();
+
+    const outlet = jacks.outlets.get(jack);
     if (!outlet) throw new Error(`No output jack "${jack}".`);
 
     outlet.connect(destination);
+    let connected = true;
+
+    return () => {
+      // Disposing has already disconnected everything.
+      if (connected && !disposed) outlet.disconnect(destination);
+      connected = false;
+    };
+  };
+
+  /** The receiving side of an input jack, for a cable to plug into. */
+  const inlet = (jack: string) => {
+    assertRunning();
+
+    const found = jacks.inlets.get(jack);
+    if (!found) throw new Error(`No input jack "${jack}".`);
+
+    return found;
   };
 
   /** Stops and disconnects everything the module created. */
   const dispose = () => {
     disposed = true;
     nodes.forEach((node) => node.dispose());
-    jacks.forEach((jack) => jack.disconnect());
+    jacks.nodes.forEach((jack) => jack.disconnect());
   };
 
-  return { connect, dispose };
+  return { set, connect, inlet, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;
