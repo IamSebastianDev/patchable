@@ -41,3 +41,12 @@ test('closes the audio at power off and keeps its values', async () => {
   expect(rack.modules[0]?.values['tune']?.()).toBe(100);
   expect(await listen()).toMatchObject({ peak: 0 });
 });
+
+test('has slit screws until others are fitted', () => {
+  const { rack } = offlineRack();
+  expect(rack.screws()).toBe('slit');
+
+  rack.setScrews('knurled');
+
+  expect(rack.screws()).toBe('knurled');
+});

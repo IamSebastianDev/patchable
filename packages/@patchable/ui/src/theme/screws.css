@@ -1,0 +1,57 @@
+/*
+ * A panel only has holes. Whatever holds it, a rack, names the screws on an
+ * element around, and the holes under it are filled.
+ */
+[data-part='hole'] {
+  background: var(--color-jack-hole);
+  box-shadow:
+    inset 0 1px 2px var(--color-shade),
+    0 1px 0 color-mix(in srgb, var(--color-light) 25%, transparent);
+}
+
+[data-screws] [data-part='hole'] {
+  /* A head is round and a little wider than the hole is high. */
+  width: calc(var(--spacing) * 2.5);
+  height: calc(var(--spacing) * 2.5);
+  margin: -1px 1px;
+  background: linear-gradient(135deg, var(--color-light), var(--color-jack-shade));
+  box-shadow: 1px 1px 2px color-mix(in srgb, var(--color-shade) 55%, transparent);
+
+  &::before,
+  &::after {
+    position: absolute;
+    border-radius: 1px;
+    background: var(--color-jack-ring);
+    rotate: 40deg;
+  }
+}
+
+[data-screws='slit'] [data-part='hole']::after {
+  content: '';
+  inset: 42% 8%;
+}
+
+[data-screws='phillips'] [data-part='hole'] {
+  &::before {
+    content: '';
+    inset: 42% 15%;
+  }
+
+  &::after {
+    content: '';
+    inset: 15% 42%;
+  }
+}
+
+/* Thumb screws: a ridged rim around a smooth top. */
+[data-screws='knurled'] [data-part='hole'] {
+  scale: 1.2;
+  background: repeating-conic-gradient(var(--color-jack-shade) 0 15deg, var(--color-jack) 0 30deg);
+
+  &::after {
+    content: '';
+    inset: 22%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-light), var(--color-jack-shade));
+  }
+}

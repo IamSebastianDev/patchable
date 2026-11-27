@@ -11,7 +11,7 @@ type PanelFrameProps = {
   readonly children: ComponentFragment;
 };
 
-/** One screw in each corner, for the finishes that show them. */
+/** A mounting hole in each corner. What goes in them is up to the rack. */
 const corners = ['top-1 left-1', 'top-1 right-1', 'bottom-1 left-1', 'bottom-1 right-1'];
 
 /** The faceplate itself, shared by the rack and the workshop. */
@@ -35,7 +35,7 @@ export const PanelFrame = ({
     </h2>
     ${corners.map(
       (corner) =>
-        html`<span class="absolute hidden size-2 rounded-full ${corner}" data-part="screw"></span>`,
+        html`<span class="absolute h-2 w-3 rounded-full ${corner}" data-part="hole"></span>`,
     )}
     ${children}
   </section>

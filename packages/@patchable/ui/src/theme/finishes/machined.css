@@ -28,21 +28,6 @@ section[data-finish='machined'] {
   background-blend-mode: normal, overlay;
 }
 
-[data-finish='machined'] [data-part='screw'] {
-  display: block;
-  background: linear-gradient(135deg, var(--color-jack), var(--color-jack-shade));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-shade) 50%, transparent);
-
-  /* The slot across the head. */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 45% 10%;
-    background: var(--color-jack-ring);
-    rotate: 40deg;
-  }
-}
-
 /* A knurled rim, a domed cap on it, and a scale printed on the panel around. */
 [data-finish='machined'] .knob-dial {
   border: 0;

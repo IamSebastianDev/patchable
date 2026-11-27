@@ -2,7 +2,8 @@ import { Rack } from '@patchable/ui';
 import { rack } from '../state/rack.js';
 
 export const RackPage = () => {
-  const { modules, cables, powered, togglePower: onPower, plug: onPlug, unplug: onUnplug } = rack;
+  const { modules, cables, powered, screws } = rack;
+  const { togglePower: onPower, plug: onPlug, unplug: onUnplug, setScrews: onScrews } = rack;
 
-  return Rack({ modules, cables, powered, onPower, onPlug, onUnplug });
+  return Rack({ modules, cables, powered, screws, onPower, onPlug, onUnplug, onScrews });
 };

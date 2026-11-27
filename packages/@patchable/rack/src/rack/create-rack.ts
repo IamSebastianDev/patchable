@@ -1,5 +1,5 @@
 import { grain, readonly } from '@grainular/grains';
-import { isSamePlug, type Cable, type Plug } from '@patchable/spec';
+import { isSamePlug, screwHeads, type Cable, type Plug, type ScrewHead } from '@patchable/spec';
 import { startEngine } from '../engine/start-engine.js';
 import type { RackPatch } from '../patch/rack-patch.js';
 import { createValues } from './create-values.js';
@@ -15,12 +15,13 @@ type Options = {
  * something derived from them that comes and goes.
  */
 export const createRack = ({
-  patch: { modules: entries, cables: initial },
+  patch: { modules: entries, cables: initial, screws: fitted = screwHeads[0] },
   openAudio,
 }: Options) => {
   const modules = entries.map(({ id, spec }) => ({ id, spec, values: createValues(spec) }));
   const cables = grain(initial);
   const powered = grain(false);
+  const screws = grain<ScrewHead>(fitted);
 
   /** Pulls whatever is patched into an input. */
   const unplug = (input: Plug) =>
@@ -58,6 +59,8 @@ export const createRack = ({
     modules,
     cables: readonly(cables),
     powered: readonly(powered),
+    screws: readonly(screws),
+    setScrews: (head: ScrewHead) => screws.set(head),
     togglePower,
     plug,
     unplug,

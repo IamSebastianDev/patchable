@@ -1,6 +1,6 @@
 import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
-import type { Cable } from '@patchable/spec';
+import type { Cable, ScrewHead } from '@patchable/spec';
 import '../../src/theme/theme.css';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
@@ -9,6 +9,7 @@ import { createModules } from './modules.js';
 export const mountRack = () => {
   const modules = createModules();
   const powered = grain(false);
+  const screws = grain<ScrewHead>('slit');
   const cables = grain<readonly Cable[]>([
     { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
   ]);
@@ -23,6 +24,8 @@ export const mountRack = () => {
         modules,
         cables,
         powered,
+        screws,
+        onScrews: (head) => screws.set(head),
         onPower: () => void presses.push(true),
         onPlug: (cable) =>
           cables.update((current) => [
@@ -42,6 +45,7 @@ export const mountRack = () => {
     find,
     all,
     powered,
+    screws,
     presses,
     cables,
     tune: modules[0]!.values.tune!,

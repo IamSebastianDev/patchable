@@ -36,6 +36,9 @@ in one tick is one step. Whatever moves continuously, as a drag does, writes
 through `editor.quietly` until it is let go. A new model field must be made with
 that `create`, not `grain`, or it will not undo.
 
+Panels have mounting holes. The rack picks the screws that fill them, `slit`,
+`phillips` or `knurled`, so a module on its own in the workshop shows bare holes.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that
