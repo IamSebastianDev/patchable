@@ -6,12 +6,14 @@ import { delay } from './delay/delay.manifest.js';
 import { destination } from './destination/destination.manifest.js';
 import { envelope } from './envelope/envelope.manifest.js';
 import { gain } from './gain/gain.manifest.js';
+import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { supply } from './supply/supply.manifest.js';
 
 /** Every node type this package implements, keyed by type. */
 export const manifests = {
   oscillator,
+  noise,
   biquadFilter,
   gain,
   envelope,

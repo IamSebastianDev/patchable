@@ -14,6 +14,7 @@ const nothingMore = () => html``;
 /** The values each node type has. A new type needs a form here, as the type asks. */
 export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => ComponentFragment>> = {
   oscillator: OscillatorForm,
+  noise: nothingMore,
   biquadFilter: BiquadFilterForm,
   gain: GainForm,
   envelope: EnvelopeForm,
