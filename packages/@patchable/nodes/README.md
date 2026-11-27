@@ -6,8 +6,12 @@ The node types, in two entry points:
 - `@patchable/nodes/factories`: creates the Web Audio node behind each manifest.
 
 Nodes: `oscillator`, `biquadFilter`, `gain`, `constantSource`, `delay`,
-`channelMerger`, `destination`. Port names
-and enum values are Web Audio's own. `delayTime` is limited to 2 seconds.
+`channelMerger`, `destination`, `supply`. Port names and enum values are Web
+Audio's own. `delayTime` is limited to 2 seconds.
+
+`supply` makes no sound: its `capacity` and `headers` say what a module can power,
+`on` takes an off/on switch and `load` feeds a meter. A rack reads those wires;
+`load` is silent in audio.
 
 Factories expect params that already passed the spec validator.
 

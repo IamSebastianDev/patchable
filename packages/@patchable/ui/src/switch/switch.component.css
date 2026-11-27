@@ -1,0 +1,17 @@
+/* A lever that rides up its slot. */
+@reference '../theme/theme.css';
+
+.switch {
+  @apply border-knob-edge bg-jack-hole absolute h-10 w-6 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border-2 p-0;
+}
+
+.switch-lever {
+  @apply bg-knob-edge absolute left-1/2 size-4 -translate-x-1/2 rounded-full shadow-md;
+  /* From the bottom of the slot at 0 to its top at 1. */
+  bottom: calc(--spacing(0.5) + var(--throw) * --spacing(4));
+  transition: bottom 100ms ease-out;
+}
+
+.switch[data-on='true'] .switch-lever {
+  @apply bg-led;
+}

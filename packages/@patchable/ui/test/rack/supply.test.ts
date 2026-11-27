@@ -6,21 +6,21 @@ test('is a module like any other, with a meter and the switch on its panel', () 
   const slot = find('[data-slot="psu"]');
   expect(slot.querySelector('section[data-module="psu"]')).not.toBeNull();
 
-  slot.querySelector<HTMLElement>('[data-part="power"]')!.click();
+  slot.querySelector<HTMLElement>('[data-part="switch"]')!.click();
 
   expect(presses).toHaveLength(1);
 });
 
 test('shows what is drawn, and when that is too much', () => {
   const { find, load, tripped } = mountRack();
-  const reading = () => find('[data-part="load"]').textContent.trim();
-  const state = () => find('[data-part="supply"]').dataset['state'];
-  expect([reading(), state()]).toEqual(['60 / 200 mA', 'ok']);
+  const reading = () => find('[data-part="meter-text"]').textContent.trim();
+  const state = () => find('[data-part="meter"]').dataset['state'];
+  expect([reading(), state()]).toEqual(['60/200', 'ok']);
 
   load.set(230);
-  expect([reading(), state()]).toEqual(['230 / 200 mA', 'over']);
+  expect([reading(), state()]).toEqual(['230/200', 'over']);
   tripped.set(true);
-  expect(state()).toBe('tripped');
+  expect([reading(), state()]).toEqual(['tripped', 'tripped']);
 });
 
 test('shows which modules have no power, which a supply never is', () => {
@@ -39,5 +39,5 @@ test('is taken out like any module', () => {
 
   find('[data-slot="psu"] [data-part="take-out"]').click();
 
-  expect(all('[data-part="power"]')).toEqual([]);
+  expect(all('[data-part="switch"]')).toEqual([]);
 });

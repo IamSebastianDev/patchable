@@ -1,6 +1,7 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
 import type { Fragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
+import type { MeterReading } from '../meter/meter-reading.js';
 
 type Kind = ControlModel['kind'];
 
@@ -18,6 +19,13 @@ export type ControlHost = {
   readonly value: (control: ModelBy['knob' | 'slider']) => WritableGrain<number>;
   /** How lit an LED is, from 0 to 1. */
   readonly glow: (control: ModelBy['led']) => Grain<number>;
+  /** Where a switch stands, from 0 to 1, and what pressing it does. */
+  readonly toggle: (control: ModelBy['switch']) => {
+    readonly throwAt: Grain<number>;
+    readonly onPress: () => void;
+  };
+  /** What a meter shows. */
+  readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */
   readonly jack: (control: ModelBy['jack']) => {
     readonly state: Grain<string>;

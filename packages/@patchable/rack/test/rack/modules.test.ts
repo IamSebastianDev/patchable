@@ -34,7 +34,7 @@ test('writes itself out with where its knobs stand', () => {
   expect(modules.map(({ id, values }) => [id, values])).toEqual([
     ['vco', { tune: 330 }],
     ['out', { volume: 0.2 }],
-    ['psu', {}],
+    ['psu', { power: 0 }],
   ]);
   expect([cables.length, screws]).toEqual([1, 'slit']);
 });

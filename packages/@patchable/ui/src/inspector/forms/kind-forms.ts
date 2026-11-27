@@ -25,6 +25,7 @@ export const kindForms: {
   switch: nothingMore,
   button: nothingMore,
   led: LedForm,
+  meter: nothingMore,
   scope: nothingMore,
   decal: DecalForm,
   image: ImageForm,

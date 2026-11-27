@@ -33,7 +33,7 @@ test('moves a cable by grabbing its input', () => {
 test('unplugs a cable dropped away from any jack', () => {
   const { jack, cables, find } = mountRack();
 
-  grab(jack('out', 'l')).dropOn(find('[data-part="power"]'));
+  grab(jack('out', 'l')).dropOn(find('[data-part="switch"]'));
 
   expect(cables()).toEqual([]);
 });

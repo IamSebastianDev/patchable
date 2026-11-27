@@ -89,6 +89,8 @@ export const ControlSchema = v.variant('kind', [
     // Across, in panel pixels.
     size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   }),
+  // A column that fills with how strong a signal is.
+  v.strictObject({ kind: v.literal('meter'), ...base }),
   v.strictObject({ kind: v.literal('scope'), ...base }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.
   v.strictObject({

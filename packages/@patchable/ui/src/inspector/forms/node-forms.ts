@@ -6,6 +6,7 @@ import { ConstantSourceForm } from './constant-source-form.component.js';
 import { DelayForm } from './delay-form.component.js';
 import { GainForm } from './gain-form.component.js';
 import { OscillatorForm } from './oscillator-form.component.js';
+import { SupplyForm } from './supply-form.component.js';
 
 const nothingMore = () => html``;
 
@@ -18,4 +19,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   delay: DelayForm,
   channelMerger: nothingMore,
   destination: nothingMore,
+  supply: SupplyForm,
 };

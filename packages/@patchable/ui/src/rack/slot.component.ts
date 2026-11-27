@@ -1,6 +1,6 @@
 import { derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Place } from '@patchable/spec';
+import { type Place, supplyIn } from '@patchable/spec';
 import { X } from 'lucide';
 import type { Patching } from '../cable/create-patching.js';
 import { HP } from '../layout/panel-size.js';
@@ -10,7 +10,6 @@ import { Icon } from '../shared/icon.component.js';
 import { carried } from './carried.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import type { PowerState } from './power-state.js';
-import { SupplyFace } from './supply-face.component.js';
 
 type SlotProps = {
   readonly module: RackModule;
@@ -32,12 +31,11 @@ export const Slot = (props: SlotProps) => {
     <div
       class="group absolute cursor-grab touch-none active:cursor-grabbing"
       data-slot="${id}"
-      data-unplugged="${derived(plugged, (has) => !has && !spec.supply)}"
+      data-unplugged="${derived(plugged, (has) => !has && !supplyIn(spec))}"
       style="${style}"
       ${carried({ at, onMove: (place) => onMove(id, place) })}
     >
-      ${Panel({ module, patching })}
-      ${spec.supply ? SupplyFace({ ...power, capacity: spec.supply.capacity }) : ''}
+      ${Panel({ module, patching, power })}
       <span class="slot-unplugged">no power</span>
       <button
         type="button"

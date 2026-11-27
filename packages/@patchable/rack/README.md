@@ -18,8 +18,8 @@ Modules sit anywhere in a case of `size.rows` rows, each `size.hp` wide. `move`
 refuses a place without room, `resize` never shrinks below what is in the case,
 and `add` takes the first free place, adding a row to a full case.
 
-A supply is a module whose spec has a `supply` rating; a rack has one, and adding
-another replaces it. Only modules plugged into it are built. `load` is what they
+A supply is a module with a `supply` node; a rack has one, and adding another
+replaces it. Only it and the modules plugged into it are built. `load` is what they
 draw, from their nodes and LEDs; past `TRIP_AT` times the capacity it trips, and
 the next switch on resets it. A new module is plugged in while there are headers.
 

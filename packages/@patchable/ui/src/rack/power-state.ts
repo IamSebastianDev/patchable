@@ -1,6 +1,6 @@
 import type { Grain } from '@grainular/grains';
 
-/** What a supply's panel shows, and what its switch does. */
+/** The power of a rack, which a supply's switch and meter show and work. */
 export type PowerState = {
   readonly powered: Grain<boolean>;
   readonly tripped: Grain<boolean>;

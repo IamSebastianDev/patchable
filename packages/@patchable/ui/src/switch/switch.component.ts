@@ -1,0 +1,25 @@
+import { derived, type Grain } from '@grainular/grains';
+import { html, on } from '@grainular/nord';
+import './switch.component.css';
+
+type SwitchProps = {
+  /** How far along its throw it is, from 0 to 1. */
+  readonly throwAt: Grain<number>;
+  readonly onPress: () => void;
+  /** Where on the panel it sits, as `left` and `top`. */
+  readonly style: Grain<string>;
+};
+
+/** A lever in a slot, which a press moves on. Centred on its place. */
+export const Switch = ({ throwAt, onPress, style }: SwitchProps) => html`
+  <button
+    type="button"
+    class="switch"
+    data-part="switch"
+    data-on="${derived(throwAt, (at) => at > 0)}"
+    style="${style}"
+    ${on('click', onPress)}
+  >
+    <span class="switch-lever" style="${derived(throwAt, (at) => `--throw: ${at}`)}"></span>
+  </button>
+`;

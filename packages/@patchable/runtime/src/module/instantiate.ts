@@ -28,10 +28,10 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     if (disposed) throw new Error('The module has been disposed.');
   };
 
-  /** Turns a knob or slider, in real units. */
+  /** Turns a knob or slider, in real units, or a switch, to an option's number. */
   const set = (control: string, value: number) => {
     const setter = setters.get(control);
-    if (!setter) throw new Error(`No knob or slider "${control}".`);
+    if (!setter) throw new Error(`No knob, slider or switch "${control}".`);
 
     setter(value);
   };
@@ -63,7 +63,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return found;
   };
 
-  /** How strong the signal into an LED is right now, from 0 up. */
+  /** How strong the signal into an LED or meter is right now, from 0 up. */
   const level = (led: string) => {
     const found = leds.get(led);
     if (!found) throw new Error(`No LED "${led}".`);

@@ -1,30 +1,60 @@
 import { derived } from '@grainular/grains';
+import { supplyIn } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { cableState } from '../jack/cable-state.js';
 import { patchable } from '../jack/patchable.directive.js';
 import { brightness } from '../led/brightness.js';
 import type { RackModule } from '../panel/rack-module.js';
+import type { PowerState } from '../rack/power-state.js';
 import type { ControlHost } from './control-host.js';
+import { loadMeter, signalMeter } from './rack-meter.js';
+import { switchThrow } from './switch-throw.js';
 
 type Options = {
   readonly module: RackModule;
   readonly patching: Patching;
+  readonly power: PowerState;
 };
 
 /**
- * A panel in a rack: knobs turn the rack's values, LEDs follow its levels and
- * jacks take cables.
+ * A panel in a rack: knobs and switches work the rack's values, LEDs and meters
+ * follow its levels and jacks take cables. What is wired to a supply node is
+ * about the rack's power instead.
  */
-export const rackHost = ({ module, patching }: Options): ControlHost => ({
-  module: module.id,
-  value: (control) => module.values[control.id()]!,
-  glow: ({ id, behaviour, threshold }) =>
-    derived(module.levels[id()]!, (level) =>
-      brightness({ level, behaviour: behaviour(), threshold: threshold() }),
-    ),
-  jack: (control) => {
-    const plug = { module: module.id, jack: control.id() };
+export const rackHost = ({ module, patching, power }: Options): ControlHost => {
+  const supply = supplyIn(module.spec);
 
-    return { state: cableState({ patching, plug }), behaviour: patchable({ patching, plug }) };
-  },
-});
+  return {
+    module: module.id,
+    value: (control) => module.values[control.id()]!,
+    glow: ({ id, behaviour, threshold }) =>
+      derived(module.levels[id()]!, (level) =>
+        brightness({ level, behaviour: behaviour(), threshold: threshold() }),
+      ),
+    toggle: ({ id, options }) => {
+      // The power switch shows whether there is power, as a trip takes it away.
+      if (supply?.switches.includes(id())) {
+        return {
+          throwAt: derived(power.powered, (on) => switchThrow(on ? 1 : 0, 2)),
+          onPress: power.onPower,
+        };
+      }
+
+      const value = module.values[id()]!;
+
+      return {
+        throwAt: derived(value, (index) => switchThrow(index, options().length)),
+        onPress: () => value.update((index) => (index + 1) % options().length),
+      };
+    },
+    meter: ({ id }) =>
+      supply?.meters.includes(id())
+        ? loadMeter({ ...power, capacity: supply.capacity })
+        : signalMeter(module.levels[id()]!),
+    jack: (control) => {
+      const plug = { module: module.id, jack: control.id() };
+
+      return { state: cableState({ patching, plug }), behaviour: patchable({ patching, plug }) };
+    },
+  };
+};

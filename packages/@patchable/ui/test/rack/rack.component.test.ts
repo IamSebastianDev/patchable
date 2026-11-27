@@ -6,7 +6,15 @@ test('draws a panel per module, with the controls of its spec', () => {
   const texts = (selector: string) => all(selector).map((node) => node.textContent?.trim());
 
   expect(texts('[data-part="panel-title"]')).toEqual(['VCO', 'OUT', 'PSU']);
-  expect(texts('[data-part="label"]')).toEqual(['Tune', 'Out', 'Volume', 'L', 'R', '200 mA']);
+  expect(texts('[data-part="label"]')).toEqual([
+    'Tune',
+    'Out',
+    'Volume',
+    'L',
+    'R',
+    'Power',
+    '200 mA',
+  ]);
 });
 
 test('draws cables as real SVG', () => {
@@ -19,13 +27,13 @@ test('draws cables as real SVG', () => {
   expect(lengths).toEqual([true]);
 });
 
-test('reports a press of the power button and shows the state it is given', () => {
+test('reports a press of the power switch and shows the state it is given', () => {
   const { find, powered, presses } = mountRack();
 
-  find('[data-part="power"]').click();
+  find('[data-part="switch"]').click();
   expect(presses).toHaveLength(1);
-  expect(find('[data-part="power"]').dataset['powered']).toBe('false');
+  expect(find('[data-part="switch"]').dataset['on']).toBe('false');
 
   powered.set(true);
-  expect(find('[data-part="power"]').dataset['powered']).toBe('true');
+  expect(find('[data-part="switch"]').dataset['on']).toBe('true');
 });

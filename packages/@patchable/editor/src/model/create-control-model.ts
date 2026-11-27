@@ -67,6 +67,7 @@ const builders: {
     size: create(spec.size),
     rounding: create<number | undefined>(spec.rounding ?? FULLY_ROUND),
   }),
+  meter: (spec, create) => ({ kind: 'meter', ...base(spec, create) }),
   scope: (spec, create) => ({ kind: 'scope', ...base(spec, create) }),
   decal: (spec, create) => ({
     kind: 'decal',

@@ -7,4 +7,5 @@ export { MAX_DELAY_SECONDS } from './delay/max-delay-seconds.manifest.js';
 export { destination } from './destination/destination.manifest.js';
 export { gain } from './gain/gain.manifest.js';
 export { oscillator } from './oscillator/oscillator.manifest.js';
+export { supply } from './supply/supply.manifest.js';
 export { manifests, type NodeType } from './registry.manifest.js';

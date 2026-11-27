@@ -66,13 +66,30 @@ test('connects a node into a param', async () => {
 });
 
 test('says so when a valid spec needs something not built yet', () => {
-  const withSwitch: ModuleSpec = {
+  const withScope: ModuleSpec = {
+    ...tone,
+    controls: [...tone.controls, { id: 'view', kind: 'scope' }],
+  };
+
+  expect(() => instantiate(withScope, offline())).toThrow('a scope is not supported yet');
+});
+
+test('sets what a switch is wired to, by the number of the option', async () => {
+  const context = offline();
+  const switched: ModuleSpec = {
     ...tone,
     controls: [...tone.controls, { id: 'wave', kind: 'switch', options: ['sine', 'square'] }],
     wires: [...tone.wires, ['wave', 'osc.type']],
   };
+  const instance = instantiate(switched, context);
+  instance.connect('out', context.destination);
 
-  expect(() => instantiate(withSwitch, offline())).toThrow('a switch is not supported yet');
+  instance.set('wave', 1);
+  const samples = await render(context);
+
+  // A square wave is at full level nearly all the time, which a sine is not.
+  const full = samples.filter((sample) => Math.abs(sample) > 0.8).length;
+  expect(full / samples.length).toBeGreaterThan(0.9);
 });
 
 test('tells how strong the signal into an LED is, without passing it on', async () => {

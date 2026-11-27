@@ -1,6 +1,7 @@
 import { combined, derived, flattened, grain, readonly } from '@grainular/grains';
 import {
   isSamePlug,
+  supplyIn,
   TRIP_AT,
   type Cable,
   type CaseSize,
@@ -69,16 +70,22 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const tripped = grain(false);
 
   /** The module that powers the rack, if there is one. */
-  const supply = derived(modules, (all) => all.find(({ spec }) => spec.supply));
-  /** The modules that have power, which are the ones that sound. */
-  const live = derived(combined([modules, wired]), ([all, plugged]) =>
-    all.some(({ spec }) => spec.supply) ? all.filter(({ id }) => plugged.includes(id)) : [],
-  );
+  const supply = derived(modules, (all) => all.find(({ spec }) => supplyIn(spec)));
+  /** What the supply gives, if there is one. */
+  const rating = () => {
+    const unit = supply();
+    return unit && supplyIn(unit.spec);
+  };
+  /** The modules that have power, which are the ones that sound: the supply too. */
+  const live = derived(combined([modules, wired]), ([all, plugged]) => {
+    const unit = supply();
+    return unit ? all.filter(({ id }) => id === unit.id || plugged.includes(id)) : [];
+  });
   /** What they draw between them, in mA. */
   const load = derived(live, (all) => all.reduce((sum, { spec }) => sum + moduleDraw(spec), 0));
   const overloaded = () => {
-    const rating = supply()?.spec.supply;
-    return rating !== undefined && load() > rating.capacity * TRIP_AT;
+    const unit = rating();
+    return unit !== undefined && load() > unit.capacity * TRIP_AT;
   };
 
   // Follows every knob and place of every module there is, whichever those are.
@@ -104,10 +111,11 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
 
   /** Plugs in what there are headers for, those plugged in already first. */
   const rewire = () => {
-    const headers = supply()?.spec.supply?.headers ?? 0;
+    const unit = supply();
     const ids = modules()
-      .filter(({ spec }) => !spec.supply)
-      .map(({ id }) => id);
+      .map(({ id }) => id)
+      .filter((id) => id !== unit?.id);
+    const headers = rating()?.headers ?? 0;
     wired.update((plugged) => plugIn({ ids, wired: plugged, headers }));
   };
 
@@ -124,7 +132,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
    * rack has one supply, so another takes the place of the one there is.
    */
   const add = (module: Omit<PatchModule, 'id' | 'at'>) => {
-    const old = module.spec.supply && supply();
+    const old = supplyIn(module.spec) && supply();
     const others = occupants().filter(({ id }) => id !== old?.id);
     const stays =
       old &&
@@ -163,13 +171,11 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   /** Takes a module out, its cables first, so none is left without an end. */
   const remove = (id: string) => {
     cables.update((all) => all.filter(({ from, to }) => from.module !== id && to.module !== id));
-    const removed = modules().find((module) => module.id === id);
+    const wasSupply = supply()?.id === id;
     // Without its supply nothing is plugged into anything.
-    wired.update((plugged) =>
-      removed?.spec.supply ? [] : plugged.filter((other) => other !== id),
-    );
+    wired.update((plugged) => (wasSupply ? [] : plugged.filter((other) => other !== id)));
     modules.update((all) => all.filter((module) => module.id !== id));
-    if (removed?.spec.supply) tripped.set(false);
+    if (wasSupply) tripped.set(false);
   };
 
   /**

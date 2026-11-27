@@ -18,15 +18,6 @@ export const ModuleSpecSchema = v.strictObject({
   color: v.optional(v.picklist(colors)),
   finish: v.optional(v.picklist(finishes)),
 
-  // A module that powers a rack: how many mA it gives, and how many modules it
-  // has headers for.
-  supply: v.optional(
-    v.strictObject({
-      capacity: v.pipe(NumberSchema, v.minValue(1)),
-      headers: v.pipe(NumberSchema, v.integer(), v.minValue(1)),
-    }),
-  ),
-
   // The module itself: its panel, its logic, and what connects them.
   controls: v.array(ControlSchema),
   nodes: v.array(NodeSchema),

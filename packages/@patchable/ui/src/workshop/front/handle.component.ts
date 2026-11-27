@@ -26,7 +26,8 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   knob: '',
   slider: '',
   jack: 'size-9 -translate-y-1/2',
-  switch: 'size-9 -translate-y-1/2',
+  switch: 'h-10 w-8 -translate-y-1/2',
+  meter: 'h-28 w-10 -translate-y-1/2',
   button: 'size-9 -translate-y-1/2',
   led: '-translate-y-1/2',
   // Small, so above whatever else it lies near.

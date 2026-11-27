@@ -48,22 +48,3 @@
 .group:hover > .slot-remove {
   @apply opacity-100;
 }
-
-/* The one control that matters most: a lamp over the word. */
-.power {
-  @apply border-button-edge bg-button text-muted grid cursor-pointer justify-items-center gap-1 rounded-lg border px-1 py-2 text-label tracking-widest uppercase;
-
-  &::before {
-    @apply bg-jack-hole size-2.5 rounded-full;
-    content: '';
-  }
-
-  &[data-powered='true'] {
-    @apply border-accent text-accent;
-
-    &::before {
-      background: var(--color-accent);
-      box-shadow: 0 0 8px 2px var(--color-accent);
-    }
-  }
-}

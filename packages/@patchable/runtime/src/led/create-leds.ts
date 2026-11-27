@@ -9,13 +9,13 @@ type Options = {
 const WINDOW = 1024;
 
 /**
- * An analyser per LED, which listens without passing anything on. Wires end on
+ * An analyser per LED and meter, which listens without passing anything on. Wires end on
  * `node`; `level` is how strong the signal is right now, as a peak.
  */
 export const createLeds = ({ spec: { controls }, context }: Options) =>
   new Map(
     controls.flatMap((control) => {
-      if (control.kind !== 'led') return [];
+      if (control.kind !== 'led' && control.kind !== 'meter') return [];
 
       const node = new AnalyserNode(context, { fftSize: WINDOW });
       const samples = new Float32Array(WINDOW);

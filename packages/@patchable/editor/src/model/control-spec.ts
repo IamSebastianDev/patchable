@@ -54,6 +54,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       rounding: model.rounding() === FULLY_ROUND ? undefined : model.rounding(),
     }),
   }),
+  meter: (model) => ({ kind: 'meter', ...base(model) }),
   scope: (model) => ({ kind: 'scope', ...base(model) }),
   decal: (model) => ({
     kind: 'decal',

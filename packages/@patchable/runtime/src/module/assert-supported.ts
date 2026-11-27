@@ -5,6 +5,8 @@ const SUPPORTED: ReadonlySet<string> = new Set([
   'slider',
   'jack',
   'led',
+  'meter',
+  'switch',
   'decal',
   'image',
   'label',

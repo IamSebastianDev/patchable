@@ -22,7 +22,7 @@ test('shows each module as its panel looks, with nothing in it to use', async ()
   await asked();
 
   const panels = [...shelf('builtin').querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(2);
+  expect(panels).toHaveLength(5);
   expect(panels[0]!.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('VCO');
   expect(panels[0]!.closest('[inert]')).not.toBeNull();
   expect(panels[0]!.getBoundingClientRect().height).toBe(190);
@@ -35,7 +35,10 @@ test('keeps your modules apart from the built in ones, behind a switch', async (
   await asked(workshop);
 
   expect([shelf('custom').hidden, shelf('builtin').hidden]).toEqual([false, true]);
-  expect([names('custom'), names('builtin')]).toEqual([['Mine'], ['Oscillator', 'Output']]);
+  expect([names('custom'), names('builtin')]).toEqual([
+    ['Mine'],
+    ['Oscillator', 'Output', 'Supply S', 'Supply M', 'Supply L'],
+  ]);
   document.querySelector<HTMLElement>('[data-switch="builtin"]')!.click();
   expect([shelf('custom').hidden, shelf('builtin').hidden]).toEqual([true, false]);
 });

@@ -9,7 +9,7 @@ mount(() => Rack({ modules, cables, powered, screws, onPower, onPlug, onUnplug, 
 });
 ```
 
-Knobs, sliders, jacks, LEDs, decals and pictures are drawn. Switches, buttons and
+Knobs, sliders, switches, meters, jacks, LEDs, decals and pictures are drawn. Buttons and
 scopes are not drawn yet.
 
 Rack and workshop draw every control with the same views, from the same model. A
@@ -21,8 +21,8 @@ panel to any free place; power and adding are on the rail beside it, with the
 patch, the case size and the screws. Cables are plain lines in any of the sixteen
 colours: the rack has a usual one, and a clicked cable can be given its own.
 
-A power supply is a module like any other, picked from the catalog in three
-sizes, with the switch and a meter of what the modules draw on its panel. A module
+A power supply is a module like any other: a switch and a meter wired to a
+`supply` node. Three are built in and you can design your own. A module
 without a header, or in a rack without a supply, shows that it has no power.
 
 ## Patching

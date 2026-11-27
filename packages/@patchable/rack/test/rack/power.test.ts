@@ -1,4 +1,5 @@
 import { oscillator, supplies } from '@patchable/modules';
+import { supplyIn } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { offlineRack } from '../fixtures/offline-rack.js';
 
@@ -40,7 +41,7 @@ test('has one supply, which another takes the place of', () => {
 
   rack.add({ spec: medium });
 
-  const units = rack.modules().filter(({ spec }) => spec.supply);
+  const units = rack.modules().filter(({ spec }) => supplyIn(spec));
   expect(units.map(({ spec, at }) => [spec.name, at()])).toEqual([['Supply M', { row: 1, x: 0 }]]);
 });
 

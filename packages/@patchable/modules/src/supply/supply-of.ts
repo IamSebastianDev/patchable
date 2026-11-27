@@ -8,18 +8,27 @@ type Rating = {
 };
 
 /**
- * A power supply, which only a rack has a use for. There are more headers than
- * the capacity can feed, so power runs out first.
+ * A power supply: a switch and a meter wired to a supply node. There are more
+ * headers than the capacity can feed, so power runs out first.
  */
-export const supplyOf = ({ name, capacity, headers, hp }: Rating): ModuleSpec => ({
-  name,
-  title: 'PSU',
-  category: 'Power',
-  hp,
-  supply: { capacity, headers },
-  controls: [
-    { id: 'rating', kind: 'label', text: `${capacity} mA`, x: (hp * 15) / 2, y: 312, plate: true },
-  ],
-  nodes: [],
-  wires: [],
-});
+export const supplyOf = ({ name, capacity, headers, hp }: Rating): ModuleSpec => {
+  const x = (hp * 15) / 2;
+
+  return {
+    name,
+    title: 'PSU',
+    category: 'Power',
+    hp,
+    controls: [
+      { id: 'load', kind: 'meter', x, y: 130 },
+      { id: 'power', kind: 'switch', options: ['off', 'on'], x, y: 232 },
+      { id: 'caption', kind: 'label', text: 'Power', x, y: 268 },
+      { id: 'rating', kind: 'label', text: `${capacity} mA`, x, y: 312, plate: true },
+    ],
+    nodes: [{ id: 'psu', type: 'supply', params: { capacity, headers } }],
+    wires: [
+      ['power', 'psu.on'],
+      ['psu.load', 'load'],
+    ],
+  };
+};

@@ -1,0 +1,30 @@
+/* A column that fills from the bottom, and what is said about it. */
+@reference '../theme/theme.css';
+
+.meter {
+  @apply absolute flex h-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1;
+}
+
+.meter-column {
+  @apply bg-jack-hole relative w-4 flex-1 overflow-hidden rounded-sm;
+
+  & span {
+    @apply bg-trace-value absolute inset-x-0 bottom-0;
+  }
+}
+
+.meter[data-state='over'] .meter-column span {
+  @apply bg-accent;
+}
+
+.meter[data-state='tripped'] .meter-column span {
+  @apply bg-led;
+}
+
+.meter-text {
+  @apply h-3 whitespace-nowrap;
+}
+
+.meter[data-state='tripped'] .meter-text {
+  @apply text-led uppercase;
+}

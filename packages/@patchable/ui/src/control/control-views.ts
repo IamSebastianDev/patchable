@@ -12,8 +12,10 @@ import type { Point } from '../layout/point.js';
 import { positionStyle } from '../layout/position-style.js';
 import { Led } from '../led/led.component.js';
 import { labelStyle } from '../label/label-style.js';
+import { Meter } from '../meter/meter.component.js';
 import { Label } from '../label/label.component.js';
 import { Slider } from '../slider/slider.component.js';
+import { Switch } from '../switch/switch.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
 
 type Kind = ControlModel['kind'];
@@ -91,6 +93,12 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
     ),
   });
 
+const toggle = ({ control, at, host }: ViewProps<'switch'>) =>
+  Switch({ ...host.toggle(control), style: positionStyle(at) });
+
+const meter = ({ control, at, host }: ViewProps<'meter'>) =>
+  Meter({ ...host.meter(control), style: positionStyle(at) });
+
 /** Kinds there is no drawing for yet are left blank. */
 const blank = () => html``;
 
@@ -102,7 +110,8 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   knob: range(Knob),
   slider: range(Slider),
   jack,
-  switch: blank,
+  switch: toggle,
+  meter,
   button: blank,
   led,
   scope: blank,

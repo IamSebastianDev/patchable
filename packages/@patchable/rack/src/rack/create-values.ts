@@ -8,12 +8,21 @@ type Options = {
 };
 
 /**
- * A grain per knob and slider, starting where it was kept or at its default. This
- * is where the state of a panel lives, whether or not any audio is running.
+ * A grain per knob, slider and switch, starting where it was kept or at its
+ * default; a switch holds the number of its option. This is where the state of a
+ * panel lives, whether or not any audio is running.
  */
 export const createValues = ({ spec: { controls }, kept = {} }: Options) =>
   Object.fromEntries(
     controls.flatMap((control) => {
+      if (control.kind === 'switch') {
+        const { id, options, default: initial = options[0]! } = control;
+        // It may have lost options since the value was kept.
+        const value = Math.min(options.length - 1, kept[id] ?? options.indexOf(initial));
+
+        return [[id, grain(value)] as const];
+      }
+
       if (control.kind !== 'knob' && control.kind !== 'slider') return [];
 
       // The range may have changed since the value was kept.
