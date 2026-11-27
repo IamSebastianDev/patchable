@@ -1,7 +1,7 @@
 import { grain, readonly } from '@grainular/grains';
-import { isSamePlug } from '../cable/is-same-plug.js';
+import { isSamePlug, type Cable, type Plug } from '@patchable/spec';
 import { startEngine } from '../engine/start-engine.js';
-import type { Cable, Plug, RackPatch } from '../patch/rack-patch.js';
+import type { RackPatch } from '../patch/rack-patch.js';
 import { createValues } from './create-values.js';
 
 type Options = {

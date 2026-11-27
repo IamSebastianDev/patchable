@@ -1,6 +1,7 @@
 # @patchable/spec
 
 The module format: Valibot schemas, port types, wiring rules and the validator.
+Also the `Plug` and `Cable` types for patching modules together.
 Plain data only; this package has no browser types.
 
 ```ts

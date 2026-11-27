@@ -1,5 +1,5 @@
 import { createDirective } from '@grainular/nord';
-import type { Plug } from '../cable/cable.js';
+import type { Plug } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { plugAt } from './plug-at.js';
 

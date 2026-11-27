@@ -1,17 +1,13 @@
 import { grain, type Grain } from '@grainular/grains';
-import type { Cable, Plug } from './cable.js';
-import { isSamePlug } from './is-same-plug.js';
+import { isSamePlug, type Cable, type Plug } from '@patchable/spec';
+import type { LocateJack } from '../jack/locate-jacks.js';
+import type { Point } from '../layout/point.js';
 
 type Options = {
   readonly cables: Grain<readonly Cable[]>;
-  readonly directionOf: (plug: Plug) => 'in' | 'out' | undefined;
+  readonly locate: LocateJack;
   readonly onPlug: (cable: Cable) => void;
   readonly onUnplug: (input: Plug) => void;
-};
-
-type Point = {
-  readonly x: number;
-  readonly y: number;
 };
 
 /** A cable in the hand: one end is on a jack, the other follows the pointer. */
@@ -28,8 +24,10 @@ type Drag = {
  * that cable out to move it; grabbing anything else starts a new one. Either way
  * round works, from output to input or back.
  */
-export const createPatching = ({ cables, directionOf, onPlug, onUnplug }: Options) => {
+export const createPatching = ({ cables, locate, onPlug, onUnplug }: Options) => {
   const drag = grain<Drag | undefined>(undefined);
+
+  const directionOf = (plug: Plug) => locate(plug).dir;
 
   /** A cable can only join an output to an input. */
   const fits = (anchor: Plug, target: Plug) => directionOf(anchor) !== directionOf(target);

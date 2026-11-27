@@ -1,5 +1,5 @@
 import { patch, type ModuleInstance } from '@patchable/runtime';
-import type { Cable } from '../patch/rack-patch.js';
+import type { Cable } from '@patchable/spec';
 
 /**
  * Keeps the patched audio equal to a list of cables. Returns the function that

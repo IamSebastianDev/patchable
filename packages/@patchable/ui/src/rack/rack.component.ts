@@ -1,12 +1,10 @@
-import { derived, type Grain } from '@grainular/grains';
+import type { Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import type { Cable as CablePatch, Plug } from '../cable/cable.js';
+import type { Cable as CablePatch, Plug } from '@patchable/spec';
 import { Cable } from '../cable/cable.component.js';
-import { cablePath } from '../cable/cable-path.js';
+import { createCableShapes } from '../cable/create-cable-shapes.js';
 import { createPatching } from '../cable/create-patching.js';
-import { jackDirection } from '../cable/jack-direction.js';
-import { placeCables } from '../cable/place-cables.js';
-import { jackPoints } from '../layout/jack-points.js';
+import { locateJacks } from '../jack/locate-jacks.js';
 import { Panel } from '../panel/panel.component.js';
 import type { RackModule } from '../panel/rack-module.js';
 
@@ -24,19 +22,9 @@ type RackProps = {
  * does; it knows nothing about audio.
  */
 export const Rack = ({ modules, cables, powered, onPower, onPlug, onUnplug }: RackProps) => {
-  const directionOf = jackDirection(modules);
-  const patching = createPatching({ cables, directionOf, onPlug, onUnplug });
-
-  const shapes = derived(cables, placeCables(modules));
-
-  // The cable in the hand is one more path, empty while there is none.
-  const pointOf = jackPoints(modules);
-  const held = derived(patching.drag, (drag) => {
-    if (!drag) return '';
-
-    const { anchor, over, pointer } = drag;
-    return cablePath(pointOf(anchor), over ? pointOf(over) : pointer);
-  });
+  const locate = locateJacks(modules);
+  const patching = createPatching({ cables, locate, onPlug, onUnplug });
+  const { patched, held } = createCableShapes({ cables, drag: patching.drag, locate });
 
   return html`
     <main class="font-rack text-panel-ink grid justify-items-start gap-4 p-6">
@@ -52,7 +40,7 @@ export const Rack = ({ modules, cables, powered, onPower, onPlug, onUnplug }: Ra
       <!-- The cables are positioned against the rail, so it must hug its panels. -->
       <div class="bg-rail relative flex" data-rail>
         ${modules.map((module) => Panel({ module, patching }))}
-        ${$each(shapes).$as((path) => Cable({ path }))} ${Cable({ path: held })}
+        ${$each(patched).$as((path) => Cable({ path }))} ${Cable({ path: held })}
       </div>
     </main>
   `;

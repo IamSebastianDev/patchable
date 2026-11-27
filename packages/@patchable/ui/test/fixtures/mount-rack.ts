@@ -1,6 +1,6 @@
 import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
-import type { Cable } from '../../src/cable/cable.js';
+import type { Cable } from '@patchable/spec';
 import '../../src/theme/theme.css';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';

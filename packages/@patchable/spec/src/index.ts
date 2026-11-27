@@ -8,6 +8,8 @@ export type {
   OutputPort,
 } from './node/node-manifest.js';
 export { type ModuleNode, NodeSchema } from './node/node-schema.js';
+export type { Cable, Plug } from './patch/cable.js';
+export { isSamePlug } from './patch/is-same-plug.js';
 export { canConnect } from './port/can-connect.js';
 export type { PortType } from './port/port-type.js';
 export { createValidator, type ValidationResult } from './validation/create-validator.js';

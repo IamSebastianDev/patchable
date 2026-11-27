@@ -1,8 +1,7 @@
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import type { Plug } from '../cable/cable.js';
+import { isSamePlug, type Plug } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
-import { isSamePlug } from '../cable/is-same-plug.js';
 import { patchable } from './patchable.directive.js';
 import './jack.component.css';
 

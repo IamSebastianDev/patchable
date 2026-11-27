@@ -1,6 +1,6 @@
 import { instantiate } from '@patchable/runtime';
 import type { Grain, WritableGrain } from '@grainular/grains';
-import type { Cable } from '../patch/rack-patch.js';
+import type { Cable } from '@patchable/spec';
 import { followCables } from './follow-cables.js';
 
 type Options = {

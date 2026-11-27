@@ -1,4 +1,4 @@
-/** A jack of one module in the rack. */
+/** A jack of one module among several. */
 export type Plug = {
   readonly module: string;
   readonly jack: string;
