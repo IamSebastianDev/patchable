@@ -2,6 +2,9 @@
 
 A Eurorack-inspired Web Audio framework.
 
+The app keeps saved modules in the browser's IndexedDB (`apps/rack/src/storage`).
+Nothing leaves the machine; export a module to move it elsewhere.
+
 ## Development
 
 ```sh

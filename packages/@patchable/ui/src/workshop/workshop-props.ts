@@ -1,0 +1,12 @@
+import type { Grain } from '@grainular/grains';
+import type { Editor } from '@patchable/editor';
+import type { SavedModule } from './saved-module.js';
+
+/** What the workshop works with. Where modules are kept is the app's business. */
+export type WorkshopProps = {
+  readonly editor: Editor;
+  /** The modules saved so far, to open again. */
+  readonly library: Grain<readonly SavedModule[]>;
+  /** Keeps the module being edited. */
+  readonly onSave: () => Promise<void>;
+};

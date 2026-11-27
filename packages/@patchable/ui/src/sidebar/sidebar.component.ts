@@ -1,10 +1,12 @@
-import { derived, grain } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { blankModule, existingModules, type Editor } from '@patchable/editor';
-import { Plus, Trash2 } from 'lucide';
+import { blankModule, existingModules } from '@patchable/editor';
+import { Plus, Save, Trash2 } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
+import { mayLeave } from '../workshop/may-leave.js';
 import { newModuleDialog } from '../workshop/new-module.dialog.js';
+import type { WorkshopProps } from '../workshop/workshop-props.js';
 import { Collapsible } from './collapsible.component.js';
 import { HistoryButtons } from './history-buttons.component.js';
 import { sections } from './sections.js';
@@ -14,17 +16,24 @@ import './sidebar.component.css';
  * A section, and a rail on the window's edge to pick it. Every section is kept and
  * only hidden, so that what is folded, scrolled or typed in stays as it was.
  */
-export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
+export const Sidebar = (props: WorkshopProps) => {
+  const { editor, library, onSave } = props;
   const shown = grain('design');
   // Problems are counted on the rail, as their section may be out of sight.
   const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
 
+  // Nothing to save, or nothing that could be read back.
+  const idle = derived(
+    combined([editor.unsaved, editor.issues]),
+    ([unsaved, issues]) => !unsaved || issues.some(({ severity }) => severity === 'error'),
+  );
+
   const startNew = async () => {
     const chosen = await openDialog(newModuleDialog, {
       caption: 'New module',
-      props: { blank: blankModule, existing: existingModules },
+      props: { blank: blankModule, existing: existingModules, library },
     });
-    if (chosen) editor.start(chosen);
+    if (chosen && (await mayLeave({ editor, onSave }))) editor.start(chosen.spec, chosen.id);
   };
 
   return html`
@@ -38,7 +47,7 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
             ({ name, groups }) => html`
               <div data-panel="${name}" hidden="${derived(shown, (current) => current !== name)}">
                 ${groups.map(({ title, content }) =>
-                  Collapsible({ title, children: content({ editor }) }),
+                  Collapsible({ title, children: content(props) }),
                 )}
               </div>
             `,
@@ -54,6 +63,17 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
           ${on('click', () => void startNew())}
         >
           ${Icon({ src: Plus })}
+        </button>
+        <button
+          type="button"
+          class="rail-button"
+          title="Save to your library"
+          data-part="save"
+          data-unsaved="${editor.unsaved}"
+          disabled="${idle}"
+          ${on('click', () => void onSave())}
+        >
+          ${Icon({ src: Save })}
         </button>
         ${HistoryButtons({ editor })}
         <hr class="border-line m-0 mb-1 border-0 border-t" />

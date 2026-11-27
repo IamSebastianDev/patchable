@@ -59,6 +59,11 @@ No control draws a name. A label is a placeable thing of its own: text, size,
 turn, colour, and a plate behind it, which is how the built-in modules mark
 outputs.
 
+The workshop does not decide where modules are kept. It is given the saved ones
+and an `onSave`; it shows what is unsaved, saves from the rail or with Cmd or Ctrl
+and S, and asks before replacing unsaved changes. `mayLeave` asks the same for an
+app that is about to switch away.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

@@ -1,4 +1,4 @@
-import type { Editor } from '@patchable/editor';
+import type { WorkshopProps } from '../workshop/workshop-props.js';
 import type { ComponentFragment } from '@grainular/nord';
 import { Braces, PencilRuler, type IconNode } from 'lucide';
 import { Inspector } from '../inspector/inspector.component.js';
@@ -9,7 +9,7 @@ import { Palette } from './palette.component.js';
 
 type Group = {
   readonly title: string;
-  readonly content: (props: { readonly editor: Editor }) => ComponentFragment;
+  readonly content: (props: WorkshopProps) => ComponentFragment;
 };
 
 type Section = {

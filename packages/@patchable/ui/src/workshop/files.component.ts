@@ -1,8 +1,9 @@
 import { derived, grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import type { Editor } from '@patchable/editor';
 import type { Issue } from '@patchable/spec';
 import { download } from '../shared/download.js';
+import { mayLeave } from './may-leave.js';
+import type { WorkshopProps } from './workshop-props.js';
 import './workshop.component.css';
 
 const Refusal = ({ path, message }: Issue) => html`
@@ -10,7 +11,7 @@ const Refusal = ({ path, message }: Issue) => html`
 `;
 
 /** Modules are kept as files: there is nowhere else for them to live. */
-export const Files = ({ editor }: { readonly editor: Editor }) => {
+export const Files = ({ editor, onSave }: WorkshopProps) => {
   /** Why the last file was not taken. */
   const refused = grain<Issue[]>([]);
   const broken = derived(editor.issues, (issues) =>
@@ -26,6 +27,7 @@ export const Files = ({ editor }: { readonly editor: Editor }) => {
     const text = await file.text();
     // So that choosing the same file again is a change again.
     target.value = '';
+    if (!(await mayLeave({ editor, onSave }))) return;
 
     const issues = editor.importModule(text);
     refused.set(issues.filter(({ severity }) => severity === 'error'));

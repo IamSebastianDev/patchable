@@ -1,6 +1,8 @@
+import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
 import { createEditor } from '@patchable/editor';
 import '../../src/theme/theme.css';
+import type { SavedModule } from '../../src/workshop/saved-module.js';
 import { Workshop } from '../../src/workshop/workshop.component.js';
 
 /** A press and release in one place. */
@@ -19,10 +21,18 @@ const change = (element: HTMLInputElement | HTMLSelectElement, value: string) =>
 /** Mounts a workshop into the page. */
 export const mountWorkshop = () => {
   const editor = createEditor();
+  // A library kept in memory, saving as an app would.
+  const library = grain<readonly SavedModule[]>([]);
+  const save = async () => {
+    const { saved, spec, markSaved } = editor;
+    const id = saved().id ?? `saved${library().length + 1}`;
+    library.update((all) => [...all.filter((other) => other.id !== id), { id, spec: spec() }]);
+    markSaved({ id, text: JSON.stringify(spec()) });
+  };
 
   const host = document.createElement('div');
   document.body.replaceChildren(host);
-  mount(() => Workshop({ editor }), { to: host });
+  mount(() => Workshop({ editor, library, onSave: save }), { to: host });
 
   const find = (selector: string) => host.querySelector<HTMLElement>(selector)!;
   const all = (selector: string) => [...host.querySelectorAll<HTMLElement>(selector)];
@@ -40,6 +50,7 @@ export const mountWorkshop = () => {
 
   return {
     editor,
+    library,
     find,
     all,
     part,

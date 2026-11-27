@@ -1,10 +1,11 @@
 import { createRouter } from '@grainular/router';
+import { leaveWorkshop } from './guard/leave-workshop.js';
 import { RackPage } from './pages/rack.page.js';
 import { WorkshopPage } from './pages/workshop.page.js';
 
 /** The views of the app. Anything unknown shows the rack. */
 export const router = createRouter('/', [
-  { path: '', component: () => RackPage() },
+  { path: '', component: () => RackPage(), use: [leaveWorkshop] },
   { path: 'workshop', component: () => WorkshopPage() },
-  { path: '*', component: () => RackPage() },
+  { path: '*', component: () => RackPage(), use: [leaveWorkshop] },
 ]);

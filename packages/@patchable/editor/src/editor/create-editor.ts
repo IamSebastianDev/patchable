@@ -1,4 +1,4 @@
-import { derived, flattened, grain, readonly } from '@grainular/grains';
+import { combined, derived, flattened, grain, readonly } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { manifests } from '@patchable/nodes';
 import {
@@ -17,7 +17,9 @@ import { moduleFile } from '../file/module-file.js';
 import { createHistory } from '../history/create-history.js';
 import { readModule } from '../file/read-module.js';
 import { createModel } from '../model/create-model.js';
+import { toSpec } from '../model/to-spec.js';
 import { watchSpec } from '../model/watch-spec.js';
+import type { SaveState } from './save-state.js';
 import type { Selection } from './selection.js';
 
 const registry: ManifestRegistry = manifests;
@@ -38,9 +40,24 @@ export const createEditor = () => {
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
 
+  /** A module as text, which is how a change from what was saved is told. */
+  const written = (current: ReturnType<typeof modelOf>) => JSON.stringify(toSpec(current));
+
+  // Tracked like the model, so undoing a switch of module restores it too.
+  const saved = create<SaveState>({ id: undefined, text: written(model()) });
+
   // Read-only views of the model, for showing, checking and saving.
   const spec = flattened(derived(model, watchSpec));
   const issues = derived(spec, (current) => validate(current).issues);
+
+  /** Whether there is something that closing the module would lose. */
+  const unsaved = derived(
+    combined([spec, saved]),
+    ([current, { text }]) => JSON.stringify(current) !== text,
+  );
+
+  /** Says that a module, as it was written, is now kept under an id. */
+  const markSaved = (state: SaveState) => history.quietly(() => saved.set(state));
 
   const select = (next: Selection | undefined) => selection.set(next);
 
@@ -49,9 +66,14 @@ export const createEditor = () => {
     model.set(next);
   };
 
-  /** Starts over with a copy of a module, on its front. */
-  const start = (from: ModuleSpec) => {
-    load(modelOf(structuredClone(from)));
+  /**
+   * Starts over with a copy of a module, on its front. With an id it is a saved
+   * module opened again, and saving puts it back there.
+   */
+  const start = (from: ModuleSpec, id?: string) => {
+    const next = modelOf(structuredClone(from));
+    saved.set({ id, text: written(next) });
+    load(next);
     side.set('front');
   };
 
@@ -61,7 +83,11 @@ export const createEditor = () => {
    */
   const importModule = (text: string) => {
     const { spec: read, issues: found } = readModule(text);
-    if (read) load(modelOf(read));
+    // A file is not the library: what comes from one is not saved there yet.
+    if (read) {
+      saved.set({ id: undefined, text: '' });
+      load(modelOf(read));
+    }
 
     return found;
   };
@@ -114,6 +140,9 @@ export const createEditor = () => {
     undo: traverse(history.undo),
     redo: traverse(history.redo),
     model: readonly(model),
+    saved: readonly(saved),
+    unsaved,
+    markSaved,
     selection: readonly(selection),
     side: readonly(side),
     spec,

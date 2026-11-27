@@ -8,11 +8,14 @@
     "build": "tsc -p . && vite build"
   },
   "dependencies": {
+    "@grainular/grains": "^2.4.0",
     "@grainular/nord": "^2.4.0",
     "@grainular/router": "^2.4.0",
     "@patchable/editor": "*",
     "@patchable/modules": "*",
+    "@patchable/nodes": "*",
     "@patchable/rack": "*",
+    "@patchable/spec": "*",
     "@patchable/ui": "*",
     "tailwindcss": "^4.3.5"
   },
