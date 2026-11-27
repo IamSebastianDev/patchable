@@ -19,17 +19,16 @@ const INSET = 6;
 const within = (value: number, size: number) => Math.min(size - INSET, Math.max(INSET, value));
 
 /**
- * The corner of the selected knob, decal or picture, dragged to make it larger or
+ * The corner of the selected knob, slider, decal or picture, dragged to make it larger or
  * smaller. As with moving, only letting go is a change to undo.
  */
 export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
   const { selection, quietly } = editor;
   const { size, kind } = control;
-  const { fallback, smallest } = sizeLimits[kind];
+  const { fallback, smallest, corner, growth } = sizeLimits[kind];
   let from: number | undefined;
 
-  // It grows from its middle, so the corner moves half as far as it grows.
-  const sized = ({ by }: Drag) => Math.max(smallest, Math.round((from || fallback) + by.x + by.y));
+  const sized = ({ by }: Drag) => Math.max(smallest, Math.round((from || fallback) + growth(by)));
 
   const resizing = {
     onGrab: () => {
@@ -46,9 +45,9 @@ export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
   const style = derived(
     combined([layout.controlAt(control), size, layout.width]),
     ([{ x, y }, side, width]) => {
-      const half = (side || fallback) / 2;
+      const reach = corner(side || fallback);
 
-      return `left: ${within(x + half, width)}px; top: ${within(y + half, PANEL_HEIGHT)}px`;
+      return `left: ${within(x + reach.x, width)}px; top: ${within(y + reach.y, PANEL_HEIGHT)}px`;
     },
   );
 

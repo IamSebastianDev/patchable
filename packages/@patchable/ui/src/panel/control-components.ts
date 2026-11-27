@@ -11,6 +11,7 @@ import { cableState } from '../jack/cable-state.js';
 import { Jack } from '../jack/jack.component.js';
 import { patchable } from '../jack/patchable.directive.js';
 import { Knob } from '../knob/knob.component.js';
+import { Slider } from '../slider/slider.component.js';
 import type { RackModule } from './rack-module.js';
 
 type Kind = ControlSpec['kind'];
@@ -28,19 +29,21 @@ export type ControlProps<K extends Kind = Kind> = {
 
 const at = (x: number, y: number) => `left: ${x}px; top: ${y}px`;
 
-/** Knobs and sliders hold the same kind of value, and are both drawn as knobs. */
-const rangeKnob = ({ control, module, x, y }: ControlProps<'knob' | 'slider'>) => {
-  const { id, label = id, min, max, curve, default: initial, size } = control;
+/** Knobs and sliders hold the same kind of value, and differ in how it is drawn. */
+const range =
+  (draw: typeof Knob) =>
+  ({ control, module, x, y }: ControlProps<'knob' | 'slider'>) => {
+    const { id, label = id, min, max, curve, default: initial, size } = control;
 
-  return Knob({
-    label,
-    value: module.values[id]!,
-    range: grain({ min, max, curve }),
-    initial: () => initial,
-    style: at(x, y),
-    size: grain(size),
-  });
-};
+    return draw({
+      label,
+      value: module.values[id]!,
+      range: grain({ min, max, curve }),
+      initial: () => initial,
+      style: at(x, y),
+      size: grain(size),
+    });
+  };
 
 const jack = ({
   control: { id, label = id, dir },
@@ -88,8 +91,8 @@ const blank = () => html``;
 export const controlComponents: {
   readonly [K in Kind]: (props: ControlProps<K>) => ComponentFragment;
 } = {
-  knob: rangeKnob,
-  slider: rangeKnob,
+  knob: range(Knob),
+  slider: range(Slider),
   jack,
   switch: blank,
   button: blank,

@@ -17,7 +17,7 @@ const KEY_STEPS: Readonly<Record<string, number>> = {
  * Makes an element turn a value by dragging and by arrow keys. The drag listens
  * on the window, so the pointer may leave the knob while turning it.
  */
-export const turnable = ({ moveBy }: Turning) => {
+export const turnable = ({ moveBy }: Turning, travel: () => number = () => TRAVEL) => {
   const press = (event: KeyboardEvent) => {
     const step = KEY_STEPS[event.key];
     if (step === undefined) return;
@@ -37,7 +37,7 @@ export const turnable = ({ moveBy }: Turning) => {
       let last = start.clientY;
 
       const move = ({ clientY, shiftKey }: PointerEvent) => {
-        moveBy((last - clientY) / (shiftKey ? TRAVEL * FINE : TRAVEL));
+        moveBy((last - clientY) / (shiftKey ? travel() * FINE : travel()));
         last = clientY;
       };
 

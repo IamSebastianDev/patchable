@@ -39,7 +39,8 @@ that `create`, not `grain`, or it will not undo.
 Panels have mounting holes. The rack picks the screws that fill them, `slit`,
 `phillips` or `knurled`, so a module on its own in the workshop shows bare holes.
 
-Knobs have a size too, resized the same way; jacks are all one size.
+Knobs and sliders have a size too, a dial's width or a track's length, resized the
+same way; jacks are all one size.
 
 ## Styling
 

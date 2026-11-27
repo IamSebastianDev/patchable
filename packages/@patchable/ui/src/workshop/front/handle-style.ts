@@ -18,12 +18,19 @@ const aroundKnob = ({ point: { x, y }, side }: Boxed) => {
   return `left: ${x}px; top: ${top}px; width: ${width}px; height: ${side + LETTERING}px`;
 };
 
+/** A slider's box is as long as its track, and as wide as its lettering. */
+const aroundSlider = ({ point: { x, y }, side }: Boxed) => {
+  const top = y - side / 2 - MARGIN;
+
+  return `left: ${x}px; top: ${top}px; width: ${NARROWEST}px; height: ${side + LETTERING}px`;
+};
+
 /** What is printed is boxed exactly. */
 const aroundPrint = ({ point, side }: Boxed) => decalStyle({ ...point, size: side });
 
 const boxes = {
   knob: aroundKnob,
-  slider: aroundKnob,
+  slider: aroundSlider,
   decal: aroundPrint,
   image: aroundPrint,
 };

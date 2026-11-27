@@ -8,13 +8,18 @@ import { freeId } from './free-id.js';
 const templates = {
   knob: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'knob', label: 'Knob', min: 0, max: 1, default: 0.5 }, create),
+  slider: (id: string, create: CreateGrain) =>
+    createControlModel(
+      { id, kind: 'slider', label: 'Slider', min: 0, max: 1, default: 0.5 },
+      create,
+    ),
   input: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'jack', label: 'In', dir: 'in' }, create),
   output: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'jack', label: 'Out', dir: 'out' }, create),
 };
 
-const prefixes = { knob: 'knob', input: 'in', output: 'out' };
+const prefixes = { knob: 'knob', slider: 'slider', input: 'in', output: 'out' };
 
 export type Part = keyof typeof templates;
 

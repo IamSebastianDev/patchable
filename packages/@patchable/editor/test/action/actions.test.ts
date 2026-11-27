@@ -12,15 +12,18 @@ import { modelOf, validate } from '../fixtures/model-of.js';
 
 const issues = (model: Parameters<typeof toSpec>[0]) => validate(toSpec(model)).issues;
 
-test.each(['knob', 'input', 'output'] as const)('adds a valid %s with a free id', (part) => {
-  const { model } = modelOf(everything);
+test.each(['knob', 'slider', 'input', 'output'] as const)(
+  'adds a valid %s with a free id',
+  (part) => {
+    const { model } = modelOf(everything);
 
-  const first = addControl({ model, part });
-  const second = addControl({ model, part });
+    const first = addControl({ model, part });
+    const second = addControl({ model, part });
 
-  expect(first.id()).not.toBe(second.id());
-  expect(issues(model)).toEqual([]);
-});
+    expect(first.id()).not.toBe(second.id());
+    expect(issues(model)).toEqual([]);
+  },
+);
 
 test.each(Object.values(manifests))('adds a valid $type node', (manifest) => {
   const { model } = modelOf(everything);

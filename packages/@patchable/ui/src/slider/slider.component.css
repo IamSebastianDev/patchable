@@ -1,0 +1,27 @@
+/* The slot and the cap, which would be unreadable inline. */
+@reference '../theme/theme.css';
+
+/* Centred on its place by the track, however long that is. */
+.slider {
+  translate: -50% calc(var(--length) / -2);
+}
+
+.slider-track {
+  height: var(--length);
+
+  &::before {
+    @apply bg-jack-hole absolute inset-y-0 left-1/2 w-1 -translate-x-1/2 rounded-full;
+    content: '';
+  }
+}
+
+/* As tall as `CAP_HEIGHT`, so that it stops at the ends of the track. */
+.slider-cap {
+  @apply bg-knob absolute inset-x-0 h-3 rounded-sm;
+  top: calc((1 - var(--at)) * (var(--length) - --spacing(3)));
+
+  &::after {
+    @apply bg-knob-pointer absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2;
+    content: '';
+  }
+}

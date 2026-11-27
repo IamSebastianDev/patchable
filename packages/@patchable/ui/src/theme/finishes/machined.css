@@ -107,3 +107,41 @@ section[data-finish='machined'] {
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-shade) 35%, transparent);
   }
 }
+
+/* A slot with a scale beside it, and a ridged metal cap standing above it. */
+[data-finish='machined'] .slider-track {
+  &::before {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-light) 22%, transparent);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 5px;
+    right: calc(100% + 1px);
+    width: 5px;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      currentColor 0 1px,
+      transparent 1px calc((100% - 1px) / 8)
+    );
+  }
+}
+
+[data-finish='machined'] .slider-cap {
+  z-index: 1;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 2px,
+      color-mix(in srgb, var(--color-shade) 25%, transparent) 2px 3px
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-knob-highlight),
+      var(--color-knob) 55%,
+      var(--color-knob-edge)
+    );
+  box-shadow: 2px 4px 5px color-mix(in srgb, var(--color-shade) 50%, transparent);
+}

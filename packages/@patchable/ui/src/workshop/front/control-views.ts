@@ -8,6 +8,7 @@ import { IMAGE_SIZE } from '../../decal/image-size.js';
 import { Picture } from '../../decal/picture.component.js';
 import { Jack } from '../../jack/jack.component.js';
 import { Knob } from '../../knob/knob.component.js';
+import { Slider } from '../../slider/slider.component.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { positionStyle } from '../../layout/position-style.js';
 
@@ -23,23 +24,25 @@ export type ViewProps<K extends Kind = Kind> = {
 const labelOf = ({ id, label }: ControlModel) =>
   derived(combined([id, label]), ([name, text]) => text ?? name);
 
-const knob = ({ layout, control }: ViewProps<'knob' | 'slider'>) => {
-  const { min, max, curve } = control;
+const range =
+  (draw: typeof Knob) =>
+  ({ layout, control }: ViewProps<'knob' | 'slider'>) => {
+    const { min, max, curve } = control;
 
-  return Knob({
-    label: labelOf(control),
-    value: control.default,
-    range: derived(combined([min, max, curve]), ([low, high, bend]) => ({
-      min: low,
-      max: high,
-      // An unset curve is held as `''` once it has been through a select.
-      curve: bend || undefined,
-    })),
-    initial: control.default,
-    style: positionStyle(layout.controlAt(control)),
-    size: control.size,
-  });
-};
+    return draw({
+      label: labelOf(control),
+      value: control.default,
+      range: derived(combined([min, max, curve]), ([low, high, bend]) => ({
+        min: low,
+        max: high,
+        // An unset curve is held as `''` once it has been through a select.
+        curve: bend || undefined,
+      })),
+      initial: control.default,
+      style: positionStyle(layout.controlAt(control)),
+      size: control.size,
+    });
+  };
 
 /** A module on its own has nothing to be patched to, so its jacks do nothing. */
 const inert = createDirective(() => undefined);
@@ -85,8 +88,8 @@ const blank = () => html``;
 
 /** How each kind of control is drawn from its model. */
 export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => ComponentFragment } = {
-  knob,
-  slider: knob,
+  knob: range(Knob),
+  slider: range(Slider),
   jack,
   switch: blank,
   button: blank,

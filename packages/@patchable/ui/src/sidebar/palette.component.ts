@@ -8,6 +8,7 @@ import { ImageButton } from './image-button.component.js';
 
 const parts: readonly (readonly [Part, string])[] = [
   ['knob', '+ Knob'],
+  ['slider', '+ Slider'],
   ['input', '+ Input'],
   ['output', '+ Output'],
 ];

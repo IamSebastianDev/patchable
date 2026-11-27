@@ -89,3 +89,15 @@ section[data-finish='print'] {
     --color-panel: var(--color-plate);
   }
 }
+
+/* A solid bar of ink and a flat block, printed a little off the second colour. */
+[data-finish='print'] .slider-track::before {
+  background: currentColor;
+  border-radius: 0;
+}
+
+[data-finish='print'] .slider-cap {
+  z-index: 1;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--color-art);
+}
