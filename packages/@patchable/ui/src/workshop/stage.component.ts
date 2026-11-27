@@ -6,6 +6,7 @@ import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
 import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import type { Point } from '../layout/point.js';
+import { deselects } from './deselects.directive.js';
 import { droppable } from './droppable.directive.js';
 import { FlipButton } from './flip-button.component.js';
 import { Front } from './front/front.component.js';
@@ -88,6 +89,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
         data-part="stage"
         ${pannable(camera)}
         ${droppable(editor)}
+        ${deselects(editor)}
         ${on('pointerdown', takeFocus)}
         ${on('keydown', press)}
       >

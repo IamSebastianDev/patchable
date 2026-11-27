@@ -26,6 +26,8 @@ or drop it on nothing to unplug; Delete unplugs a focused input.
 `Workshop({ editor })` arranges a module's panel on the front and wires its nodes
 on the back, with an inspector, the file actions and the spec as JSON beside it.
 
+A click on bare canvas or panel, or Escape, deselects.
+
 Dragging snaps controls and nodes into line, with guides; hold Alt to place
 freely.
 

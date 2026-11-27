@@ -1,9 +1,7 @@
 import { createDirective } from '@grainular/nord';
 import { followPointer } from '../shared/follow-pointer.js';
+import { CLAIMED } from './claimed.js';
 import type { Camera } from './create-camera.js';
-
-/** What has its own use for a drag: everything else moves the canvas. */
-const CLAIMED = 'button, input, select, [data-handle], [data-chip]';
 
 /** How fast a pinch or a modified scroll zooms. */
 const ZOOM_SPEED = 0.01;
