@@ -1,0 +1,28 @@
+import { grain } from '@grainular/grains';
+import { supplies } from '@patchable/modules';
+import type { ModuleSpec } from '@patchable/spec';
+import { expect, test } from 'vitest';
+import { mountRack } from '../fixtures/mount-rack.js';
+
+/** A supply with a power light of its own, wired from the load. */
+const withLamp: ModuleSpec = {
+  ...supplies[0],
+  controls: [
+    ...supplies[0].controls,
+    { id: 'lamp', kind: 'led', behaviour: 'gate', threshold: 0.1, x: 60, y: 280 },
+  ],
+  wires: [...supplies[0].wires, ['psu.load', 'lamp']],
+};
+
+test('lights an LED on a supply load while there is power', async () => {
+  const { find, modules, cables, powered } = mountRack();
+  cables.set([]);
+  modules.set([{ id: 'lit', spec: withLamp, at: grain({ row: 0, x: 0 }), values: {}, levels: {} }]);
+  await expect.poll(() => find('[data-slot="lit"] [data-part="led"]')).toBeTruthy();
+  const glow = () => find('[data-slot="lit"] .led .led-lamp').style.getPropertyValue('--glow');
+  expect(glow()).toBe('0');
+
+  powered.set(true);
+
+  expect(glow()).toBe('1');
+});

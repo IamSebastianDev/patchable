@@ -1,4 +1,4 @@
-import { derived } from '@grainular/grains';
+import { combined, derived } from '@grainular/grains';
 import { isSamePlug, supplyIn } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { cableState } from '../jack/cable-state.js';
@@ -18,8 +18,8 @@ type Options = {
 
 /**
  * A panel in a rack: knobs and switches work the rack's values, LEDs and meters
- * follow its levels and jacks take cables. What is wired to a supply node is
- * about the rack's power instead.
+ * follow its levels and jacks take cables. What is wired to or from a supply node
+ * is about the rack's power instead.
  */
 export const rackHost = ({ module, patching, power }: Options): ControlHost => {
   const supply = supplyIn(module.spec);
@@ -27,10 +27,20 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
   return {
     module: module.id,
     value: (control) => module.values[control.id()]!,
-    glow: ({ id, behaviour, threshold }) =>
-      derived(module.levels[id()]!, (level) =>
-        brightness({ level, behaviour: behaviour(), threshold: threshold() }),
-      ),
+    glow: ({ id, behaviour, threshold }) => {
+      const lit = (level: number) =>
+        brightness({ level, behaviour: behaviour(), threshold: threshold() });
+
+      // A supply's load carries no sound, so an LED on it reads the rack instead:
+      // the share of the capacity that is drawn, and nothing without power.
+      if (supply?.readouts.includes(id())) {
+        return derived(combined([power.load, power.powered]), ([drawn, on]) =>
+          lit(on ? Math.min(1, drawn / supply.capacity) : 0),
+        );
+      }
+
+      return derived(module.levels[id()]!, lit);
+    },
     toggle: ({ id, options }) => {
       // The power switch shows whether there is power, as a trip takes it away.
       if (supply?.switches.includes(id())) {
@@ -61,7 +71,7 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
       };
     },
     meter: ({ id }) =>
-      supply?.meters.includes(id())
+      supply?.readouts.includes(id())
         ? loadMeter({ ...power, capacity: supply.capacity })
         : signalMeter(module.levels[id()]!),
     jack: (control) => {

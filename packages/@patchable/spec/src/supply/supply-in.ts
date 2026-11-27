@@ -3,7 +3,7 @@ import { SUPPLY_DEFAULTS } from './supply-defaults.js';
 
 /**
  * What makes a module power a rack: a `supply` node in its circuit. This reads
- * what that node gives, which controls switch it and which show its load.
+ * what that node gives, which controls switch it and which show its load, meters and LEDs alike.
  * Nothing for a module without one.
  */
 export const supplyIn = ({ nodes, wires }: ModuleSpec) => {
@@ -17,6 +17,6 @@ export const supplyIn = ({ nodes, wires }: ModuleSpec) => {
     capacity: Number(capacity),
     headers: Number(headers),
     switches: wires.filter(([, to]) => to === `${id}.on`).map(([from]) => from),
-    meters: wires.filter(([from]) => from === `${id}.load`).map(([, to]) => to),
+    readouts: wires.filter(([from]) => from === `${id}.load`).map(([, to]) => to),
   };
 };
