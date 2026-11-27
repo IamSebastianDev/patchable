@@ -1,8 +1,8 @@
-import { combined, derived, grain } from '@grainular/grains';
-import { $each, html } from '@grainular/nord';
+import { combined, derived } from '@grainular/grains';
+import { $each, createDirective, html } from '@grainular/nord';
 import { controlFields, moduleFields, type Editor, type Field } from '@patchable/editor';
 import { layoutControls } from '../layout/layout-controls.js';
-import { writable } from '../shared/writable.js';
+import { createFieldGrains } from './create-field-grains.js';
 import { Row } from './row.component.js';
 
 type InspectorProps = {
@@ -24,30 +24,26 @@ export const Inspector = ({ editor: { draft, selection, writeField } }: Inspecto
     return controlFields({ control, spec, at: layoutControls(spec).get(control.id)! });
   };
 
-  // A refused value leaves the spec as it was, and would stay on screen. Counting
-  // the writes makes every one of them show the field's real value again.
-  const writes = grain(0);
-  const changes = combined([draft.spec, selection, writes]);
+  const changes = combined([draft.spec, selection]);
+  const values = createFieldGrains({
+    sources: [draft.spec, selection],
+    current,
+    write: writeField,
+  });
+  // The fields follow the editor for as long as the inspector is on screen.
+  const following = createDirective(() => values.stop);
 
-  const field = (name: string) => current().find((candidate) => candidate.name === name);
+  const options = (name: string) => () => current().find((field) => field.name === name)?.options;
 
-  const row = (name: string) => {
-    // A row on its way out may be asked once more, when its field is gone.
-    const value = derived(changes, () => field(name)?.value ?? '');
-
-    const write = (text: string) => {
-      writeField({ field: field(name)!, text });
-      writes.update((count) => count + 1);
-    };
-
-    const options = field(name)?.options
-      ? derived(changes, () => [...(field(name)?.options ?? [])])
-      : undefined;
-
-    return Row({ name, value: writable(value, write), options });
-  };
+  const row = (name: string) =>
+    Row({
+      name,
+      value: values.grainFor(name),
+      // A row on its way out may be asked once more, when its field is gone.
+      options: options(name)() && derived(changes, () => [...(options(name)() ?? [])]),
+    });
 
   const names = derived(changes, () => current().map(({ name }) => name));
 
-  return html`<section class="grid gap-2">${$each(names).$as(row)}</section>`;
+  return html`<section class="grid gap-2" ${following}>${$each(names).$as(row)}</section>`;
 };

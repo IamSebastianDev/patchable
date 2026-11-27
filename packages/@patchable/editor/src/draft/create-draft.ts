@@ -11,7 +11,8 @@ const validate = createValidator(manifests);
  * The module being worked on, which is often wrong while work is in progress.
  * It is therefore held three ways:
  *
- * - `source`: the JSON as typed, which may not even parse.
+ * - `source`: the JSON as typed, which may not even parse. Bind it to a text
+ *   field: setting it is how the draft changes.
  * - `spec`: the last one that had the right shape. Edits apply to this one.
  * - `preview`: the last one that was valid. Only this one is drawn and played.
  */
@@ -36,11 +37,19 @@ export const createDraft = (initial: ModuleSpec) => {
   // one order, so that two of them can be compared as text.
   accept(initial);
 
-  /** Starts over with another module. */
-  const load = (next: ModuleSpec) => {
-    source.set(printSpec(next));
-    accept(next);
+  /** Whatever lands in the source, typed or written by an edit, ends up here. */
+  const read = (text: string) => {
+    const result = readSource(text);
+    if (result.spec) return accept(result.spec);
+
+    broken.set(true);
+    issues.set(result.issues);
   };
+  // Lasts as long as the draft does: both are dropped together.
+  source.subscribe(read);
+
+  /** Starts over with another module. */
+  const load = (next: ModuleSpec) => source.set(printSpec(next));
 
   /** An edit made on the panel or in the inspector. */
   const edit = (transform: Transform) => {
@@ -50,26 +59,14 @@ export const createDraft = (initial: ModuleSpec) => {
     load(transform(spec()));
   };
 
-  /** Typing in the JSON view. The text is kept exactly as typed. */
-  const write = (typed: string) => {
-    source.set(typed);
-
-    const read = readSource(typed);
-    if (read.spec) return accept(read.spec);
-
-    broken.set(true);
-    issues.set(read.issues);
-  };
-
   return {
-    source: readonly(source),
+    source,
     spec: readonly(spec),
     preview: readonly(preview),
     issues: readonly(issues),
     broken: readonly(broken),
     load,
     edit,
-    write,
   };
 };
 

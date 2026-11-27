@@ -8,7 +8,7 @@ const typed = (change: object) => JSON.stringify({ ...spec, ...change });
 test('keeps showing the last valid module while the source is wrong', () => {
   const draft = createDraft(spec);
 
-  draft.write(typed({ wires: [['nope', 'amp.in']] }));
+  draft.source.set(typed({ wires: [['nope', 'amp.in']] }));
 
   expect(draft.broken()).toBe(false);
   expect(draft.issues()).toMatchObject([{ code: 'unknown-endpoint' }]);
@@ -19,7 +19,7 @@ test('keeps showing the last valid module while the source is wrong', () => {
 test.each(['{ "name": ', '{"name": "x"}'])('is broken while the source is %s', (source) => {
   const draft = createDraft(spec);
 
-  draft.write(source);
+  draft.source.set(source);
   draft.edit(removeControl('amount'));
 
   expect(draft.broken()).toBe(true);
@@ -32,7 +32,7 @@ test('keeps the typed text as it was, and updates the preview', () => {
   const draft = createDraft(spec);
   const source = typed({ name: 'renamed' });
 
-  draft.write(source);
+  draft.source.set(source);
 
   expect(draft.source()).toBe(source);
   expect(draft.preview().name).toBe('renamed');
