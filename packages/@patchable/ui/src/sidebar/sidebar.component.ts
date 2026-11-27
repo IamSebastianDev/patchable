@@ -2,6 +2,7 @@ import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { blankModule, existingModules } from '@patchable/editor';
 import { Plus, Save, Trash2 } from 'lucide';
+import { Inspector } from '../inspector/inspector.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { mayLeave } from '../workshop/may-leave.js';
@@ -19,6 +20,7 @@ import './sidebar.component.css';
 export const Sidebar = (props: WorkshopProps) => {
   const { editor, library, onSave } = props;
   const shown = grain('design');
+  const inspecting = new Set(sections.filter(({ inspects }) => inspects).map(({ name }) => name));
   // Problems are counted on the rail, as their section may be out of sight.
   const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
 
@@ -52,6 +54,10 @@ export const Sidebar = (props: WorkshopProps) => {
               </div>
             `,
           )}
+          <!-- Kept once, below whichever section edits what is selected. -->
+          <div hidden="${derived(shown, (current) => !inspecting.has(current))}">
+            ${Collapsible({ title: 'Properties', children: Inspector(props) })}
+          </div>
         </div>
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">

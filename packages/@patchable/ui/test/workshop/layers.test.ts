@@ -108,3 +108,16 @@ test('draws the new order on a face that is opened afresh too', async () => {
     ['decal1', 'decal2'],
   );
 });
+
+test('shows the properties of what is picked, right below the list', async () => {
+  const { part, input } = await stacked();
+  document.querySelector<HTMLElement>('[data-section="layers"]')!.click();
+
+  row('decal1').click();
+  await expect.poll(() => input('shape')).toBeTruthy();
+
+  expect(input('shape').checkVisibility()).toBe(true);
+  expect(part('aside').querySelectorAll('[data-group="Properties"]')).toHaveLength(1);
+  document.querySelector<HTMLElement>('[data-section="source"]')!.click();
+  expect(input('shape').checkVisibility()).toBe(false);
+});

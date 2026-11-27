@@ -1,7 +1,6 @@
 import type { WorkshopProps } from '../workshop/workshop-props.js';
 import type { ComponentFragment } from '@grainular/nord';
 import { Braces, Layers, PencilRuler, type IconNode } from 'lucide';
-import { Inspector } from '../inspector/inspector.component.js';
 import { LayerList } from '../layers/layer-list.component.js';
 import { Files } from '../workshop/files.component.js';
 import { Problems } from '../workshop/problems.component.js';
@@ -18,6 +17,8 @@ type Section = {
   readonly title: string;
   readonly icon: IconNode;
   readonly groups: readonly Group[];
+  /** Whether the properties of what is selected follow below. */
+  readonly inspects?: boolean;
 };
 
 /** What the sidebar holds, in the order of its rail. */
@@ -26,16 +27,15 @@ export const sections: readonly Section[] = [
     name: 'design',
     title: 'Design',
     icon: PencilRuler,
-    groups: [
-      { title: 'Parts', content: Palette },
-      { title: 'Properties', content: Inspector },
-    ],
+    groups: [{ title: 'Parts', content: Palette }],
+    inspects: true,
   },
   {
     name: 'layers',
     title: 'Layers',
     icon: Layers,
     groups: [{ title: 'Layers', content: LayerList }],
+    inspects: true,
   },
   {
     name: 'source',
