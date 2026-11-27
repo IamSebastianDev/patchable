@@ -5,6 +5,16 @@ import { expect, test } from 'vitest';
 import { Rack } from '../../src/rack/rack.component.js';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
+const corner = () => getComputedStyle(lamp()).borderTopLeftRadius;
+
+type Slide = { readonly type: 'input' | 'change'; readonly to: string };
+
+/** Moves a range input, as far as the page can tell. */
+const slide = (slider: HTMLInputElement, { type, to }: Slide) => {
+  slider.value = to;
+  slider.dispatchEvent(new Event(type, { bubbles: true }));
+};
+
 const lamp = () => document.querySelector<HTMLElement>('[data-part="led"]')!;
 const glow = () => lamp().style.getPropertyValue('--glow');
 const light = () => getComputedStyle(lamp(), '::after');
@@ -78,4 +88,24 @@ test('can be added and configured in the workshop', async () => {
   });
   expect(editor.issues()).toEqual([]);
   expect(lamp().offsetWidth).toBe(24);
+});
+
+test('goes from round to square on a slider, as one step to undo', async () => {
+  const { editor, part, input } = mountWorkshop();
+  part('add-led').click();
+  await expect.poll(() => input('rounding')?.value).toBe('100');
+  await Promise.resolve();
+  const slider = input('rounding');
+  expect(corner()).toBe('50%');
+
+  slide(slider, { type: 'input', to: '40' });
+  await Promise.resolve();
+  expect(corner()).toBe('20%');
+  slide(slider, { type: 'input', to: '0' });
+  slide(slider, { type: 'change', to: '0' });
+
+  expect(editor.spec().controls.at(-1)).toMatchObject({ rounding: 0 });
+  editor.undo();
+  expect([corner(), input('rounding').value]).toEqual(['50%', '100']);
+  expect(editor.spec().controls.at(-1)).not.toHaveProperty('rounding');
 });

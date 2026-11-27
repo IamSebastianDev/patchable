@@ -7,10 +7,13 @@ const passes = (extra: object) =>
 
 test('takes a behaviour, a threshold, a colour and a size, or none of them', () => {
   expect(passes({})).toBe(true);
-  expect(passes({ behaviour: 'gate', threshold: 0.2, color: 'teal', size: 20 })).toBe(true);
+  expect(passes({ behaviour: 'gate', threshold: 0.2, color: 'teal', size: 20, rounding: 0 })).toBe(
+    true,
+  );
 });
 
 test('refuses a behaviour there is not, and a threshold out of reach', () => {
   expect(passes({ behaviour: 'strobe' })).toBe(false);
   expect(passes({ threshold: 2 })).toBe(false);
+  expect(passes({ rounding: 101 })).toBe(false);
 });

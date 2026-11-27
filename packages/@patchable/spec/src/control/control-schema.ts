@@ -83,6 +83,8 @@ export const ControlSchema = v.variant('kind', [
     // Where a gate turns on, as a share of full level.
     threshold: v.optional(v.pipe(NumberSchema, v.minValue(0), v.maxValue(1))),
     color: v.optional(v.picklist(colors)),
+    // From square at 0 to round at 100, which it is unless it says.
+    rounding: v.optional(v.pipe(NumberSchema, v.minValue(0), v.maxValue(100))),
     // Across, in panel pixels.
     size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   }),

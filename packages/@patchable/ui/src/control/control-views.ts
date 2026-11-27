@@ -65,6 +65,7 @@ const led = ({ control, at, host }: ViewProps<'led'>) =>
     color: control.color,
     style: positionStyle(at),
     size: control.size,
+    rounding: control.rounding,
   });
 
 const decal = ({ control: { shape, size, turn, blend, color }, at }: ViewProps<'decal'>) =>

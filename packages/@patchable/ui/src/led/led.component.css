@@ -12,7 +12,7 @@
   position: relative;
   width: var(--lamp);
   height: var(--lamp);
-  border-radius: 50%;
+  border-radius: var(--corner);
   background: color-mix(in srgb, var(--led) 25%, var(--color-jack-hole));
 
   &[data-tinted='true'] {
@@ -20,7 +20,8 @@
   }
 
   &::after {
-    @apply absolute inset-0 rounded-full;
+    @apply absolute inset-0;
+    border-radius: inherit;
     content: '';
     background: var(--led);
     box-shadow: 0 0 var(--lamp) calc(var(--lamp) * 0.2) var(--led);

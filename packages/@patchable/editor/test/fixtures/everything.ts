@@ -34,7 +34,15 @@ export const everything: ModuleSpec = {
     { id: 'l', kind: 'jack', dir: 'in' },
     { id: 'r', kind: 'jack', dir: 'in', gate: true, normal: 'l' },
     { id: 'out', kind: 'jack', dir: 'out' },
-    { id: 'lamp', kind: 'led', behaviour: 'gate', threshold: 0.3, color: 'teal', size: 14 },
+    {
+      id: 'lamp',
+      kind: 'led',
+      behaviour: 'gate',
+      threshold: 0.3,
+      color: 'teal',
+      size: 14,
+      rounding: 30,
+    },
     { id: 'view', kind: 'scope' },
     {
       id: 'dot',

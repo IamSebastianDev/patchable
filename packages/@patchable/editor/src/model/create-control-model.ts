@@ -2,6 +2,7 @@ import { grain } from '@grainular/grains';
 import type { Control } from '@patchable/spec';
 import type { CreateGrain } from '../history/create-grain.js';
 import type { ControlModel } from './control-model.js';
+import { FULLY_ROUND } from './fully-round.js';
 
 type Kind = Control['kind'];
 type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
@@ -64,6 +65,7 @@ const builders: {
     threshold: create(spec.threshold),
     color: create(spec.color),
     size: create(spec.size),
+    rounding: create<number | undefined>(spec.rounding ?? FULLY_ROUND),
   }),
   scope: (spec, create) => ({ kind: 'scope', ...base(spec, create) }),
   decal: (spec, create) => ({

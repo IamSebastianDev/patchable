@@ -18,23 +18,24 @@ const kindForm = <K extends ControlModel['kind']>(kind: K, props: ControlFormPro
 type Subject = ControlModel | NodeModel | ModuleModel;
 
 type Context = {
+  readonly quietly: Editor['quietly'];
   readonly model: ModuleModel;
   readonly layout: ModelLayout;
 };
 
-const formFor = (subject: Subject, { model, layout }: Context) => {
+const formFor = (subject: Subject, { model, layout, quietly }: Context) => {
   if ('wires' in subject) return ModuleForm(subject);
   if ('ports' in subject) {
     return html`${NodeBaseForm({ layout, node: subject })} ${formsByType[subject.type]!(subject)}`;
   }
 
-  const props = { model, layout, control: subject };
+  const props = { model, layout, quietly, control: subject };
   return html`${BaseForm(props)} ${kindForm(subject.kind, props)}`;
 };
 
 /** The form of what is selected: a control, a node, or else the module. */
 export const Inspector = ({ editor }: { readonly editor: Editor }) => {
-  const { model, selection } = editor;
+  const { model, selection, quietly } = editor;
 
   // Keyed by the object itself: each thing gets its own form, bound to its grains.
   const subject = derived(combined([selection, model]), ([selected, current]) => [
@@ -44,7 +45,7 @@ export const Inspector = ({ editor }: { readonly editor: Editor }) => {
   const form = (item: Subject) => {
     const current = model();
     return html`<div class="grid gap-2">
-      ${formFor(item, { model: current, layout: layoutModel(current) })}
+      ${formFor(item, { model: current, layout: layoutModel(current), quietly })}
     </div>`;
   };
 

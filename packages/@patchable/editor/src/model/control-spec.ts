@@ -1,5 +1,6 @@
 import type { Control } from '@patchable/spec';
 import type { ControlModel } from './control-model.js';
+import { FULLY_ROUND } from './fully-round.js';
 import { present } from './present.js';
 
 type Kind = Control['kind'];
@@ -49,6 +50,8 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       threshold: model.threshold(),
       color: model.color(),
       size: model.size(),
+      // Left out where it is what an LED is anyway.
+      rounding: model.rounding() === FULLY_ROUND ? undefined : model.rounding(),
     }),
   }),
   scope: (model) => ({ kind: 'scope', ...base(model) }),
