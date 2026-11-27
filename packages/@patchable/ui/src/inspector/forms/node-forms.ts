@@ -6,6 +6,7 @@ import { ConstantSourceForm } from './constant-source-form.component.js';
 import { DelayForm } from './delay-form.component.js';
 import { EnvelopeForm } from './envelope-form.component.js';
 import { GainForm } from './gain-form.component.js';
+import { LimiterForm } from './limiter-form.component.js';
 import { OscillatorForm } from './oscillator-form.component.js';
 import { SupplyForm } from './supply-form.component.js';
 
@@ -15,6 +16,7 @@ const nothingMore = () => html``;
 export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => ComponentFragment>> = {
   oscillator: OscillatorForm,
   noise: nothingMore,
+  limiter: LimiterForm,
   biquadFilter: BiquadFilterForm,
   gain: GainForm,
   envelope: EnvelopeForm,

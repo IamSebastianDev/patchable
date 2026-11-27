@@ -6,6 +6,7 @@ import { createDestination } from './destination/destination.factory.js';
 import { createEnvelope } from './envelope/envelope.factory.js';
 import { createGain } from './gain/gain.factory.js';
 import type { NodeFactory } from './instance/node-instance.factory.js';
+import { createLimiter } from './limiter/limiter.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
 import type { NodeType } from './registry.manifest.js';
@@ -15,6 +16,7 @@ import { createSupply } from './supply/supply.factory.js';
 export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   oscillator: createOscillator,
   noise: createNoise,
+  limiter: createLimiter,
   biquadFilter: createBiquadFilter,
   gain: createGain,
   envelope: createEnvelope,

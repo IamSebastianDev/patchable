@@ -6,6 +6,7 @@ import { delay } from './delay/delay.manifest.js';
 import { destination } from './destination/destination.manifest.js';
 import { envelope } from './envelope/envelope.manifest.js';
 import { gain } from './gain/gain.manifest.js';
+import { limiter } from './limiter/limiter.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { supply } from './supply/supply.manifest.js';
@@ -14,6 +15,7 @@ import { supply } from './supply/supply.manifest.js';
 export const manifests = {
   oscillator,
   noise,
+  limiter,
   biquadFilter,
   gain,
   envelope,
