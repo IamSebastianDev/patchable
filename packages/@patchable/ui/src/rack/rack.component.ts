@@ -82,12 +82,9 @@ export const Rack = (props: RackProps) => {
     size,
     ({ hp, rows }) => `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px`,
   );
-  // Two strips to a row, just above and just below its panels.
+  // Two rails to a row, which the panels are screwed onto.
   const strips = derived(size, ({ rows }) =>
-    Array.from({ length: rows }, (_, row) => [
-      caseGeometry.top(row) - caseGeometry.rail,
-      caseGeometry.top(row) + caseGeometry.pitch - caseGeometry.rail * 3 + 2,
-    ]).flat(),
+    Array.from({ length: rows }, (_, row) => caseGeometry.rails(row)).flat(),
   );
   const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
 

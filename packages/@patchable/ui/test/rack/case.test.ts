@@ -3,6 +3,13 @@ import { mountRack } from '../fixtures/mount-rack.js';
 
 const at = (x: number, y: number) => ({ clientX: x, clientY: y, bubbles: true });
 
+/** How far down the page the middle of something is. */
+const middle = (element: Element) => {
+  const { top, height } = element.getBoundingClientRect();
+
+  return top + height / 2;
+};
+
 /** Drags something by this far. */
 const dragBy = (target: Element, x: number, y: number) => {
   target.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
@@ -29,10 +36,10 @@ test('carries a module by its panel to another place, cables following', () => {
   const cable = () => all('[data-part="cable"]')[0]!.getAttribute('d');
   const before = cable();
 
-  dragBy(find('[data-slot="vco"] [data-part="panel-title"]'), 150, 414);
+  dragBy(find('[data-slot="vco"] [data-part="panel-title"]'), 150, 384);
 
   const slot = find('[data-slot="vco"]');
-  expect([slot.style.left, slot.style.top]).toEqual(['150px', '426px']);
+  expect([slot.style.left, slot.style.top]).toEqual(['150px', '384px']);
   expect(cable()).not.toBe(before);
 });
 
@@ -53,4 +60,13 @@ test('asks for a size from its fields', () => {
   hp.dispatchEvent(new Event('change', { bubbles: true }));
 
   expect(size()).toEqual({ hp: 60, rows: 2 });
+});
+
+test('lays the rails behind the screw holes of the panels', () => {
+  const { find, all } = mountRack();
+  const [upper, lower] = all('[data-part="strip"]');
+  const holes = [...find('[data-slot="vco"]').querySelectorAll('[data-part="hole"]')];
+
+  expect(Math.abs(middle(upper!) - middle(holes[0]!))).toBeLessThanOrEqual(1);
+  expect(Math.abs(middle(lower!) - middle(holes[2]!))).toBeLessThanOrEqual(1);
 });
