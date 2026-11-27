@@ -1,5 +1,6 @@
 import * as v from 'valibot';
 import { checkControls } from '../control/check-controls.js';
+import { checkNormals } from '../control/check-normals.js';
 import { ModuleSpecSchema } from '../module/module-schema.js';
 import { checkNodes } from '../node/check-nodes.js';
 import type { ManifestRegistry } from '../node/node-manifest.js';
@@ -14,7 +15,13 @@ import { error } from './error.js';
  */
 export const createValidator = (manifests: ManifestRegistry) => {
   // Each check is independent, so one run reports everything it can find.
-  const checks = [checkUniqueIds, checkControls, checkNodes(manifests), checkWires(manifests)];
+  const checks = [
+    checkUniqueIds,
+    checkControls,
+    checkNormals,
+    checkNodes(manifests),
+    checkWires(manifests),
+  ];
 
   return (input: unknown) => {
     // Shape first: the meaning checks rely on it.

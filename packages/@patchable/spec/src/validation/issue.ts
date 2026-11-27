@@ -11,6 +11,7 @@ export type IssueCode =
   | 'shape'
   | 'duplicate-id'
   | 'invalid-control'
+  | 'invalid-normal'
   | 'unknown-node-type'
   | 'invalid-param'
   | 'unknown-endpoint'

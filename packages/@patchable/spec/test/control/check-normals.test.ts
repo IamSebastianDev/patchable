@@ -1,0 +1,19 @@
+import { expect, test } from 'vitest';
+import { codes } from '../fixtures/codes.js';
+
+const jack = (id: string, options: object = {}) => ({ id, kind: 'jack', dir: 'in', ...options });
+const withControls = (...controls: object[]) => ({ name: 'x', controls, nodes: [], wires: [] });
+
+test('accepts one input normalled to another', () => {
+  expect(codes(withControls(jack('l'), jack('r', { normal: 'l' })))).toEqual([]);
+});
+
+test.each([
+  ['a missing jack', [jack('r', { normal: 'l' })]],
+  ['itself', [jack('r', { normal: 'r' })]],
+  ['an output', [jack('l', { dir: 'out' }), jack('r', { normal: 'l' })]],
+  ['from an output', [jack('l'), jack('r', { dir: 'out', normal: 'l' })]],
+  ['a chain', [jack('a'), jack('b', { normal: 'a' }), jack('c', { normal: 'b' })]],
+])('rejects a normal to %s', (_, controls) => {
+  expect(codes(withControls(...controls))).toEqual(['invalid-normal']);
+});

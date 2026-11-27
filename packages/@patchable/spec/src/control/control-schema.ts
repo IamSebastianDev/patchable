@@ -46,6 +46,8 @@ export const ControlSchema = v.variant('kind', [
     dir: v.picklist(['in', 'out']),
     // A hint for whoever draws the jack. It does not restrict patching.
     gate: v.optional(v.boolean()),
+    // Id of the input jack whose signal this input takes while nothing is patched into it.
+    normal: v.optional(IdSchema),
   }),
   v.strictObject({ kind: v.literal('led'), ...base }),
   v.strictObject({ kind: v.literal('scope'), ...base }),
