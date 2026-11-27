@@ -15,6 +15,11 @@ drawn yet.
 Drag from jack to jack, either way round. Grab a patched input to move its cable,
 or drop it on nothing to unplug; Delete unplugs a focused input.
 
+## Workshop
+
+`Workshop({ editor })` arranges a module's panel, shows its fields in an
+inspector and its spec as JSON, and plays it through the editor's test bench.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

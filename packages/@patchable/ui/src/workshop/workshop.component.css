@@ -1,0 +1,18 @@
+/* Shared looks of the workshop's form controls, too long to repeat inline. */
+@reference '../theme/theme.css';
+
+.tool {
+  @apply border-button-edge bg-button text-panel-ink min-h-8 cursor-pointer rounded-md border px-3 text-xs;
+
+  &:focus-visible {
+    @apply outline-accent outline-2;
+  }
+
+  &[data-powered='true'] {
+    @apply border-accent text-accent;
+  }
+}
+
+.input {
+  @apply border-line bg-rack text-panel-ink focus:border-accent min-h-8 w-full rounded-md border px-2 text-xs outline-none;
+}

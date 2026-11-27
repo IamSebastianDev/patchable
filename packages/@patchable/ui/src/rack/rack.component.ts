@@ -38,7 +38,7 @@ export const Rack = ({ modules, cables, powered, onPower, onPlug, onUnplug }: Ra
         Power
       </button>
       <!-- The cables are positioned against the rail, so it must hug its panels. -->
-      <div class="bg-rail relative flex" data-rail>
+      <div class="bg-rail relative flex select-none" data-rail>
         ${modules.map((module) => Panel({ module, patching }))}
         ${$each(patched).$as((path) => Cable({ path }))} ${Cable({ path: held })}
       </div>
