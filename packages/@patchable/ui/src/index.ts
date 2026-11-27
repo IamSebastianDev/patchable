@@ -4,3 +4,4 @@ export { Workshop } from './workshop/workshop.component.js';
 export { mayLeave } from './workshop/may-leave.js';
 export type { SavedModule } from './workshop/saved-module.js';
 export type { WorkshopProps } from './workshop/workshop-props.js';
+export type { ModuleChoice } from './rack/module-choice.js';

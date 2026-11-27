@@ -38,7 +38,10 @@ const mountLamp = (settings: Settings) => {
   mount(
     () =>
       Rack({
-        modules: [{ id: 'one', spec, values: {}, levels: { lamp: level } }],
+        modules: grain([{ id: 'one', spec, values: {}, levels: { lamp: level } }]),
+        choices: grain([]),
+        onAdd: nothing,
+        onRemove: nothing,
         cables: grain([]),
         powered: grain(true),
         screws: grain('slit'),

@@ -1,13 +1,17 @@
 import { grain } from '@grainular/grains';
+import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
 import type { Cable, ScrewHead } from '@patchable/spec';
 import '../../src/theme/theme.css';
+import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
 
 /** Mounts a rack into the page and gives tests handles on what they look at. */
 export const mountRack = () => {
-  const modules = createModules();
+  const built = createModules();
+  const modules = grain<readonly RackModule[]>(built);
+  const choices = grain([{ source: 'spare', spec: oscillator }]);
   const powered = grain(false);
   const screws = grain<ScrewHead>('slit');
   const cables = grain<readonly Cable[]>([
@@ -22,6 +26,18 @@ export const mountRack = () => {
     () =>
       Rack({
         modules,
+        choices,
+        onAdd: ({ spec }) =>
+          modules.update((all) => [
+            ...all,
+            { id: `added${all.length}`, spec, values: { tune: grain(440) }, levels: {} },
+          ]),
+        onRemove: (id) => {
+          cables.update((all) =>
+            all.filter(({ from, to }) => from.module !== id && to.module !== id),
+          );
+          modules.update((all) => all.filter((module) => module.id !== id));
+        },
         cables,
         powered,
         screws,
@@ -48,7 +64,8 @@ export const mountRack = () => {
     screws,
     presses,
     cables,
-    tune: modules[0]!.values.tune!,
+    tune: built[0]!.values.tune!,
+    modules,
     dial: () => find('[data-module="vco"] [data-part="knob-dial"]'),
     jack: (module: string, jack: string) => find(`[data-module="${module}"][data-jack="${jack}"]`),
   };

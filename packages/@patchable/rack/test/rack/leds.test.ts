@@ -23,7 +23,7 @@ const blinking = () => {
       return () => (tick = undefined);
     },
   });
-  const lamp = rack.modules[0]!.levels['lamp']!;
+  const lamp = rack.modules()[0]!.levels['lamp']!;
 
   return { rack, context, lamp, frame: () => tick?.(), running: () => tick !== undefined };
 };

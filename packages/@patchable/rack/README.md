@@ -5,9 +5,17 @@ The state of a rack and the audio that follows it. No DOM.
 ```ts
 const rack = createRack({ patch, openAudio: openLiveAudio });
 rack.togglePower();
-rack.modules[0].values.tune.set(220); // the audio follows the grain
+rack.modules()[0].values.tune.set(220); // the audio follows the grain
 rack.setScrews('phillips');
+
+const id = rack.add({ spec, source }); // also while powered
+rack.remove(id); // its cables go with it
+rack.patch(); // all of it as plain data, kept current
+rack.replace(otherPatch);
 ```
+
+`revise({ source, spec })` gives the modules from one source a new spec, keeping
+knob positions and the cables that still have their jacks.
 
 While powered, each module's `levels` hold how lit its LEDs are, read once per
 screen frame. `repeat` can be passed to drive that from something else.

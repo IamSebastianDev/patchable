@@ -29,7 +29,10 @@ test('draws a module in a rack as it was designed', () => {
   mount(
     () =>
       Rack({
-        modules: [{ id: 'one', spec, values: { level }, levels: {} }],
+        modules: grain([{ id: 'one', spec, values: { level }, levels: {} }]),
+        choices: grain([]),
+        onAdd: nothing,
+        onRemove: nothing,
         cables: grain([]),
         powered: grain(false),
         screws: grain('slit'),
