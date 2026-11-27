@@ -9,6 +9,8 @@
   },
   "dependencies": {
     "@grainular/nord": "^2.4.0",
+    "@grainular/router": "^2.4.0",
+    "@patchable/editor": "*",
     "@patchable/modules": "*",
     "@patchable/rack": "*",
     "@patchable/ui": "*",
