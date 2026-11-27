@@ -101,3 +101,13 @@ section[data-finish='print'] {
   border-radius: 0;
   box-shadow: 3px 3px 0 var(--color-art);
 }
+
+/* A flat dot in a ring of ink: paper while off, colour while on. */
+[data-finish='print'] .led-lamp {
+  box-shadow: 0 0 0 2px currentColor;
+  background: transparent;
+
+  &::after {
+    box-shadow: none;
+  }
+}

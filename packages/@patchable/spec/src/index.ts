@@ -4,6 +4,7 @@ export { moduleSpecJsonSchema } from './module/module-json-schema.js';
 export { type Blend, blends } from './look/blends.js';
 export { type Color, colors } from './look/colors.js';
 export { type DecalShape, decalShapes } from './look/decal-shapes.js';
+export { type LedBehaviour, ledBehaviours } from './look/led-behaviours.js';
 export { type Finish, finishes } from './look/finishes.js';
 export { type ModuleSpec, ModuleSpecSchema } from './module/module-schema.js';
 export type {

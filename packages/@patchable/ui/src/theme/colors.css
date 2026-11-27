@@ -10,6 +10,7 @@
   --color-plate: #1c1c1a;
   --color-plate-ink: #efede8;
   --color-art: #e4572e;
+  --color-glow: #fff6e0;
 }
 
 [data-color='bone'] {
@@ -18,6 +19,7 @@
   --color-plate: #26241e;
   --color-plate-ink: #e3dcca;
   --color-art: #e4572e;
+  --color-glow: #ffe9ad;
 }
 
 [data-color='linen'] {
@@ -26,6 +28,7 @@
   --color-plate: #26231d;
   --color-plate-ink: #e8e2d4;
   --color-art: #4d807a;
+  --color-glow: #ffd08a;
 }
 
 [data-color='aluminium'] {
@@ -34,6 +37,7 @@
   --color-plate: #17191b;
   --color-plate-ink: #dfe1e3;
   --color-art: #d2452f;
+  --color-glow: #d8ecff;
 }
 
 [data-color='pewter'] {
@@ -42,6 +46,7 @@
   --color-plate: #f4f2ec;
   --color-plate-ink: #3a3c40;
   --color-art: #f2c14e;
+  --color-glow: #b6d0ff;
 }
 
 [data-color='slate'] {
@@ -50,6 +55,7 @@
   --color-plate: #e6e0d2;
   --color-plate-ink: #2c3035;
   --color-art: #7d97b3;
+  --color-glow: #86b4ff;
 }
 
 [data-color='graphite'] {
@@ -58,6 +64,7 @@
   --color-plate: #e6e0d2;
   --color-plate-ink: #1a1a19;
   --color-art: #3a3d45;
+  --color-glow: #ffffff;
 }
 
 [data-color='coal'] {
@@ -66,6 +73,7 @@
   --color-plate: #d9d5ca;
   --color-plate-ink: #121213;
   --color-art: #b8402f;
+  --color-glow: #9d7bff;
 }
 
 [data-color='signal'] {
@@ -74,6 +82,7 @@
   --color-plate: #fbf1e4;
   --color-plate-ink: #8a231a;
   --color-art: #f2a93b;
+  --color-glow: #ff3b30;
 }
 
 [data-color='rust'] {
@@ -82,6 +91,7 @@
   --color-plate: #fbf0df;
   --color-plate-ink: #6f3715;
   --color-art: #e8c07d;
+  --color-glow: #ff7a1a;
 }
 
 [data-color='mustard'] {
@@ -90,6 +100,7 @@
   --color-plate: #231c08;
   --color-plate-ink: #f0cd6a;
   --color-art: #d5452f;
+  --color-glow: #ffd21f;
 }
 
 [data-color='moss'] {
@@ -98,6 +109,7 @@
   --color-plate: #f1efdc;
   --color-plate-ink: #363f1f;
   --color-art: #b3a24a;
+  --color-glow: #9dff3d;
 }
 
 [data-color='teal'] {
@@ -106,6 +118,7 @@
   --color-plate: #e8f4ef;
   --color-plate-ink: #114442;
   --color-art: #e58b45;
+  --color-glow: #2affd0;
 }
 
 [data-color='cobalt'] {
@@ -114,6 +127,7 @@
   --color-plate: #eaf0fb;
   --color-plate-ink: #182f60;
   --color-art: #f2b434;
+  --color-glow: #2f86ff;
 }
 
 [data-color='plum'] {
@@ -122,6 +136,7 @@
   --color-plate: #f5e9f3;
   --color-plate-ink: #3b1f40;
   --color-art: #d9628a;
+  --color-glow: #d44cff;
 }
 
 [data-color='rose'] {
@@ -130,6 +145,7 @@
   --color-plate: #2c1516;
   --color-plate-ink: #eccaca;
   --color-art: #f1d3c4;
+  --color-glow: #ff6fa5;
 }
 
 /*

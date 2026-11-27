@@ -5,6 +5,8 @@ type Options = {
   readonly spec: ModuleSpec;
   readonly nodes: ReadonlyMap<string, NodeInstance>;
   readonly jacks: ReadonlyMap<string, AudioNode>;
+  /** What only listens: wires end there and none start. */
+  readonly lamps: ReadonlyMap<string, AudioNode>;
 };
 
 /**
@@ -12,7 +14,7 @@ type Options = {
  * way a spec names it; a wire is then a plain lookup on both ends. Wires from
  * knobs carry no signal and are left to the setters.
  */
-export const connectWires = ({ spec: { wires }, nodes, jacks }: Options) => {
+export const connectWires = ({ spec: { wires }, nodes, jacks, lamps }: Options) => {
   // Seen from inside, an input jack is a source like any node output.
   const sources = new Map<string, AudioNode>([
     ...jacks,
@@ -24,10 +26,10 @@ export const connectWires = ({ spec: { wires }, nodes, jacks }: Options) => {
   const nodeSinks = [...nodes].flatMap(([id, { inputs }]) =>
     Object.entries(inputs).map(([port, { connect }]) => [`${id}.${port}`, connect] as const),
   );
-  const jackSinks = [...jacks].map(
+  const plainSinks = [...jacks, ...lamps].map(
     ([id, jack]) => [id, (source: AudioNode) => void source.connect(jack)] as const,
   );
-  const sinks = new Map<string, InputBinding['connect']>([...nodeSinks, ...jackSinks]);
+  const sinks = new Map<string, InputBinding['connect']>([...nodeSinks, ...plainSinks]);
 
   wires.forEach(([from, to]) => {
     const source = sources.get(from);

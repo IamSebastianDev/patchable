@@ -31,6 +31,7 @@ const aroundPrint = ({ point, side }: Boxed) => decalStyle({ ...point, size: sid
 const boxes = {
   knob: aroundKnob,
   slider: aroundSlider,
+  led: aroundKnob,
   decal: aroundPrint,
   image: aroundPrint,
 };

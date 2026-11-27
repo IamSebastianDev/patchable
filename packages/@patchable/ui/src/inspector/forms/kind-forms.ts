@@ -4,6 +4,7 @@ import type { ControlFormProps } from './control-form-props.js';
 import { DecalForm } from './decal-form.component.js';
 import { ImageForm } from './image-form.component.js';
 import { JackForm } from './jack-form.component.js';
+import { LedForm } from './led-form.component.js';
 import { RangeForm } from './range-form.component.js';
 
 const nothingMore = () => html``;
@@ -22,7 +23,7 @@ export const kindForms: {
   jack: JackForm,
   switch: nothingMore,
   button: nothingMore,
-  led: nothingMore,
+  led: LedForm,
   scope: nothingMore,
   decal: DecalForm,
   image: ImageForm,

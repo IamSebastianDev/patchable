@@ -145,3 +145,17 @@ section[data-finish='machined'] {
     );
   box-shadow: 2px 4px 5px color-mix(in srgb, var(--color-shade) 50%, transparent);
 }
+
+/* A metal bezel around the glass, with a glint on it. */
+[data-finish='machined'] .led-lamp {
+  box-shadow:
+    0 0 0 1.5px var(--color-jack),
+    0 0 0 2.5px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--color-light) 70%, transparent) 0 12%,
+      transparent 25%
+    ),
+    color-mix(in srgb, var(--led) 25%, var(--color-jack-hole));
+}

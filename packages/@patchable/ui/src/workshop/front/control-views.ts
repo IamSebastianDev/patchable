@@ -8,6 +8,7 @@ import { IMAGE_SIZE } from '../../decal/image-size.js';
 import { Picture } from '../../decal/picture.component.js';
 import { Jack } from '../../jack/jack.component.js';
 import { Knob } from '../../knob/knob.component.js';
+import { Led } from '../../led/led.component.js';
 import { Slider } from '../../slider/slider.component.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { positionStyle } from '../../layout/position-style.js';
@@ -84,6 +85,16 @@ const image = ({ layout, control }: ViewProps<'image'>) => {
   });
 };
 
+/** Shown lit, so that its colour can be judged. */
+const led = ({ layout, control }: ViewProps<'led'>) =>
+  Led({
+    label: labelOf(control),
+    glow: grain(1),
+    color: control.color,
+    style: positionStyle(layout.controlAt(control)),
+    size: control.size,
+  });
+
 const blank = () => html``;
 
 /** How each kind of control is drawn from its model. */
@@ -93,7 +104,7 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   jack,
   switch: blank,
   button: blank,
-  led: blank,
+  led,
   scope: blank,
   decal,
   image,

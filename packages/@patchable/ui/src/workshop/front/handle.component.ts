@@ -28,7 +28,7 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   jack: 'size-9 -translate-y-1/2',
   switch: 'size-9 -translate-y-1/2',
   button: 'size-9 -translate-y-1/2',
-  led: 'size-5 -translate-y-1/2',
+  led: '',
   scope: 'size-9 -translate-y-1/2',
   // As big as what is printed, which is a style, and behind the other handles as
   // it is behind the other controls.

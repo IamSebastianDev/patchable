@@ -55,7 +55,14 @@ const builders: {
     // Filled in once every control exists, as it points at one of them.
     normal: create<ControlModel | undefined>(undefined),
   }),
-  led: (spec, create) => ({ kind: 'led', ...base(spec, create) }),
+  led: (spec, create) => ({
+    kind: 'led',
+    ...base(spec, create),
+    behaviour: create(spec.behaviour),
+    threshold: create(spec.threshold),
+    color: create(spec.color),
+    size: create(spec.size),
+  }),
   scope: (spec, create) => ({ kind: 'scope', ...base(spec, create) }),
   decal: (spec, create) => ({
     kind: 'decal',

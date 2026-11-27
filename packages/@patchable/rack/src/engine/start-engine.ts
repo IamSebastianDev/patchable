@@ -2,15 +2,18 @@ import { instantiate } from '@patchable/runtime';
 import type { Grain, WritableGrain } from '@grainular/grains';
 import type { Cable } from '@patchable/spec';
 import { followCables } from './follow-cables.js';
+import { followLeds } from './follow-leds.js';
 
 type Options = {
   readonly modules: readonly {
     readonly id: string;
     readonly spec: unknown;
     readonly values: Readonly<Record<string, WritableGrain<number>>>;
+    readonly levels: Readonly<Record<string, WritableGrain<number>>>;
   }[];
   readonly cables: Grain<readonly Cable[]>;
   readonly context: BaseAudioContext;
+  readonly repeat: (tick: () => void) => () => void;
 };
 
 /**
@@ -18,7 +21,7 @@ type Options = {
  * cables. The engine only listens: changing the rack is nothing but setting its
  * grains. Returns the way to take it all down again.
  */
-export const startEngine = ({ modules, cables, context }: Options) => {
+export const startEngine = ({ modules, cables, context, repeat }: Options) => {
   const instances = new Map(modules.map(({ id, spec }) => [id, instantiate(spec, context)]));
 
   const sync = followCables(instances);
@@ -37,7 +40,10 @@ export const startEngine = ({ modules, cables, context }: Options) => {
     }),
   ];
 
+  const unfollow = followLeds({ modules, instances, repeat });
+
   return () => {
+    unfollow();
     subscriptions.forEach((unsubscribe) => unsubscribe());
     instances.forEach((instance) => instance.dispose());
   };

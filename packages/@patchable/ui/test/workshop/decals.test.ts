@@ -72,6 +72,6 @@ test('fills a decal with a colour of its own, or the module ink', async () => {
 
   expect(fill()).toBe('rgb(185, 58, 47)');
   expect(editor.spec().controls.at(-1)).toMatchObject({ color: 'signal' });
-  find('[data-swatch="ink"]').click();
+  find('[data-swatch="unset"]').click();
   expect(fill()).toBe(ink);
 });

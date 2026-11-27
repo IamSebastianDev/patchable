@@ -42,6 +42,10 @@ Panels have mounting holes. The rack picks the screws that fill them, `slit`,
 Knobs and sliders have a size too, a dial's width or a track's length, resized the
 same way; jacks are all one size.
 
+An LED shows the signal wired into it while the rack is powered: as bright as it
+is strong (`level`), or on past a threshold (`gate`). It rises at once and fades,
+so short pulses are seen.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

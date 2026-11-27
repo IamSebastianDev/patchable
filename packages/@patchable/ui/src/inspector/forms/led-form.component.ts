@@ -1,0 +1,26 @@
+import { html } from '@grainular/nord';
+import { ledBehaviours } from '@patchable/spec';
+import { THRESHOLD } from '../../led/brightness.js';
+import { LED_SIZE } from '../../led/led-size.js';
+import { ColorRow } from '../rows/color-row.component.js';
+import { NumberRow } from '../rows/number-row.component.js';
+import { PickRow } from '../rows/pick-row.component.js';
+import type { ControlFormProps } from './control-form-props.js';
+
+/** The empty choice stands for the first behaviour, which an LED has anyway. */
+const [usual, ...others] = ledBehaviours;
+
+export const LedForm = ({ model, control }: ControlFormProps<'led'>) => {
+  const { behaviour, threshold, size, color } = control;
+
+  return html`
+    ${PickRow({ name: 'behaviour', value: behaviour, options: ['', ...others], empty: usual })}
+    ${NumberRow({ name: 'threshold', value: threshold, placeholder: THRESHOLD })}
+    ${NumberRow({ name: 'size', value: size, placeholder: LED_SIZE })}
+    ${ColorRow({
+      value: color,
+      tone: 'bg-glow',
+      unset: { title: 'LED red', fill: 'bg-led', of: model.color },
+    })}
+  `;
+};

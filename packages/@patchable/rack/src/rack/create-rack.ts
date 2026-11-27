@@ -1,13 +1,17 @@
 import { grain, readonly } from '@grainular/grains';
 import { isSamePlug, screwHeads, type Cable, type Plug, type ScrewHead } from '@patchable/spec';
+import { eachFrame } from '../engine/each-frame.js';
 import { startEngine } from '../engine/start-engine.js';
 import type { RackPatch } from '../patch/rack-patch.js';
+import { createLevels } from './create-levels.js';
 import { createValues } from './create-values.js';
 
 type Options = {
   readonly patch: RackPatch;
   /** Where the sound goes. Injected, so that a rack can also render offline. */
   readonly openAudio: () => { readonly context: BaseAudioContext; readonly close: () => void };
+  /** What drives the LEDs: every screen frame, unless a test says otherwise. */
+  readonly repeat?: (tick: () => void) => () => void;
 };
 
 /**
@@ -17,8 +21,14 @@ type Options = {
 export const createRack = ({
   patch: { modules: entries, cables: initial, screws: fitted = screwHeads[0] },
   openAudio,
+  repeat = eachFrame,
 }: Options) => {
-  const modules = entries.map(({ id, spec }) => ({ id, spec, values: createValues(spec) }));
+  const modules = entries.map(({ id, spec }) => ({
+    id,
+    spec,
+    values: createValues(spec),
+    levels: createLevels(spec),
+  }));
   const cables = grain(initial);
   const powered = grain(false);
   const screws = grain<ScrewHead>(fitted);
@@ -36,7 +46,7 @@ export const createRack = ({
 
   const powerOn = () => {
     const { context, close } = openAudio();
-    const stop = startEngine({ modules, cables, context });
+    const stop = startEngine({ modules, cables, context, repeat });
 
     return () => {
       stop();

@@ -1,5 +1,6 @@
 import { createSetters } from '../control/create-setters.js';
 import { createJacks } from '../jack/create-jacks.js';
+import { createLeds } from '../led/create-leds.js';
 import { createNodes } from '../node/create-nodes.js';
 import { connectWires } from '../wire/connect-wires.js';
 import { assertSupported } from './assert-supported.js';
@@ -16,7 +17,9 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
 
   const nodes = createNodes({ spec, context });
   const jacks = createJacks({ spec, context });
-  connectWires({ spec, nodes, jacks: jacks.nodes });
+  const leds = createLeds({ spec, context });
+  const lamps = new Map([...leds].map(([id, { node }]) => [id, node]));
+  connectWires({ spec, nodes, jacks: jacks.nodes, lamps });
   const setters = createSetters({ spec, nodes, context });
 
   let disposed = false;
@@ -60,14 +63,23 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return found;
   };
 
+  /** How strong the signal into an LED is right now, from 0 up. */
+  const level = (led: string) => {
+    const found = leds.get(led);
+    if (!found) throw new Error(`No LED "${led}".`);
+
+    return found.level();
+  };
+
   /** Stops and disconnects everything the module created. */
   const dispose = () => {
     disposed = true;
     nodes.forEach((node) => node.dispose());
     jacks.nodes.forEach((jack) => jack.disconnect());
+    lamps.forEach((lamp) => lamp.disconnect());
   };
 
-  return { set, connect, inlet, dispose };
+  return { set, connect, inlet, level, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

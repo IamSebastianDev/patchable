@@ -14,6 +14,10 @@ export const DecalForm = ({ model, control }: ControlFormProps<'decal'>) => {
     ${PickRow({ name: 'shape', value: shape, options: decalShapes })}
     ${NumberRow({ name: 'size', value: size, placeholder: DECAL_SIZE })}
     ${NumberRow({ name: 'turn', value: turn, placeholder: 0 })}
-    ${ColorRow({ value: color, inkOf: model.color })} ${BlendRow({ value: blend })}
+    ${ColorRow({
+      value: color,
+      unset: { title: "the module's ink", fill: 'bg-art', of: model.color },
+    })}
+    ${BlendRow({ value: blend })}
   `;
 };

@@ -74,3 +74,19 @@ test('says so when a valid spec needs something not built yet', () => {
 
   expect(() => instantiate(withSwitch, offline())).toThrow('a switch is not supported yet');
 });
+
+test('tells how strong the signal into an LED is, without passing it on', async () => {
+  const context = offline();
+  const lit: ModuleSpec = {
+    ...tone,
+    controls: [...tone.controls, { id: 'lamp', kind: 'led' }],
+    wires: [...tone.wires, ['osc.out', 'lamp']],
+  };
+  const { level } = instantiate(lit, context);
+
+  const samples = await render(context);
+
+  expect(level('lamp')).toBeGreaterThan(0.9);
+  expect(peak(samples)).toBe(0);
+  expect(() => level('out')).toThrow('No LED');
+});

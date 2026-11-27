@@ -13,13 +13,15 @@ const templates = {
       { id, kind: 'slider', label: 'Slider', min: 0, max: 1, default: 0.5 },
       create,
     ),
+  led: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'led', label: 'LED' }, create),
   input: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'jack', label: 'In', dir: 'in' }, create),
   output: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'jack', label: 'Out', dir: 'out' }, create),
 };
 
-const prefixes = { knob: 'knob', slider: 'slider', input: 'in', output: 'out' };
+const prefixes = { knob: 'knob', slider: 'slider', led: 'led', input: 'in', output: 'out' };
 
 export type Part = keyof typeof templates;
 

@@ -1,0 +1,29 @@
+/* A lamp and the light in it, which would be unreadable inline. */
+@reference '../theme/theme.css';
+
+/* Centred on its place by the lamp, however large that is. */
+.led {
+  translate: -50% calc(var(--lamp) / -2);
+}
+
+/* Dark glass in its own colour, and the same colour lit over it. */
+.led-lamp {
+  --led: var(--color-led);
+  position: relative;
+  width: var(--lamp);
+  height: var(--lamp);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--led) 25%, var(--color-jack-hole));
+
+  &[data-tinted='true'] {
+    --led: var(--color-glow);
+  }
+
+  &::after {
+    @apply absolute inset-0 rounded-full;
+    content: '';
+    background: var(--led);
+    box-shadow: 0 0 var(--lamp) calc(var(--lamp) * 0.2) var(--led);
+    opacity: var(--glow);
+  }
+}

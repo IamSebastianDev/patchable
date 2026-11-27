@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { blends } from '../look/blends.js';
 import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
+import { ledBehaviours } from '../look/led-behaviours.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
 
@@ -75,7 +76,16 @@ export const ControlSchema = v.variant('kind', [
     // Id of the input jack whose signal this input takes while nothing is patched into it.
     normal: v.optional(IdSchema),
   }),
-  v.strictObject({ kind: v.literal('led'), ...base }),
+  v.strictObject({
+    kind: v.literal('led'),
+    ...base,
+    behaviour: v.optional(v.picklist(ledBehaviours)),
+    // Where a gate turns on, as a share of full level.
+    threshold: v.optional(v.pipe(NumberSchema, v.minValue(0), v.maxValue(1))),
+    color: v.optional(v.picklist(colors)),
+    // Across, in panel pixels.
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+  }),
   v.strictObject({ kind: v.literal('scope'), ...base }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.
   v.strictObject({

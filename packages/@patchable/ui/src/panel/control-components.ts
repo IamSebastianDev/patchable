@@ -1,4 +1,4 @@
-import { grain } from '@grainular/grains';
+import { derived, grain } from '@grainular/grains';
 import { html, type ComponentFragment } from '@grainular/nord';
 import type { Control as ControlSpec } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
@@ -11,6 +11,8 @@ import { cableState } from '../jack/cable-state.js';
 import { Jack } from '../jack/jack.component.js';
 import { patchable } from '../jack/patchable.directive.js';
 import { Knob } from '../knob/knob.component.js';
+import { brightness } from '../led/brightness.js';
+import { Led } from '../led/led.component.js';
 import { Slider } from '../slider/slider.component.js';
 import type { RackModule } from './rack-module.js';
 
@@ -81,6 +83,18 @@ const image = ({ control, x, y }: ControlProps<'image'>) => {
   return Picture({ source, style: decalStyle({ x, y, size, turn, blend }) });
 };
 
+const led = ({ control, module, x, y }: ControlProps<'led'>) => {
+  const { id, label = id, behaviour, threshold, color, size } = control;
+
+  return Led({
+    label,
+    glow: derived(module.levels[id]!, (level) => brightness({ level, behaviour, threshold })),
+    color: grain(color),
+    style: at(x, y),
+    size: grain(size),
+  });
+};
+
 /** Kinds the rack cannot play yet are left blank. */
 const blank = () => html``;
 
@@ -96,7 +110,7 @@ export const controlComponents: {
   jack,
   switch: blank,
   button: blank,
-  led: blank,
+  led,
   scope: blank,
   decal,
   image,

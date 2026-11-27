@@ -40,6 +40,9 @@
   --color-plate-ink: #1a1a19;
   /* A second ink, for decals and whatever else is printed beside the lettering. */
   --color-art: #3a3d45;
+  --color-led: #ff3b30;
+  /* What a lamp of a named colour shines in, which is brighter than its panel. */
+  --color-glow: #ffffff;
 
   --color-knob: #1b1c1f;
   --color-knob-highlight: #4c4f54;

@@ -7,11 +7,16 @@ type ColorRowProps = {
   readonly value: WritableGrain<Color | undefined>;
   /** The colour that applies while none is picked. */
   readonly fallback?: Color;
-  /**
-   * The colour of the module, for something printed on it: offers its second ink
-   * as the choice of no colour of its own.
-   */
-  readonly inkOf?: Grain<Color | undefined>;
+  /** Which of a colour's tones the swatches show. */
+  readonly tone?: 'bg-panel' | 'bg-glow';
+  /** Offers having no colour of its own, shown as what applies then. */
+  readonly unset?: {
+    readonly title: string;
+    /** The utility that fills the swatch with it. */
+    readonly fill: 'bg-art' | 'bg-led';
+    /** The colour of the module, which decides what that is. */
+    readonly of: Grain<Color | undefined>;
+  };
 };
 
 const swatch =
@@ -21,15 +26,15 @@ const swatch =
  * A swatch per colour, each wearing its own. Not a `Row`, whose label would pass
  * a click on its text to the first of them.
  */
-export const ColorRow = ({ value, fallback, inkOf }: ColorRowProps) => {
-  const ink =
-    inkOf &&
+export const ColorRow = ({ value, fallback, tone = 'bg-panel', unset }: ColorRowProps) => {
+  const none =
+    unset &&
     html`<button
       type="button"
-      class="bg-art ${swatch}"
-      title="the module's ink"
-      data-color="${derived(inkOf, (chosen) => chosen ?? DEFAULT_COLOR)}"
-      data-swatch="ink"
+      class="${unset.fill} ${swatch}"
+      title="${unset.title}"
+      data-color="${derived(unset.of, (chosen) => chosen ?? DEFAULT_COLOR)}"
+      data-swatch="unset"
       data-selected="${derived(value, (chosen) => !chosen)}"
       ${on('click', () => value.set(undefined))}
     ></button>`;
@@ -38,12 +43,12 @@ export const ColorRow = ({ value, fallback, inkOf }: ColorRowProps) => {
     <div class="grid grid-cols-[5rem_1fr] items-start gap-2">
       <span class="text-muted text-xs">color</span>
       <div class="grid grid-cols-8 gap-1.5">
-        ${ink ?? ''}
+        ${none ?? ''}
         ${colors.map(
           (color) => html`
             <button
               type="button"
-              class="bg-panel ${swatch}"
+              class="${tone} ${swatch}"
               title="${color}"
               data-color="${color}"
               data-swatch="${color}"
