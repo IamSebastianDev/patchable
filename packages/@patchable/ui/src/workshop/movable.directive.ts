@@ -14,8 +14,7 @@ const THRESHOLD = 3;
 
 /**
  * Drags an element around. Only the element moves while dragging; the change is
- * reported once, on release. With `data-moves`, the element is a handle for the
- * ancestor that selector names.
+ * reported once, on release.
  */
 export const movable = ({ onGrab, onMove }: Options) =>
   createDirective<HTMLElement>((element) => {
@@ -26,19 +25,16 @@ export const movable = ({ onGrab, onMove }: Options) =>
       down.preventDefault();
       onGrab();
 
-      const target = element.dataset['moves']
-        ? element.closest<HTMLElement>(element.dataset['moves'])!
-        : element;
       const offset = ({ clientX, clientY }: PointerEvent) => ({
         x: clientX - down.clientX,
         y: clientY - down.clientY,
       });
       const put = (transform: string) => {
-        target.style.transform = transform;
+        element.style.transform = transform;
       };
 
       // The pointer moves on screen, the element in the zoomed canvas.
-      const scale = scaleOf(target);
+      const scale = scaleOf(element);
       const inside = ({ x, y }: Point) => ({ x: x / scale, y: y / scale });
 
       const move = (event: PointerEvent) => {

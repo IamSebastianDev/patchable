@@ -111,15 +111,35 @@ test('takes the wires off a pin with Delete, leaving the selection alone', () =>
   expect(chip('osc')).toBeDefined();
 });
 
-test('moves a node by its name', () => {
+test.each([
+  ['its name', '[data-chip="osc"] [data-part="chip-name"]'],
+  ['its body', '[data-chip="osc"]'],
+  ['a port label', '[data-chip="osc"] span'],
+])('moves a node by %s', (_, selector) => {
   const { editor, chip } = mountBoard();
-  const name = findIn('[data-chip="osc"] [data-part="chip-name"]');
+  const grabbed = findIn(selector);
   const before = { x: chip('osc').offsetLeft, y: chip('osc').offsetTop };
 
-  name.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  grabbed.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
   window.dispatchEvent(new PointerEvent('pointerup', at(130, 120)));
 
   expect(editor.draft.spec().nodes[0]).toMatchObject({ x: before.x + 30, y: before.y + 20 });
+});
+
+test('shows where a node is after every move', () => {
+  const { input, chip } = mountBoard();
+  const move = () => {
+    chip('osc').dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+    window.dispatchEvent(new PointerEvent('pointerup', at(110, 110)));
+  };
+
+  move();
+  move();
+
+  expect([input('x').value, input('y').value]).toEqual([
+    String(chip('osc').offsetLeft),
+    String(chip('osc').offsetTop),
+  ]);
 });
 
 test('keeps the stage and the panel in place on a flip', () => {

@@ -16,7 +16,7 @@ type ChipProps = {
   readonly height: number;
 };
 
-/** A node on the board: its name to drag it by, and its ports by name. */
+/** A node on the board, dragged by any part of it, with its ports by name. */
 export const Chip = ({ editor, node: { id, type }, pins, x, y, height }: ChipProps) => {
   const { selection, select, draft } = editor;
   const selected = derived(selection, (current) => current?.part === 'node' && current.id === id);
@@ -28,16 +28,15 @@ export const Chip = ({ editor, node: { id, type }, pins, x, y, height }: ChipPro
 
   return html`
     <div
-      class="bg-chip data-[selected=true]:outline-accent absolute rounded-sm data-[selected=true]:outline-2"
+      class="bg-chip data-[selected=true]:outline-accent absolute cursor-move touch-none rounded-sm data-[selected=true]:outline-2"
       data-chip="${id}"
       data-selected="${selected}"
       style="left: ${x}px; top: ${y}px; width: ${CHIP.width}px; height: ${height}px"
+      ${movable({ onGrab: () => select({ part: 'node', id }), onMove })}
     >
       <div
-        class="border-line h-5.5 cursor-move touch-none truncate border-b px-2 text-label leading-5.5 font-bold uppercase"
+        class="border-line h-5.5 truncate border-b px-2 text-label leading-5.5 font-bold uppercase"
         data-part="chip-name"
-        data-moves="[data-chip]"
-        ${movable({ onGrab: () => select({ part: 'node', id }), onMove })}
       >
         ${id} · ${type}
       </div>

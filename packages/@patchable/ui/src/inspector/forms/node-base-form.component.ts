@@ -15,10 +15,13 @@ export const NodeBaseForm = ({ editor, id, current }: NodeFormProps) => {
   const { draft, rename } = editor;
 
   const read = () => {
-    if (!current()) return undefined;
+    const node = current();
+    if (!node) return undefined;
 
-    const { x, y } = layoutBoard(draft.preview()).chips.find(({ node }) => node.id === id) ?? {};
-    return { id, x: x ?? null, y: y ?? null };
+    // A node the spec has not placed is shown where the layout put it. The layout
+    // needs a valid module, which the spec being edited may not yet be.
+    const auto = layoutBoard(draft.preview()).chips.find((chip) => chip.node.id === id);
+    return { id, x: node.x ?? auto?.x ?? null, y: node.y ?? auto?.y ?? null };
   };
 
   const others = () => draft.spec().nodes.flatMap((n) => (n.id === id ? [] : [n.id]));
