@@ -10,6 +10,7 @@
 @import './screws.css';
 @import './finishes/machined.css';
 @import './finishes/print.css';
+@import './finishes/lit.css';
 
 /* Look for class names in the components next to this folder. */
 @source '..';

@@ -1,17 +1,14 @@
 import { derived, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Finish } from '@patchable/spec';
+import { type Finish, finishes } from '@patchable/spec';
 import { DEFAULT_FINISH } from '../../panel/default-finish.js';
 import '../../workshop/workshop.component.css';
-
-/** The finishes there is a drawing for; `lit` joins them once it has one. */
-const drawn: readonly Finish[] = ['machined', 'print'];
 
 export const FinishRow = ({ value }: { readonly value: WritableGrain<Finish | undefined> }) => html`
   <div class="grid grid-fields items-center gap-2">
     <span class="text-muted text-xs">finish</span>
-    <div class="grid grid-cols-2 gap-1.5">
-      ${drawn.map(
+    <div class="grid grid-cols-3 gap-1.5">
+      ${finishes.map(
         (finish) => html`
           <button
             type="button"

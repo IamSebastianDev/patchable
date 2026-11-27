@@ -32,6 +32,7 @@ export type ControlHost = {
   /** How a jack looks while a cable is in the hand, and what pressing it does. */
   readonly jack: (control: ModelBy['jack']) => {
     readonly state: Grain<string>;
+    readonly patched: Grain<boolean>;
     readonly behaviour: Fragment;
   };
 };

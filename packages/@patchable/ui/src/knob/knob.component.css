@@ -1,6 +1,11 @@
 /* The drawing of the knob itself, which would be unreadable inline. */
 @reference '../theme/theme.css';
 
+/* A ring of light around the dial, for the finish that has one. */
+.knob-ring {
+  display: none;
+}
+
 /* Centred on its place by the dial, however large that is. */
 .knob {
   translate: -50% calc(var(--knob) / -2);

@@ -66,7 +66,7 @@ export const createPatching = ({ cables, locate, onPlug, onUnplug }: Options) =>
     if (pulled) onPlug(pulled);
   };
 
-  return { drag, fits, directionOf, grab, move, drop, cancel, unplug: onUnplug };
+  return { cables, drag, fits, directionOf, grab, move, drop, cancel, unplug: onUnplug };
 };
 
 export type Patching = ReturnType<typeof createPatching>;

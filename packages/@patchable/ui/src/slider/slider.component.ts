@@ -45,6 +45,7 @@ export const Slider = (props: SliderProps) => {
         type="button"
         class="slider-track focus-visible:outline-accent relative w-5.5 cursor-ns-resize touch-none border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         data-part="slider-track"
+        style="${position}"
         ${turnable(turning, () => length() - CAP_HEIGHT)}
         ${on('dblclick', () => value.set(initial()))}
       >

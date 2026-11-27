@@ -45,9 +45,14 @@ export const Knob = (props: KnobProps) => {
         type="button"
         class="knob-dial border-knob-edge focus-visible:outline-accent relative cursor-ns-resize touch-none rounded-full border-2 p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         data-part="knob-dial"
+        style="${rotation}"
         ${turnable(turning)}
         ${on('dblclick', () => value.set(initial()))}
       >
+        <span class="knob-ring">
+          <span class="knob-ring-track"></span>
+          <span class="knob-ring-light"><span class="knob-ring-fill"></span></span>
+        </span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
       <output

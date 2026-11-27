@@ -1,0 +1,215 @@
+/*
+ * Lit: matte anodised panels where light carries the information, in value rings,
+ * filled tracks and live jacks. The light is the module's lamp colour.
+ */
+[data-finish='lit'] {
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url%28%23n%29' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+section[data-finish='lit'] {
+  /* Dark caps, so that what shines is the light around them. */
+  --color-knob: #1b1c1f;
+  --color-knob-highlight: #4c4f54;
+  --color-knob-edge: #0b0c0d;
+  --color-knob-pointer: #f1ece0;
+  /* What an unlit track is cut in. */
+  --color-slot: color-mix(in srgb, var(--color-shade) 55%, transparent);
+
+  background-color: var(--color-panel);
+  background-image:
+    radial-gradient(
+      circle at 50% 22%,
+      color-mix(in srgb, var(--color-glow) 20%, transparent),
+      transparent 55%
+    ),
+    var(--texture-grain),
+    linear-gradient(
+      color-mix(in srgb, var(--color-light) 10%, var(--color-panel)),
+      var(--color-panel)
+    );
+  background-blend-mode: normal, overlay, normal;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--color-light) 30%, transparent),
+    inset 0 0 0 1px var(--color-panel-edge);
+
+  & [data-part='panel-title'] {
+    font-weight: 500;
+    letter-spacing: 0.5em;
+    text-indent: 0.5em;
+  }
+}
+
+/*
+ * Colours whose own lamp would be lost: pale ones need a deep light, and strong
+ * ones a light unlike themselves.
+ */
+section[data-finish='lit'][data-color='graphite'] {
+  --color-glow: #4fd8ff;
+}
+
+section[data-finish='lit'][data-color='plum'] {
+  --color-glow: #ff5fc8;
+}
+
+section[data-finish='lit']:is([data-color='aluminium'], [data-color='pewter']) {
+  --color-glow: #ff8a00;
+}
+
+section[data-finish='lit']:is([data-color='chalk'], [data-color='bone']) {
+  --color-glow: #ff4d2e;
+}
+
+section[data-finish='lit']:is([data-color='linen'], [data-color='rose']) {
+  --color-glow: #00a88f;
+}
+
+section[data-finish='lit']:is([data-color='mustard'], [data-color='cobalt']) {
+  --color-glow: #ff5d3a;
+}
+
+section[data-finish='lit']:is([data-color='signal'], [data-color='rust']) {
+  --color-glow: #ffe08a;
+}
+
+/* A dark cap over a ring that is lit as far as the knob is turned. */
+[data-finish='lit'] .knob-dial {
+  border: 1px solid var(--color-knob-edge);
+  background: radial-gradient(
+    circle at 38% 30%,
+    var(--color-knob-highlight),
+    var(--color-knob) 85%
+  );
+  box-shadow: 0 calc(var(--knob) * 0.1) calc(var(--knob) * 0.2)
+    color-mix(in srgb, var(--color-shade) 55%, transparent);
+}
+
+[data-finish='lit'] .knob-ring,
+[data-finish='lit'] .knob-ring > span,
+[data-finish='lit'] .knob-ring-fill {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-finish='lit'] .knob-ring {
+  inset: calc(var(--knob) * -0.17);
+}
+
+[data-finish='lit'] .knob-ring-track,
+[data-finish='lit'] .knob-ring-fill {
+  border-radius: 50%;
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc(100% - 4px),
+    black calc(100% - 3.5px) calc(100% - 0.5px),
+    transparent
+  );
+}
+
+[data-finish='lit'] .knob-ring-track {
+  background: conic-gradient(from 225deg, var(--color-slot) 270deg, transparent 0);
+}
+
+[data-finish='lit'] .knob-ring-light {
+  filter: drop-shadow(0 0 1px var(--color-glow)) drop-shadow(0 0 3px var(--color-glow));
+}
+
+[data-finish='lit'] .knob-ring-fill {
+  background: conic-gradient(
+    from 225deg,
+    var(--color-glow) calc(var(--turn) + 135deg),
+    transparent 0
+  );
+}
+
+/* A slot that fills with light up to a small dark cap. */
+[data-finish='lit'] .slider-track {
+  &::before {
+    width: 6px;
+    background: var(--color-slot);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 3px;
+    height: calc(var(--at) * (var(--length) - 4px));
+    translate: -50%;
+    border-radius: 3px;
+    background: var(--color-glow);
+    box-shadow: 0 0 7px 1px var(--color-glow);
+  }
+}
+
+[data-finish='lit'] .slider-cap {
+  z-index: 1;
+  border: 1px solid color-mix(in srgb, var(--color-light) 25%, transparent);
+  background: var(--color-knob);
+  box-shadow: 0 3px 5px color-mix(in srgb, var(--color-shade) 55%, transparent);
+}
+
+/* No bezel: a lamp is only dark until it is light, and its own light is the module's. */
+[data-finish='lit'] .led-lamp {
+  background: var(--color-slot);
+
+  &[data-color='theme'] {
+    --led: var(--color-glow);
+  }
+}
+
+/* A dark ring round the hole, which lights up once a cable is in it. */
+[data-finish='lit'] .jack-socket {
+  border: 1.5px solid color-mix(in srgb, var(--color-light) 22%, transparent);
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-jack-hole) 40%,
+    var(--color-jack-ring) 45% 68%,
+    var(--color-knob-edge) 72%
+  );
+}
+
+[data-finish='lit'] .jack[data-patched='true'] .jack-socket {
+  border-color: var(--color-glow);
+  box-shadow:
+    0 0 8px 2px var(--color-glow),
+    inset 0 0 4px var(--color-glow);
+}
+
+/* A dark capsule, whose thumb shines once it is on. */
+[data-finish='lit'] .switch::before {
+  border: 1px solid color-mix(in srgb, var(--color-light) 22%, transparent);
+  background: var(--color-slot);
+}
+
+[data-finish='lit'] .switch-tip {
+  background: radial-gradient(circle at 38% 30%, var(--color-knob-highlight), var(--color-knob));
+}
+
+[data-finish='lit'] .switch[data-on='true'] .switch-tip {
+  background: var(--color-glow);
+  box-shadow: 0 0 8px 2px var(--color-glow);
+}
+
+/* A dark cap in a ring that lights while it is down. */
+[data-finish='lit'] .push {
+  border: 1.5px solid color-mix(in srgb, var(--color-light) 22%, transparent);
+  background: var(--color-slot);
+}
+
+[data-finish='lit'] .push-cap {
+  background: radial-gradient(
+    circle at 38% 30%,
+    var(--color-knob-highlight),
+    var(--color-knob) 85%
+  );
+}
+
+[data-finish='lit'] .push[data-down='true'] {
+  border-color: var(--color-glow);
+  box-shadow:
+    0 0 9px 2px var(--color-glow),
+    inset 0 0 5px var(--color-glow);
+}

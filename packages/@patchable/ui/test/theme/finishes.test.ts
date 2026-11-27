@@ -14,9 +14,19 @@ test('leaves a panel plain without that finish', () => {
   const { find } = mountRack();
   const panel = find('[data-module="vco"]');
 
-  panel.dataset['finish'] = 'lit';
+  panel.dataset['finish'] = '';
 
   expect(getComputedStyle(panel).backgroundImage).toBe('none');
+});
+
+test('lights up a lit jack once a cable is in it', () => {
+  const { find, jack } = mountRack();
+  find('[data-module="vco"]').dataset['finish'] = 'lit';
+  find('[data-module="out"]').dataset['finish'] = 'lit';
+  const glow = (module: string, id: string) =>
+    getComputedStyle(jack(module, id).querySelector('.jack-socket')!).boxShadow;
+
+  expect([glow('out', 'l') === 'none', glow('out', 'r')]).toEqual([false, 'none']);
 });
 
 test('prints a panel picked as print, which undo takes back', async () => {

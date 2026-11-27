@@ -27,5 +27,5 @@ export const designHost: ControlHost = {
     onUp: () => undefined,
   }),
   meter: () => ({ level: grain(0.6), text: grain(''), state: grain('ok') }),
-  jack: () => ({ state: grain('idle'), behaviour: inert }),
+  jack: () => ({ state: grain('idle'), patched: grain(false), behaviour: inert }),
 };

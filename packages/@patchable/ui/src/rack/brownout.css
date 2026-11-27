@@ -1,10 +1,12 @@
 /*
- * Under a supply that cannot keep up, every LED dims and flickers, more so the
+ * Under a supply that cannot keep up, every light dims and flickers, more so the
  * further over it is: --strain runs from 0 to 1.
  */
 @reference '../theme/theme.css';
 
-[data-brownout='true'] .led-lamp::after {
+[data-brownout='true'] .led-lamp::after,
+[data-brownout='true'] [data-finish='lit'] .knob-ring-light,
+[data-brownout='true'] [data-finish='lit'] .slider-track::after {
   animation: brownout 1.3s linear infinite;
 }
 
