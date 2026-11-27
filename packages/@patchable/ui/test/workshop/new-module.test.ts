@@ -3,8 +3,10 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const dialog = () => document.querySelector('dialog');
 const hosts = () => document.body.children.length;
-const choose = (start: string) =>
-  document.querySelector<HTMLElement>(`[data-start="${start}"]`)!.click();
+const choose = (start: string) => {
+  const selector = start === 'blank' ? '[data-start="blank"]' : `[data-pick="${start}"]`;
+  document.querySelector<HTMLElement>(selector)!.click();
+};
 
 /** A mounted workshop with the new module dialog open. */
 const asked = async () => {

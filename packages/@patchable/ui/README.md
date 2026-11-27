@@ -66,6 +66,9 @@ and an `onSave`; it shows what is unsaved, saves from the rail or with Cmd or Ct
 and S, and asks before replacing unsaved changes. `mayLeave` asks the same for an
 app that is about to switch away.
 
+Both plus dialogs show modules as small panels, yours and the built-in ones on
+two shelves behind a switch.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

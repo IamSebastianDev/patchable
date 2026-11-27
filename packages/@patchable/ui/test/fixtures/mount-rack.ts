@@ -12,7 +12,7 @@ import { memoryPatches } from './patch-files.js';
 export const mountRack = () => {
   const built = createModules();
   const modules = grain<readonly RackModule[]>(built);
-  const choices = grain([{ source: 'spare', spec: oscillator }]);
+  const choices = grain([{ source: 'spare', spec: oscillator, custom: false }]);
   const powered = grain(false);
   const screws = grain<ScrewHead>('slit');
   const cables = grain<readonly Cable[]>([

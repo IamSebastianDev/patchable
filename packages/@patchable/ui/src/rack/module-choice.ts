@@ -5,4 +5,6 @@ export type ModuleChoice = {
   /** Whoever offers it knows it by this. */
   readonly source: string;
   readonly spec: ModuleSpec;
+  /** One of the user's own, rather than built in. */
+  readonly custom: boolean;
 };

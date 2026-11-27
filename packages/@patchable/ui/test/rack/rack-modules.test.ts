@@ -14,7 +14,7 @@ test('adds a module picked from the dialog', async () => {
 
   find('[data-part="add-module"]').click();
   await vi.waitUntil(() => dialog()?.open);
-  document.querySelector<HTMLElement>('[data-add="Oscillator"]')!.click();
+  document.querySelector<HTMLElement>('[data-pick="Oscillator"]')!.click();
 
   await expect.poll(() => all('section[data-module]')).toHaveLength(3);
 });

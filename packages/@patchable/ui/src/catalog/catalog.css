@@ -1,0 +1,49 @@
+/* Modules to choose from, as small panels side by side. */
+@reference '../theme/theme.css';
+
+/* A catalog wants more room than a question does. */
+dialog[ui-dialog]:has(.catalog) {
+  @apply max-w-2xl;
+}
+
+.catalog-switch {
+  @apply border-line bg-rack flex w-fit gap-1 rounded-md border p-1;
+
+  & button {
+    @apply text-muted cursor-pointer rounded-sm border-0 bg-transparent px-3 py-1 text-xs;
+
+    &[data-selected='true'] {
+      @apply bg-button text-panel-ink;
+    }
+  }
+}
+
+.catalog-shelf {
+  @apply flex max-h-96 flex-wrap items-start gap-3 overflow-y-auto;
+
+  &[hidden] {
+    @apply hidden;
+  }
+}
+
+.catalog-card {
+  @apply relative m-0 grid justify-items-center gap-1 rounded-md p-2;
+
+  & figcaption {
+    @apply text-muted max-w-24 truncate text-xs;
+  }
+
+  & > button {
+    @apply absolute inset-0 cursor-pointer rounded-md border border-transparent bg-transparent p-0;
+
+    &:hover,
+    &:focus-visible {
+      @apply border-accent bg-accent/10;
+    }
+  }
+}
+
+/* Half the size of the real thing, taking half the room. */
+.catalog-preview {
+  zoom: 0.5;
+}

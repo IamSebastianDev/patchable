@@ -1,6 +1,7 @@
-import { derived, type Grain } from '@grainular/grains';
-import { $each, html, on } from '@grainular/nord';
+import { derived, grain, type Grain } from '@grainular/grains';
+import { html, on } from '@grainular/nord';
 import type { ModuleSpec } from '@patchable/spec';
+import { Catalog } from '../catalog/catalog.component.js';
 import { createDialog } from '../dialog/create-dialog.js';
 import type { SavedModule } from './saved-module.js';
 import './workshop.component.css';
@@ -19,42 +20,24 @@ type Choice = {
 
 /** Asks what to work on next. */
 export const newModuleDialog = createDialog<NewModuleProps, Choice>(
-  ({ blank, existing, library }, close) => {
-    const option = ({ spec, id }: Choice) => html`
+  ({ blank, existing, library }, close) => html`
+    <div class="grid gap-4">
       <button
         type="button"
         class="tool"
-        data-start="${spec.name}"
-        data-saved="${id ?? ''}"
-        ${on('click', () => close(id === undefined ? { spec } : { spec, id }))}
+        data-start="blank"
+        ${on('click', () => close({ spec: blank }))}
       >
-        ${spec.name}
+        Create a new module
       </button>
-    `;
-
-    return html`
-      <div class="grid gap-4">
-        <button
-          type="button"
-          class="tool"
-          data-start="blank"
-          ${on('click', () => close({ spec: blank }))}
-        >
-          Create a new module
-        </button>
-        <div
-          class="border-line grid gap-2 border-t pt-4"
-          hidden="${derived(library, ({ length }) => length === 0)}"
-          data-part="library"
-        >
-          <span class="text-muted text-xs">Open one of yours</span>
-          ${$each(derived(library, (saved) => [...saved])).$as(option)}
-        </div>
-        <div class="border-line grid gap-2 border-t pt-4">
-          <span class="text-muted text-xs">Or start from an existing one</span>
-          ${existing.map((spec) => option({ spec }))}
-        </div>
+      <div class="border-line grid gap-2 border-t pt-4">
+        <span class="text-muted text-xs">Or start from one there is</span>
+        ${Catalog<Choice>({
+          builtin: grain(existing.map((spec) => ({ spec }))),
+          custom: derived(library, (saved) => saved.map(({ id, spec }) => ({ id, spec }))),
+          onPick: close,
+        })}
       </div>
-    `;
-  },
+    </div>
+  `,
 );
