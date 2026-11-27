@@ -1,6 +1,7 @@
 import { createDirective } from '@grainular/nord';
 import type { Plug } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
+import { followPointer } from '../shared/follow-pointer.js';
 import { plugAt } from './plug-at.js';
 
 type Options = {
@@ -21,7 +22,7 @@ export const patchable = ({ patching, plug }: Options) => {
 
   return createDirective<HTMLElement>((jack) => {
     const lifetime = new AbortController();
-    let gesture = new AbortController();
+    let release: (() => void) | undefined;
 
     /** Pointer position in the coordinates the cables are drawn in. */
     const pointOf = ({ clientX, clientY }: PointerEvent) => {
@@ -33,27 +34,13 @@ export const patchable = ({ patching, plug }: Options) => {
     const start = (event: PointerEvent) => {
       event.preventDefault();
 
-      gesture.abort();
-      gesture = new AbortController();
-      const { signal } = gesture;
-
       const move = (next: PointerEvent) =>
         patching.move(pointOf(next), plugAt(next.clientX, next.clientY));
+      const end = ({ clientX, clientY }: PointerEvent) => patching.drop(plugAt(clientX, clientY));
 
-      const end = ({ clientX, clientY }: PointerEvent) => {
-        gesture.abort();
-        patching.drop(plugAt(clientX, clientY));
-      };
-
-      const cancel = () => {
-        gesture.abort();
-        patching.cancel();
-      };
-
+      release?.();
       patching.grab(plug, pointOf(event));
-      window.addEventListener('pointermove', move, { signal });
-      window.addEventListener('pointerup', end, { signal });
-      window.addEventListener('pointercancel', cancel, { signal });
+      release = followPointer({ move, end, cancel: patching.cancel });
     };
 
     const { signal } = lifetime;
@@ -61,7 +48,7 @@ export const patchable = ({ patching, plug }: Options) => {
     jack.addEventListener('keydown', press, { signal });
 
     return () => {
-      gesture.abort();
+      release?.();
       lifetime.abort();
     };
   });

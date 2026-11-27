@@ -1,9 +1,10 @@
-import { derived } from '@grainular/grains';
-import { $render, html, on } from '@grainular/nord';
-import { moveControl, type Editor } from '@patchable/editor';
-import { layoutControls } from '../layout/layout-controls.js';
+import { combined, derived } from '@grainular/grains';
+import { $each, html, on } from '@grainular/nord';
+import type { Editor } from '@patchable/editor';
+import { Board } from '../board/board.component.js';
 import type { Point } from '../layout/point.js';
 import { Design } from './design.component.js';
+import { nudge } from './nudge.js';
 
 const arrows: Readonly<Record<string, Point>> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -17,47 +18,51 @@ const takeFocus = ({ currentTarget }: Event) => {
 };
 
 /**
- * Where the panel is arranged, and tried out: while the sound is being tested
- * the handles step aside, so that knobs can be turned. It holds the keyboard
- * focus, because the panel inside it is redrawn on every change.
+ * Where the module is worked on, from the front or from behind. While the sound
+ * is being tested the handles step aside, so that knobs can be turned. It holds
+ * the keyboard focus, because what is inside it is redrawn on every change.
  */
 export const Stage = ({ editor }: { readonly editor: Editor }) => {
-  const { bench, draft, selection, removeSelected } = editor;
+  const { bench, side, selection, removeSelected } = editor;
 
-  const panel = derived(bench.shown, ({ spec, values }) =>
-    Design({ editor, module: { id: 'draft', spec, values } }),
-  );
+  // A one item list of what to draw: a new item is a new drawing.
+  const drawing = derived(combined([bench.shown, side]), ([shown, facing]) => [
+    { ...shown, facing },
+  ]);
 
-  /** Moves the selection a pixel at a time, or ten with Shift. */
-  const nudge = (direction: Point, step: number) => {
-    const id = selection();
-    const at = id === undefined ? undefined : layoutControls(bench.shown().spec).get(id);
-    if (id === undefined || !at) return;
-
-    draft.edit(moveControl({ id, x: at.x + direction.x * step, y: at.y + direction.y * step }));
+  const faces = {
+    front: ({ spec, values }: ReturnType<typeof bench.shown>) =>
+      Design({ editor, module: { id: 'draft', spec, values } }),
+    back: ({ spec }: ReturnType<typeof bench.shown>) => Board({ editor, spec }),
   };
 
   const press = (event: KeyboardEvent) => {
-    const direction = arrows[event.key];
+    const by = arrows[event.key];
     const deletes = event.key === 'Delete' || event.key === 'Backspace';
-    if (bench.powered() || (!direction && !deletes)) return;
+    // While testing, the front's arrow keys belong to its knobs.
+    const testing = bench.powered() && side() === 'front';
+    // A focused pin has its own use for Delete.
+    const onPin = event.target instanceof HTMLElement && 'pin' in event.target.dataset;
+    if (testing || onPin || (!by && !deletes)) return;
 
     event.preventDefault();
-    if (direction) return nudge(direction, event.shiftKey ? 10 : 1);
+    const current = selection();
+    if (!by) return removeSelected();
 
-    removeSelected();
+    const step = event.shiftKey ? 10 : 1;
+    if (current) nudge({ editor, selection: current, by: { x: by.x * step, y: by.y * step } });
   };
 
   return html`
     <div
-      class="group/stage bg-rail select-none focus-visible:outline-accent flex justify-center self-start rounded-lg p-6 focus-visible:outline-2"
+      class="group/stage bg-rail focus-visible:outline-accent flex max-w-full justify-center self-start overflow-auto rounded-lg p-6 select-none focus-visible:outline-2"
       tabindex="0"
       data-part="stage"
       data-powered="${bench.powered}"
       ${on('pointerdown', takeFocus)}
       ${on('keydown', press)}
     >
-      ${$render(panel)}
+      ${$each(drawing).$as((shown) => faces[shown.facing](shown))}
     </div>
   `;
 };

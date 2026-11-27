@@ -1,0 +1,119 @@
+import { expect, test } from 'vitest';
+import { grab } from '../fixtures/drag.js';
+import { mountWorkshop } from '../fixtures/mount-workshop.js';
+
+/** A workshop turned to its back. */
+const mountBoard = () => {
+  const workshop = mountWorkshop();
+  workshop.part('side-back').click();
+  // Drag gestures need their targets on screen.
+  workshop.part('stage').scrollIntoView();
+  return workshop;
+};
+
+const at = (clientX: number, clientY: number) => ({ clientX, clientY, bubbles: true });
+const findIn = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+const path = (wires: Element[]) => wires.filter((wire) => wire.getAttribute('d'));
+
+test('draws the nodes, a pin per endpoint and a trace per wire', () => {
+  const { all, chip } = mountBoard();
+
+  expect(chip('osc')).toBeDefined();
+  expect(all('[data-pin]').map((pin) => pin.dataset['pin'])).toEqual([
+    'tune',
+    'out',
+    'osc.frequency',
+    'osc.detune',
+    'osc.type',
+    'osc.out',
+  ]);
+  expect(path(all('[data-part="wire"]'))).toHaveLength(2);
+});
+
+test('inserts a node and inspects it', () => {
+  const { part, chip, input } = mountBoard();
+
+  part('insert-gain').click();
+
+  expect(chip('gain1').dataset['selected']).toBe('true');
+  expect(input('gain').placeholder).toBe('1');
+});
+
+test('sets a param of a node, and clears it again', () => {
+  const { part, input, change, editor } = mountBoard();
+  part('insert-gain').click();
+  const params = () => editor.draft.spec().nodes.find(({ id }) => id === 'gain1')?.params;
+
+  change(input('gain'), '0');
+  expect(params()).toEqual({ gain: 0 });
+
+  change(input('gain'), '');
+  expect(params()).toBeUndefined();
+});
+
+test('wires a source to a target, either way round', () => {
+  const { part, pin, wires } = mountBoard();
+  part('insert-gain').click();
+
+  grab(pin('osc.out')).dropOn(pin('gain1.in'));
+  grab(pin('gain1.gain')).dropOn(pin('tune'));
+
+  expect(wires()).toContainEqual(['osc.out', 'gain1.in']);
+  expect(wires()).toContainEqual(['tune', 'gain1.gain']);
+});
+
+test('refuses a wire between types that do not fit', () => {
+  const { pin, wires } = mountBoard();
+  const before = wires();
+
+  grab(pin('tune')).dropOn(pin('osc.type'));
+  grab(pin('osc.out')).dropOn(pin('tune'));
+
+  expect(wires()).toEqual(before);
+});
+
+test('shows which pins can take the wire in the hand', () => {
+  const { pin } = mountBoard();
+  const state = (name: string) => pin(name).dataset['state'];
+
+  const hand = grab(pin('tune'));
+  hand.moveOver(pin('osc.detune'));
+
+  expect([state('osc.detune'), state('osc.frequency'), state('osc.type')]).toEqual([
+    'over',
+    'target',
+    'dim',
+  ]);
+  hand.dropOn(pin('osc.detune'));
+});
+
+test('moves a wire by its wired end, and unwires it on bare board', () => {
+  const { pin, wires, part } = mountBoard();
+
+  grab(pin('osc.frequency')).dropOn(pin('osc.detune'));
+  expect(wires()).toContainEqual(['tune', 'osc.detune']);
+  expect(wires()).not.toContainEqual(['tune', 'osc.frequency']);
+
+  grab(pin('osc.detune')).dropOn(part('side-back'));
+  expect(wires()).toEqual([['osc.out', 'out']]);
+});
+
+test('takes the wires off a pin with Delete, leaving the selection alone', () => {
+  const { pin, wires, chip } = mountBoard();
+
+  pin('out').dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+
+  expect(wires()).toEqual([['tune', 'osc.frequency']]);
+  expect(chip('osc')).toBeDefined();
+});
+
+test('moves a node by its name', () => {
+  const { editor, chip } = mountBoard();
+  const name = findIn('[data-chip="osc"] [data-part="chip-name"]');
+  const before = { x: chip('osc').offsetLeft, y: chip('osc').offsetTop };
+
+  name.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  window.dispatchEvent(new PointerEvent('pointerup', at(130, 120)));
+
+  expect(editor.draft.spec().nodes[0]).toMatchObject({ x: before.x + 30, y: before.y + 20 });
+});

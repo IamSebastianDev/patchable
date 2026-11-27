@@ -26,6 +26,7 @@
     "@grainular/grains": "^2.4.0",
     "@grainular/nord": "^2.4.0",
     "@patchable/editor": "*",
+    "@patchable/nodes": "*",
     "@patchable/spec": "*",
     "tailwindcss": "^4.3.5"
   },

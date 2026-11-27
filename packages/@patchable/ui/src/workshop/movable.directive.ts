@@ -1,5 +1,6 @@
 import { createDirective } from '@grainular/nord';
 import type { Point } from '../layout/point.js';
+import { followPointer } from '../shared/follow-pointer.js';
 
 type Options = {
   readonly onGrab: () => void;
@@ -12,53 +13,48 @@ const THRESHOLD = 3;
 
 /**
  * Drags an element around. Only the element moves while dragging; the change is
- * reported once, on release.
+ * reported once, on release. With `data-moves`, the element is a handle for the
+ * ancestor that selector names.
  */
 export const movable = ({ onGrab, onMove }: Options) =>
   createDirective<HTMLElement>((element) => {
     const lifetime = new AbortController();
-    let gesture = new AbortController();
+    let release: (() => void) | undefined;
 
     const start = (down: PointerEvent) => {
       down.preventDefault();
       onGrab();
 
-      gesture.abort();
-      gesture = new AbortController();
-      const { signal } = gesture;
-
+      const target = element.dataset['moves']
+        ? element.closest<HTMLElement>(element.dataset['moves'])!
+        : element;
       const offset = ({ clientX, clientY }: PointerEvent) => ({
         x: clientX - down.clientX,
         y: clientY - down.clientY,
       });
+      const put = (transform: string) => {
+        target.style.transform = transform;
+      };
 
       const move = (event: PointerEvent) => {
         const { x, y } = offset(event);
-        element.style.transform = `translate(${x}px, ${y}px)`;
+        put(`translate(${x}px, ${y}px)`);
       };
-
       const end = (event: PointerEvent) => {
-        gesture.abort();
-        element.style.transform = '';
+        put('');
 
         const by = offset(event);
         if (Math.hypot(by.x, by.y) >= THRESHOLD) onMove(by);
       };
 
-      const cancel = () => {
-        gesture.abort();
-        element.style.transform = '';
-      };
-
-      window.addEventListener('pointermove', move, { signal });
-      window.addEventListener('pointerup', end, { signal });
-      window.addEventListener('pointercancel', cancel, { signal });
+      release?.();
+      release = followPointer({ move, end, cancel: () => put('') });
     };
 
     element.addEventListener('pointerdown', start, { signal: lifetime.signal });
 
     return () => {
-      gesture.abort();
+      release?.();
       lifetime.abort();
     };
   });

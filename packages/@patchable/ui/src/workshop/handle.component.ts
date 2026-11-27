@@ -33,7 +33,10 @@ export const Handle = ({ editor, control, at, panel }: HandleProps) => {
   const { id, kind } = control;
   const { selection, select, draft } = editor;
 
-  const selected = derived(selection, (current) => current === id);
+  const selected = derived(
+    selection,
+    (current) => current?.part === 'control' && current.id === id,
+  );
   const onMove = (by: Point) =>
     draft.edit(
       moveControl({
@@ -49,7 +52,7 @@ export const Handle = ({ editor, control, at, panel }: HandleProps) => {
       data-handle="${id}"
       data-selected="${selected}"
       style="left: ${at.x}px; top: ${at.y}px"
-      ${movable({ onGrab: () => select(id), onMove })}
+      ${movable({ onGrab: () => select({ part: 'control', id }), onMove })}
     ></div>
   `;
 };

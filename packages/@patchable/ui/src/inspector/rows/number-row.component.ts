@@ -6,9 +6,11 @@ import { Row } from './row.component.js';
 type NumberRowProps = {
   readonly name: string;
   readonly control: Control<number | null>;
+  /** What applies while the field is empty. */
+  readonly placeholder?: number | undefined;
 };
 
-export const NumberRow = ({ name, control }: NumberRowProps) =>
+export const NumberRow = ({ name, control, placeholder }: NumberRowProps) =>
   Row({
     name,
     control,
@@ -17,6 +19,7 @@ export const NumberRow = ({ name, control }: NumberRowProps) =>
       type="number"
       step="any"
       data-field="${name}"
+      placeholder="${placeholder ?? ''}"
       ${control.bind(binding)}
     />`,
   });

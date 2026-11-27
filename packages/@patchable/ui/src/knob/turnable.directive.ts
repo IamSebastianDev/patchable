@@ -1,4 +1,5 @@
 import { createDirective } from '@grainular/nord';
+import { followPointer } from '../shared/follow-pointer.js';
 import type { Turning } from './create-turning.js';
 
 /** Pixels of vertical drag for the whole range; Shift makes it five times finer. */
@@ -26,28 +27,22 @@ export const turnable = ({ moveBy }: Turning) => {
   };
 
   return createDirective<HTMLElement>((knob) => {
-    // Aborting a signal drops every listener registered with it.
     const lifetime = new AbortController();
-    let gesture = new AbortController();
+    let release: (() => void) | undefined;
 
     const drag = (start: PointerEvent) => {
       start.preventDefault();
       knob.focus({ preventScroll: true });
 
-      gesture.abort();
-      gesture = new AbortController();
-      const { signal } = gesture;
       let last = start.clientY;
 
       const move = ({ clientY, shiftKey }: PointerEvent) => {
         moveBy((last - clientY) / (shiftKey ? TRAVEL * FINE : TRAVEL));
         last = clientY;
       };
-      const end = () => gesture.abort();
 
-      window.addEventListener('pointermove', move, { signal });
-      window.addEventListener('pointerup', end, { signal });
-      window.addEventListener('pointercancel', end, { signal });
+      release?.();
+      release = followPointer({ move, end: () => undefined });
     };
 
     const { signal } = lifetime;
@@ -55,7 +50,7 @@ export const turnable = ({ moveBy }: Turning) => {
     knob.addEventListener('keydown', press, { signal });
 
     return () => {
-      gesture.abort();
+      release?.();
       lifetime.abort();
     };
   });

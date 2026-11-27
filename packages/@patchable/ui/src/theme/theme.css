@@ -43,6 +43,14 @@
   --color-muted: #a6a297;
   --color-danger: #ff9a7a;
 
+  /* The logic board behind a panel. */
+  --color-board: #123d2b;
+  --color-chip: #151515;
+  --color-pin: #d6a74a;
+  --color-trace-sig: #e3a94b;
+  --color-trace-value: #62b8ea;
+  --color-trace-enum: #b892f2;
+
   --color-button: #1a1b1f;
   --color-button-edge: #3a3c41;
 

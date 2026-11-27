@@ -47,7 +47,7 @@ export const BaseForm = ({ editor, id, current }: ControlFormProps) => {
     set,
     validate,
     write: {
-      id: (to) => rename({ from: id, to }),
+      id: (to) => rename({ part: 'control', from: id, to }),
       label: (label) => change({ label }),
       x: (x) => change({ x: x! }),
       y: (y) => change({ y: y! }),

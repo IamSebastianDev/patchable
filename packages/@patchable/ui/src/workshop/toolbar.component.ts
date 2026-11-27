@@ -1,5 +1,7 @@
+import { derived } from '@grainular/grains';
+import { $if, html, on } from '@grainular/nord';
 import type { Editor, Part } from '@patchable/editor';
-import { html, on } from '@grainular/nord';
+import { manifests } from '@patchable/nodes';
 import './workshop.component.css';
 
 const parts: readonly (readonly [Part, string])[] = [
@@ -8,8 +10,23 @@ const parts: readonly (readonly [Part, string])[] = [
   ['output', '+ Output'],
 ];
 
+const sides = [
+  ['front', 'Front'],
+  ['back', 'Back'],
+] as const;
+
+type ToolProps = {
+  readonly part: string;
+  readonly text: string;
+  readonly onClick: () => void;
+};
+
+const tool = ({ part, text, onClick }: ToolProps) => html`
+  <button type="button" class="tool" data-part="${part}" ${on('click', onClick)}>${text}</button>
+`;
+
 export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
-  const { bench, library, open, add, removeSelected } = editor;
+  const { bench, side, library, open, show, add, insert, removeSelected } = editor;
 
   const pick = ({ target }: Event) => {
     if (!(target instanceof HTMLSelectElement)) return;
@@ -25,21 +42,32 @@ export const Toolbar = ({ editor }: { readonly editor: Editor }) => {
         <option value="">Open a copy of…</option>
         ${library.map((name) => html`<option value="${name}">${name}</option>`)}
       </select>
-      ${parts.map(
-        ([part, text]) => html`
+      ${sides.map(
+        ([name, text]) => html`
           <button
             type="button"
             class="tool"
-            data-part="add-${part}"
-            ${on('click', () => add(part))}
+            data-part="side-${name}"
+            data-powered="${derived(side, (current) => current === name)}"
+            ${on('click', () => show(name))}
           >
             ${text}
           </button>
         `,
       )}
-      <button type="button" class="tool" data-part="remove" ${on('click', removeSelected)}>
-        Delete
-      </button>
+      <!-- The front takes panel parts, the back takes nodes. -->
+      ${$if(derived(side, (current) => current === 'front'))
+        .$then(
+          () =>
+            html`${parts.map(([part, text]) => tool({ part: `add-${part}`, text, onClick: () => add(part) }))}`,
+        )
+        .$else(
+          () =>
+            html`${Object.keys(manifests).map((type) =>
+              tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
+            )}`,
+        )}
+      ${tool({ part: 'remove', text: 'Delete', onClick: removeSelected })}
       <button
         type="button"
         class="tool"

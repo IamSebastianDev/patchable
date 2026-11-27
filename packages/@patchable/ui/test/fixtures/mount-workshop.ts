@@ -43,7 +43,26 @@ export const mountWorkshop = () => {
     area().dispatchEvent(new Event('input', { bubbles: true }));
   };
 
+  const pin = (name: string) => find(`[data-pin="${name}"]`);
+  const chip = (id: string) => find(`[data-chip="${id}"]`);
+  const wires = () => editor.draft.spec().wires;
+
   const control = (id: string) => editor.draft.spec().controls.find((found) => found.id === id);
 
-  return { editor, all, part, handle, input, picker, area, press, change, write, control };
+  return {
+    editor,
+    pin,
+    chip,
+    wires,
+    all,
+    part,
+    handle,
+    input,
+    picker,
+    area,
+    press,
+    change,
+    write,
+    control,
+  };
 };
