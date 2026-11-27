@@ -9,6 +9,7 @@ import { JackForm } from './jack-form.component.js';
 import { LedForm } from './led-form.component.js';
 import { MeterForm } from './meter-form.component.js';
 import { RangeForm } from './range-form.component.js';
+import { SwitchForm } from './switch-form.component.js';
 
 const nothingMore = () => html``;
 
@@ -24,7 +25,7 @@ export const kindForms: {
   knob: RangeForm,
   slider: RangeForm,
   jack: JackForm,
-  switch: nothingMore,
+  switch: SwitchForm,
   button: ButtonForm,
   led: LedForm,
   meter: MeterForm,

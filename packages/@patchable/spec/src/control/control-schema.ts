@@ -59,6 +59,7 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('switch'),
     ...base,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
+    appearance: v.optional(v.picklist(['toggle', 'rotary'])),
     // Panel text per option, for when it differs from the value.
     labels: v.optional(v.array(v.string())),
     default: v.optional(v.string()),

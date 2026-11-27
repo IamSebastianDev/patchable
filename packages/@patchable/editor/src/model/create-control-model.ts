@@ -41,6 +41,7 @@ const builders: {
     kind: 'switch',
     ...base(spec, create),
     options: create(spec.options),
+    appearance: create(spec.appearance),
     labels: create(spec.labels),
     default: create(spec.default),
   }),

@@ -20,6 +20,7 @@ export const designHost: ControlHost = {
       switchThrow(Math.max(0, all.indexOf(chosen ?? '')), all.length),
     ),
     onPress: () => undefined,
+    select: () => undefined,
   }),
   push: ({ default: initial }) => ({
     down: derived(initial, (on) => Boolean(on)),

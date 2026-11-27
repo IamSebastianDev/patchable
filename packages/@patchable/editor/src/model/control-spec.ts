@@ -29,7 +29,11 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     kind: 'switch',
     ...base(model),
     options: model.options(),
-    ...present({ labels: model.labels(), default: model.default() }),
+    ...present({
+      appearance: model.appearance() || undefined,
+      labels: model.labels(),
+      default: model.default() || undefined,
+    }),
   }),
   button: (model) => ({
     kind: 'button',

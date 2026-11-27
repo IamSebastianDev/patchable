@@ -1,5 +1,5 @@
 import { combined, derived, type Grain } from '@grainular/grains';
-import { html, type ComponentFragment } from '@grainular/nord';
+import { $if, html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import { decalPaths } from '../decal/decal-paths.js';
 import { decalStyle } from '../decal/decal-style.js';
@@ -17,6 +17,7 @@ import { Meter } from '../meter/meter.component.js';
 import { Label } from '../label/label.component.js';
 import { Slider } from '../slider/slider.component.js';
 import { Switch } from '../switch/switch.component.js';
+import { Rotary } from '../switch/rotary.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
 
 type Kind = ControlModel['kind'];
@@ -94,8 +95,13 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
     ),
   });
 
-const toggle = ({ control, at, host }: ViewProps<'switch'>) =>
-  Switch({ ...host.toggle(control), style: positionStyle(at) });
+const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
+  const handling = host.toggle(control);
+  const style = positionStyle(at);
+  return html`${$if(derived(control.appearance, (appearance) => appearance === 'rotary'))
+    .$then(() => Rotary({ ...handling, options: control.options, labels: control.labels, style }))
+    .$else(() => Switch({ ...handling, style }))}`;
+};
 
 const button = ({ control, at, host }: ViewProps<'button'>) =>
   Button({ ...host.push(control), style: positionStyle(at) });

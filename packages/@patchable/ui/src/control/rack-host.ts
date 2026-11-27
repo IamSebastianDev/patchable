@@ -47,6 +47,9 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         return {
           throwAt: derived(power.powered, (on) => switchThrow(on ? 1 : 0, 2)),
           onPress: power.onPower,
+          select: (index) => {
+            if (Boolean(index) !== power.powered()) power.onPower();
+          },
         };
       }
 
@@ -55,6 +58,7 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
       return {
         throwAt: derived(value, (index) => switchThrow(index, options().length)),
         onPress: () => value.update((index) => (index + 1) % options().length),
+        select: (index) => value.set(index),
       };
     },
     // A toggle changes over with each push; any other is down while it is held.

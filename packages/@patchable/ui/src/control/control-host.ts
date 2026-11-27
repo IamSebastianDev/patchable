@@ -24,6 +24,7 @@ export type ControlHost = {
   readonly toggle: (control: ModelBy['switch']) => {
     readonly throwAt: Grain<number>;
     readonly onPress: () => void;
+    readonly select: (index: number) => void;
   };
   /** Whether a button is down, and what pushing and letting go do. */
   readonly push: (control: ModelBy['button']) => ButtonHandling;
