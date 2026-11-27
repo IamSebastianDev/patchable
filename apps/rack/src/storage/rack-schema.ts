@@ -29,6 +29,7 @@ export const RackSchema = v.object({
   size: v.optional(v.object({ hp: v.number(), rows: v.number() })),
   cableColor: color,
   wired: v.optional(v.array(v.string())),
+  autowire: v.optional(v.boolean()),
 });
 
 export type KeptRack = v.InferOutput<typeof RackSchema>;

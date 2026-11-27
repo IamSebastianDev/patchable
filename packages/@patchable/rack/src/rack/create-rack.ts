@@ -15,6 +15,7 @@ import { startEngine } from '../engine/start-engine.js';
 import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
 import { moduleDraw } from '../power/module-draw.js';
+import { plugHeader } from '../power/plug-header.js';
 import { plugIn } from '../power/plug-in.js';
 import { strainOf } from '../power/strain-of.js';
 import { opened } from './opened.js';
@@ -41,6 +42,7 @@ type State = {
   readonly size: CaseSize;
   readonly cableColor: Color;
   readonly wired: readonly string[];
+  readonly autowire: boolean;
 };
 
 /** The rack as plain data, as it is at this moment. */
@@ -67,6 +69,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const size = grain<CaseSize>(start.size);
   const cableColor = grain<Color>(start.cableColor);
   const wired = grain<readonly string[]>(start.wired);
+  const autowire = grain(start.autowire);
   const powered = grain(false);
   const tripped = grain(false);
 
@@ -104,28 +107,48 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     ),
   );
   /** The rack as plain data, kept current: what to save. */
-  const patch = derived(combined([modules, cables, screws, size, cableColor, wired, states]), () =>
-    written({
-      modules: modules(),
-      cables: cables(),
-      screws: screws(),
-      size: size(),
-      cableColor: cableColor(),
-      wired: wired(),
-    }),
+  const patch = derived(
+    combined([modules, cables, screws, size, cableColor, wired, autowire, states]),
+    () =>
+      written({
+        modules: modules(),
+        cables: cables(),
+        screws: screws(),
+        size: size(),
+        cableColor: cableColor(),
+        wired: wired(),
+        autowire: autowire(),
+      }),
   );
 
   /** What takes up room, as it is now. */
   const occupants = () => modules().map(({ id, spec, at }) => ({ id, spec, at: at() }));
 
-  /** Plugs in what there are headers for, those plugged in already first. */
+  /**
+   * Brings the headers in line with the modules and the supply there are, plugging
+   * in what is not yet if the rack wires itself.
+   */
   const rewire = () => {
     const unit = supply();
     const ids = modules()
       .map(({ id }) => id)
       .filter((id) => id !== unit?.id);
     const headers = rating()?.headers ?? 0;
-    wired.update((plugged) => plugIn({ ids, wired: plugged, headers }));
+    wired.update((plugged) => plugIn({ ids, wired: plugged, headers, auto: autowire() }));
+  };
+
+  /** Plugs a module's power cable into a header of the supply. */
+  const connectPower = (id: string, header: number) => {
+    const known = id !== supply()?.id && modules().some((module) => module.id === id);
+    if (known) wired.update((plugged) => plugHeader({ wired: plugged, id, header }));
+  };
+
+  const disconnectPower = (id: string) =>
+    wired.update((plugged) => plugHeader({ wired: plugged, id }));
+
+  const setAutowire = (on: boolean) => {
+    autowire.set(on);
+    rewire();
   };
 
   /** Pulls whatever is patched into an input. */
@@ -181,9 +204,11 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const remove = (id: string) => {
     cables.update((all) => all.filter(({ from, to }) => from.module !== id && to.module !== id));
     const wasSupply = supply()?.id === id;
-    // Without its supply nothing is plugged into anything.
-    wired.update((plugged) => (wasSupply ? [] : plugged.filter((other) => other !== id)));
+    disconnectPower(id);
     modules.update((all) => all.filter((module) => module.id !== id));
+    // Without its supply nothing is plugged into anything; otherwise a header may
+    // have come free for what was waiting.
+    rewire();
     if (wasSupply) tripped.set(false);
   };
 
@@ -207,6 +232,7 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     cables.set([]);
     modules.set([]);
     size.set(state.size);
+    autowire.set(state.autowire);
     modules.set(state.modules);
     wired.set(state.wired);
     cables.set(state.cables);
@@ -265,6 +291,10 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     cableColor: readonly(cableColor),
     supply,
     wired: readonly(wired),
+    autowire: readonly(autowire),
+    connectPower,
+    disconnectPower,
+    setAutowire,
     load,
     brownout,
     tripped: readonly(tripped),

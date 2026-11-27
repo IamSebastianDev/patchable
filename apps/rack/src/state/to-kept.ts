@@ -17,13 +17,14 @@ const keptCable = ({ from, to, color }: Cable) => ({
 
 /** A rack as it is kept: modules by source, without their specs. */
 export const toKept = (patch: RackPatch): KeptRack => {
-  const { modules, cables, screws = screwHeads[0], size, cableColor, wired } = patch;
+  const { modules, cables, screws = screwHeads[0], size, cableColor, wired, autowire } = patch;
 
   return {
     screws,
     ...(size && { size: { ...size } }),
     ...(cableColor && { cableColor }),
     ...(wired && { wired: [...wired] }),
+    ...(autowire !== undefined && { autowire }),
     modules: modules.map(keptModule),
     cables: cables.map(keptCable),
   };

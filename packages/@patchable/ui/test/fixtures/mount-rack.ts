@@ -17,6 +17,9 @@ export const mountRack = () => {
   const tripped = grain(false);
   const load = grain(60);
   const brownout = grain(0);
+  const autowire = grain(true);
+  /** What was asked of the power cables, in order. */
+  const rewired: (readonly [string, number?])[] = [];
   const wired = grain<readonly string[]>(['vco', 'out']);
   const screws = grain<ScrewHead>('slit');
   const size = grain({ hp: 30, rows: 2 });
@@ -71,6 +74,10 @@ export const mountRack = () => {
         onMove: (id, place) => built.find((module) => module.id === id)?.at.set(place),
         onScrews: (head) => screws.set(head),
         onPower: () => void presses.push(true),
+        autowire,
+        onAutowire: (on) => autowire.set(on),
+        onConnectPower: (module, header) => void rewired.push([module, header]),
+        onDisconnectPower: (module) => void rewired.push([module]),
         onPlug: (cable) =>
           cables.update((current) => [
             ...current.filter(({ to }) => to.jack !== cable.to.jack),
@@ -95,6 +102,8 @@ export const mountRack = () => {
     tripped,
     load,
     brownout,
+    autowire,
+    rewired,
     wired,
     cableColor,
     memory,

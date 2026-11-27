@@ -21,7 +21,11 @@ and `add` takes the first free place, adding a row to a full case.
 A supply is a module with a `supply` node; a rack has one, and adding another
 replaces it. Only it and the modules plugged into it are built. `load` is what they
 draw, from their nodes and LEDs; past `TRIP_AT` times the capacity it trips, and
-the next switch on resets it. A new module is plugged in while there are headers.
+the next switch on resets it.
+
+`wired` says what is in each header. A rack wires itself unless `setAutowire(false)`:
+what comes in, or is left waiting, is given a free header. `connectPower` and
+`disconnectPower` move a module's cable by hand.
 
 Between the capacity and the trip it browns out: `brownout` goes from 0 to 1, and
 every oscillator sags flat and wobbles on top of its tuning, knobs untouched.

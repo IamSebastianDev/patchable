@@ -1,0 +1,103 @@
+/* The insides of the case: circuit boards, their headers and ribbon cables. */
+@reference '../theme/theme.css';
+
+.board {
+  @apply border-rail bg-board absolute h-95 touch-none border;
+  /* Fine tracks across the board. */
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 11px,
+      color-mix(in srgb, var(--color-pin) 12%, transparent) 11px 12px
+    ),
+    repeating-linear-gradient(
+      transparent 0 29px,
+      color-mix(in srgb, var(--color-pin) 12%, transparent) 29px 30px
+    );
+}
+
+.board-name {
+  @apply text-panel-ink text-label absolute inset-x-0 top-5 truncate text-center font-bold tracking-widest uppercase;
+}
+
+.board-chips {
+  @apply absolute inset-x-2 top-12 grid justify-items-center gap-3;
+}
+
+.board-chip {
+  @apply bg-chip text-muted text-label max-w-full truncate rounded-sm px-1.5 py-2 shadow-md;
+}
+
+.board-caption {
+  @apply text-panel-ink text-label absolute inset-x-0 bottom-7 text-center tracking-widest uppercase;
+}
+
+/* Over a module's header, clear of the cable that hangs below it. */
+.board-inlet {
+  @apply bottom-17;
+}
+
+/* A boxed header with its two rows of pins, centred on its place. */
+.power-header {
+  @apply bg-chip border-button-edge absolute h-3 w-6.5 -translate-x-1/2 -translate-y-1/2 cursor-grab rounded-xs border;
+  background-image: radial-gradient(circle, var(--color-pin) 1px, transparent 1.4px);
+  background-position: center;
+  background-size: 4px 4px;
+  background-repeat: space;
+}
+
+/* Waiting for a cable. */
+[data-power-module].power-header[data-used='false'] {
+  @apply outline-accent outline-2;
+}
+
+.ribbon {
+  stroke: var(--color-jack);
+  stroke-width: 12;
+}
+
+.ribbon-grooves {
+  stroke: var(--color-jack-shade);
+  stroke-width: 7;
+}
+
+.ribbon-wire {
+  stroke: var(--color-jack);
+  stroke-width: 3;
+}
+
+.ribbon-stripe {
+  stroke: var(--color-led);
+  stroke-width: 2.5;
+}
+
+/* Ribbons are cut square. */
+.cable path:is(.ribbon, .ribbon-grooves, .ribbon-wire, .ribbon-stripe) {
+  stroke-linecap: butt;
+}
+
+.ribbon-plug {
+  fill: var(--color-chip);
+  stroke: var(--color-button-edge);
+}
+
+/* The case turns over. */
+[data-side='back'] {
+  animation: turn-back 300ms ease-out;
+}
+
+[data-side='front'] {
+  animation: turn-front 300ms ease-out;
+}
+
+@keyframes turn-back {
+  from {
+    transform: perspective(2000px) rotateY(-70deg);
+  }
+}
+
+@keyframes turn-front {
+  from {
+    transform: perspective(2000px) rotateY(70deg);
+  }
+}

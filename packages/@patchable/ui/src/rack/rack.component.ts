@@ -1,6 +1,7 @@
 import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
-import { $each, html, on } from '@grainular/nord';
+import { $each, $if, html, on } from '@grainular/nord';
 import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
+import { BackView } from '../back/back-view.component.js';
 import { Cable } from '../cable/cable.component.js';
 import { createPatching } from '../cable/create-patching.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
@@ -24,8 +25,10 @@ type RackProps = RackSidebarProps & {
   readonly onRemove: (id: string) => void;
   readonly powered: Grain<boolean>;
   readonly tripped: Grain<boolean>;
-  /** The modules plugged into the supply. */
+  /** What is in each header of the supply, a module's id or `''`. */
   readonly wired: Grain<readonly string[]>;
+  readonly onConnectPower: (module: string, header: number) => void;
+  readonly onDisconnectPower: (module: string) => void;
   readonly load: Grain<number>;
   /** How badly the supply is browning out, from 0 to 1. */
   readonly brownout: Grain<number>;
@@ -42,6 +45,11 @@ const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
 export const Rack = (props: RackProps) => {
   const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
+  const { onConnectPower, onDisconnectPower } = props;
+  // Which side of the case is looked at, which is nothing to keep. Neither until
+  // it is first turned, so that it does not come on screen turning.
+  const side = grain<'front' | 'back' | ''>('');
+  const turnOver = () => side.update((current) => (current === 'back' ? 'front' : 'back'));
   const { powered, tripped, wired, load, brownout, onPower } = props;
   const power = { powered, tripped, load, onPower };
 
@@ -100,6 +108,21 @@ export const Rack = (props: RackProps) => {
   );
   const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
 
+  const front = () => html`
+    ${$each(derived(modules, (all) => [...all])).$as((module) =>
+      Slot({
+        module,
+        patching,
+        plugged: derived(wired, (ids) => ids.includes(module.id)),
+        power,
+        onMove,
+        onRemove,
+      }),
+    )}
+    ${$each(derived(cables, (all) => [...all])).$as(drawn)}
+    ${Cable({ ends: held, color: cableColor })}
+  `;
+
   return html`
     <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row">
       <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
@@ -114,6 +137,7 @@ export const Rack = (props: RackProps) => {
               class="case"
               style="${dimensions}"
               data-rail
+              data-side="${side}"
               data-screws="${screws}"
               data-brownout="${derived(brownout, (strain) => strain > 0)}"
             >
@@ -121,30 +145,33 @@ export const Rack = (props: RackProps) => {
                 (top) =>
                   html`<div class="case-rail h-3" style="top: ${top}px" data-part="strip"></div>`,
               )}
-              ${$each(derived(modules, (all) => [...all])).$as((module) =>
-                Slot({
-                  module,
-                  patching,
-                  plugged: derived(wired, (ids) => ids.includes(module.id)),
-                  power,
-                  onMove,
-                  onRemove,
-                }),
-              )}
-              ${$each(derived(cables, (all) => [...all])).$as(drawn)}
-              ${Cable({ ends: held, color: cableColor })}
+              ${$if(derived(side, (current) => current !== 'back'))
+                .$then(front)
+                .$else(() =>
+                  BackView({
+                    modules,
+                    wired,
+                    onConnect: onConnectPower,
+                    onDisconnect: onDisconnectPower,
+                  }),
+                )}
             </div>
           </div>
         </div>
-        <button
-          type="button"
-          class="tool absolute right-3 bottom-3"
-          title="Reset the view"
-          data-part="reset-view"
-          ${on('click', camera.reset)}
-        >
-          ${percent}
-        </button>
+        <div class="absolute right-3 bottom-3 flex gap-2">
+          <button type="button" class="tool" data-part="turn-over" ${on('click', turnOver)}>
+            ${derived(side, (current) => (current === 'back' ? 'Look at front' : 'Look behind'))}
+          </button>
+          <button
+            type="button"
+            class="tool"
+            title="Reset the view"
+            data-part="reset-view"
+            ${on('click', camera.reset)}
+          >
+            ${percent}
+          </button>
+        </div>
       </div>
       ${RackSidebar({ ...props, picked })}
     </main>

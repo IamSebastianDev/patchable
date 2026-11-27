@@ -24,6 +24,11 @@ export type RackPatch = {
   readonly size?: CaseSize | undefined;
   /** The colour of a cable that does not name one. */
   readonly cableColor?: Color | undefined;
-  /** The modules plugged into the supply; left out, as many as it has headers for. */
+  /**
+   * What is in each header of the supply, a module's id or `''`; left out, as many
+   * as there are headers for.
+   */
   readonly wired?: readonly string[] | undefined;
+  /** Whether a module is plugged in as it comes, which it is unless it says. */
+  readonly autowire?: boolean | undefined;
 };

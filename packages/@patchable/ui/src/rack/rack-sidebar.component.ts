@@ -10,6 +10,7 @@ import { CableSettings } from './cable-settings.component.js';
 import { CaseSizeFields } from './case-size.component.js';
 import type { ModuleChoice } from './module-choice.js';
 import { PatchBar } from './patch-bar.component.js';
+import { PowerSettings } from './power-settings.component.js';
 import type { PatchFiles } from './patch-files.js';
 import { ScrewPicker } from './screw-picker.component.js';
 import '../sidebar/sidebar.component.css';
@@ -28,6 +29,9 @@ export type RackSidebarProps = {
   readonly onCableColor: (color: Color) => void;
   readonly onRecolor: (cable: Cable, color: Color) => void;
   readonly onUnplug: (input: Plug) => void;
+  /** Whether modules are plugged into the supply as they come. */
+  readonly autowire: Grain<boolean>;
+  readonly onAutowire: (on: boolean) => void;
 };
 
 /** What is set up about a rack, and the rail with what is done to it. */
@@ -59,6 +63,7 @@ export const RackSidebar = (
           </div>`,
         })}
         ${Collapsible({ title: 'Cables', children: CableSettings(props) })}
+        ${Collapsible({ title: 'Power', children: PowerSettings(props) })}
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
         <button

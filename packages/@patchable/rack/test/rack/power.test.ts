@@ -7,7 +7,7 @@ import { strainOf } from '../../src/power/strain-of.js';
 const [small, medium] = supplies;
 type Rack = ReturnType<typeof offlineRack>['rack'];
 
-const plugged = (rack: Rack) => rack.wired().length;
+const plugged = (rack: Rack) => rack.wired().filter(Boolean).length;
 const addOscillators = (rack: Rack, count: number) =>
   Array.from({ length: count }, () => rack.add({ spec: oscillator }));
 
@@ -123,4 +123,35 @@ test('sounds flat while browning out', async () => {
   rack.togglePower();
 
   expect((await listen()).hertz).toBeLessThan(440);
+});
+
+test('keeps a module in the header its cable was put in', () => {
+  const { rack } = offlineRack();
+
+  rack.connectPower('vco', 5);
+
+  expect([rack.wired().indexOf('vco'), rack.wired().length]).toEqual([5, 12]);
+  expect(rack.patch().wired?.[5]).toBe('vco');
+});
+
+test('pulls whatever was in a header that is taken', () => {
+  const { rack } = offlineRack();
+  const header = rack.wired().indexOf('out');
+
+  rack.connectPower('vco', header);
+
+  expect([rack.wired().indexOf('vco'), rack.wired().includes('out')]).toEqual([header, false]);
+  expect(rack.load()).toBe(30);
+});
+
+test('leaves cables to you while it does not wire itself', () => {
+  const { rack } = offlineRack();
+  rack.setAutowire(false);
+  rack.disconnectPower('vco');
+
+  const added = rack.add({ spec: oscillator });
+  expect([rack.wired().includes('vco'), rack.wired().includes(added)]).toEqual([false, false]);
+
+  rack.setAutowire(true);
+  expect([rack.wired().includes('vco'), rack.wired().includes(added)]).toEqual([true, true]);
 });

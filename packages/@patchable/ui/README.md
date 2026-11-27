@@ -26,6 +26,10 @@ A power supply is a module like any other: a switch and a meter wired to a
 without a header, or in a rack without a supply, shows that it has no power. A
 supply that is over its capacity browns out: the rack's LEDs dim and flicker.
 
+The case can be turned over: behind each panel is its board, and a ribbon cable
+runs from each module to a header of the supply. Drag them about by hand; whether
+the rack also plugs modules in by itself is set beside it.
+
 ## Patching
 
 Drag from jack to jack, either way round. Grab a patched input to move its cable,

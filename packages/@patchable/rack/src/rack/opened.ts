@@ -11,8 +11,9 @@ export const opened = (patch: RackPatch) => {
   const supply = modules.find(({ spec }) => supplyIn(spec));
   const headers = supply ? supplyIn(supply.spec)!.headers : 0;
   const ids = modules.filter((module) => module !== supply).map(({ id }) => id);
-  // A patch that says nothing is wired as far as its supply goes.
-  const wired = patch.wired ?? plugIn({ ids, wired: [], headers });
+  const autowire = patch.autowire ?? true;
+  // What a patch says is left as it is; one that says nothing is wired for it.
+  const wired = plugIn({ ids, wired: patch.wired ?? [], headers, auto: autowire && !patch.wired });
 
   return {
     modules: modules.map(createRackModule),
@@ -21,5 +22,6 @@ export const opened = (patch: RackPatch) => {
     size,
     cableColor: patch.cableColor ?? DEFAULT_CABLE_COLOR,
     wired,
+    autowire,
   };
 };

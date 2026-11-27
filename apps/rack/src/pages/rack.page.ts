@@ -16,6 +16,7 @@ const announce = () => {
 export const RackPage = () => {
   const { modules, cables, powered, screws, size, cableColor, wired, load, brownout, tripped } =
     rack;
+  const { autowire } = rack;
 
   queueMicrotask(announce);
 
@@ -32,6 +33,10 @@ export const RackPage = () => {
     tripped,
     choices,
     files,
+    autowire,
+    onAutowire: rack.setAutowire,
+    onConnectPower: rack.connectPower,
+    onDisconnectPower: rack.disconnectPower,
     onPower: rack.togglePower,
     onPlug: rack.plug,
     onUnplug: rack.unplug,
