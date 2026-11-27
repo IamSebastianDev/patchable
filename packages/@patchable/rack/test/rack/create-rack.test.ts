@@ -7,7 +7,7 @@ test('holds the defaults of every knob before any audio exists', () => {
     .modules()
     .map(({ values: grains }) => Object.entries(grains).map(([id, value]) => [id, value()]));
 
-  expect(values).toEqual([[['tune', 440]], [['volume', 0.2]]]);
+  expect(values).toEqual([[['tune', 440]], [['volume', 0.2]], []]);
   expect(rack.powered()).toBe(false);
 });
 

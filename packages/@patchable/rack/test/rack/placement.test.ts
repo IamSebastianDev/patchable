@@ -11,6 +11,7 @@ test('places modules without a place side by side', () => {
   expect(places(rack)).toEqual([
     [0, 0],
     [0, 6],
+    [1, 0],
   ]);
   expect(rack.size()).toEqual({ hp: 84, rows: 2 });
 });
@@ -38,7 +39,7 @@ test('resizes no smaller than what holds the modules', () => {
 
 test('fills gaps first, and adds a row when the case is full', () => {
   const { rack } = offlineRack();
-  rack.removeSupply();
+  rack.remove('psu');
   rack.resize({ hp: 12, rows: 2 });
   rack.resize({ hp: 12, rows: 1 });
 

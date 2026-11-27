@@ -14,7 +14,7 @@ const announce = () => {
 };
 
 export const RackPage = () => {
-  const { modules, cables, powered, screws, size, cableColor, supply, wired, load, tripped } = rack;
+  const { modules, cables, powered, screws, size, cableColor, wired, load, tripped } = rack;
 
   queueMicrotask(announce);
 
@@ -25,7 +25,6 @@ export const RackPage = () => {
     screws,
     size,
     cableColor,
-    supply,
     wired,
     load,
     tripped,
@@ -41,8 +40,5 @@ export const RackPage = () => {
     onResize: rack.resize,
     onCableColor: rack.setCableColor,
     onRecolor: rack.recolor,
-    onSupply: rack.setSupply,
-    onMoveSupply: rack.moveSupply,
-    onRemoveSupply: rack.removeSupply,
   });
 };

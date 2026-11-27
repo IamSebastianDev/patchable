@@ -1,7 +1,6 @@
 import { combined, derived, flattened, grain, readonly } from '@grainular/grains';
 import {
   isSamePlug,
-  supplies,
   TRIP_AT,
   type Cable,
   type CaseSize,
@@ -9,8 +8,6 @@ import {
   type Place,
   type Plug,
   type ScrewHead,
-  type Supply,
-  type SupplySize,
 } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { startEngine } from '../engine/start-engine.js';
@@ -19,7 +16,6 @@ import { createRackModule, type RackModule } from './create-rack-module.js';
 import { moduleDraw } from '../power/module-draw.js';
 import { plugIn } from '../power/plug-in.js';
 import { opened } from './opened.js';
-import { SUPPLY_ID } from './supply-id.js';
 import { fits, freePlace, smallestCase } from './placement.js';
 
 type Options = {
@@ -42,7 +38,6 @@ type State = {
   readonly screws: ScrewHead;
   readonly size: CaseSize;
   readonly cableColor: Color;
-  readonly supply: Supply | undefined;
   readonly wired: readonly string[];
 };
 
@@ -69,20 +64,21 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const screws = grain<ScrewHead>(start.screws);
   const size = grain<CaseSize>(start.size);
   const cableColor = grain<Color>(start.cableColor);
-  const supply = grain<Supply | undefined>(start.supply);
   const wired = grain<readonly string[]>(start.wired);
   const powered = grain(false);
   const tripped = grain(false);
 
+  /** The module that powers the rack, if there is one. */
+  const supply = derived(modules, (all) => all.find(({ spec }) => spec.supply));
   /** The modules that have power, which are the ones that sound. */
-  const live = derived(combined([modules, wired, supply]), ([all, plugged, unit]) =>
-    unit ? all.filter(({ id }) => plugged.includes(id)) : [],
+  const live = derived(combined([modules, wired]), ([all, plugged]) =>
+    all.some(({ spec }) => spec.supply) ? all.filter(({ id }) => plugged.includes(id)) : [],
   );
   /** What they draw between them, in mA. */
   const load = derived(live, (all) => all.reduce((sum, { spec }) => sum + moduleDraw(spec), 0));
   const overloaded = () => {
-    const unit = supply();
-    return unit !== undefined && load() > supplies[unit.size].capacity * TRIP_AT;
+    const rating = supply()?.spec.supply;
+    return rating !== undefined && load() > rating.capacity * TRIP_AT;
   };
 
   // Follows every knob and place of every module there is, whichever those are.
@@ -92,26 +88,27 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     ),
   );
   /** The rack as plain data, kept current: what to save. */
-  const patch = derived(
-    combined([modules, cables, screws, size, cableColor, supply, wired, states]),
-    () =>
-      written({
-        modules: modules(),
-        cables: cables(),
-        screws: screws(),
-        size: size(),
-        cableColor: cableColor(),
-        supply: supply(),
-        wired: wired(),
-      }),
+  const patch = derived(combined([modules, cables, screws, size, cableColor, wired, states]), () =>
+    written({
+      modules: modules(),
+      cables: cables(),
+      screws: screws(),
+      size: size(),
+      cableColor: cableColor(),
+      wired: wired(),
+    }),
   );
 
   /** What takes up room, as it is now. */
-  const occupants = () => {
-    const unit = supply();
-    const others = modules().map(({ id, spec, at }) => ({ id, spec, at: at() }));
+  const occupants = () => modules().map(({ id, spec, at }) => ({ id, spec, at: at() }));
 
-    return unit ? [{ id: SUPPLY_ID, spec: supplies[unit.size], at: unit.at }, ...others] : others;
+  /** Plugs in what there are headers for, those plugged in already first. */
+  const rewire = () => {
+    const headers = supply()?.spec.supply?.headers ?? 0;
+    const ids = modules()
+      .filter(({ spec }) => !spec.supply)
+      .map(({ id }) => id);
+    wired.update((plugged) => plugIn({ ids, wired: plugged, headers }));
   };
 
   /** Pulls whatever is patched into an input. */
@@ -122,19 +119,22 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const plug = (cable: Cable) =>
     cables.update((current) => [...current.filter(({ to }) => !isSamePlug(to, cable.to)), cable]);
 
-  /** Puts a module in the first room there is, adding a row to a full case. */
+  /**
+   * Puts a module in the first room there is, adding a row to a full case. A
+   * rack has one supply, so another takes the place of the one there is.
+   */
   const add = (module: Omit<PatchModule, 'id' | 'at'>) => {
-    const at = freePlace({ spec: module.spec, others: occupants(), size: size() });
+    const old = module.spec.supply && supply();
+    const others = occupants().filter(({ id }) => id !== old?.id);
+    const stays =
+      old &&
+      fits({ occupant: { id: old.id, spec: module.spec, at: old.at() }, others, size: size() });
+    const at = stays ? old.at() : freePlace({ spec: module.spec, others, size: size() });
     const added = createRackModule({ ...module, id: crypto.randomUUID(), at });
+
     size.update(({ hp, rows }) => ({ hp, rows: Math.max(rows, at.row + 1) }));
-    modules.update((all) => [...all, added]);
-    // Plugged in at once, where the supply has a header left.
-    const unit = supply();
-    if (unit) {
-      wired.update((plugged) =>
-        plugged.length < supplies[unit.size].headers ? [...plugged, added.id] : plugged,
-      );
-    }
+    modules.update((all) => [...all.filter(({ id }) => id !== old?.id), added]);
+    rewire();
 
     return added.id;
   };
@@ -163,8 +163,13 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   /** Takes a module out, its cables first, so none is left without an end. */
   const remove = (id: string) => {
     cables.update((all) => all.filter(({ from, to }) => from.module !== id && to.module !== id));
-    wired.update((plugged) => plugged.filter((other) => other !== id));
+    const removed = modules().find((module) => module.id === id);
+    // Without its supply nothing is plugged into anything.
+    wired.update((plugged) =>
+      removed?.spec.supply ? [] : plugged.filter((other) => other !== id),
+    );
     modules.update((all) => all.filter((module) => module.id !== id));
+    if (removed?.spec.supply) tripped.set(false);
   };
 
   /**
@@ -186,11 +191,9 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     const state = opened(next);
     cables.set([]);
     modules.set([]);
-    supply.set(undefined);
     size.set(state.size);
     modules.set(state.modules);
     wired.set(state.wired);
-    supply.set(state.supply);
     cables.set(state.cables);
     screws.set(state.screws);
     cableColor.set(state.cableColor);
@@ -238,36 +241,6 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     powered.set(true);
   };
 
-  /** Fits a supply of a size, or swaps the one there is. Modules are plugged in. */
-  const setSupply = (to: SupplySize) => {
-    const others = occupants().filter(({ id }) => id !== SUPPLY_ID);
-    const spec = supplies[to];
-    const old = supply();
-    const stays =
-      old && fits({ occupant: { id: SUPPLY_ID, spec, at: old.at }, others, size: size() });
-    const at = stays ? old.at : freePlace({ spec, others, size: size() });
-
-    size.update(({ hp, rows }) => ({ hp, rows: Math.max(rows, at.row + 1) }));
-    wired.set(plugIn({ ids: modules().map(({ id }) => id), wired: wired(), size: to }));
-    supply.set({ size: to, at });
-  };
-
-  /** Takes the supply out, which leaves nothing powered. */
-  const removeSupply = () => {
-    supply.set(undefined);
-    wired.set([]);
-    tripped.set(false);
-  };
-
-  /** Moves the supply, if there is room for it there. */
-  const moveSupply = (at: Place) => {
-    const unit = supply();
-    if (!unit) return;
-
-    const occupant = { id: SUPPLY_ID, spec: supplies[unit.size], at };
-    if (fits({ occupant, others: occupants(), size: size() })) supply.set({ ...unit, at });
-  };
-
   return {
     modules: readonly(modules),
     cables: readonly(cables),
@@ -275,14 +248,11 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     screws: readonly(screws),
     size: readonly(size),
     cableColor: readonly(cableColor),
-    supply: readonly(supply),
+    supply,
     wired: readonly(wired),
     load,
     tripped: readonly(tripped),
     patch,
-    setSupply,
-    removeSupply,
-    moveSupply,
     setScrews: (head: ScrewHead) => screws.set(head),
     setCableColor: (color: Color) => cableColor.set(color),
     move,

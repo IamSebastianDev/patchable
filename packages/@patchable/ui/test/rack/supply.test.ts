@@ -1,14 +1,20 @@
 import { expect, test } from 'vitest';
 import { mountRack } from '../fixtures/mount-rack.js';
 
-const meter = (find: (selector: string) => HTMLElement) => ({
-  reading: () => find('[data-part="load"]').textContent.trim(),
-  state: () => find('[data-part="supply"]').dataset['state'],
+test('is a module like any other, with a meter and the switch on its panel', () => {
+  const { find, presses } = mountRack();
+  const slot = find('[data-slot="psu"]');
+  expect(slot.querySelector('section[data-module="psu"]')).not.toBeNull();
+
+  slot.querySelector<HTMLElement>('[data-part="power"]')!.click();
+
+  expect(presses).toHaveLength(1);
 });
 
 test('shows what is drawn, and when that is too much', () => {
   const { find, load, tripped } = mountRack();
-  const { reading, state } = meter(find);
+  const reading = () => find('[data-part="load"]').textContent.trim();
+  const state = () => find('[data-part="supply"]').dataset['state'];
   expect([reading(), state()]).toEqual(['60 / 200 mA', 'ok']);
 
   load.set(230);
@@ -17,22 +23,21 @@ test('shows what is drawn, and when that is too much', () => {
   expect(state()).toBe('tripped');
 });
 
-test('shows which modules have no power', () => {
+test('shows which modules have no power, which a supply never is', () => {
   const { find, wired } = mountRack();
-  const badge = () => getComputedStyle(find('[data-slot="vco"] .slot-unplugged')).display;
-  expect(badge()).toBe('none');
+  const badge = (id: string) =>
+    getComputedStyle(find(`[data-slot="${id}"] .slot-unplugged`)).display;
+  expect(badge('vco')).toBe('none');
 
   wired.set(['out']);
 
-  expect(badge()).toBe('block');
+  expect([badge('vco'), badge('psu')]).toEqual(['block', 'none']);
 });
 
-test('is swapped for another size from the sidebar, or taken out', () => {
-  const { find, all, supply } = mountRack();
+test('is taken out like any module', () => {
+  const { find, all } = mountRack();
 
-  find('[data-supply="large"]').click();
-  expect(find('[data-part="load"]').textContent).toContain('1200');
+  find('[data-slot="psu"] [data-part="take-out"]').click();
 
-  find('[data-part="remove-supply"]').click();
-  expect([supply(), all('[data-part="supply"]')]).toEqual([undefined, []]);
+  expect(all('[data-part="power"]')).toEqual([]);
 });

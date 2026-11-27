@@ -20,7 +20,7 @@ test('takes a module out with its cables, and falls silent', async () => {
 
   rack.remove('vco');
 
-  expect(ids(rack)).toEqual(['out']);
+  expect(ids(rack)).toEqual(['out', 'psu']);
   expect(rack.cables()).toEqual([]);
   expect((await listen()).peak).toBe(0);
 });
@@ -34,6 +34,7 @@ test('writes itself out with where its knobs stand', () => {
   expect(modules.map(({ id, values }) => [id, values])).toEqual([
     ['vco', { tune: 330 }],
     ['out', { volume: 0.2 }],
+    ['psu', {}],
   ]);
   expect([cables.length, screws]).toEqual([1, 'slit']);
 });

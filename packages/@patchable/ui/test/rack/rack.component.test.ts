@@ -5,8 +5,8 @@ test('draws a panel per module, with the controls of its spec', () => {
   const { all } = mountRack();
   const texts = (selector: string) => all(selector).map((node) => node.textContent?.trim());
 
-  expect(texts('[data-part="panel-title"]')).toEqual(['VCO', 'OUT']);
-  expect(texts('[data-part="label"]')).toEqual(['Tune', 'Out', 'Volume', 'L', 'R']);
+  expect(texts('[data-part="panel-title"]')).toEqual(['VCO', 'OUT', 'PSU']);
+  expect(texts('[data-part="label"]')).toEqual(['Tune', 'Out', 'Volume', 'L', 'R', '200 mA']);
 });
 
 test('draws cables as real SVG', () => {

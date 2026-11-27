@@ -1,4 +1,5 @@
 import { derived } from '@grainular/grains';
+import { supplies } from '@patchable/modules';
 import type { PatchFiles } from '@patchable/ui';
 import { createPatches } from '../storage/create-patches.js';
 import { database } from './database.js';
@@ -20,12 +21,9 @@ const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
 const onOpen: PatchFiles['onOpen'] = (id) => {
   const found = saved.patches().find((patch) => patch.id === id);
   // A new rack comes with the small supply.
-  const empty = {
-    modules: [],
-    cables: [],
-    screws: rack.screws(),
-    supply: { size: 'small', at: { row: 0, x: 0 } },
-  } as const;
+  const [spec] = supplies;
+  const unit = { id: 'psu', spec, source: `builtin:${spec.name}`, at: { row: 0, x: 0 } };
+  const empty = { modules: [unit], cables: [], screws: rack.screws() };
 
   rack.replace(found ? fromKept(found.rack) : empty);
   session.set({ patch: found?.id, saved: JSON.stringify(toKept(rack.patch())) });

@@ -1,7 +1,7 @@
 import { grain } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
-import type { Cable, Color, ScrewHead, Supply } from '@patchable/spec';
+import type { Cable, Color, ScrewHead } from '@patchable/spec';
 import '../../src/theme/theme.css';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
@@ -17,7 +17,6 @@ export const mountRack = () => {
   const tripped = grain(false);
   const load = grain(60);
   const wired = grain<readonly string[]>(['vco', 'out']);
-  const supply = grain<Supply | undefined>({ size: 'small', at: { row: 1, x: 0 } });
   const screws = grain<ScrewHead>('slit');
   const size = grain({ hp: 30, rows: 2 });
   const cableColor = grain<Color>('rust');
@@ -58,10 +57,6 @@ export const mountRack = () => {
         tripped,
         load,
         wired,
-        supply,
-        onSupply: (next) => supply.set({ size: next, at: { row: 1, x: 0 } }),
-        onMoveSupply: (at) => supply.update((unit) => unit && { ...unit, at }),
-        onRemoveSupply: () => supply.set(undefined),
         screws,
         size,
         cableColor,
@@ -98,7 +93,6 @@ export const mountRack = () => {
     tripped,
     load,
     wired,
-    supply,
     cableColor,
     memory,
     cables,

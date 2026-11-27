@@ -1,3 +1,4 @@
+import { supplies } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { createRack } from '../../src/rack/create-rack.js';
@@ -17,9 +18,11 @@ const blinking = () => {
 
   const rack = createRack({
     patch: {
-      modules: [{ id: 'one', spec: blinker }],
+      modules: [
+        { id: 'one', spec: blinker },
+        { id: 'psu', spec: supplies[0] },
+      ],
       cables: [],
-      supply: { size: 'small', at: { row: 1, x: 0 } },
     },
     openAudio: () => ({ context, close: () => undefined }),
     repeat: (next) => {

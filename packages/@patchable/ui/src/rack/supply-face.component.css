@@ -1,13 +1,13 @@
-/* The face of the power supply. */
+/* What lies over a supply's panel: meter and switch. */
 @reference '../theme/theme.css';
 
 .supply {
-  @apply flex flex-col items-center gap-3 pb-6;
+  @apply text-panel-ink absolute inset-x-0 top-12 bottom-24 flex flex-col items-center gap-2;
 }
 
 /* A column that fills as the load grows. */
 .supply-meter {
-  @apply bg-jack-hole relative mt-2 w-4 flex-1 overflow-hidden rounded-sm;
+  @apply bg-jack-hole relative w-4 flex-1 overflow-hidden rounded-sm;
 
   & span {
     @apply bg-trace-value absolute inset-x-0 bottom-0;

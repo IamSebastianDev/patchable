@@ -1,17 +1,15 @@
-import { supplies, type SupplySize } from '@patchable/spec';
-
 type Options = {
-  /** The modules there are, by id. */
+  /** The modules that need power, by id. */
   readonly ids: readonly string[];
   /** Those plugged in already, which keep their headers first. */
   readonly wired: readonly string[];
-  readonly size: SupplySize;
+  readonly headers: number;
 };
 
-/** Plugs in as many modules as the supply has headers for. */
-export const plugIn = ({ ids, wired, size }: Options) => {
+/** Plugs in as many modules as there are headers for. */
+export const plugIn = ({ ids, wired, headers }: Options) => {
   const kept = wired.filter((id) => ids.includes(id));
   const rest = ids.filter((id) => !kept.includes(id));
 
-  return [...kept, ...rest].slice(0, supplies[size].headers);
+  return [...kept, ...rest].slice(0, headers);
 };

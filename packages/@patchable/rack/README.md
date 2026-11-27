@@ -18,10 +18,10 @@ Modules sit anywhere in a case of `size.rows` rows, each `size.hp` wide. `move`
 refuses a place without room, `resize` never shrinks below what is in the case,
 and `add` takes the first free place, adding a row to a full case.
 
-Only modules plugged into the supply are built. `load` is what they draw, from
-their nodes and LEDs; past `TRIP_AT` times the capacity the supply trips, and the
-next switch on resets it. `setSupply`, `moveSupply` and `removeSupply` change it,
-and a new module is plugged in while there are headers.
+A supply is a module whose spec has a `supply` rating; a rack has one, and adding
+another replaces it. Only modules plugged into it are built. `load` is what they
+draw, from their nodes and LEDs; past `TRIP_AT` times the capacity it trips, and
+the next switch on resets it. A new module is plugged in while there are headers.
 
 `revise({ source, spec })` gives the modules from one source a new spec, keeping
 knob positions and the cables that still have their jacks.

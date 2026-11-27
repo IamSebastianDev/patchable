@@ -16,7 +16,7 @@ test('adds a module picked from the dialog', async () => {
   await vi.waitUntil(() => dialog()?.open);
   document.querySelector<HTMLElement>('[data-pick="Oscillator"]')!.click();
 
-  await expect.poll(() => all('section[data-module]')).toHaveLength(3);
+  await expect.poll(() => all('section[data-module]')).toHaveLength(4);
 });
 
 test('takes a module out, along with what was drawn to it', () => {
@@ -25,7 +25,7 @@ test('takes a module out, along with what was drawn to it', () => {
 
   find('[data-slot="vco"] [data-part="take-out"]').click();
 
-  expect(all('section[data-module]')).toHaveLength(1);
+  expect(all('section[data-module]')).toHaveLength(2);
   expect(cableCount(all('[data-part="cable"]'))).toBe(0);
 });
 

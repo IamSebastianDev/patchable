@@ -9,18 +9,22 @@ import type { RackModule } from '../panel/rack-module.js';
 import { Icon } from '../shared/icon.component.js';
 import { carried } from './carried.directive.js';
 import { caseGeometry } from './case-geometry.js';
+import type { PowerState } from './power-state.js';
+import { SupplyFace } from './supply-face.component.js';
 
 type SlotProps = {
   readonly module: RackModule;
   readonly patching: Patching;
   /** Whether it has power. */
   readonly plugged: Grain<boolean>;
+  readonly power: PowerState;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
 };
 
 /** A module in its place in the case, with the way to take it out. */
-export const Slot = ({ module, patching, plugged, onMove, onRemove }: SlotProps) => {
+export const Slot = (props: SlotProps) => {
+  const { module, patching, plugged, power, onMove, onRemove } = props;
   const { id, spec, at } = module;
   const style = derived(at, ({ row, x }) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px`);
 
@@ -28,11 +32,12 @@ export const Slot = ({ module, patching, plugged, onMove, onRemove }: SlotProps)
     <div
       class="group absolute cursor-grab touch-none active:cursor-grabbing"
       data-slot="${id}"
-      data-unplugged="${derived(plugged, (has) => !has)}"
+      data-unplugged="${derived(plugged, (has) => !has && !spec.supply)}"
       style="${style}"
       ${carried({ at, onMove: (place) => onMove(id, place) })}
     >
       ${Panel({ module, patching })}
+      ${spec.supply ? SupplyFace({ ...power, capacity: spec.supply.capacity }) : ''}
       <span class="slot-unplugged">no power</span>
       <button
         type="button"
