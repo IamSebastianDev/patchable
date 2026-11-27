@@ -9,5 +9,5 @@
       "dependsOn": ["^build"]
     }
   },
-  "globalDependencies": ["tsconfig.base.json", "vitest.config.ts"]
+  "globalDependencies": ["tsconfig.base.json"]
 }

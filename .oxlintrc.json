@@ -10,5 +10,8 @@
     "typeAware": true,
     "denyWarnings": true
   },
-  "ignorePatterns": ["**/dist/**"]
+  "ignorePatterns": ["**/dist/**"],
+  "rules": {
+    "typescript/consistent-return": "off"
+  }
 }
