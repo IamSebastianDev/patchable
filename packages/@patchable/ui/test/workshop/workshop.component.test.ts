@@ -112,7 +112,7 @@ test('lists problems and keeps the last good panel', () => {
   expect(all('[data-handle]')).toHaveLength(2);
 
   write(JSON.stringify(spec));
-  expect(all('[data-part="issues"] li')).toHaveLength(0);
+  expect(all('[data-part="no-issues"]')).toHaveLength(1);
 });
 
 test('keeps half typed JSON as it is', () => {

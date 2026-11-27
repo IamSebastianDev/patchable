@@ -2,6 +2,8 @@ import { combined, derived } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
 import { Board } from '../board/board.component.js';
+import { createCamera } from '../canvas/create-camera.js';
+import { pannable } from '../canvas/pannable.directive.js';
 import { panelWidth } from '../layout/panel-size.js';
 import type { Point } from '../layout/point.js';
 import { Design } from './design.component.js';
@@ -54,29 +56,55 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
     if (current) nudge({ editor, selection: current, by: { x: by.x * step, y: by.y * step } });
   };
 
+  const camera = createCamera();
+
   /*
    * Both faces are placed by the width of the panel alone, so the panel stays put
    * on a flip, and the board grows to its right.
    */
   const place = (shown: ReturnType<typeof bench.shown> & { facing: 'front' | 'back' }) => html`
-    <div
-      class="w-max pr-8 pb-8"
-      style="margin-left: max(2rem, calc(33% - ${panelWidth(shown.spec.hp) / 2}px))"
-    >
+    <div class="w-max" style="margin-left: -${panelWidth(shown.spec.hp) / 2}px">
       ${faces[shown.facing](shown)}
     </div>
   `;
 
+  const world = derived(
+    camera.view,
+    ({ x, y, zoom }) => `transform: translate(${x}px, ${y}px) scale(${zoom})`,
+  );
+  // The texture moves and grows with the drawing, so it reads as one surface.
+  const texture = derived(
+    camera.view,
+    ({ x, y, zoom }) =>
+      `background-position: ${x}px ${y}px; background-size: ${20 * zoom}px ${20 * zoom}px`,
+  );
+  const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
+
   return html`
-    <div
-      class="group/stage bg-textured focus-visible:outline-accent min-h-120 min-w-0 flex-1 overflow-auto bg-local pt-12 select-none focus-visible:-outline-offset-2 focus-visible:outline-2 lg:min-h-0"
-      tabindex="0"
-      data-part="stage"
-      data-powered="${bench.powered}"
-      ${on('pointerdown', takeFocus)}
-      ${on('keydown', press)}
-    >
-      ${$each(drawing).$as(place)}
+    <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
+      <div
+        class="group/stage bg-textured focus-visible:outline-accent absolute inset-0 cursor-grab touch-none overflow-hidden select-none active:cursor-grabbing focus-visible:-outline-offset-2 focus-visible:outline-2"
+        style="${texture}"
+        tabindex="0"
+        data-part="stage"
+        data-powered="${bench.powered}"
+        ${pannable(camera)}
+        ${on('pointerdown', takeFocus)}
+        ${on('keydown', press)}
+      >
+        <div class="absolute top-12 left-1/3 origin-top-left" style="${world}" data-world>
+          ${$each(drawing).$as(place)}
+        </div>
+      </div>
+      <button
+        type="button"
+        class="tool absolute right-3 bottom-3"
+        title="Reset the view"
+        data-part="reset-view"
+        ${on('click', camera.reset)}
+      >
+        ${percent}
+      </button>
     </div>
   `;
 };

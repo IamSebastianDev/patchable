@@ -1,6 +1,7 @@
 import { createDirective } from '@grainular/nord';
 import type { Point } from '../layout/point.js';
 import { followPointer } from '../shared/follow-pointer.js';
+import { scaleOf } from '../shared/scale-of.js';
 
 type Options = {
   readonly onGrab: () => void;
@@ -36,15 +37,19 @@ export const movable = ({ onGrab, onMove }: Options) =>
         target.style.transform = transform;
       };
 
+      // The pointer moves on screen, the element in the zoomed canvas.
+      const scale = scaleOf(target);
+      const inside = ({ x, y }: Point) => ({ x: x / scale, y: y / scale });
+
       const move = (event: PointerEvent) => {
-        const { x, y } = offset(event);
+        const { x, y } = inside(offset(event));
         put(`translate(${x}px, ${y}px)`);
       };
       const end = (event: PointerEvent) => {
         put('');
 
         const by = offset(event);
-        if (Math.hypot(by.x, by.y) >= THRESHOLD) onMove(by);
+        if (Math.hypot(by.x, by.y) >= THRESHOLD) onMove(inside(by));
       };
 
       release?.();

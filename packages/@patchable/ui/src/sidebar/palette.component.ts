@@ -1,0 +1,40 @@
+import { derived } from '@grainular/grains';
+import { $if, html, on } from '@grainular/nord';
+import type { Editor, Part } from '@patchable/editor';
+import { manifests } from '@patchable/nodes';
+import '../workshop/workshop.component.css';
+
+const parts: readonly (readonly [Part, string])[] = [
+  ['knob', '+ Knob'],
+  ['input', '+ Input'],
+  ['output', '+ Output'],
+];
+
+type ToolProps = {
+  readonly part: string;
+  readonly text: string;
+  readonly onClick: () => void;
+};
+
+const tool = ({ part, text, onClick }: ToolProps) => html`
+  <button type="button" class="tool" data-part="${part}" ${on('click', onClick)}>${text}</button>
+`;
+
+/** What can be added: the front takes panel parts, the back takes nodes. */
+export const Palette = ({ editor: { side, add, insert } }: { readonly editor: Editor }) => html`
+  <div class="grid grid-cols-2 gap-2" data-part="palette">
+    ${$if(derived(side, (current) => current === 'front'))
+      .$then(
+        () =>
+          html`${parts.map(([part, text]) =>
+            tool({ part: `add-${part}`, text, onClick: () => add(part) }),
+          )}`,
+      )
+      .$else(
+        () =>
+          html`${Object.keys(manifests).map((type) =>
+            tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
+          )}`,
+      )}
+  </div>
+`;

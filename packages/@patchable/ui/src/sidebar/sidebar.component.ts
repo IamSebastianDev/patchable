@@ -1,0 +1,58 @@
+import { derived, grain } from '@grainular/grains';
+import { html, on } from '@grainular/nord';
+import type { Editor } from '@patchable/editor';
+import { Icon } from '../shared/icon.component.js';
+import { Actions } from './actions.component.js';
+import { Collapsible } from './collapsible.component.js';
+import { sections } from './sections.js';
+
+/**
+ * A rail to pick a section, and the section beside it. Every section is kept and
+ * only hidden, so that what is folded, scrolled or typed in stays as it was.
+ */
+export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
+  const shown = grain('design');
+  // Problems are counted on the rail, as their section may be out of sight.
+  const problems = derived(editor.draft.issues, ({ length }) => (length > 0 ? String(length) : ''));
+
+  return html`
+    <aside
+      class="bg-surface border-line flex min-h-0 w-full border-t lg:w-96 lg:border-t-0 lg:border-l"
+      data-part="aside"
+    >
+      <nav class="border-line flex flex-col gap-1 border-r p-1.5">
+        ${sections.map(
+          ({ name, title, icon }) => html`
+            <button
+              type="button"
+              class="text-muted hover:text-panel-ink data-[shown=true]:bg-button data-[shown=true]:text-accent relative cursor-pointer rounded-md border-0 bg-transparent p-2"
+              title="${title}"
+              data-section="${name}"
+              data-shown="${derived(shown, (current) => current === name)}"
+              ${on('click', () => shown.set(name))}
+            >
+              ${Icon({ src: icon })}
+              <span class="text-danger absolute top-0 right-0.5 text-label">
+                ${name === 'source' ? problems : ''}
+              </span>
+            </button>
+          `,
+        )}
+      </nav>
+      <div class="flex min-w-0 flex-1 flex-col">
+        ${Actions({ editor })}
+        <div class="min-h-0 flex-1 overflow-y-auto">
+          ${sections.map(
+            ({ name, groups }) => html`
+              <div data-panel="${name}" hidden="${derived(shown, (current) => current !== name)}">
+                ${groups.map(({ title, content }) =>
+                  Collapsible({ title, children: content({ editor }) }),
+                )}
+              </div>
+            `,
+          )}
+        </div>
+      </div>
+    </aside>
+  `;
+};

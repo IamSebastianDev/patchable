@@ -1,5 +1,6 @@
 import { createDirective } from '@grainular/nord';
 import { followPointer } from '../shared/follow-pointer.js';
+import { scaleOf } from '../shared/scale-of.js';
 import type { Wiring } from './create-wiring.js';
 import { endpointAt } from './endpoint-at.js';
 
@@ -23,8 +24,11 @@ export const wirable = ({ wiring, name }: Options) => {
       element.focus({ preventScroll: true });
 
       const pointOf = ({ clientX, clientY }: PointerEvent) => {
-        const { left, top } = element.closest('[data-board]')!.getBoundingClientRect();
-        return { x: clientX - left, y: clientY - top };
+        const board = element.closest<HTMLElement>('[data-board]')!;
+        const { left, top } = board.getBoundingClientRect();
+        const scale = scaleOf(board);
+
+        return { x: (clientX - left) / scale, y: (clientY - top) / scale };
       };
       const move = (event: PointerEvent) =>
         wiring.move(pointOf(event), endpointAt(event.clientX, event.clientY));
