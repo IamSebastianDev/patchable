@@ -1,8 +1,10 @@
 import { derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Editor } from '@patchable/editor';
-import { Trash2 } from 'lucide';
+import { blankModule, existingModules, type Editor } from '@patchable/editor';
+import { Plus, Trash2 } from 'lucide';
+import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
+import { newModuleDialog } from '../workshop/new-module.dialog.js';
 import { Collapsible } from './collapsible.component.js';
 import { sections } from './sections.js';
 
@@ -14,6 +16,14 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
   const shown = grain('design');
   // Problems are counted on the rail, as their section may be out of sight.
   const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
+
+  const startNew = async () => {
+    const chosen = await openDialog(newModuleDialog, {
+      caption: 'New module',
+      props: { blank: blankModule, existing: existingModules },
+    });
+    if (chosen) editor.start(chosen);
+  };
 
   return html`
     <aside
@@ -34,6 +44,15 @@ export const Sidebar = ({ editor }: { readonly editor: Editor }) => {
         </div>
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
+        <button
+          type="button"
+          class="text-muted hover:text-panel-ink border-line mb-1 cursor-pointer rounded-md border-0 border-b bg-transparent p-2"
+          title="New module"
+          data-part="new"
+          ${on('click', () => void startNew())}
+        >
+          ${Icon({ src: Plus })}
+        </button>
         ${sections.map(
           ({ name, title, icon }) => html`
             <button

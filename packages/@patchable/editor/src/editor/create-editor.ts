@@ -36,6 +36,12 @@ export const createEditor = () => {
     model.set(next);
   };
 
+  /** Starts over with a copy of a module, on its front. */
+  const start = (from: ModuleSpec) => {
+    load(modelOf(structuredClone(from)));
+    side.set('front');
+  };
+
   /**
    * Starts over with a module from a file. A file that is not a valid module
    * leaves everything as it was. Either way, says what was wrong with it.
@@ -80,6 +86,7 @@ export const createEditor = () => {
     spec,
     issues,
     select,
+    start,
     importModule,
     exportModule,
     flip,

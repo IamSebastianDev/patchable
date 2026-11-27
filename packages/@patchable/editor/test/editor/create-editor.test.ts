@@ -1,6 +1,7 @@
 import { output } from '@patchable/modules';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
+import { blankModule } from '../../src/starter/blank-module.js';
 
 test('starts on a valid copy of the oscillator', () => {
   const editor = createEditor();
@@ -52,4 +53,24 @@ test('flips between the panel and the board, letting go of the selection', () =>
 
   editor.flip();
   expect(editor.side()).toBe('front');
+});
+
+test('starts over from a blank or an existing module, on its front', () => {
+  const editor = createEditor();
+  editor.add('knob');
+  editor.flip();
+
+  editor.start(blankModule);
+
+  expect(editor.spec()).toEqual(blankModule);
+  expect([editor.issues(), editor.side(), editor.selection()]).toEqual([[], 'front', undefined]);
+});
+
+test('starts from a copy, leaving the original alone', () => {
+  const editor = createEditor();
+
+  editor.start(output);
+  editor.model().name.set('Mine');
+
+  expect(output.name).toBe('Output');
 });

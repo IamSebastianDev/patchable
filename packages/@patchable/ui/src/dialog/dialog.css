@@ -1,0 +1,30 @@
+/* Native dialogs, dressed. */
+@reference '../theme/theme.css';
+
+html:has(dialog[ui-dialog]) {
+  overflow: hidden;
+}
+
+dialog[ui-dialog] {
+  @apply bg-surface text-panel-ink border-line font-rack m-auto w-full max-w-sm rounded-lg border p-0;
+
+  & header {
+    @apply border-line flex items-center justify-between gap-4 border-b px-4 py-3;
+
+    & h2 {
+      @apply text-xs font-bold tracking-widest uppercase;
+    }
+
+    & button {
+      @apply text-muted hover:text-panel-ink hover:bg-button cursor-pointer rounded-md border-0 bg-transparent p-1;
+    }
+  }
+
+  & .dialog-body {
+    @apply p-4;
+  }
+
+  &::backdrop {
+    @apply bg-black/60 backdrop-blur-xs;
+  }
+}
