@@ -22,6 +22,10 @@ export const decalShapes = [
   'burst',
   'arrow',
   'skull',
+  // Wear: what use leaves on a panel.
+  'scratches',
+  'scuff',
+  'mug',
 ] as const;
 
 export type DecalShape = (typeof decalShapes)[number];

@@ -124,6 +124,7 @@ const builders: {
     turn: create(spec.turn),
     color: create(spec.color),
     blend: create(spec.blend),
+    sticker: create(spec.sticker),
   }),
   image: (spec, create) => ({
     kind: 'image',
@@ -132,6 +133,7 @@ const builders: {
     size: create(spec.size),
     turn: create(spec.turn),
     blend: create(spec.blend),
+    sticker: create(spec.sticker),
   }),
   line: (spec, create) => ({
     kind: 'line',
@@ -157,6 +159,7 @@ const builders: {
     turn: create(spec.turn),
     color: create(spec.color),
     plate: create(spec.plate),
+    style: create(spec.style),
   }),
 };
 

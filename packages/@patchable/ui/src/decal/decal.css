@@ -1,0 +1,33 @@
+/*
+ * A sticker is its shape with a white edge cut around it, lying a little off the
+ * panel. The shadow is the shape again: a filter would cost frames.
+ */
+@reference '../theme/theme.css';
+
+.decal-shadow {
+  display: none;
+}
+
+[data-sticker='true'] {
+  & .decal-shape {
+    stroke: var(--color-sticker);
+    stroke-width: 14;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  & .decal-shadow {
+    display: inline;
+    fill: var(--color-shade);
+    stroke: var(--color-shade);
+    stroke-width: 14;
+    stroke-linejoin: round;
+    opacity: 0.3;
+    translate: 2px 3px;
+  }
+}
+
+/* Wear is the panel seen scraped or stained, not another ink. */
+[data-part='decal'][data-wear='true'][data-tinted='false'] {
+  fill: color-mix(in srgb, currentColor 32%, transparent);
+}

@@ -4,7 +4,7 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const fill = () => getComputedStyle(decal()).fill;
 const decal = () => document.querySelector<SVGElement>('[data-part="decal"]')!;
-const outline = () => decal().querySelector('path')!.getAttribute('d');
+const outline = () => decal().querySelector('.decal-shape')!.getAttribute('d');
 
 test('puts a decal of the picked shape on the panel, which undo takes off', async () => {
   const { editor, all, part } = mountWorkshop();

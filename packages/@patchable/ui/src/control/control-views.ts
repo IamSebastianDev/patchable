@@ -3,6 +3,7 @@ import { $each, html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import { decalPath } from '../decal/decal-path.js';
 import { decalStyle } from '../decal/decal-style.js';
+import { decalWear } from '../decal/decal-wear.js';
 import { Decal } from '../decal/decal.component.js';
 import { Picture } from '../decal/picture.component.js';
 import { Display } from '../display/display.component.js';
@@ -86,7 +87,7 @@ const led = ({ control, at, host }: ViewProps<'led'>) =>
       });
 
 const decal = ({ control, at }: ViewProps<'decal'>) => {
-  const { shape, size, height, rounding, turn, blend, color } = control;
+  const { shape, size, height, rounding, turn, blend, color, sticker } = control;
 
   return Decal({
     path: derived(combined([shape, size, height, rounding]), ([name, side, tall, round]) => {
@@ -98,26 +99,33 @@ const decal = ({ control, at }: ViewProps<'decal'>) => {
       decalStyle({ ...point, size: side, height: tall, turn: angle, blend: mix }),
     ),
     color,
+    sticker,
+    wear: derived(shape, (name) => decalWear.has(name)),
   });
 };
 
-const image = ({ control: { source, size, turn, blend }, at }: ViewProps<'image'>) =>
+const image = ({ control: { source, size, turn, blend, sticker }, at }: ViewProps<'image'>) =>
   Picture({
     source,
+    sticker,
     style: derived(combined([at, size, turn, blend]), ([point, side, angle, mix]) =>
       decalStyle({ ...point, size: side || controlSizes.image, turn: angle, blend: mix }),
     ),
   });
 
-const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'label'>) =>
-  Label({
+const label = ({ control, at }: ViewProps<'label'>) => {
+  const { text, size, turn, color, plate, style: look } = control;
+
+  return Label({
     text,
     color,
     plate,
-    style: derived(combined([at, size, turn]), ([point, height, angle]) =>
-      labelStyle({ ...point, size: height, turn: angle }),
+    look,
+    style: derived(combined([at, size, turn, look]), ([point, height, angle, stuck]) =>
+      labelStyle({ ...point, size: height, turn: angle, look: stuck }),
     ),
   });
+};
 
 const line = ({ control: { d, width, dashed, filled, color }, at }: ViewProps<'line'>) =>
   Line({ d, width, dashed, filled, color, style: positionStyle(at) });

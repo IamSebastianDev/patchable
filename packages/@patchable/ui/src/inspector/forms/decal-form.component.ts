@@ -1,6 +1,7 @@
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { decalShapes } from '@patchable/spec';
+import { CheckRow } from '../rows/check-row.component.js';
 import { ColorRow } from '../rows/color-row.component.js';
 import { BlendRow } from '../rows/blend-row.component.js';
 import { NumberRow } from '../rows/number-row.component.js';
@@ -11,7 +12,7 @@ import { controlSizes } from '../../layout/control-sizes.js';
 import { decalRectangles } from '../../decal/decal-rectangles.js';
 
 export const DecalForm = ({ model, control, quietly }: ControlFormProps<'decal'>) => {
-  const { shape, size, height, rounding, turn, color, blend } = control;
+  const { shape, size, height, rounding, turn, color, blend, sticker } = control;
 
   return html`
     ${PickRow({ name: 'shape', value: shape, options: decalShapes })}
@@ -29,6 +30,6 @@ export const DecalForm = ({ model, control, quietly }: ControlFormProps<'decal'>
       value: color,
       unset: { title: "the module's ink", fill: 'bg-art', of: model.color },
     })}
-    ${BlendRow({ value: blend })}
+    ${BlendRow({ value: blend })} ${CheckRow({ name: 'sticker', value: sticker })}
   `;
 };

@@ -60,11 +60,20 @@ type Options = {
   readonly size: number | undefined;
   readonly height: number | undefined;
   readonly letters: number;
+  /** How large it is where it does not say, if that is not as its kind is. */
+  readonly fallback?: number | undefined;
 };
 
-export const handleStyle = ({ control: { kind }, point, size, height, letters }: Options) => {
+export const handleStyle = ({
+  control: { kind },
+  point,
+  size,
+  height,
+  letters,
+  fallback,
+}: Options) => {
   const limits = sizeLimits[kind];
-  const side = size || limits.fallback;
+  const side = size || fallback || limits.fallback;
   const flat = 'tall' in limits ? limits.tall : side;
 
   return boxes[kind]({ point, side, height: height || flat, letters });

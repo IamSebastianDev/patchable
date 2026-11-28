@@ -89,7 +89,9 @@ test('will not put a row down in another group', async () => {
 test('restacks the drawing along with the list', async () => {
   const { all } = await stacked();
   const drawn = () =>
-    all('[data-module="draft"] [data-part="decal"] path').map((path) => path.getAttribute('d'));
+    all('[data-module="draft"] [data-part="decal"] .decal-shape').map((path) =>
+      path.getAttribute('d'),
+    );
   const [square, circle] = drawn();
 
   dragTo('decal1', 'decal2');

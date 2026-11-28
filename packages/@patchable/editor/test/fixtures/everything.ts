@@ -56,6 +56,7 @@ export const everything: ModuleSpec = {
       turn: 15,
       color: 'rust',
       blend: 'screen',
+      sticker: true,
     },
     {
       id: 'art',
@@ -64,6 +65,7 @@ export const everything: ModuleSpec = {
       size: 40,
       turn: 5,
       blend: 'multiply',
+      sticker: true,
     },
     {
       id: 'name',
@@ -75,6 +77,7 @@ export const everything: ModuleSpec = {
       turn: 90,
       color: 'rust',
       plate: true,
+      style: 'marker',
     },
     { id: 'port', kind: 'socket', type: 'midi', x: 60, y: 300, turn: 90 },
   ],

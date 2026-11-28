@@ -130,13 +130,19 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       turn: model.turn(),
       color: model.color(),
       blend: model.blend(),
+      sticker: model.sticker() || undefined,
     }),
   }),
   image: (model) => ({
     kind: 'image',
     ...base(model),
     source: model.source(),
-    ...present({ size: model.size(), turn: model.turn(), blend: model.blend() }),
+    ...present({
+      size: model.size(),
+      turn: model.turn(),
+      blend: model.blend(),
+      sticker: model.sticker() || undefined,
+    }),
   }),
   line: (model) => ({
     kind: 'line',
@@ -165,6 +171,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       color: model.color(),
       // Unticked is the same as never ticked.
       plate: model.plate() || undefined,
+      style: model.style() || undefined,
     }),
   }),
 };

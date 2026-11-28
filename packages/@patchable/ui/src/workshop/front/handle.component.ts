@@ -8,6 +8,7 @@ import { gridStep } from '../../snap/grid-step.js';
 import { controlLines } from '../../snap/control-lines.js';
 import type { Guides } from '../../snap/snap.js';
 import { createDragging } from '../create-dragging.js';
+import { labelSize } from '../../label/label-size.js';
 import { placeOf } from '../../layout/place-of.js';
 import { movable } from '../movable.directive.js';
 import { handleStyle } from './handle-style.js';
@@ -115,11 +116,19 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
           ([placed, angle]) => `${placed}; rotate: ${angle || 0}deg`,
         )
       : positionStyle(at);
+  const look = control.kind === 'label' ? control.style : grain(undefined);
   const style = isResizable(control)
     ? derived(
-        combined([at, control.size, 'height' in control ? control.height : unset, text]),
-        ([point, size, height, written]) =>
-          handleStyle({ control, point, size, height, letters: written.length }),
+        combined([at, control.size, 'height' in control ? control.height : unset, text, look]),
+        ([point, size, height, written, stuck]) =>
+          handleStyle({
+            control,
+            point,
+            size,
+            height,
+            letters: written.length,
+            fallback: control.kind === 'label' ? labelSize(stuck) : undefined,
+          }),
       )
     : turned;
 

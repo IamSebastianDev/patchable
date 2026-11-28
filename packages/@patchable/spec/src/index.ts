@@ -8,6 +8,7 @@ export { type DecalShape, decalShapes } from './look/decal-shapes.js';
 export { type LedBehaviour, ledBehaviours } from './look/led-behaviours.js';
 export { type JackStyle, jackStyles } from './look/jack-styles.js';
 export { type SocketType, socketTypes } from './look/socket-types.js';
+export { type LabelStyle, labelStyles } from './look/label-styles.js';
 export { type KnobStyle, knobStyles } from './look/knob-styles.js';
 export { type MeterStyle, meterStyles } from './look/meter-styles.js';
 export { type ValueFormat, valueFormats } from './look/value-formats.js';

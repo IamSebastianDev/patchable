@@ -5,6 +5,7 @@ import { decalShapes } from '../look/decal-shapes.js';
 import { displayStyles } from '../look/display-styles.js';
 import { jackStyles } from '../look/jack-styles.js';
 import { knobStyles } from '../look/knob-styles.js';
+import { labelStyles } from '../look/label-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
 import { socketTypes } from '../look/socket-types.js';
@@ -61,6 +62,8 @@ const printed = {
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   turn: v.optional(NumberSchema),
   blend: v.optional(v.picklist(blends)),
+  // Cut out and stuck on, with a white edge.
+  sticker: v.optional(v.boolean()),
 };
 
 /**
@@ -216,6 +219,8 @@ export const ControlSchema = v.variant('kind', [
     color: v.optional(v.picklist(colors)),
     // Set on a filled plate, as outputs are marked.
     plate: v.optional(v.boolean()),
+    // Stuck on rather than printed.
+    style: v.optional(v.picklist(labelStyles)),
   }),
 ]);
 

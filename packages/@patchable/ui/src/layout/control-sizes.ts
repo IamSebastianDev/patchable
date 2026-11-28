@@ -8,6 +8,7 @@ export const controlSizes = {
   led: 10,
   // The height of a label's lettering.
   label: 9,
+  handwriting: 15,
   decal: 48,
   // Most of a narrow panel.
   image: 80,
