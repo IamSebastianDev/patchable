@@ -30,10 +30,15 @@ Fetched on 2026-11-28.
 |---|---|---|
 | `rain.ogg` | <https://commons.wikimedia.org/wiki/File:Rain.ogg> | ジダネ |
 | `birds.ogg` | <https://commons.wikimedia.org/wiki/File:Birdsong_mild_sunny_day.ogg> | stephan |
-| `voice.ogg` | <https://commons.wikimedia.org/wiki/File:Cold_temperatures,_heavy_rain,_falling_rocks,_strong_winds_and_glacier_movement_can_damage_the_equipment.ogg> | VOA Learning English |
+
+## Freesound (CC0 1.0)
+
+| File | Original | Author |
+|---|---|---|
+| `voice.wav` | <https://freesound.org/s/726657/>, "Female Vocals (Give me a good reason)" | Ehved |
 
 ## Changes
 
-The WAV files were mixed to mono 16 bit, had leading silence cut, their tails
+The WAV files were mixed to mono 16 bit (`voice.wav` also from 32 bit), had leading silence cut, their tails
 shortened and faded, and their peaks brought to 0.7. The OGG files are as they
 were.

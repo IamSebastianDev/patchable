@@ -26,5 +26,5 @@ export const builtInSounds: readonly BuiltInSample[] = [
   sound('cello', 'Cello C3', new URL('../sounds/cello.wav', import.meta.url)),
   sound('rain', 'Rain', new URL('../sounds/rain.ogg', import.meta.url)),
   sound('birds', 'Birds', new URL('../sounds/birds.ogg', import.meta.url)),
-  sound('voice', 'Spoken sentence', new URL('../sounds/voice.ogg', import.meta.url)),
+  sound('voice', 'Vocal', new URL('../sounds/voice.wav', import.meta.url)),
 ];

@@ -22,8 +22,15 @@ const backbeat = pattern(flat, [0, 0, 1, 0, 0, 0, 1, 0]);
 const sixteenths = pattern(flat, [1, 0, 1, 1, 1, 0, 1, 1]);
 /** A minor line, in semitones above the C the harp is brought down to. */
 const melody = pattern([0, 7, 3, 10, 12, 7, 15, 10], [1, 1, 0, 1, 1, 0, 1, 1]);
-/** Not notes: each twelfth is a twelfth of the way into the sentence. */
-const slices = pattern([0, 2, 4, 2, 7, 9, 5, 10], [1, 0, 0, 1, 0, 1, 0, 0]);
+/**
+ * Not notes: each twelfth is a twelfth of the way into the vocal, and these are
+ * where its phrases and syllables begin.
+ */
+const starts = [0, 0.129, 0.234, 0.374, 0.444, 0.631, 0.734, 0.88];
+const slices = pattern(
+  starts.map((share) => share * 12),
+  [1, 0, 0, 1, 0, 1, 0, 0],
+);
 
 /** A sampler with a sound already picked on its screen. */
 const sampler = (id: string, x: number, sound: string, values: Record<string, number> = {}) => ({
@@ -44,7 +51,7 @@ const chop = (from: string, to: string) => cable(from, to, 'plum');
 /**
  * Five samplers played by sequencers. On top the clock and what each counts.
  * Below the samplers: a bass drum on every beat, a clap on two and four,
- * hats between, a harp playing a line into an echo, and a spoken sentence cut up
+ * hats between, a harp playing a line into an echo, and a vocal cut into phrases
  * by a sequencer that moves where it starts. The mixers are at the right.
  *
  * Pick other sounds on the screens while it plays, or turn the voice's Length.
@@ -69,7 +76,8 @@ export const sampling: RackPatch = {
     sampler('clap', 14, 'clap'),
     sampler('hat', 28, 'hat'),
     sampler('harp', 42, 'harp', { tune: -12, length: 0.3 }),
-    sampler('voice', 56, 'voice', { length: 0.035 }),
+    // The vocal is in B flat minor, and two semitones up joins the harp in C.
+    sampler('voice', 56, 'voice', { length: 0.06, tune: 2 }),
 
     mounted({ id: 'power2', spec: mkPwr, x: 70 }),
     mounted({
