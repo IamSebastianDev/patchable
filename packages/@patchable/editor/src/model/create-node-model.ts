@@ -16,7 +16,7 @@ export const createNodeModel = ({ spec, manifest, create = grain }: Options) => 
 
   const params = Object.fromEntries(
     inputs
-      .filter(([, port]) => port.type !== 'sig')
+      .filter(([, port]) => port.type !== 'sig' && port.type !== 'sound')
       .map(([name]) => [name, create(values[name])] as const),
   );
   const ports: Record<string, PortModel> = {};

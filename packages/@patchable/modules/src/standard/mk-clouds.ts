@@ -58,7 +58,9 @@ const jacks = [
   ['out_r', 'out', 'Out R'],
 ] as const;
 
-/** A granular texture maker, after Clouds by Mutable Instruments. */
+const sides = ['l', 'r'] as const;
+
+/** A granular texture maker, after Clouds by Mutable Instruments, wired from parts. */
 export const mkClouds: ModuleSpec = withParts(parts)({
   name: 'MK CLOUDS',
   description: 'Granular clouds of live input or a library sound, with freeze and reverb.',
@@ -93,24 +95,73 @@ export const mkClouds: ModuleSpec = withParts(parts)({
       ];
     }),
   ],
-  nodes: [{ id: 'cloud', type: 'granular' }],
+  // A buffer, grains read from it as often as the scatter says, a room for each
+  // side, and a blend from the dry input. What comes out of the grains goes back
+  // into the buffer, as much as Feedback lets, rounded off so it cannot grow.
+  // Placed on the board from left to right as the sound goes, the way back below.
+  nodes: [
+    { id: 'memory', type: 'buffer', x: 300, y: 20 },
+    { id: 'draw', type: 'waveform', x: 300, y: 130 },
+    { id: 'timing', type: 'scatter', x: 300, y: 200 },
+    { id: 'cloud', type: 'grains', x: 456, y: 20 },
+    ...sides.flatMap((side, index): ModuleSpec['nodes'] => [
+      { id: `room_${side}`, type: 'reverb', params: { decay: 3 }, x: 612, y: 20 + index * 86 },
+      { id: `blend_${side}`, type: 'crossfade', x: 768, y: 20 + index * 102 },
+      { id: `back_${side}`, type: 'gain', params: { gain: 0 }, x: 612, y: 240 + index * 86 },
+      {
+        id: `round_${side}`,
+        type: 'shaper',
+        params: { curve: 'soft' },
+        x: 768,
+        y: 240 + index * 86,
+      },
+    ]),
+  ],
   wires: [
-    ...[...large, ...small].map(({ id }): [string, string] => [id, `cloud.${id}`]),
-    ['freeze', 'cloud.freeze'],
-    ['freeze_in', 'cloud.freeze'],
+    ['in_l', 'memory.left'],
+    ['in_r', 'memory.right'],
+    ['freeze', 'memory.freeze'],
+    ['freeze_in', 'memory.freeze'],
     ['freeze', 'freeze_lamp'],
+    ['memory.menu', 'screen'],
+    ['memory.sound', 'cloud.sound'],
+    ['memory.sound', 'draw.sound'],
+    ['draw.view', 'wave'],
+
+    ['density', 'timing.density'],
+    ['dens_cv', 'timing.densityCv'],
+    ['size', 'timing.span'],
+    ['size_cv', 'timing.spanCv'],
+    ['timing.out', 'cloud.trigger'],
     ['trig', 'cloud.trigger'],
+
+    ['position', 'cloud.position'],
+    ['size', 'cloud.size'],
+    ['tune', 'cloud.tune'],
+    ['texture', 'cloud.texture'],
+    ['spread', 'cloud.spread'],
     ['voct', 'cloud.pitch'],
     ['pos_cv', 'cloud.positionCv'],
     ['size_cv', 'cloud.sizeCv'],
-    ['dens_cv', 'cloud.densityCv'],
     ['tex_cv', 'cloud.textureCv'],
-    ['blend_cv', 'cloud.blendCv'],
-    ['in_l', 'cloud.left'],
-    ['in_r', 'cloud.right'],
-    ['cloud.view', 'wave'],
-    ['cloud.menu', 'screen'],
-    ['cloud.outLeft', 'out_l'],
-    ['cloud.outRight', 'out_r'],
+
+    ...sides.flatMap((side): ModuleSpec['wires'] => {
+      const grain = side === 'l' ? 'cloud.left' : 'cloud.right';
+      const input = side === 'l' ? 'memory.left' : 'memory.right';
+
+      return [
+        [grain, `room_${side}.in`],
+        ['reverb', `room_${side}.mix`],
+        [`in_${side}`, `blend_${side}.a`],
+        [`room_${side}.out`, `blend_${side}.b`],
+        ['blend', `blend_${side}.mix`],
+        ['blend_cv', `blend_${side}.mixCv`],
+        [`blend_${side}.out`, `out_${side}`],
+        [grain, `back_${side}.in`],
+        ['feedback', `back_${side}.gain`],
+        [`back_${side}.out`, `round_${side}.in`],
+        [`round_${side}.out`, input],
+      ];
+    }),
   ],
 });

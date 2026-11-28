@@ -4,5 +4,6 @@
  * - `value`: a plain number set from JavaScript.
  * - `enum`: one of a fixed set of strings.
  * - `view`: something to show, which a display draws. It is no signal.
+ * - `sound`: a stretch of recorded audio, which whoever is wired to it may read.
  */
-export type PortType = 'sig' | 'param' | 'value' | 'enum' | 'view';
+export type PortType = 'sig' | 'param' | 'value' | 'enum' | 'view' | 'sound';

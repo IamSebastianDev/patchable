@@ -14,6 +14,8 @@ export type NodeManifest = {
 
 export type InputPort =
   | { readonly type: 'sig'; readonly gate?: boolean }
+  // A recording to read, from whatever holds one.
+  | { readonly type: 'sound' }
   | {
       readonly type: 'param' | 'value';
       readonly default?: number;
@@ -25,7 +27,9 @@ export type InputPort =
 export type OutputPort =
   | { readonly type: 'sig'; readonly gate?: boolean }
   // Shown by a display, and no signal.
-  | { readonly type: 'view' };
+  | { readonly type: 'view' }
+  // A recording others may read.
+  | { readonly type: 'sound' };
 
 /** Node manifests keyed by node type. */
 export type ManifestRegistry = Readonly<Record<string, NodeManifest>>;

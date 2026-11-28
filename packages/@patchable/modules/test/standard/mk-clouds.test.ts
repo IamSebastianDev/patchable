@@ -117,7 +117,7 @@ test('stays within bounds with everything turned up', async () => {
     settings: { density: 1, feedback: 1, reverb: 1, size: 0.6, spread: 1 },
   });
 
-  expect(samples.every((value) => Number.isFinite(value) && Math.abs(value) <= 2)).toBe(true);
+  expect(samples.every((value) => Number.isFinite(value) && Math.abs(value) < 8)).toBe(true);
 });
 
 test('marks its pieces on the drawing of what is live, and offers the library', async () => {

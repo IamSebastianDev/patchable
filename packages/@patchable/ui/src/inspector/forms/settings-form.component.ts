@@ -13,7 +13,7 @@ export const settingsForm =
   ({ params }: NodeModel) =>
     html`
       ${Object.entries(inputs).flatMap(([name, port]) => {
-        if (port.type === 'sig') return [];
+        if (port.type === 'sig' || port.type === 'sound') return [];
         const value = params[name]!;
 
         return [

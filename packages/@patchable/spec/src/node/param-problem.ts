@@ -13,6 +13,9 @@ export const paramProblem = ({ port, value }: Candidate) => {
     case 'sig':
       return 'a signal input takes no starting value.';
 
+    case 'sound':
+      return 'a sound input takes no starting value.';
+
     case 'enum': {
       const known = port.options.some((option) => option === value);
       return known ? undefined : `expected one of ${port.options.join(', ')}.`;

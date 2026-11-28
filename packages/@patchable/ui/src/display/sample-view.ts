@@ -8,6 +8,8 @@ const picked = (id: string, label: string, value: string) => ({
   options: [{ value, label: value }],
 });
 
+const soundMenu: View = { kind: 'menu', items: [picked('sample', 'Snd', 'Live input')] };
+
 const sampleMenu: View = {
   kind: 'menu',
   items: [picked('device', 'In', 'All devices'), picked('channel', 'Ch', 'All')],
@@ -23,6 +25,7 @@ export const sampleView = (
 ): View | undefined => {
   if (!source) return undefined;
   if (type === 'midi') return sampleMenu;
+  if (type === 'buffer') return soundMenu;
 
   return source === 'node' ? sampleTraces : { kind: 'text', text: '····' };
 };

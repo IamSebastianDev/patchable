@@ -10,6 +10,7 @@ const CONNECTIONS: Readonly<Record<PortType, readonly PortType[]>> = {
   value: ['param', 'value'],
   enum: ['enum', 'value', 'view'],
   view: ['view'],
+  sound: ['sound'],
 };
 
 export const canConnect = (from: PortType, to: PortType) => CONNECTIONS[from].includes(to);

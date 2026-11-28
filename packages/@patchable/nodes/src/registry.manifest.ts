@@ -12,8 +12,12 @@ import { macro } from './macro/macro.manifest.js';
 import { firmware } from './firmware/firmware.manifest.js';
 import { keys } from './keys/keys.manifest.js';
 import { midi } from './midi/midi.manifest.js';
-import { sampler } from './sampler/sampler.manifest.js';
-import { granular } from './granular/granular.manifest.js';
+import { buffer } from './buffer/buffer.manifest.js';
+import { player } from './player/player.manifest.js';
+import { grains } from './grains/grains.manifest.js';
+import { scatter } from './scatter/scatter.manifest.js';
+import { waveform } from './waveform/waveform.manifest.js';
+import { crossfade } from './crossfade/crossfade.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { scope } from './scope/scope.manifest.js';
@@ -70,8 +74,12 @@ export const manifests = {
   firmware,
   midi,
   keys,
-  sampler,
-  granular,
+  buffer,
+  player,
+  grains,
+  scatter,
+  waveform,
+  crossfade,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

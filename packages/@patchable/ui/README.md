@@ -44,16 +44,17 @@ of the devices (`A W S E D …` from middle C, `Z` and `X` for octaves). Without
 power the screen is blank and nothing can be picked. A `keys` node turns thirteen
 buttons into pitch, gate and trigger.
 
-A `sampler` node plays sounds from a library the app keeps in the browser, which
-starts with the app's built-in ones (`apps/rack/src/sounds`, credited there). Its
-menu picks one, and a file can be loaded there or dropped on it; its `view` draws
-the waveform with the part and the playing head marked. While `record` is up it
-records `in`, which becomes a "Take" in the library and the sound it plays. An exported patch
-carries the sounds picked in it. "Edit" on the screen opens the library, where a
-sound can be renamed or deleted; the app answers that with `manageSounds`.
+Sampling is wired from parts. A `buffer` node holds a sound, either the last
+eight seconds of its inputs ("Live input", held still by `freeze`) or one from a
+library the app keeps in the browser, which starts with the app's built-in ones
+(`apps/rack/src/sounds`, credited there). Its menu picks one, a file can be loaded
+there or dropped on it, and "Edit" opens the library, where a sound can be renamed
+or deleted (the app answers that with `manageSounds`). While `record` is up it
+records a "Take". An exported patch carries the sounds picked in it.
 
-A `granular` node shares that library and menu. With "Live input" picked it
-plays pieces of the last eight seconds of its inputs, which `freeze` holds.
+A buffer's `sound` output is a wire of its own kind, read by a `player`, `grains`
+or a `waveform`, which draws it with a mark wherever it is being read. `scatter`
+makes the triggers a cloud of grains wants, and `crossfade` blends two signals.
 
 A knob, slider, switch, button or jack can have a `name` and a `description`, both
 optional. Without a name it goes by its id.

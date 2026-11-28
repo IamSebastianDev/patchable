@@ -85,6 +85,7 @@
   --color-trace-value: #62b8ea;
   --color-trace-enum: #b892f2;
   --color-trace-view: #6fd39a;
+  --color-trace-sound: #f2718f;
 
   /* What traces on a display have their grid and second channel in; the first is the lamp's. */
   --color-screen-grid: #ffffff1f;

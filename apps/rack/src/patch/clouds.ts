@@ -86,7 +86,7 @@ export const clouds: RackPatch = {
     },
     mounted({ id: 'left', spec: mkMix, x: 36, row: 1, values: levels }),
     mounted({ id: 'right', spec: mkMix, x: 44, row: 1, values: levels }),
-    mounted({ id: 'out', spec: mkLoud, x: 52, row: 1, values: { volume: 0.65 } }),
+    mounted({ id: 'out', spec: mkLoud, x: 52, row: 1, values: { volume: 0.75 } }),
   ],
   cables: [
     notesCable('clock.one', 'melody.clock'),

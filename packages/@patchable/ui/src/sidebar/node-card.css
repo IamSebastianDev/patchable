@@ -67,4 +67,12 @@
   &:last-child li[data-type='view']::after {
     background: var(--color-trace-view);
   }
+
+  & li[data-type='sound']::before {
+    background: var(--color-trace-sound);
+  }
+
+  &:last-child li[data-type='sound']::after {
+    background: var(--color-trace-sound);
+  }
 }

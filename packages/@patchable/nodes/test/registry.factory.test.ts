@@ -10,7 +10,10 @@ const types = Object.values(manifests).map(({ type }) => type);
 describe.each(types)('%s', (type) => {
   const { inputs: ports, outputs }: NodeManifest = manifests[type];
 
-  const settable = Object.entries(ports).filter(([, port]) => port.type !== 'sig');
+  // A signal and a recording are only ever wired.
+  const settable = Object.entries(ports).filter(
+    ([, port]) => port.type !== 'sig' && port.type !== 'sound',
+  );
   const connectable = Object.entries(ports).filter(([, port]) => port.type !== 'enum');
 
   test('exposes exactly the ports of its manifest', () => {
@@ -34,7 +37,9 @@ describe.each(types)('%s', (type) => {
     const values = settable.flatMap<{ name: string; value: number | string }>(([name, port]) => {
       if (port.type === 'enum') return port.options.map((option) => ({ name, value: option }));
 
-      return port.type === 'sig' ? [] : [{ name, value: port.default ?? 0 }];
+      return port.type === 'sig' || port.type === 'sound'
+        ? []
+        : [{ name, value: port.default ?? 0 }];
     });
 
     expect(() => values.forEach(({ name, value }) => inputs[name]?.set?.(value))).not.toThrow();

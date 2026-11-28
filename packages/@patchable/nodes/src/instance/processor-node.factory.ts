@@ -4,6 +4,7 @@ import type { NodeInstance, Params } from './node-instance.factory.js';
 import type { Prepared } from './prepared.js';
 import { processorLoader } from './processor-loader.factory.js';
 import { signalInput } from './signal-input.factory.js';
+import { soundIds } from './sound-ids.js';
 
 /** What a processor with code says of it: what is wrong, or that nothing is. */
 type Report = { readonly kind: 'fault'; readonly fault: Fault | undefined };
@@ -47,6 +48,9 @@ const asWritten = (code: string): Prepared => ({ code });
  * something is wrong with it. It is run whether or not it is listened to, as it
  * may have something to show or to say without a cable on it.
  *
+ * A `sound` output is an id the processor keeps a recording under, in the scope
+ * every processor of a context shares; a `sound` input is told that id.
+ *
  * A processor takes a moment to load and nodes are made at once, so both ends are
  * there from the start. Only the inputs that are wired are joined to it, so that
  * it can tell which are not.
@@ -59,6 +63,11 @@ export const processorNode = (options: Processor) => {
   const sounded = Object.entries(manifest.outputs).flatMap(([port, { type }]) =>
     type === 'sig' ? [port] : [],
   );
+  const held = Object.entries(manifest.outputs).flatMap(([port, { type }]) =>
+    type === 'sound' ? [port] : [],
+  );
+  // What holds or reads a sound has to run, whether or not it is heard.
+  const shares = held.length > 0 || ports.some(([, { type }]) => type === 'sound');
 
   return (context: BaseAudioContext, params: Params = {}, code?: string): NodeInstance => {
     const gates = new Map(signals.map((port) => [port, new GainNode(context)]));
@@ -97,8 +106,13 @@ export const processorNode = (options: Processor) => {
     // Whether something is patched to each signal input, in their order.
     let patched = signals.map(() => false);
     // Only what is heard is run: this hears a node, and lets nothing through.
-    const unheard = (manifest.code || extension) && new GainNode(context, { gain: 0 });
+    const runs = manifest.code !== undefined || extension !== undefined || shares;
+    const unheard = runs ? new GainNode(context, { gain: 0 }) : undefined;
     unheard?.connect(context.destination);
+    const soundId = held.length > 0 ? crypto.randomUUID() : undefined;
+    held.forEach((port) => soundIds.set(new Map(ends).get(port)!, soundId!));
+    // The sound this reads, once something is wired to it.
+    let linked: string | undefined;
 
     const apply = (port: string, value: number) => {
       settings.set(port, value);
@@ -115,6 +129,14 @@ export const processorNode = (options: Processor) => {
         };
 
         return [port, { connect: join }];
+      }
+      if (input.type === 'sound') {
+        const link = (from: AudioNode) => {
+          linked = soundIds.get(from);
+          send({ link: linked });
+        };
+
+        return [port, { connect: link }];
       }
       if (input.type === 'enum') {
         return [port, { set: (value) => apply(port, input.options.indexOf(String(value))) }];
@@ -151,12 +173,14 @@ export const processorNode = (options: Processor) => {
       await load(context);
       if (disposed) return;
 
+      // One that only shares a sound has an output all the same, to be run by.
+      const outputCount = sounded.length || (shares ? 1 : 0);
       node = new AudioWorkletNode(context, name, {
         numberOfInputs: signals.length,
-        numberOfOutputs: sounded.length,
-        outputChannelCount: sounded.map(() => 1),
+        numberOfOutputs: outputCount,
+        outputChannelCount: Array.from({ length: outputCount }, () => 1),
         // Goes along, so that it is there from the first sample.
-        processorOptions: { ...compiled, patched },
+        processorOptions: { ...compiled, patched, soundId, linked },
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.

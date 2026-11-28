@@ -8,14 +8,18 @@ import { createEnvelope } from './envelope/envelope.factory.js';
 import { createFirmware } from './firmware/firmware.factory.js';
 import { createGain } from './gain/gain.factory.js';
 import type { NodeFactory } from './instance/node-instance.factory.js';
-import { createGranular } from './granular/granular.factory.js';
+import { createBuffer } from './buffer/buffer.factory.js';
+import { createPlayer } from './player/player.factory.js';
+import { createGrains } from './grains/grains.factory.js';
+import { createScatter } from './scatter/scatter.factory.js';
+import { createWaveform } from './waveform/waveform.factory.js';
+import { createCrossfade } from './crossfade/crossfade.factory.js';
 import { createKeys } from './keys/keys.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
 import { createMacro } from './macro/macro.factory.js';
 import { createMidi } from './midi/midi.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
-import { createSampler } from './sampler/sampler.factory.js';
 import { createShaper } from './shaper/shaper.factory.js';
 import { createSampleHold } from './sample-hold/sample-hold.factory.js';
 import { createSlew } from './slew/slew.factory.js';
@@ -61,6 +65,10 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   firmware: createFirmware,
   midi: createMidi,
   keys: createKeys,
-  sampler: createSampler,
-  granular: createGranular,
+  buffer: createBuffer,
+  player: createPlayer,
+  grains: createGrains,
+  scatter: createScatter,
+  waveform: createWaveform,
+  crossfade: createCrossfade,
 };

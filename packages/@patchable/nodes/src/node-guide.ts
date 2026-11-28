@@ -4,6 +4,7 @@ import type { NodeType } from './registry.manifest.js';
 export const nodeGroups = [
   'Sources',
   'Play',
+  'Sound',
   'Filters and shaping',
   'Levels and routing',
   'Modulation',
@@ -58,15 +59,36 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Play',
     description: 'Turns an octave of buttons into pitch, gate and trigger.',
   },
-  sampler: {
-    title: 'Sampler',
-    group: 'Sources',
-    description: 'Plays and records sounds: once, looped or backwards, at any pitch.',
+  buffer: {
+    title: 'Buffer',
+    group: 'Sound',
+    description:
+      'Holds a sound for others to read: the last seconds of its input, or one from the library.',
   },
-  granular: {
-    title: 'Granular',
-    group: 'Effects',
-    description: 'Clouds of tiny pieces of live input or a library sound, to freeze and smear.',
+  player: {
+    title: 'Player',
+    group: 'Sound',
+    description: 'Plays a buffer from any point at any pitch: once, looped or backwards.',
+  },
+  grains: {
+    title: 'Grains',
+    group: 'Sound',
+    description: 'Plays a buffer as many short pieces, one for each trigger.',
+  },
+  waveform: {
+    title: 'Waveform',
+    group: 'Output and utility',
+    description: 'Draws a buffer for a display, with where it is being read.',
+  },
+  scatter: {
+    title: 'Scatter',
+    group: 'Sequencing',
+    description: 'Triggers at random or even times, from none to a dense cloud.',
+  },
+  crossfade: {
+    title: 'Crossfade',
+    group: 'Levels and routing',
+    description: 'Blends from one signal to another.',
   },
   biquadFilter: {
     title: 'Filter',
