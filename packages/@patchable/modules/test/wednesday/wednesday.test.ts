@@ -68,3 +68,24 @@ test('says where the loop starts', async () => {
 
   expect(starts.flatMap((value, step) => (value > 0 ? [step] : []))).toEqual([0, 8]);
 });
+
+test('changes nothing in the middle of a note while a knob is turned', async () => {
+  const context = new OfflineAudioContext(1, SAMPLE_RATE, SAMPLE_RATE);
+  const module = instantiate(wednesday, context);
+  module.connect('note', context.destination);
+  await module.ready;
+  module.set('tempo', 60);
+  module.set('slide', 0);
+  // Turned part of the way through the second step, which starts at a quarter.
+  const turned = context.suspend(0.35).then(() => {
+    module.set('x', 0.9);
+    module.set('range', 3);
+    return context.resume();
+  });
+  const rendered = context.startRendering();
+  await turned;
+  const samples = (await rendered).getChannelData(0);
+
+  const during = samples.slice(Math.round(0.3 * SAMPLE_RATE), Math.round(0.49 * SAMPLE_RATE));
+  expect(new globalThis.Set(during).size).toBe(1);
+});

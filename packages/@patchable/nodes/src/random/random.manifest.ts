@@ -5,7 +5,7 @@ const out = { type: 'sig' } as const;
 /**
  * Chance that can be found again: four values from 0 to 1 for each step of
  * `position` under each `seed`, the same every time. Another seed is another
- * run of them. `seed` is taken in thousandths.
+ * run of them. `seed` is taken in thousandths, as it is when a step begins.
  */
 export const random = {
   type: 'random',
