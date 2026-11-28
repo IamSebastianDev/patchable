@@ -40,7 +40,7 @@ test.each([
 
   await vi.waitUntil(() => dialog()?.open);
   const filter = dialog()!.querySelector<HTMLInputElement>(
-    `[data-part="catalog-height"] input[value="${height}"]`,
+    `input[data-part="catalog-height"][value="${height}"]`,
   )!;
   expect(filter.checked).toBe(true);
   expect(Boolean(document.querySelector('[data-pick="Oscillator"]'))).toBe(height === '3u');

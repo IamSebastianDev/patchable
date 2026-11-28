@@ -14,7 +14,7 @@ const view = (name: string) =>
   document.querySelector<HTMLElement>(`[data-switch="${name}"]`)!.click();
 const chip = (filter: 'category' | 'height', value: string) =>
   dialog()!.querySelector<HTMLInputElement>(
-    `[data-part="catalog-${filter}"] input[value="${value}"]`,
+    `input[data-part="catalog-${filter}"][value="${value}"]`,
   )!;
 const input = (part: string) =>
   document.querySelector<HTMLInputElement>(`[data-part="catalog-${part}"]`)!;

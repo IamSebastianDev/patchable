@@ -37,13 +37,14 @@ const categoryNames = (items: readonly Item[]) =>
   [...new Set(items.map(({ spec }) => categoryOf(spec)))].toSorted(collator.compare);
 
 const chipFor =
-  (filter: WritableGrain<string>) =>
+  (filter: WritableGrain<string>, part: string) =>
   (value: string, label = value) =>
     html`
       <label>
         <input
           class="sr-only"
           type="checkbox"
+          data-part="${part}"
           value="${value}"
           ${checkedWhen(derived(filter, (current) => current === value))}
           ${on('change', () => filter.set(filter() === value ? '' : value))}
@@ -87,10 +88,10 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
   const filtered = derived(combined([search, category, height]), ([query, kind, size]) =>
     Boolean(query || kind || size),
   );
-  const status = derived(
+  const emptyMessage = derived(
     combined([matching, view, filtered, custom]),
-    ([{ length: count }, selected, active, saved]) => {
-      if (count) return `${count} ${count === 1 ? 'module' : 'modules'}`;
+    ([items, selected, active, saved]) => {
+      if (items.length) return '';
       if (selected === 'custom' && !saved.length && !active)
         return 'Nothing saved yet. Save a module in the workshop.';
       return 'No modules match your search or filters.';
@@ -102,8 +103,8 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
     height.set('');
   };
 
-  const categoryChip = chipFor(category);
-  const heightChip = chipFor(height);
+  const categoryChip = chipFor(category, 'catalog-category');
+  const heightChip = chipFor(height, 'catalog-height');
   const remover = (item: T) =>
     onRemove && item.id !== undefined
       ? html`<button
@@ -153,6 +154,24 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
     <div class="catalog">
       <div class="catalog-toolbar">
         <div class="catalog-search-row">
+          <fieldset>
+            <legend class="sr-only">Catalog view</legend>
+            <div class="catalog-switch">
+              ${views.map(
+                ([name, title]) =>
+                  html`<label>
+                    <input
+                      class="sr-only"
+                      type="radio"
+                      name="${group}"
+                      data-switch="${name}"
+                      ${checkedWhen(derived(view, (current) => current === name))}
+                      ${on('change', () => view.set(name))}
+                    />${title}
+                  </label>`,
+              )}
+            </div>
+          </fieldset>
           <label class="catalog-search">
             <span class="sr-only">Search modules</span>
             ${Icon({ src: Search, size: 16 })}
@@ -167,34 +186,10 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
           </label>
           ${action ?? ''}
         </div>
-        <fieldset class="catalog-switch">
-          <legend class="sr-only">Catalog view</legend>
-          ${views.map(
-            ([name, title]) =>
-              html`<label>
-                <input
-                  class="sr-only"
-                  type="radio"
-                  name="${group}"
-                  data-switch="${name}"
-                  ${checkedWhen(derived(view, (current) => current === name))}
-                  ${on('change', () => view.set(name))}
-                />${title}
-              </label>`,
-          )}
-        </fieldset>
-        <div class="catalog-filters">
-          <fieldset class="catalog-chips" data-part="catalog-height">
-            <legend class="sr-only">Filter by height</legend>
-            ${moduleHeights.map((size) => heightChip(size, size.toUpperCase()))}
-          </fieldset>
-          <fieldset class="catalog-chips" data-part="catalog-category">
-            <legend class="sr-only">Filter by category</legend>
-            ${$each(categories).$as((name) => categoryChip(name))}
-          </fieldset>
-        </div>
-        <div class="catalog-status">
-          <p role="status">${status}</p>
+        <fieldset class="catalog-chips">
+          <legend class="sr-only">Filter by height or category</legend>
+          ${moduleHeights.map((size) => heightChip(size, size.toUpperCase()))}
+          ${$each(categories).$as((name) => categoryChip(name))}
           <button
             type="button"
             class="catalog-clear"
@@ -203,9 +198,16 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
           >
             Clear filters
           </button>
-        </div>
+        </fieldset>
       </div>
       <div class="catalog-results">
+        <p
+          class="text-muted text-xs"
+          role="status"
+          hidden="${derived(emptyMessage, (message) => !message)}"
+        >
+          ${emptyMessage}
+        </p>
         ${$if(derived(view, (current) => current === 'category'))
           .$then(() => html`${$each(groups).$as(categorySection)}`)
           .$else(() => cards(matching))}

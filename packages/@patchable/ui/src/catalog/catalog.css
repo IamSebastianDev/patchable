@@ -22,7 +22,7 @@ dialog[ui-dialog]:has(.catalog) {
 }
 
 .catalog-toolbar {
-  @apply border-line grid gap-3 border-b px-4 pt-4 pb-2;
+  @apply border-line grid gap-2 border-b px-4 py-3;
 }
 
 .catalog-search-row {
@@ -45,12 +45,8 @@ dialog[ui-dialog]:has(.catalog) {
   }
 }
 
-.catalog-filters {
-  @apply flex flex-wrap items-start gap-x-3 gap-y-2;
-}
-
 .catalog-chips {
-  @apply flex min-w-0 flex-wrap gap-1.5;
+  @apply flex min-w-0 flex-wrap items-center gap-1.5;
 
   & label {
     @apply border-line bg-rack text-muted relative max-w-full cursor-pointer rounded-full border px-2.5 py-1 text-xs;
@@ -71,10 +67,10 @@ dialog[ui-dialog]:has(.catalog) {
 }
 
 .catalog-switch {
-  @apply border-line bg-rack flex w-fit gap-0.5 rounded-md border p-0.5;
+  @apply border-line bg-rack flex h-10 items-stretch gap-0.5 rounded-md border p-0.5;
 
   & label {
-    @apply text-muted relative cursor-pointer rounded-sm px-3 py-1.5 text-xs whitespace-nowrap;
+    @apply text-muted relative flex cursor-pointer items-center rounded-sm px-3 text-xs whitespace-nowrap;
 
     &:hover {
       @apply text-panel-ink;
@@ -90,12 +86,8 @@ dialog[ui-dialog]:has(.catalog) {
   }
 }
 
-.catalog-status {
-  @apply text-muted flex min-h-6 items-center justify-between gap-3 text-xs;
-}
-
 .catalog-clear {
-  @apply text-panel-ink hover:decoration-accent focus-visible:outline-accent cursor-pointer rounded-sm underline underline-offset-4;
+  @apply text-muted hover:text-panel-ink focus-visible:outline-accent cursor-pointer rounded-sm px-2 py-1 text-xs underline underline-offset-4;
 }
 
 .catalog-results {
