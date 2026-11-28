@@ -45,7 +45,7 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
     return control;
   };
 
-  const { name, label, description, category, hp, color, finish } = spec;
+  const { name, label, description, category, hp, color, finish, light } = spec;
 
   return {
     name: create(name),
@@ -55,6 +55,7 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
     hp: create(hp),
     color: create(color),
     finish: create(finish),
+    light: create(light),
     controls: create([...controls.values()]),
     nodes: create([...nodes.values()]),
     wires: create(spec.wires.map(([from, to]) => ({ from: end(from), to: end(to) }))),

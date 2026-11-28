@@ -17,7 +17,7 @@ export const SwitchForm = ({
   const values = derived(options, (all) => all.join(', '));
   const names = derived(labels, (all) => all?.join(', ') ?? '');
   return html`
-    ${PickRow({ name: 'appearance', value: appearance, options: ['', 'rotary'], empty: 'toggle' })}
+    ${PickRow({ name: 'appearance', value: appearance, options: ['', 'rotary', 'leds'], empty: 'toggle' })}
     ${Row({ name: 'options', input: html`<input class="input" data-field="options" value="${values}" ${on('change', (event: Event) => options.set(list(event)))} />` })}
     ${Row({
       name: 'labels',

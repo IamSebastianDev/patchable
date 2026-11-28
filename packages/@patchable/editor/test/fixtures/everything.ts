@@ -9,6 +9,7 @@ export const everything: ModuleSpec = {
   hp: 12,
   color: 'moss',
   finish: 'print',
+  light: 'rust',
   controls: [
     {
       id: 'tune',

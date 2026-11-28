@@ -12,7 +12,7 @@ Audio's own. `delayTime` is limited to 2 seconds.
 `envelope` and `sequencer` run as AudioWorklet processors, loaded from a blob the
 first time.
 
-Pitch CV is 1 per octave: `sequencer.cv` into a `gain` of 1200, wired to a
+`sequencer` keeps its own tempo until a clock is patched in. Pitch CV is 1 per octave: `sequencer.cv` into a `gain` of 1200, wired to a
 `detune`, tunes an oscillator to it.
 
 `supply` makes no sound: its `capacity` and `headers` say what a module can power,

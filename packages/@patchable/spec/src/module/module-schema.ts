@@ -17,6 +17,8 @@ export const ModuleSpecSchema = v.strictObject({
   // Its looks. Left out, it is up to whoever draws it.
   color: v.optional(v.picklist(colors)),
   finish: v.optional(v.picklist(finishes)),
+  // What its lamps and rings shine in, where not in the light of its colour.
+  light: v.optional(v.picklist(colors)),
 
   // The module itself: its panel, its logic, and what connects them.
   controls: v.array(ControlSchema),

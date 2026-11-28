@@ -20,13 +20,14 @@ type KnobProps = {
   readonly size: Grain<number | undefined>;
   /** When the value is printed; left out, on hover. */
   readonly shown: Grain<Readout | undefined>;
+  readonly format: Grain<'note' | undefined>;
 };
 
 /** A knob sweeps three quarters of a circle, from seven o'clock to five. */
 const SWEEP = 270;
 
 export const Knob = (props: KnobProps) => {
-  const { value, range, initial, style, size, shown } = props;
+  const { value, range, initial, style, size, shown, format } = props;
   const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
@@ -34,7 +35,7 @@ export const Knob = (props: KnobProps) => {
     combined([value, range]),
     ([current]) => `--turn: ${turning.positionOf(current) * SWEEP - SWEEP / 2}deg`,
   );
-  const text = readout(value);
+  const text = readout({ value, format });
 
   const placed = sizedStyle({ style, size, property: '--knob', fallback: controlSizes.knob });
 

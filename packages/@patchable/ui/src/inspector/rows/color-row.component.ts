@@ -5,6 +5,8 @@ import { DEFAULT_COLOR } from '../../panel/default-color.js';
 
 type ColorRowProps = {
   readonly value: WritableGrain<Color | undefined>;
+  /** What it is the colour of. */
+  readonly name?: string;
   /** The colour that applies while none is picked. */
   readonly fallback?: Color;
   /** Which of a colour's tones the swatches show. */
@@ -26,7 +28,8 @@ const swatch =
  * A swatch per colour, each wearing its own. Not a `Row`, whose label would pass
  * a click on its text to the first of them.
  */
-export const ColorRow = ({ value, fallback, tone = 'bg-panel', unset }: ColorRowProps) => {
+export const ColorRow = (props: ColorRowProps) => {
+  const { value, name = 'color', fallback, tone = 'bg-panel', unset } = props;
   const none =
     unset &&
     html`<button
@@ -40,8 +43,8 @@ export const ColorRow = ({ value, fallback, tone = 'bg-panel', unset }: ColorRow
     ></button>`;
 
   return html`
-    <div class="grid grid-fields items-start gap-2">
-      <span class="text-muted text-xs">color</span>
+    <div class="grid grid-fields items-start gap-2" data-colors="${name}">
+      <span class="text-muted text-xs">${name}</span>
       <div class="grid grid-cols-8 gap-1.5">
         ${none ?? ''}
         ${colors.map(

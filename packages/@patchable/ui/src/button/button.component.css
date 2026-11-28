@@ -12,3 +12,23 @@
 .push[data-down='true'] .push-cap {
   @apply scale-90 brightness-75;
 }
+
+/*
+ * A pad, which lights up while it is down, in every finish. The selectors are as
+ * long as they are to be heeded over what a finish makes of a button.
+ */
+section[data-finish] .push[data-shape='square'] {
+  @apply size-6 rounded-sm;
+
+  & .push-cap {
+    @apply size-4.5 rounded-xs;
+  }
+
+  &[data-down='true'] .push-cap {
+    translate: none;
+    scale: none;
+    filter: none;
+    background: var(--color-glow);
+    box-shadow: 0 0 8px 1px var(--color-glow);
+  }
+}

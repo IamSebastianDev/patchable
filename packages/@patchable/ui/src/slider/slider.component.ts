@@ -23,11 +23,12 @@ type SliderProps = {
   readonly size: Grain<number | undefined>;
   /** When the value is printed; left out, on hover. */
   readonly shown: Grain<Readout | undefined>;
+  readonly format: Grain<'note' | undefined>;
 };
 
 /** A knob laid out straight: the same turning, shown and dragged along a track. */
 export const Slider = (props: SliderProps) => {
-  const { value, range, initial, style, size, shown } = props;
+  const { value, range, initial, style, size, shown, format } = props;
   const turning = createTurning({ value, range });
   const length = () => size() || controlSizes.slider;
 
@@ -36,7 +37,7 @@ export const Slider = (props: SliderProps) => {
     combined([value, range]),
     ([current]) => `--at: ${turning.positionOf(current)}`,
   );
-  const text = readout(value);
+  const text = readout({ value, format });
 
   // The given point is the middle of the track. The cap follows the pointer.
   return html`

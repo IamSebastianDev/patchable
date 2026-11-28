@@ -1,12 +1,16 @@
 import { html } from '@grainular/nord';
 import type { NodeModel } from '@patchable/editor';
-import { sequencer, STEPS } from '@patchable/nodes';
+import { SCALES, sequencer } from '@patchable/nodes';
 import { NumberRow } from '../rows/number-row.component.js';
+import { PickRow } from '../rows/pick-row.component.js';
 
-const settings = ['length', ...STEPS.map((step) => `step${step}` as const)] as const;
+const settings = Object.entries(sequencer.inputs).flatMap(([name, port]) =>
+  port.type === 'value' ? [{ name, port }] : [],
+);
 
 export const SequencerForm = ({ params }: NodeModel) => html`
-  ${settings.map((name) =>
-    NumberRow({ name, value: params[name]!, placeholder: sequencer.inputs[name].default }),
+  ${PickRow({ name: 'scale', value: params['scale']!, options: ['', ...SCALES], empty: 'default' })}
+  ${settings.map(({ name, port }) =>
+    NumberRow({ name, value: params[name]!, placeholder: port.default }),
   )}
 `;

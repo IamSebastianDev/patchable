@@ -1,68 +1,104 @@
 import type { ModuleSpec } from '@patchable/spec';
 
-/** Where each of the eight steps sits: two rows of four. */
-const places = [0, 1, 2, 3, 4, 5, 6, 7].map((index) => ({
-  step: index + 1,
-  x: 30 + (index % 4) * 60,
-  y: index < 4 ? 82 : 170,
-}));
+/** The eight steps, side by side. */
+const steps = [1, 2, 3, 4, 5, 6, 7, 8].map((step) => ({ step, x: 35 + (step - 1) * 50 }));
 
-/** A minor line to start with, in semitones. */
-const tune = [0, 3, 7, 12, 10, 7, 3, 5];
+/** A minor line to start with, in semitones above C1: some of its steps rest. */
+const tune = [0, 12, 7, 10, 0, 15, 12, 5];
+const resting = new Set([3, 6]);
 
 const jacks = [
-  { id: 'clock', dir: 'in', text: 'Clock', x: 30 },
-  { id: 'reset', dir: 'in', text: 'Reset', x: 90 },
-  { id: 'cv', dir: 'out', text: 'CV', x: 150 },
-  { id: 'gate', dir: 'out', text: 'Gate', x: 210 },
+  { id: 'clock', dir: 'in', text: 'Clock', x: 265 },
+  { id: 'cv', dir: 'out', text: 'Pitch', x: 325 },
+  { id: 'gate', dir: 'out', text: 'Gate', x: 385 },
 ] as const;
 
 /**
- * Eight steps, a knob and a light each. Patch something slow into `Clock`, `CV`
- * into an oscillator that takes 1 per octave, and `Gate` into an envelope.
+ * Eight steps with a note, a light and a pad each. It keeps its own time until a
+ * clock is patched in; `Pitch` goes to an oscillator that takes 1 per octave and
+ * `Gate` to an envelope or a VCA.
  */
 export const sequencer: ModuleSpec = {
   name: 'Sequencer',
-  label: 'SEQ',
+  label: 'SEQ·8',
   category: 'Sources',
-  hp: 16,
+  hp: 28,
+  color: 'graphite',
+  finish: 'lit',
+  light: 'rust',
   controls: [
-    ...places.map(({ step, x, y }) => ({
+    { id: 'tempo', kind: 'knob', min: 40, max: 240, default: 120, size: 46, x: 45, y: 82 },
+    { id: 'gate_length', kind: 'knob', min: 0.05, max: 1, default: 0.5, size: 32, x: 115, y: 78 },
+    { id: 'run', kind: 'button', mode: 'toggle', shape: 'square', default: true, x: 180, y: 78 },
+    { id: 'reset', kind: 'button', shape: 'square', x: 235, y: 78 },
+    {
+      id: 'scale',
+      kind: 'switch',
+      appearance: 'leds',
+      options: ['chr', 'maj', 'min', 'pen'],
+      labels: ['Chr', 'Maj', 'Min', 'Pen'],
+      default: 'min',
+      x: 375,
+      y: 85,
+    },
+    ...steps.map(({ step, x }) => ({
       id: `lamp${step}`,
       kind: 'led' as const,
       behaviour: 'gate' as const,
+      size: 8,
       x,
-      y: y - 32,
+      y: 148,
     })),
-    ...places.map(({ step, x, y }) => ({
+    ...steps.map(({ step, x }) => ({
       id: `step${step}`,
       kind: 'knob' as const,
       min: 0,
       max: 24,
       default: tune[step - 1]!,
+      format: 'note' as const,
+      readout: 'always' as const,
       size: 30,
       x,
-      y,
+      y: 184,
     })),
-    { id: 'length', kind: 'knob', min: 1, max: 8, default: 8, size: 30, x: 30, y: 250 },
-    { id: 'length_name', kind: 'label', text: 'Steps', x: 30, y: 282 },
+    ...steps.map(({ step, x }) => ({
+      id: `on${step}`,
+      kind: 'button' as const,
+      mode: 'toggle' as const,
+      shape: 'square' as const,
+      default: !resting.has(step),
+      x,
+      y: 240,
+    })),
+    { id: 'length', kind: 'knob', min: 1, max: 8, default: 8, size: 30, x: 45, y: 336 },
     ...jacks.map(({ id, dir, x }) => ({ id, kind: 'jack' as const, dir, x, y: 340 })),
+    { id: 'tempo_name', kind: 'label', text: 'Tempo', x: 45, y: 122 },
+    { id: 'gate_length_name', kind: 'label', text: 'Gate len', x: 115, y: 112 },
+    { id: 'run_name', kind: 'label', text: 'Run', x: 180, y: 112 },
+    { id: 'reset_name', kind: 'label', text: 'Reset', x: 235, y: 112 },
+    { id: 'scale_name', kind: 'label', text: 'Scale', x: 375, y: 38 },
+    { id: 'length_name', kind: 'label', text: 'Steps', x: 45, y: 368 },
     ...jacks.map(({ id, dir, text, x }) => ({
       id: `${id}_name`,
       kind: 'label' as const,
       text,
       plate: dir === 'out',
       x,
-      y: 315,
+      y: 313,
     })),
   ],
   nodes: [{ id: 'seq', type: 'sequencer' }],
   wires: [
     ['clock', 'seq.clock'],
     ['reset', 'seq.reset'],
+    ['run', 'seq.run'],
+    ['tempo', 'seq.tempo'],
+    ['gate_length', 'seq.gateLength'],
+    ['scale', 'seq.scale'],
     ['length', 'seq.length'],
-    ...places.map(({ step }): [string, string] => [`step${step}`, `seq.step${step}`]),
-    ...places.map(({ step }): [string, string] => [`seq.lamp${step}`, `lamp${step}`]),
+    ...steps.map(({ step }): [string, string] => [`step${step}`, `seq.step${step}`]),
+    ...steps.map(({ step }): [string, string] => [`on${step}`, `seq.on${step}`]),
+    ...steps.map(({ step }): [string, string] => [`seq.lamp${step}`, `lamp${step}`]),
     ['seq.cv', 'cv'],
     ['seq.gate', 'gate'],
   ],

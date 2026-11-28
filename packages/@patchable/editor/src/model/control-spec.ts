@@ -13,12 +13,12 @@ const base = ({ id, x, y }: Pick<ControlModel, 'id' | 'x' | 'y'>) => ({
 
 type Ranged = ModelBy['knob' | 'slider'];
 
-const range = ({ min, max, default: initial, curve, size, readout, ...rest }: Ranged) => ({
+const range = ({ min, max, default: initial, curve, size, readout, format, ...rest }: Ranged) => ({
   ...base(rest),
   min: min(),
   max: max(),
   default: initial(),
-  ...present({ curve: curve(), size: size(), readout: readout() }),
+  ...present({ curve: curve(), size: size(), readout: readout(), format: format() || undefined }),
 });
 
 /** How the spec of each kind of control is read back from its model. */
@@ -38,7 +38,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   button: (model) => ({
     kind: 'button',
     ...base(model),
-    ...present({ mode: model.mode(), default: model.default() }),
+    ...present({ mode: model.mode(), shape: model.shape() || undefined, default: model.default() }),
   }),
   jack: (model) => ({
     kind: 'jack',

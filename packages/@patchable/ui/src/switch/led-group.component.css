@@ -1,0 +1,21 @@
+/* A column of LEDs and their names, centred on its place. */
+@reference '../theme/theme.css';
+
+.led-group {
+  @apply absolute grid -translate-x-1/2 -translate-y-1/2 gap-1.5;
+}
+
+.led-choice {
+  @apply text-panel-ink flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 tracking-widest uppercase;
+
+  & .led-lamp {
+    --lamp: --spacing(1.5);
+    --corner: 50%;
+    --glow: 0;
+    display: block;
+  }
+
+  &[data-chosen='true'] .led-lamp {
+    --glow: 1;
+  }
+}

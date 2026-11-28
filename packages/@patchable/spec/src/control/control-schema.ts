@@ -25,6 +25,8 @@ const range = {
   // How large it is drawn, in panel pixels: a knob across, a slider along.
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   readout: v.optional(v.picklist(readouts)),
+  // Reads the value as semitones and prints the name of the note, from C1 at 0.
+  format: v.optional(v.picklist(['note'])),
 };
 
 /** What can be placed and turned, and is only ever printed on the panel. */
@@ -59,7 +61,7 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('switch'),
     ...base,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
-    appearance: v.optional(v.picklist(['toggle', 'rotary'])),
+    appearance: v.optional(v.picklist(['toggle', 'rotary', 'leds'])),
     // Panel text per option, for when it differs from the value.
     labels: v.optional(v.array(v.string())),
     default: v.optional(v.string()),
@@ -68,6 +70,8 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('button'),
     ...base,
     mode: v.optional(v.picklist(['momentary', 'toggle'])),
+    // A square one is a pad, which lights up while it is down.
+    shape: v.optional(v.picklist(['round', 'square'])),
     default: v.optional(v.boolean()),
   }),
   v.strictObject({

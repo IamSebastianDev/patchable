@@ -29,6 +29,7 @@ const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) =
   curve: create(spec.curve),
   size: create(spec.size),
   readout: create(spec.readout),
+  format: create(spec.format),
 });
 
 /** How the model of each kind of control is built from its spec. */
@@ -49,6 +50,7 @@ const builders: {
     kind: 'button',
     ...base(spec, create),
     mode: create(spec.mode),
+    shape: create(spec.shape),
     default: create(spec.default),
   }),
   jack: (spec, create) => ({

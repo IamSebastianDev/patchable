@@ -1,5 +1,5 @@
 import { combined, derived, type Grain } from '@grainular/grains';
-import { $if, html, type ComponentFragment } from '@grainular/nord';
+import { $each, html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import { decalPaths } from '../decal/decal-paths.js';
 import { decalStyle } from '../decal/decal-style.js';
@@ -15,6 +15,7 @@ import { Led } from '../led/led.component.js';
 import { labelStyle } from '../label/label-style.js';
 import { Meter } from '../meter/meter.component.js';
 import { Label } from '../label/label.component.js';
+import { LedGroup } from '../switch/led-group.component.js';
 import { Slider } from '../slider/slider.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
@@ -47,6 +48,7 @@ const range =
       style: positionStyle(at),
       size,
       shown: readout,
+      format: control.format,
     });
   };
 
@@ -98,13 +100,21 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
 const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   const handling = host.toggle(control);
   const style = positionStyle(at);
-  return html`${$if(derived(control.appearance, (appearance) => appearance === 'rotary'))
-    .$then(() => Rotary({ ...handling, options: control.options, labels: control.labels, style }))
-    .$else(() => Switch({ ...handling, style }))}`;
+  const named = { ...handling, options: control.options, labels: control.labels, style };
+  // What each appearance is drawn as; a toggle is what a switch is anyway.
+  const drawn = {
+    toggle: () => Switch({ ...handling, style }),
+    rotary: () => Rotary(named),
+    leds: () => LedGroup(named),
+  };
+
+  return html`${$each(derived(control.appearance, (appearance) => [appearance || 'toggle'])).$as(
+    (appearance) => drawn[appearance](),
+  )}`;
 };
 
 const button = ({ control, at, host }: ViewProps<'button'>) =>
-  Button({ ...host.push(control), style: positionStyle(at) });
+  Button({ ...host.push(control), shape: control.shape, style: positionStyle(at) });
 
 const meter = ({ control, at, host }: ViewProps<'meter'>) =>
   Meter({

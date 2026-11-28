@@ -1,0 +1,67 @@
+/*
+ * A light picked for a module, over that of its colour and finish: the glow of
+ * the colour it names. The selector is long enough to outweigh both.
+ */
+section[data-finish][data-color][data-light='chalk'] {
+  --color-glow: #fff6e0;
+}
+
+section[data-finish][data-color][data-light='bone'] {
+  --color-glow: #ffe9ad;
+}
+
+section[data-finish][data-color][data-light='linen'] {
+  --color-glow: #ffd08a;
+}
+
+section[data-finish][data-color][data-light='aluminium'] {
+  --color-glow: #d8ecff;
+}
+
+section[data-finish][data-color][data-light='pewter'] {
+  --color-glow: #b6d0ff;
+}
+
+section[data-finish][data-color][data-light='slate'] {
+  --color-glow: #86b4ff;
+}
+
+section[data-finish][data-color][data-light='graphite'] {
+  --color-glow: #ffffff;
+}
+
+section[data-finish][data-color][data-light='coal'] {
+  --color-glow: #9d7bff;
+}
+
+section[data-finish][data-color][data-light='signal'] {
+  --color-glow: #ff3b30;
+}
+
+section[data-finish][data-color][data-light='rust'] {
+  --color-glow: #ff7a1a;
+}
+
+section[data-finish][data-color][data-light='mustard'] {
+  --color-glow: #ffd21f;
+}
+
+section[data-finish][data-color][data-light='moss'] {
+  --color-glow: #9dff3d;
+}
+
+section[data-finish][data-color][data-light='teal'] {
+  --color-glow: #2affd0;
+}
+
+section[data-finish][data-color][data-light='cobalt'] {
+  --color-glow: #2f86ff;
+}
+
+section[data-finish][data-color][data-light='plum'] {
+  --color-glow: #d44cff;
+}
+
+section[data-finish][data-color][data-light='rose'] {
+  --color-glow: #ff6fa5;
+}
