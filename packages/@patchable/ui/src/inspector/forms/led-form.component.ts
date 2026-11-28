@@ -1,5 +1,5 @@
 import { html } from '@grainular/nord';
-import { ledBehaviours } from '@patchable/spec';
+import { colors, ledBehaviours } from '@patchable/spec';
 import { THRESHOLD } from '../../led/brightness.js';
 import { ColorRow } from '../rows/color-row.component.js';
 import { NumberRow } from '../rows/number-row.component.js';
@@ -12,10 +12,11 @@ import { controlSizes } from '../../layout/control-sizes.js';
 const [usual, ...others] = ledBehaviours;
 
 export const LedForm = ({ model, control, quietly }: ControlFormProps<'led'>) => {
-  const { behaviour, threshold, size, color, rounding } = control;
+  const { behaviour, threshold, size, color, rounding, negative } = control;
 
   return html`
     ${PickRow({ name: 'behaviour', value: behaviour, options: ['', ...others], empty: usual })}
+    ${PickRow({ name: 'below', value: negative, options: ['', ...colors], empty: 'signal' })}
     ${NumberRow({ name: 'threshold', value: threshold, placeholder: THRESHOLD })}
     ${NumberRow({ name: 'size', value: size, placeholder: controlSizes.led })}
     ${RangeRow({ name: 'rounding', value: rounding, min: 0, max: 100, quietly })}

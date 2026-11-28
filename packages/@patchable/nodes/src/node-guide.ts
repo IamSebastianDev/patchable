@@ -125,6 +125,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Levels and routing',
     description: 'Lets one of eight signals through, chosen or stepped on by a gate.',
   },
+  contour: {
+    title: 'Staged envelope',
+    group: 'Modulation',
+    description: 'An envelope with CV over every stage, and a gate and trigger for each.',
+  },
   envelope: {
     title: 'Envelope',
     group: 'Modulation',

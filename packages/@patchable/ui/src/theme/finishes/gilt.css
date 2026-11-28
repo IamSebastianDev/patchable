@@ -1,0 +1,177 @@
+/*
+ * Gilt: a matte black panel printed in gold, with gold hardware and white-topped
+ * black knobs. Its linework is whatever lines and decals a module is given. The
+ * panel stays black whatever the module's colour.
+ */
+
+section[data-finish='gilt'] {
+  --gold: #d9bc85;
+  --gold-shade: #9c8052;
+  --color-panel: #17171a;
+  --color-panel-ink: var(--gold);
+  --color-panel-edge: #000000;
+  --color-art: var(--gold);
+  --color-plate: var(--gold);
+  --color-plate-ink: #17171a;
+  --color-knob: #101012;
+  --color-knob-highlight: #34343a;
+  --color-knob-edge: #000000;
+  --color-knob-pointer: #17171a;
+
+  background-color: var(--color-panel);
+  background-image: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-light) 5%, transparent),
+    transparent 40%
+  );
+  font-family: Futura, 'Century Gothic', var(--font-rack);
+
+  /* Names are written as they are, in thin geometric letters. */
+  & .label,
+  & [data-part='panel-title'] {
+    font-family: Futura, 'Century Gothic', var(--font-rack);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* A mounting hole with its gilt ring. */
+  & [data-part='hole'] {
+    background: var(--color-shade);
+    box-shadow: 0 0 0 1.5px var(--gold-shade);
+  }
+}
+
+/* A black skirt, and in it a white top with a dark pointer. */
+[data-finish='gilt'] .knob-dial {
+  border: 0;
+  background: radial-gradient(
+    circle at 40% 30%,
+    var(--color-knob-highlight),
+    var(--color-knob) 55%,
+    var(--color-knob-edge)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-light) 12%, transparent),
+    2px 3px 4px color-mix(in srgb, var(--color-shade) 55%, transparent);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--knob) * 0.18);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #ffffff, #e4e4e6 70%, #c9c9cd);
+  }
+}
+
+[data-finish='gilt'] .knob-pointer {
+  inset: calc(var(--knob) * 0.18);
+
+  &::after {
+    width: calc(var(--knob) * 0.06);
+    height: calc(var(--knob) * 0.3);
+  }
+}
+
+/* A small knob picked in black has no white top, and a white line instead. */
+[data-finish='gilt'] [data-cap='coal'] .knob-dial::before {
+  display: none;
+}
+
+[data-finish='gilt'] [data-cap='coal'] .knob-pointer {
+  inset: calc(var(--knob) * 0.06);
+
+  &::after {
+    background: #f4f4f4;
+    width: calc(var(--knob) * 0.09);
+  }
+}
+
+/* A gilt nut round a black hole. */
+[data-finish='gilt'] .jack-socket {
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-jack-hole) 38%,
+    #c9ccd1 40% 47%,
+    #2a2418 50%,
+    var(--gold-shade) 55%,
+    var(--gold) 72%,
+    #f0dcb0 82%,
+    var(--gold-shade) 92%,
+    #3a3022 100%
+  );
+  box-shadow: 2px 3px 4px color-mix(in srgb, var(--color-shade) 55%, transparent);
+}
+
+/* A deep slot, and a dark cap that carries its light. */
+[data-finish='gilt'] .slider-track::before {
+  width: 8px;
+  border-radius: 1px;
+  background: #050506;
+  box-shadow: inset 0 0 0 1px #2c2c31;
+}
+
+[data-finish='gilt'] .slider-cap {
+  inset-inline: 6px;
+  background: linear-gradient(#3b3b41, #1c1c20 45%, #0c0c0e);
+  box-shadow: 1px 2px 3px color-mix(in srgb, var(--color-shade) 60%, transparent);
+
+  &::after {
+    display: none;
+  }
+}
+
+/* A pale disc in a gilt ring. */
+[data-finish='gilt'] .push {
+  border: 1.5px solid var(--gold);
+  background: #0c0c0e;
+}
+
+[data-finish='gilt'] .push-cap {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle at 38% 32%, #ffffff, #d6d7da 60%, #aeb0b5);
+}
+
+[data-finish='gilt'] .led-lamp {
+  box-shadow: 0 0 0 1.5px var(--gold);
+}
+
+/* Clear glass: only its rim and a glint are seen, until it is lit pure blue. */
+[data-finish='gilt'] .push[data-clear='true'] .push-cap {
+  position: relative;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--color-light) 55%, transparent),
+    color-mix(in srgb, var(--color-light) 12%, transparent) 35%,
+    color-mix(in srgb, var(--color-light) 8%, transparent) 70%,
+    color-mix(in srgb, var(--color-light) 30%, transparent)
+  );
+}
+
+[data-finish='gilt'] .push-light[data-light='cobalt'] {
+  background: radial-gradient(circle, #8fbcff, #1c66ff 45%, #0a44e0);
+  box-shadow: 0 0 12px 3px #0a4cff;
+}
+
+/* A small toggle: a dark nut in a gilt ring, and a bright bat that tips either way. */
+[data-finish='gilt'] .switch::before {
+  inset: 14px 6px;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle, #050506 35%, #35353b 60%, #141417);
+}
+
+[data-finish='gilt'] .switch-lever {
+  width: 5px;
+  height: 10px;
+  top: calc(50% - 5px + (0.5 - var(--throw)) * 8px);
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8d9096, #f4f5f7 45%, #7b7e85);
+}
+
+[data-finish='gilt'] .switch-tip,
+[data-finish='gilt'] .switch[data-on='true'] .switch-tip {
+  width: 9px;
+  height: 9px;
+  top: calc(50% - 4.5px + (0.5 - var(--throw)) * 16px);
+  background: radial-gradient(circle at 35% 30%, #ffffff, #b9bcc2 55%, #6f7279);
+}

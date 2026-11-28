@@ -1,0 +1,29 @@
+/* A line of a panel's printing, in its second ink or a colour of its own. */
+@reference '../theme/theme.css';
+
+.line {
+  @apply pointer-events-none absolute -z-10 overflow-visible;
+
+  & path {
+    fill: none;
+    stroke: var(--color-art);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &[data-tinted='true'] path {
+    stroke: var(--color-panel);
+  }
+
+  &[data-dashed='true'] path {
+    stroke-dasharray: 0.1 2.6;
+  }
+
+  &[data-filled='true'] path {
+    fill: var(--color-art);
+  }
+
+  &[data-filled='true'][data-tinted='true'] path {
+    fill: var(--color-panel);
+  }
+}

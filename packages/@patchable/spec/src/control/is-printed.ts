@@ -1,5 +1,5 @@
 /** The kinds that are only printed: no value, and nothing to wire to. */
-export const printedKinds = ['decal', 'image', 'label'] as const;
+export const printedKinds = ['decal', 'image', 'label', 'line'] as const;
 
 export type PrintedKind = (typeof printedKinds)[number];
 

@@ -7,6 +7,7 @@ import {
   Lightbulb,
   Monitor,
   Shapes,
+  Spline,
   SlidersVertical,
   Square,
   ToggleLeft,
@@ -27,4 +28,5 @@ export const layerIcons: Readonly<Record<ControlModel['kind'], IconNode>> = {
   label: Type,
   decal: Shapes,
   image: Image,
+  line: Spline,
 };

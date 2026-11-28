@@ -5,6 +5,7 @@ import { sizedStyle } from '../shared/sized-style.js';
 import { ValuePopover } from '../shared/value-popover.component.js';
 import { createTurning, type Range } from './create-turning.js';
 import { turnable } from './turnable.directive.js';
+import type { Lamp } from '../control/lamp.js';
 import './knob.component.css';
 import './knob-styles.css';
 import { KnobRing } from './knob-ring.component.js';
@@ -22,6 +23,8 @@ type KnobProps = {
   readonly format: Grain<ValueFormat | undefined>;
   /** The shape of the dial. */
   readonly look?: Grain<KnobStyle | undefined> | undefined;
+  /** Taken and left alone: only a slider carries a light. */
+  readonly lamp?: Lamp | undefined;
 };
 
 const plain = grain<KnobStyle | undefined>(undefined);

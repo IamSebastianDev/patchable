@@ -20,6 +20,8 @@ export const decalShapes = [
   'wave',
   'zigzag',
   'burst',
+  'arrow',
+  'skull',
 ] as const;
 
 export type DecalShape = (typeof decalShapes)[number];

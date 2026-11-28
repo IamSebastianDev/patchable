@@ -73,6 +73,12 @@ export const partGuide: Readonly<Record<Part, Guide>> = {
     description: 'Gives what is wired to it, for a cable to take to another module.',
     sample: { id: 'sample', kind: 'jack', dir: 'out' },
   },
+  line: {
+    title: 'Line',
+    group: 'Printing',
+    description: 'A line, curve or ring printed on the panel, from an SVG path.',
+    sample: { id: 'sample', kind: 'line', d: 'M-50 16C-20 -34 20 34 50 -16', width: 2 },
+  },
   label: {
     title: 'Label',
     group: 'Printing',

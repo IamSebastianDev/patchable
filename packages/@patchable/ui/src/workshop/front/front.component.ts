@@ -12,6 +12,8 @@ import type { Guides as Lines } from '../../snap/snap.js';
 import { PanelGrid } from '../grid/panel-grid.component.js';
 import { Handle } from './handle.component.js';
 import { isResizable } from './is-resizable.js';
+import { lampsOf } from '../../control/lamp-of.js';
+import { toSpec } from '@patchable/editor';
 import { ResizeGrip } from './resize-grip.component.js';
 
 type FrontProps = {
@@ -27,6 +29,8 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
   // What is wired to a display says what it will show.
   const host: ControlHost = {
     ...designHost,
+    // As the module is when the panel is drawn: lit, so that its colour is seen.
+    ...lampsOf(toSpec(model), () => grain(1)),
     view: (display) =>
       derived(combined([model.wires]), ([wires]) => {
         const from = wires.find(({ to }) => to === display)?.from;

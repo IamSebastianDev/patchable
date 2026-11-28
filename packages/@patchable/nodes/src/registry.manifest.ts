@@ -18,6 +18,7 @@ import { grains } from './grains/grains.manifest.js';
 import { scatter } from './scatter/scatter.manifest.js';
 import { waveform } from './waveform/waveform.manifest.js';
 import { crossfade } from './crossfade/crossfade.manifest.js';
+import { contour } from './contour/contour.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { scope } from './scope/scope.manifest.js';
@@ -80,6 +81,7 @@ export const manifests = {
   scatter,
   waveform,
   crossfade,
+  contour,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

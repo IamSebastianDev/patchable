@@ -28,3 +28,12 @@
     opacity: var(--glow);
   }
 }
+
+/* What a bipolar lamp shines below zero, over the same glass. */
+.led-below {
+  @apply absolute inset-0 z-1;
+  border-radius: inherit;
+  background: var(--color-glow);
+  box-shadow: 0 0 var(--lamp) calc(var(--lamp) * 0.2) var(--color-glow);
+  opacity: var(--below);
+}

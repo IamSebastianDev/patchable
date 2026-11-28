@@ -4,6 +4,7 @@ import type { Fragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import type { ButtonHandling } from '../button/button-handling.js';
 import type { MeterReading } from '../meter/meter-reading.js';
+import type { Lamp } from './lamp.js';
 
 type Kind = ControlModel['kind'];
 
@@ -35,6 +36,10 @@ export type ControlHost = {
   readonly choose?: (control: ModelBy['display'], item: string, value: string) => void;
   /** Takes a file offered on the menu of a display, where there is anyone to. */
   readonly offer?: (control: ModelBy['display'], item: string, file: File) => void;
+  /** The LED that shines from inside a button or slider, where one does. */
+  readonly lamp?: (control: ModelBy['button' | 'slider']) => Lamp | undefined;
+  /** Whether an LED shines from inside another part, and is not drawn by itself. */
+  readonly inside?: (control: ModelBy['led']) => boolean;
   /** What a meter shows. */
   readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */

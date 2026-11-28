@@ -1,4 +1,4 @@
-import { combined, derived, type Grain } from '@grainular/grains';
+import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { sizedStyle } from '../shared/sized-style.js';
 import type { Color } from '@patchable/spec';
@@ -15,11 +15,13 @@ type LedProps = {
   readonly size: Grain<number | undefined>;
   /** From square at 0 to round at 100. */
   readonly rounding: Grain<number | undefined>;
+  /** What a glow below zero shines in. */
+  readonly negative?: Grain<Color | undefined> | undefined;
 };
 
 /** The given point is the centre of the lamp. */
 export const Led = (props: LedProps) => {
-  const { glow, color, style, size, rounding } = props;
+  const { glow, color, style, size, rounding, negative = grain(undefined) } = props;
 
   const placed = sizedStyle({ style, size, property: '--lamp', fallback: controlSizes.led });
 
@@ -33,9 +35,15 @@ export const Led = (props: LedProps) => {
         style="${derived(
           combined([glow, rounding]),
           // A corner radius of half the width is a circle.
-          ([lit, round = 100]) => `--glow: ${Math.round(lit * 100) / 100}; --corner: ${round / 2}%`,
+          ([lit, round = 100]) =>
+            `--glow: ${Math.round(Math.max(0, lit) * 100) / 100}; --below: ${Math.round(Math.max(0, -lit) * 100) / 100}; --corner: ${round / 2}%`,
         )}"
-      ></span>
+      >
+        <span
+          class="led-below"
+          data-light="${derived(negative, (chosen) => chosen || 'signal')}"
+        ></span>
+      </span>
     </div>
   `;
 };

@@ -19,10 +19,16 @@ export const createLeds = ({ spec: { controls }, context }: Options) =>
 
       const node = new AnalyserNode(context, { fftSize: WINDOW });
       const samples = new Float32Array(WINDOW);
+      // A bipolar LED has to know which way the signal is furthest from zero.
+      const signed = control.kind === 'led' && control.behaviour === 'bipolar';
       const level = () => {
         node.getFloatTimeDomainData(samples);
+        const furthest = samples.reduce(
+          (found, sample) => (Math.abs(sample) > Math.abs(found) ? sample : found),
+          0,
+        );
 
-        return samples.reduce((peak, sample) => Math.max(peak, Math.abs(sample)), 0);
+        return signed ? furthest : Math.abs(furthest);
       };
 
       return [[control.id, { node, level }] as const];

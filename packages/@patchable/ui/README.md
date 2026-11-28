@@ -56,6 +56,11 @@ A buffer's `sound` output is a wire of its own kind, read by a `player`, `grains
 or a `waveform`, which draws it with a mark wherever it is being read. `scatter`
 makes the triggers a cloud of grains wants, and `crossfade` blends two signals.
 
+A `line` is printed from an SVG path, so rings, frames and curves are all it. A
+button or slider with a `lamp` naming an LED shows that LED's light inside
+itself, a button with a clear cap. A `bipolar` LED takes a second colour below
+zero. The `gilt` finish is a black panel printed in gold.
+
 A knob, slider, switch, button or jack can have a `name` and a `description`, both
 optional. Without a name it goes by its id.
 

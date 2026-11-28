@@ -16,7 +16,8 @@ const base = ({ id, x, y, locked }: Pick<ControlModel, 'id' | 'x' | 'y' | 'locke
 const about = ({ name, description }: ModelBy['knob' | 'slider' | 'switch' | 'button' | 'jack']) =>
   present({ name: name() || undefined, description: description() || undefined });
 
-type Ranged = ModelBy['knob' | 'slider'];
+/** What a knob and a slider both have. */
+type Ranged = ModelBy['knob'] | ModelBy['slider'];
 
 const range = (model: Ranged) => {
   const { min, max, default: initial, curve, size, format, color, cap, ...rest } = model;
@@ -44,7 +45,11 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...range(model),
     ...present({ style: model.style() || undefined }),
   }),
-  slider: (model) => ({ kind: 'slider', ...range(model) }),
+  slider: (model) => ({
+    kind: 'slider',
+    ...range(model),
+    ...present({ lamp: model.lamp() || undefined }),
+  }),
   switch: (model) => ({
     kind: 'switch',
     ...base(model),
@@ -65,6 +70,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...about(model),
     ...present({
       mode: model.mode(),
+      lamp: model.lamp() || undefined,
       shape: model.shape() || undefined,
       color: model.color(),
       cap: model.cap(),
@@ -83,6 +89,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...base(model),
     ...present({
       behaviour: model.behaviour(),
+      negative: model.negative() || undefined,
       threshold: model.threshold(),
       color: model.color(),
       size: model.size(),
@@ -124,6 +131,17 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...base(model),
     source: model.source(),
     ...present({ size: model.size(), turn: model.turn(), blend: model.blend() }),
+  }),
+  line: (model) => ({
+    kind: 'line',
+    ...base(model),
+    d: model.d(),
+    ...present({
+      width: model.width(),
+      dashed: model.dashed() || undefined,
+      filled: model.filled() || undefined,
+      color: model.color(),
+    }),
   }),
   label: (model) => ({
     kind: 'label',

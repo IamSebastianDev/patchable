@@ -12,6 +12,8 @@ type Lamp = {
 /** An emptied field holds nothing a number can be made of, hence the checks. */
 const behaviours: Readonly<Record<LedBehaviour, (lamp: Lamp) => number>> = {
   level: ({ level }) => level,
+  // Left with its sign, which says which colour of the two.
+  bipolar: ({ level }) => level,
   gate: ({ level, threshold }) =>
     Number(level > (typeof threshold === 'number' ? threshold : THRESHOLD)),
 };

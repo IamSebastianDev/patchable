@@ -9,6 +9,7 @@ import { Display } from '../display/display.component.js';
 import { Button } from '../button/button.component.js';
 import { Jack } from '../jack/jack.component.js';
 import { Knob } from '../knob/knob.component.js';
+import { Line } from '../line/line.component.js';
 import { controlSizes } from '../layout/control-sizes.js';
 import type { Point } from '../layout/point.js';
 import { positionStyle } from '../layout/position-style.js';
@@ -51,6 +52,7 @@ const range =
       style: positionStyle(at),
       size,
       format,
+      lamp: control.kind === 'slider' ? host.lamp?.(control) : undefined,
       // A slider has no dial, and takes no notice.
       look: 'style' in control ? control.style : undefined,
     });
@@ -66,13 +68,16 @@ const jack = ({ control, at, host }: ViewProps<'jack'>) =>
   });
 
 const led = ({ control, at, host }: ViewProps<'led'>) =>
-  Led({
-    glow: host.glow(control),
-    color: control.color,
-    style: positionStyle(at),
-    size: control.size,
-    rounding: control.rounding,
-  });
+  host.inside?.(control)
+    ? html``
+    : Led({
+        negative: control.negative,
+        glow: host.glow(control),
+        color: control.color,
+        style: positionStyle(at),
+        size: control.size,
+        rounding: control.rounding,
+      });
 
 const decal = ({ control, at }: ViewProps<'decal'>) => {
   const { shape, size, height, rounding, turn, blend, color } = control;
@@ -108,6 +113,9 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
     ),
   });
 
+const line = ({ control: { d, width, dashed, filled, color }, at }: ViewProps<'line'>) =>
+  Line({ d, width, dashed, filled, color, style: positionStyle(at) });
+
 const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   const handling = host.toggle(control);
   const style = positionStyle(at);
@@ -125,7 +133,12 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
 };
 
 const button = ({ control, at, host }: ViewProps<'button'>) =>
-  Button({ ...host.push(control), shape: control.shape, style: positionStyle(at) });
+  Button({
+    ...host.push(control),
+    lamp: host.lamp?.(control),
+    shape: control.shape,
+    style: positionStyle(at),
+  });
 
 const display = ({ control, at, host }: ViewProps<'display'>) =>
   Display({
@@ -177,4 +190,5 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   decal,
   image,
   label,
+  line,
 };

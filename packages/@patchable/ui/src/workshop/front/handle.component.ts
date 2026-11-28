@@ -40,6 +40,8 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   // it is behind the other controls.
   decal: '-z-10 -translate-y-1/2',
   image: '-z-10 -translate-y-1/2',
+  // Where it starts from, which is what is moved.
+  line: 'size-3 -translate-y-1/2',
 };
 
 /** The height of what cannot be stretched. */

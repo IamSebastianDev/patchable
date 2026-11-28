@@ -5,6 +5,7 @@ import { sizedStyle } from '../shared/sized-style.js';
 import { ValuePopover } from '../shared/value-popover.component.js';
 import { createTurning, type Range } from '../knob/create-turning.js';
 import { turnable } from '../knob/turnable.directive.js';
+import type { Lamp } from '../control/lamp.js';
 import './slider.component.css';
 
 /** As tall as the cap is drawn, which the travel along the track leaves room for. */
@@ -21,11 +22,13 @@ type SliderProps = {
   /** The length of the track. */
   readonly size: Grain<number | undefined>;
   readonly format: Grain<ValueFormat | undefined>;
+  /** A light in its cap. */
+  readonly lamp?: Lamp | undefined;
 };
 
 /** A knob laid out straight: the same turning, shown and dragged along a track. */
 export const Slider = (props: SliderProps) => {
-  const { value, range, initial, style, size, format } = props;
+  const { value, range, initial, style, size, format, lamp } = props;
   const turning = createTurning({ value, range });
   const length = () => size() || controlSizes.slider;
 
@@ -46,7 +49,18 @@ export const Slider = (props: SliderProps) => {
         ${turnable(turning, () => length() - CAP_HEIGHT)}
         ${on('dblclick', () => value.set(initial()))}
       >
-        <span class="slider-cap" style="${position}" data-part="slider-cap"></span>
+        <span class="slider-cap" style="${position}" data-part="slider-cap">
+          ${
+            lamp
+              ? html`<span
+                  class="slider-light"
+                  data-part="slider-light"
+                  data-light="${derived(lamp.color, (chosen) => chosen || 'chalk')}"
+                  style="${derived(lamp.glow, (glow) => `opacity: ${0.15 + glow * 0.85}`)}"
+                ></span>`
+              : ''
+          }
+        </span>
       </button>
       ${ValuePopover({ value, range, format, part: 'slider-value' })}
     </div>

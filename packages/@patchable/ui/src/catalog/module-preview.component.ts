@@ -9,6 +9,7 @@ import { ModulePanel } from '../panel/module-panel.component.js';
 import type { ControlHost } from '../control/control-host.js';
 import { sampleView } from '../display/sample-view.js';
 import { previewHost } from './preview-host.js';
+import { lampsOf } from '../control/lamp-of.js';
 
 type ModulePreviewProps = {
   readonly spec: ModuleSpec;
@@ -28,6 +29,7 @@ export const ModulePreview = ({ spec, most = 0.36, within = 106 }: ModulePreview
   // What is wired to a display says what it shows: a node's end has a port in it.
   const host: ControlHost = {
     ...previewHost,
+    ...lampsOf(spec, () => grain(0)),
     view: ({ id }) => {
       const [from] = spec.wires.find(([, to]) => to === id()) ?? [];
       const source = from?.includes('.') ? 'node' : 'switch';

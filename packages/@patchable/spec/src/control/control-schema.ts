@@ -74,12 +74,24 @@ const picture = v.pipe(
 );
 
 /**
+ * The path of a line, as SVG has it: its commands and numbers, and nothing else,
+ * so that it is only ever a shape.
+ */
+const geometry = v.pipe(
+  v.string(),
+  v.regex(/^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]*$/, 'A line is a path of SVG commands and numbers.'),
+);
+
+/** The id of the LED that shines from inside a part. */
+const lamp = v.optional(IdSchema);
+
+/**
  * Objects are strict throughout the format: a misspelled field from a person or
  * an agent should fail loudly instead of being dropped.
  */
 export const ControlSchema = v.variant('kind', [
   v.strictObject({ kind: v.literal('knob'), ...range, style: dial }),
-  v.strictObject({ kind: v.literal('slider'), ...range }),
+  v.strictObject({ kind: v.literal('slider'), ...range, lamp }),
   v.strictObject({
     kind: v.literal('switch'),
     ...base,
@@ -98,6 +110,7 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('button'),
     ...base,
     ...about,
+    lamp,
     mode: v.optional(v.picklist(['momentary', 'toggle'])),
     // A square one is a pad, which lights up while it is down.
     shape: v.optional(v.picklist(['round', 'square'])),
@@ -120,6 +133,8 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('led'),
     ...base,
     behaviour: v.optional(v.picklist(ledBehaviours)),
+    // For a bipolar one: what it shines in below zero.
+    negative: v.optional(v.picklist(colors)),
     // Where a gate turns on, as a share of full level.
     threshold: v.optional(v.pipe(NumberSchema, v.minValue(0), v.maxValue(1))),
     color: v.optional(v.picklist(colors)),
@@ -161,6 +176,18 @@ export const ControlSchema = v.variant('kind', [
     color: v.optional(v.picklist(colors)),
   }),
   v.strictObject({ kind: v.literal('image'), ...printed, source: picture }),
+  // A line drawn on the panel from its place, straight or curved.
+  v.strictObject({
+    kind: v.literal('line'),
+    ...base,
+    // In panel pixels, from the place of the line.
+    d: geometry,
+    width: v.optional(v.pipe(NumberSchema, v.minValue(0))),
+    dashed: v.optional(v.boolean()),
+    filled: v.optional(v.boolean()),
+    // Left out, it takes the second ink of the module's colour.
+    color: v.optional(v.picklist(colors)),
+  }),
   // Lettering, wherever it is wanted. No control draws a name of its own.
   v.strictObject({
     kind: v.literal('label'),

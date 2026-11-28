@@ -11,6 +11,7 @@ import type { PowerState } from '../rack/power-state.js';
 import type { ControlHost } from './control-host.js';
 import { loadMeter, signalMeter } from './rack-meter.js';
 import { switchThrow } from './switch-throw.js';
+import { lampsOf } from './lamp-of.js';
 
 type Options = {
   readonly module: RackModule;
@@ -26,7 +27,11 @@ type Options = {
 export const rackHost = ({ module, patching, power }: Options): ControlHost => {
   const supply = supplyIn(module.spec);
 
+  const strength = (led: string) =>
+    distinct(derived(module.levels[led]!, (level) => Math.round(Math.abs(level) * 100) / 100));
+
   return {
+    ...lampsOf(module.spec, strength),
     module: module.id,
     value: (control) => module.values[control.id()]!,
     glow: ({ id, behaviour, threshold }) => {

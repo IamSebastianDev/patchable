@@ -6,6 +6,7 @@ import { DisplayForm } from './display-form.component.js';
 import { DecalForm } from './decal-form.component.js';
 import { ImageForm } from './image-form.component.js';
 import { LabelForm } from './label-form.component.js';
+import { LineForm } from './line-form.component.js';
 import { JackForm } from './jack-form.component.js';
 import { LedForm } from './led-form.component.js';
 import { MeterForm } from './meter-form.component.js';
@@ -32,4 +33,5 @@ export const kindForms: {
   decal: DecalForm,
   image: ImageForm,
   label: LabelForm,
+  line: LineForm,
 };

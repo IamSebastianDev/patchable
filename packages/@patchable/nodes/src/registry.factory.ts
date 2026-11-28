@@ -13,6 +13,7 @@ import { createPlayer } from './player/player.factory.js';
 import { createGrains } from './grains/grains.factory.js';
 import { createScatter } from './scatter/scatter.factory.js';
 import { createWaveform } from './waveform/waveform.factory.js';
+import { createContour } from './contour/contour.factory.js';
 import { createCrossfade } from './crossfade/crossfade.factory.js';
 import { createKeys } from './keys/keys.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
@@ -71,4 +72,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   scatter: createScatter,
   waveform: createWaveform,
   crossfade: createCrossfade,
+  contour: createContour,
 };

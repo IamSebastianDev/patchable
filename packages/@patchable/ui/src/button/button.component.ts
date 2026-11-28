@@ -2,17 +2,20 @@ import { derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ButtonHandling } from './button-handling.js';
 import { pushable } from './pushable.directive.js';
+import type { Lamp } from '../control/lamp.js';
 import './button.component.css';
 
 type ButtonProps = ButtonHandling & {
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
   readonly shape: Grain<'round' | 'square' | undefined>;
+  /** A light inside it, which makes its cap clear. */
+  readonly lamp?: Lamp | undefined;
 };
 
 /** A round cap in a collar, or a square pad, centred on its place. */
 export const Button = (props: ButtonProps) => {
-  const { down, style, shape } = props;
+  const { down, style, shape, lamp } = props;
 
   return html`
     <button
@@ -20,11 +23,23 @@ export const Button = (props: ButtonProps) => {
       class="push"
       data-part="button"
       data-down="${down}"
+      data-clear="${Boolean(lamp)}"
       data-shape="${derived(shape, (chosen) => chosen || 'round')}"
       style="${style}"
       ${pushable(props)}
     >
-      <span class="push-cap"></span>
+      <span class="push-cap">
+        ${
+          lamp
+            ? html`<span
+                class="push-light"
+                data-part="button-light"
+                data-light="${derived(lamp.color, (chosen) => chosen || 'cobalt')}"
+                style="${derived(lamp.glow, (glow) => `opacity: ${Math.sqrt(Math.max(0, glow))}`)}"
+              ></span>`
+            : ''
+        }
+      </span>
     </button>
   `;
 };

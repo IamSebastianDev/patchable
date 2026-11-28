@@ -13,6 +13,27 @@
   @apply scale-90 brightness-75;
 }
 
+/* A clear cap, as glass is, with its light behind it. */
+.push[data-clear='true'] .push-cap {
+  @apply relative size-6.5;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--color-light) 75%, transparent),
+    color-mix(in srgb, var(--color-light) 30%, transparent) 60%,
+    color-mix(in srgb, var(--color-light) 45%, transparent)
+  );
+}
+
+.push-light {
+  @apply pointer-events-none absolute inset-0 rounded-full;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-glow) 85%, var(--color-light)),
+    var(--color-glow) 60%
+  );
+  box-shadow: 0 0 10px 2px var(--color-glow);
+}
+
 /*
  * A pad, which lights up while it is down, in every finish. The selectors are as
  * long as they are to be heeded over what a finish makes of a button.

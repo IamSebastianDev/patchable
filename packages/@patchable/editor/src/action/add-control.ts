@@ -18,6 +18,8 @@ const templates = {
   meter: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'meter' }, create),
   label: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'label', text: 'Label' }, create),
+  line: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'line', d: 'M-20 0H20' }, create),
   input: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'jack', dir: 'in' }, create),
   output: (id: string, create: CreateGrain) =>
@@ -33,6 +35,7 @@ const prefixes = {
   display: 'display',
   meter: 'meter',
   label: 'label',
+  line: 'line',
   input: 'in',
   output: 'out',
 };

@@ -16,6 +16,12 @@
 }
 
 /* As tall as the component takes it to be, so it stops at the track's ends. */
+.slider-light {
+  @apply absolute top-1/2 left-1/2 z-1 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full;
+  background: var(--color-glow);
+  box-shadow: 0 0 6px 2px var(--color-glow);
+}
+
 .slider-cap {
   @apply bg-knob absolute inset-x-0 h-3 rounded-sm;
   top: calc((1 - var(--at)) * (var(--length) - --spacing(3)));

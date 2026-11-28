@@ -5,6 +5,7 @@ import { html } from '@grainular/nord';
 import { valueFormats } from '@patchable/spec';
 import { NumberRow } from '../rows/number-row.component.js';
 import { PickRow } from '../rows/pick-row.component.js';
+import { TextRow } from '../rows/text-row.component.js';
 import type { ControlFormProps } from './control-form-props.js';
 import { controlSizes } from '../../layout/control-sizes.js';
 
@@ -24,4 +25,5 @@ export const RangeForm = ({ model, control }: ControlFormProps<'knob' | 'slider'
   })}
   ${LightRow({ value: control.color, of: model.color })}
   ${CapRow({ value: control.cap, of: model.color })}
+  ${control.kind === 'slider' ? TextRow({ name: 'lamp', value: control.lamp }) : ''}
 `;

@@ -50,7 +50,10 @@ const builders: {
     ...range({ kind: 'knob', spec, create }),
     style: create(spec.kind === 'knob' ? spec.style : undefined),
   }),
-  slider: (spec, create) => range({ kind: 'slider', spec, create }),
+  slider: (spec, create) => ({
+    ...range({ kind: 'slider', spec, create }),
+    lamp: create(spec.kind === 'slider' ? spec.lamp : undefined),
+  }),
   switch: (spec, create) => ({
     kind: 'switch',
     ...base(spec, create),
@@ -68,6 +71,7 @@ const builders: {
     ...base(spec, create),
     ...about(spec, create),
     mode: create(spec.mode),
+    lamp: create(spec.lamp),
     shape: create(spec.shape),
     color: create(spec.color),
     cap: create(spec.cap),
@@ -87,6 +91,7 @@ const builders: {
     kind: 'led',
     ...base(spec, create),
     behaviour: create(spec.behaviour),
+    negative: create(spec.negative),
     threshold: create(spec.threshold),
     color: create(spec.color),
     size: create(spec.size),
@@ -124,6 +129,15 @@ const builders: {
     size: create(spec.size),
     turn: create(spec.turn),
     blend: create(spec.blend),
+  }),
+  line: (spec, create) => ({
+    kind: 'line',
+    ...base(spec, create),
+    d: create(spec.d),
+    width: create(spec.width),
+    dashed: create(spec.dashed),
+    filled: create(spec.filled),
+    color: create(spec.color),
   }),
   label: (spec, create) => ({
     kind: 'label',
