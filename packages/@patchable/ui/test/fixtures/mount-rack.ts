@@ -44,6 +44,8 @@ export const mountRack = () => {
   const memory = memoryPatches();
 
   const host = document.createElement('div');
+  // The app gives it the window; on its own it would have no height to fill.
+  host.style.height = '100vh';
   document.body.replaceChildren(host);
 
   mount(

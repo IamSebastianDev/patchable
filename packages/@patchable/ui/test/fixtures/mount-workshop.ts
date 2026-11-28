@@ -41,6 +41,8 @@ export const mountWorkshop = (bench?: Bench) => {
   };
 
   const host = document.createElement('div');
+  // The app gives it the window; on its own it would have no height to fill.
+  host.style.height = '100vh';
   document.body.replaceChildren(host);
   mount(() => Workshop({ editor, library, onSave: save, onDeleteModule, usedBy, bench }), {
     to: host,
