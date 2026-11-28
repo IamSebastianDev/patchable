@@ -1,6 +1,7 @@
 import { derived } from '@grainular/grains';
-import { supplies } from '@patchable/modules';
+import { mkPwr } from '@patchable/modules';
 import type { PatchFiles } from '@patchable/ui';
+import { starter } from '../patch/starter.js';
 import { createPatches } from '../storage/create-patches.js';
 import { database } from './database.js';
 import { fromKept } from './from-kept.js';
@@ -21,12 +22,18 @@ const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
 const onOpen: PatchFiles['onOpen'] = (id) => {
   const found = saved.patches().find((patch) => patch.id === id);
   // A new rack comes with the small supply.
-  const [spec] = supplies;
-  const unit = { id: 'psu', spec, source: `builtin:${spec.name}`, at: { row: 0, x: 0 } };
+  const source = `builtin:${mkPwr.name}`;
+  const unit = { id: 'psu', spec: mkPwr, source, at: { row: 0, x: 0 } };
   const empty = { modules: [unit], cables: [], screws: rack.screws() };
 
   rack.replace(found ? fromKept(found.rack) : empty);
   session.set({ patch: found?.id, saved: JSON.stringify(toKept(rack.patch())) });
+};
+
+/** Puts the intro patch in the rack, as a patch not yet saved under a name. */
+const onIntro = () => {
+  rack.replace({ ...starter, screws: rack.screws() });
+  session.set({ patch: undefined, saved: JSON.stringify(toKept(rack.patch())) });
 };
 
 export const patchFiles: PatchFiles = {
@@ -35,4 +42,5 @@ export const patchFiles: PatchFiles = {
   unsaved,
   onSave,
   onOpen,
+  onIntro,
 };
