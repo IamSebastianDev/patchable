@@ -33,6 +33,8 @@ export type ControlHost = {
   readonly view: (control: ModelBy['display']) => Grain<View | undefined>;
   /** Takes what was picked on the menu of a display, where there is anyone to. */
   readonly choose?: (control: ModelBy['display'], item: string, value: string) => void;
+  /** Takes a file offered on the menu of a display, where there is anyone to. */
+  readonly offer?: (control: ModelBy['display'], item: string, file: File) => void;
   /** What a meter shows. */
   readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */

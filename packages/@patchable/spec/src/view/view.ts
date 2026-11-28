@@ -14,6 +14,8 @@ export type TracesView = {
   /** The lowest and highest of each column in turn, for a channel that is patched. */
   readonly a: Float32Array | undefined;
   readonly b: Float32Array | undefined;
+  /** Places to mark across it, each a share of the way from 0 to 1. */
+  readonly marks?: readonly number[] | undefined;
 };
 
 /** Levels side by side, as a meter or a spectrum has them. */
@@ -29,6 +31,8 @@ export type MenuItem = {
   readonly label: string;
   readonly value: string;
   readonly options: readonly { readonly value: string; readonly label: string }[];
+  /** Where a file may be offered to pick instead: the kinds of file, as `accept` has them. */
+  readonly accept?: string | undefined;
 };
 
 /**

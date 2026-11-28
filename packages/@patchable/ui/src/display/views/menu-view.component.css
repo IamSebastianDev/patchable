@@ -33,3 +33,7 @@
     @apply cursor-pointer rounded-sm px-2 py-1;
   }
 }
+
+.screen-load {
+  @apply cursor-pointer text-center opacity-60 hover:opacity-100;
+}

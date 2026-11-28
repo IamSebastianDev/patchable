@@ -11,6 +11,15 @@ type Report = { readonly kind: 'fault'; readonly fault: Fault | undefined };
 const isReport = (told: unknown): told is Report =>
   typeof told === 'object' && told !== null && 'kind' in told && told.kind === 'fault';
 
+/** What a node adds on the main thread to what its processor does. */
+export type Extension = Pick<NodeInstance, 'view' | 'choose' | 'chosen' | 'dispose'> & {
+  /** Takes what the processor says. */
+  readonly hear: (told: unknown) => void;
+};
+
+/** Tells the processor something, once there is one to tell. */
+export type Send = (message: unknown) => void;
+
 type Processor = {
   /** The name it is registered under. */
   readonly name: string;
@@ -18,6 +27,11 @@ type Processor = {
   readonly manifest: NodeManifest;
   /** For one with code: makes it ready, here, before the processor gets it. */
   readonly prepare?: (code: string) => Prepared;
+  /**
+   * For one that does more than process. It is run whether or not it is listened
+   * to, as it may have something to take in or to show.
+   */
+  readonly extend?: (context: BaseAudioContext, send: Send) => Extension;
 };
 
 const asWritten = (code: string): Prepared => ({ code });
@@ -37,7 +51,8 @@ const asWritten = (code: string): Prepared => ({ code });
  * there from the start. Only the inputs that are wired are joined to it, so that
  * it can tell which are not.
  */
-export const processorNode = ({ name, source, manifest, prepare = asWritten }: Processor) => {
+export const processorNode = (options: Processor) => {
+  const { name, source, manifest, prepare = asWritten, extend } = options;
   const load = processorLoader(source);
   const ports = Object.entries(manifest.inputs);
   const signals = ports.flatMap(([port, { type }]) => (type === 'sig' ? [port] : []));
@@ -54,6 +69,16 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
     const settings = new Map<string, number>();
     let node: AudioWorkletNode | undefined;
     let disposed = false;
+    // What there was to tell before there was anyone to tell it to.
+    let waiting: readonly unknown[] = [];
+    const send: Send = (message) => {
+      if (!node) return void (waiting = [...waiting, message]);
+
+      // A port to the audio thread has no origin to name.
+      // oxlint-disable-next-line unicorn/require-post-message-target-origin
+      node.port.postMessage(message);
+    };
+    const extension = extend?.(context, send);
     // The latest the processor has said, for those that say anything.
     let latest: unknown;
     // What the processor says is wrong, and why code never reached it: apart, as
@@ -61,6 +86,7 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
     let thrown: Fault | undefined;
     let unreadable: Fault | undefined;
     const hear = ({ data }: MessageEvent<unknown>) => {
+      if (extension) return extension.hear(data);
       if (isReport(data)) return ({ fault: thrown } = data);
 
       latest = data;
@@ -71,7 +97,7 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
     // Whether something is patched to each signal input, in their order.
     let patched = signals.map(() => false);
     // Only what is heard is run: this hears a node, and lets nothing through.
-    const unheard = manifest.code && new GainNode(context, { gain: 0 });
+    const unheard = (manifest.code || extension) && new GainNode(context, { gain: 0 });
     unheard?.connect(context.destination);
 
     const apply = (port: string, value: number) => {
@@ -135,6 +161,8 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
       node.port.start();
+      waiting.forEach(send);
+      waiting = [];
       settings.forEach((value, port) => (node!.parameters.get(port)!.value = value));
       signals.forEach((port, index) => {
         if (wired.has(port)) gates.get(port)!.connect(node!, 0, index);
@@ -146,6 +174,7 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
 
     const dispose = () => {
       disposed = true;
+      extension?.dispose();
       // A port to the audio thread has no origin to name.
       // oxlint-disable-next-line unicorn/require-post-message-target-origin
       node?.port.postMessage('stop');
@@ -163,6 +192,12 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
     const coded = manifest.code && { rewrite, tellPatched, fault: () => unreadable ?? thrown };
     const outputs = Object.fromEntries(ends);
 
-    return { inputs, outputs, ready, view: () => latest, ...coded, dispose };
+    const extended = extension && {
+      view: extension.view!,
+      choose: extension.choose!,
+      chosen: extension.chosen!,
+    };
+
+    return { inputs, outputs, ready, view: () => latest, ...coded, ...extended, dispose };
   };
 };

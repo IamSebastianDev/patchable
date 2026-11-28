@@ -14,6 +14,7 @@ import { createMacro } from './macro/macro.factory.js';
 import { createMidi } from './midi/midi.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
+import { createSampler } from './sampler/sampler.factory.js';
 import { createShaper } from './shaper/shaper.factory.js';
 import { createSampleHold } from './sample-hold/sample-hold.factory.js';
 import { createSlew } from './slew/slew.factory.js';
@@ -59,4 +60,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   firmware: createFirmware,
   midi: createMidi,
   keys: createKeys,
+  sampler: createSampler,
 };

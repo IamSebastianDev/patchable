@@ -30,6 +30,7 @@ export { mkDrum } from './standard/mk-drum.js';
 export { mkMacro } from './standard/mk-macro.js';
 export { mkCode } from './standard/mk-code.js';
 export { mkTape } from './standard/mk-tape.js';
+export { mkSample } from './standard/mk-sample.js';
 export { mkMidi } from './standard/mk-midi.js';
 export { mkKeys } from './standard/mk-keys.js';
 export { mkRipples } from './standard/mk-ripples.js';

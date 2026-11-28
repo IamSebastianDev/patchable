@@ -27,6 +27,7 @@ import { mkPwr } from './mk-pwr.js';
 import { mkQnt } from './mk-qnt.js';
 import { mkRipples } from './mk-ripples.js';
 import { mkRnd } from './mk-rnd.js';
+import { mkSample } from './mk-sample.js';
 import { mkScope } from './mk-scope.js';
 import { mkSeq } from './mk-seq.js';
 import { mkSlew } from './mk-slew.js';
@@ -51,6 +52,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkLfo,
   mkRnd,
   mkNoise,
+  mkSample,
   mkDrum,
   mkFltr,
   mkRipples,

@@ -82,6 +82,7 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
     },
     choose: ({ id }, item, value) =>
       module.choices?.update((all) => ({ ...all, [`${id()}.${item}`]: value })),
+    offer: ({ id }, item, file) => void module.offer?.(id(), item, file),
     // A toggle changes over with each push; any other is down while it is held.
     push: ({ id, mode }) => {
       const value = module.values[id()]!;

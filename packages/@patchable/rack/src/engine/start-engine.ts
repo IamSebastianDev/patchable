@@ -13,7 +13,7 @@ type EngineModule = {
   readonly levels: Readonly<Record<string, WritableGrain<number>>>;
   readonly views?: Readonly<Record<string, WritableGrain<View | undefined>>>;
   /** What was picked on its screens, by `display.item`. */
-  readonly choices?: Grain<Readonly<Record<string, string>>>;
+  readonly choices?: WritableGrain<Readonly<Record<string, string>>>;
   /** Code by node id, for a module whose code may change while it runs. */
   readonly code?: Grain<Readonly<Record<string, string | undefined>>>;
   /** Where to say what is wrong with that code. */

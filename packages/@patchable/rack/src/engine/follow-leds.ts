@@ -10,6 +10,7 @@ type Options = {
       readonly levels: Readonly<Record<string, WritableGrain<number>>>;
       readonly views?: Readonly<Record<string, WritableGrain<View | undefined>>>;
       readonly faults?: WritableGrain<Readonly<Record<string, Fault>>>;
+      readonly choices?: WritableGrain<Readonly<Record<string, string>>>;
     }[]
   >;
   readonly instances: ReadonlyMap<string, ModuleInstance>;
@@ -42,6 +43,13 @@ export const followLeds = ({ modules, instances, repeat }: Options) => {
     displays().forEach(({ id, display, view }) => {
       const given = instances.get(id)?.view(display);
       if (given) view.set(given);
+    });
+    // What a node picks for itself is kept like any other pick.
+    modules().forEach(({ id, choices }) => {
+      const own = instances.get(id)?.picks();
+      if (choices && own && Object.keys(own).length > 0) {
+        choices.update((all) => ({ ...all, ...own }));
+      }
     });
     modules().forEach(({ id, faults }) => {
       const found = faults && instances.get(id)?.faults();

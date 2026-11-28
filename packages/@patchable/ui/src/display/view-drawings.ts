@@ -13,7 +13,10 @@ type ViewOf<K extends Kind> = Extract<View, { kind: K }>;
 type Drawings = {
   readonly [K in Kind]: (
     view: Grain<ViewOf<K>>,
-    choose: (item: string, value: string) => void,
+    handlers: {
+      readonly onChoose: (item: string, value: string) => void;
+      readonly onOffer: (item: string, file: File) => void;
+    },
   ) => ComponentFragment;
 };
 

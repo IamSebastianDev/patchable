@@ -1,7 +1,7 @@
 const NAME = 'patchable';
-const VERSION = 2;
+const VERSION = 3;
 /** What the database holds, one object store each, keyed by `id`. */
-const STORES = ['modules', 'patches', 'state'] as const;
+const STORES = ['modules', 'patches', 'state', 'samples'] as const;
 
 type Store = (typeof STORES)[number];
 
@@ -19,7 +19,7 @@ const committed = (transaction: IDBTransaction) =>
 
 /**
  * The browser's database, as much of it as is needed. It is IndexedDB rather
- * than local storage because modules carry pictures.
+ * than local storage because modules carry pictures, and sounds are kept.
  */
 export const openDatabase = () => {
   const request = indexedDB.open(NAME, VERSION);

@@ -58,6 +58,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Play',
     description: 'Turns an octave of buttons into pitch, gate and trigger.',
   },
+  sampler: {
+    title: 'Sampler',
+    group: 'Sources',
+    description: 'Plays and records sounds: once, looped or backwards, at any pitch.',
+  },
   biquadFilter: {
     title: 'Filter',
     group: 'Filters and shaping',

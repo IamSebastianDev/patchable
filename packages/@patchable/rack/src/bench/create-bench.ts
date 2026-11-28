@@ -1,5 +1,11 @@
 import { derived, grain, readonly, type Grain } from '@grainular/grains';
-import { type MidiSource, setMidiSource, setOutputLevel } from '@patchable/nodes/factories';
+import {
+  type MidiSource,
+  type SampleStore,
+  setMidiSource,
+  setOutputLevel,
+  setSampleStore,
+} from '@patchable/nodes/factories';
 import { isSamePlug, type Cable, type Fault, type ModuleSpec, type Plug } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { startEngine } from '../engine/start-engine.js';
@@ -15,6 +21,8 @@ type Options = {
   readonly repeat?: (tick: () => void) => () => void;
   /** Where notes come from, for modules that listen for them. */
   readonly midi?: MidiSource | undefined;
+  /** The sounds there are, for modules that play and record them. */
+  readonly samples?: SampleStore | undefined;
 };
 
 const placed = { row: 0, x: 0 };
@@ -28,7 +36,8 @@ const kept = ({ values }: RackModule) =>
  * patched to each other by hand. Needs no supply. Cables and knobs are kept from
  * one run to the next, and none of it is part of the module.
  */
-export const createBench = ({ openAudio, volume, repeat = eachFrame, midi }: Options) => {
+export const createBench = (options: Options) => {
+  const { openAudio, volume, repeat = eachFrame, midi, samples } = options;
   const rail = createRackModule({ id: 'bench', spec: benchSpec, at: placed });
   const module = grain<RackModule | undefined>(undefined);
   const cables = grain<readonly Cable[]>([]);
@@ -57,12 +66,13 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame, midi }: Opt
     stop();
     code.set(codeOf(spec));
 
-    const draft = createRackModule({ id: 'draft', spec, at: placed, values, choices });
+    const draft = createRackModule({ id: 'draft', spec, at: placed, values, choices }, samples);
     // What has lost its jack since the last run has nowhere to go.
     cables.set(fittingCables({ modules: [rail, draft], cables: cables() }));
 
     const { context, close } = openAudio();
     if (midi) setMidiSource(context, midi);
+    if (samples) setSampleStore(context, samples);
     const unplugged = grain<Readonly<Record<string, number>>>({});
     const end = startEngine({
       modules: grain([rail, { ...draft, code, faults }]),

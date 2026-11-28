@@ -12,6 +12,8 @@ export type RackModule = {
   readonly levels: Readonly<Record<string, Grain<number>>>;
   /** What was picked on its screens, by `display.item`. */
   readonly choices?: WritableGrain<Readonly<Record<string, string>>>;
+  /** Takes a file offered on a screen. */
+  readonly offer?: (display: string, item: string, file: File) => Promise<void>;
   /** What each display is given by a node. */
   readonly views?: Readonly<Record<string, Grain<View | undefined>>>;
 };

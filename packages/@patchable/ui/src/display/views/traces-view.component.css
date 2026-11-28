@@ -24,6 +24,10 @@
   & .traces-b {
     @apply stroke-screen-b;
   }
+
+  & .traces-marks {
+    @apply stroke-screen-b;
+  }
 }
 
 /* Print has no light: its glass is a block of ink. */

@@ -109,6 +109,20 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     nodes.get(from.split('.')[0]!)?.choose?.(item, value);
   };
 
+  /** What nodes have picked for themselves since last asked, by the `display.item` of their menu. */
+  const picks = () =>
+    Object.fromEntries(
+      [...nodes].flatMap(([id, node]) => {
+        const own = node.chosen?.();
+        if (!own) return [];
+
+        // Kept under the display that shows the menu, as what is picked there is.
+        return spec.wires
+          .filter(([from, to]) => from.startsWith(`${id}.`) && views.get(to)?.()?.kind === 'menu')
+          .map(([, to]) => [`${to}.${own.item}`, own.value] as const);
+      }),
+    );
+
   /** Gives a node that runs code other code, without taking anything down. */
   const rewrite = (node: string, code: string | undefined) => nodes.get(node)?.rewrite?.(code);
 
@@ -134,7 +148,20 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     });
   };
 
-  return { set, connect, inlet, level, view, choose, rewrite, faults, drift, ready, dispose };
+  return {
+    set,
+    connect,
+    inlet,
+    level,
+    view,
+    choose,
+    picks,
+    rewrite,
+    faults,
+    drift,
+    ready,
+    dispose,
+  };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

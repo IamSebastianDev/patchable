@@ -12,6 +12,7 @@ import { macro } from './macro/macro.manifest.js';
 import { firmware } from './firmware/firmware.manifest.js';
 import { keys } from './keys/keys.manifest.js';
 import { midi } from './midi/midi.manifest.js';
+import { sampler } from './sampler/sampler.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { scope } from './scope/scope.manifest.js';
@@ -68,6 +69,7 @@ export const manifests = {
   firmware,
   midi,
   keys,
+  sampler,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

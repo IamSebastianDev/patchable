@@ -13,6 +13,7 @@ import {
   random,
   reverb,
   sampleHold,
+  sampler,
   scope,
   selector,
   sequencer,
@@ -61,5 +62,6 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   macro: settingsForm(macro),
   firmware: settingsForm(firmware),
   midi: settingsForm(midi),
+  sampler: settingsForm(sampler),
   keys: settingsForm(keys),
 };

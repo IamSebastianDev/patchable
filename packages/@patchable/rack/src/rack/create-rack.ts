@@ -17,7 +17,13 @@ import {
 import { eachFrame } from '../engine/each-frame.js';
 import { createRecorder } from '../recording/create-recorder.js';
 import { createRackHistory } from '../history/create-rack-history.js';
-import { type MidiSource, setMidiSource, setOutputLevel } from '@patchable/nodes/factories';
+import {
+  type MidiSource,
+  type SampleStore,
+  setMidiSource,
+  setOutputLevel,
+  setSampleStore,
+} from '@patchable/nodes/factories';
 import { startEngine } from '../engine/start-engine.js';
 import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
@@ -33,6 +39,8 @@ type Options = {
   readonly patch: RackPatch;
   /** Where the sound goes. Injected, so that a rack can also render offline. */
   readonly openAudio: () => { readonly context: BaseAudioContext; readonly close: () => void };
+  /** The sounds there are, for modules that play and record them. */
+  readonly samples?: SampleStore | undefined;
   /** Where notes come from, for modules that listen for them. */
   readonly midi?: MidiSource | undefined;
   /** What drives the LEDs: every screen frame, unless a test says otherwise. */
@@ -74,7 +82,7 @@ const written = ({ modules, ...rest }: State) => ({
 export const createRack = (options: Options) => {
   const { patch: initial, openAudio, repeat = eachFrame, settle = 300 } = options;
   const recorder = createRecorder(options.onRecorded ?? (() => undefined));
-  const start = opened(initial);
+  const start = opened(initial, options.samples);
   const modules = grain<readonly RackModule[]>(start.modules);
   const cables = grain<readonly Cable[]>(start.cables);
   const screws = grain<ScrewHead>(start.screws);
@@ -206,7 +214,8 @@ export const createRack = (options: Options) => {
   const add = (module: Omit<PatchModule, 'id'>) => {
     const room = { spec: module.spec, others: occupants(), size: size() };
     const at = (module.at && placeAt({ ...room, at: module.at })) ?? freePlace(room);
-    const added = createRackModule({ ...module, id: crypto.randomUUID(), at });
+    const placed = { ...module, id: crypto.randomUUID(), at };
+    const added = createRackModule(placed, options.samples);
 
     size.update((current) => grownFor(current, at, module.spec));
     modules.update((all) => [...all, added]);
@@ -297,7 +306,7 @@ export const createRack = (options: Options) => {
    * they are, and so keep sounding.
    */
   const restore = (next: RackPatch) => {
-    const state = opened(next);
+    const state = opened(next, options.samples);
     const standing = new Map(modules().map((module) => [module.id, module]));
     const restored = state.modules.map((fresh) => {
       const old = standing.get(fresh.id);
@@ -355,7 +364,7 @@ export const createRack = (options: Options) => {
 
   /** Swaps everything for another rack. */
   const replace = (next: RackPatch) => {
-    const state = opened(next);
+    const state = opened(next, options.samples);
     cables.set([]);
     modules.set([]);
     size.set(state.size);
@@ -383,6 +392,7 @@ export const createRack = (options: Options) => {
     const { context, close } = openAudio();
     audio = context;
     if (options.midi) setMidiSource(context, options.midi);
+    if (options.samples) setSampleStore(context, options.samples);
     const stop = startEngine({ modules: live, cables, strain, context, repeat });
     // Squared, so that a turn is heard as evenly as it is made.
     const apply = () => setOutputLevel(context, muted() ? 0 : volume() ** 2);

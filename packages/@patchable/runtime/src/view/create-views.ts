@@ -16,10 +16,11 @@ export const createViews = ({ spec: { controls, wires }, nodes }: Options) =>
       if (control.kind !== 'display') return [];
 
       const [from = ''] = wires.find(([, to]) => to === control.id) ?? [];
-      const source = nodes.get(from.split('.')[0]!);
+      const [id = '', port] = from.split('.');
+      const source = nodes.get(id);
 
       // A node that is looked into says nothing but views.
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      return [[control.id, () => source?.view?.() as View | undefined] as const];
+      return [[control.id, () => source?.view?.(port) as View | undefined] as const];
     }),
   );
