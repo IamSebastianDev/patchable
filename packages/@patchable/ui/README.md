@@ -155,7 +155,8 @@ round as their shorter side allows (100).
 
 A node that runs code, `firmware`, has it under the stage, in a drawer that
 stays while the module runs. Apply, Cmd or Ctrl with Enter, or leaving the field
-takes it. Code ending in `return () => { ... }` runs what is above once and the
+takes it. `patched[0]` and so on say whether a cable, or another node, is patched
+to an input. Code ending in `return () => { ... }` runs what is above once and the
 returned function per sample. A running module gets it without stopping, and what is wrong with it is
 said underneath. The code is saved with the module. It runs once per sample on
 the audio thread, with no page to reach. Its loops share a million rounds for

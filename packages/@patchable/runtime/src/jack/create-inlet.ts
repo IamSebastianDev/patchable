@@ -2,6 +2,8 @@ type Options = {
   readonly node: AudioNode;
   /** What the jack hears while nothing is patched into it. */
   readonly normal?: AudioNode | undefined;
+  /** Told as a cable comes or goes. */
+  readonly changed?: (() => void) | undefined;
 };
 
 /**
@@ -9,7 +11,7 @@ type Options = {
  * connected, so the inlet keeps track: a cable occupies it, which breaks the
  * normal until the cable is released. One jack takes one cable.
  */
-export const createInlet = ({ node, normal }: Options) => {
+export const createInlet = ({ node, normal, changed }: Options) => {
   normal?.connect(node);
 
   let occupied = false;
@@ -19,6 +21,7 @@ export const createInlet = ({ node, normal }: Options) => {
 
     occupied = true;
     normal?.disconnect(node);
+    changed?.();
 
     // Each cable gets its own release, so a stale one cannot undo a later cable.
     let released = false;
@@ -29,10 +32,11 @@ export const createInlet = ({ node, normal }: Options) => {
       released = true;
       occupied = false;
       normal?.connect(node);
+      changed?.();
     };
   };
 
-  return { node, occupy };
+  return { node, occupy, occupied: () => occupied };
 };
 
 export type Inlet = ReturnType<typeof createInlet>;

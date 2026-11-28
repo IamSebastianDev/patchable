@@ -68,6 +68,8 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
     // The code as written, and the latest of it that could be made ready.
     let written: string | undefined;
     let compiled: Prepared = {};
+    // Whether something is patched to each signal input, in their order.
+    let patched = signals.map(() => false);
     // Only what is heard is run: this hears a node, and lets nothing through.
     const unheard = manifest.code && new GainNode(context, { gain: 0 });
     unheard?.connect(context.destination);
@@ -128,7 +130,7 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
         numberOfOutputs: sounded.length,
         outputChannelCount: sounded.map(() => 1),
         // Goes along, so that it is there from the first sample.
-        processorOptions: compiled,
+        processorOptions: { ...compiled, patched },
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
@@ -152,7 +154,13 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
       );
     };
 
-    const coded = manifest.code && { rewrite, fault: () => unreadable ?? thrown };
+    const tellPatched = (now: Readonly<Record<string, boolean>>) => {
+      patched = signals.map((port) => now[port] ?? false);
+      // A port to the audio thread has no origin to name.
+      // oxlint-disable-next-line unicorn/require-post-message-target-origin
+      node?.port.postMessage({ patched });
+    };
+    const coded = manifest.code && { rewrite, tellPatched, fault: () => unreadable ?? thrown };
     const outputs = Object.fromEntries(ends);
 
     return { inputs, outputs, ready, view: () => latest, ...coded, dispose };

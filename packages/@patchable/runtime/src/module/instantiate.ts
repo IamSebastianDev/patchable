@@ -3,6 +3,7 @@ import { createSetters } from '../control/create-setters.js';
 import { createJacks } from '../jack/create-jacks.js';
 import { createLeds } from '../led/create-leds.js';
 import { createNodes } from '../node/create-nodes.js';
+import { tellPatched } from '../node/tell-patched.js';
 import { createViews } from '../view/create-views.js';
 import { connectWires } from '../wire/connect-wires.js';
 import { parseSpec } from './parse-spec.js';
@@ -16,7 +17,10 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
   const spec = parseSpec(input);
 
   const nodes = createNodes({ spec, context });
-  const jacks = createJacks({ spec, context });
+  // Cables come and go only once everything here is made.
+  const jacks = createJacks({ spec, context, changed: () => retell() });
+  const retell = tellPatched({ spec, nodes, inlets: jacks.inlets });
+  retell();
   const leds = createLeds({ spec, context });
   const lamps = new Map([...leds].map(([id, { node }]) => [id, node]));
   const buttons = createButtons({ spec, context });

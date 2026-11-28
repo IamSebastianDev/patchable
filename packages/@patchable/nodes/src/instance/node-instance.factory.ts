@@ -9,6 +9,8 @@ export type NodeInstance = {
   readonly view?: () => unknown;
   /** For a node that runs code: gives it other code, or its own again. */
   readonly rewrite?: (code: string | undefined) => void;
+  /** For a node that wants to know: which of its inputs something is patched to. */
+  readonly tellPatched?: (patched: Readonly<Record<string, boolean>>) => void;
   /** What is wrong with that code, if anything. */
   readonly fault?: () => Fault | undefined;
   /** For a node that is not at once complete: settles when it is. */

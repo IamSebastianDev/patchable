@@ -34,6 +34,10 @@ const source = processorSource({
     this.set = new Array(8).fill(0);
     this.out = new Array(4).fill(0);
     this.high = [];
+    // Kept the one list, so that code which holds on to it sees it change.
+    this.patched = new Array(8).fill(false);
+    this.patch = (now) => now?.forEach((value, port) => { this.patched[port] = value; });
+    this.patch(options.processorOptions.patched);
     this.state = {};
     // What there is to show, until it is handed over, and the text last handed.
     this.pending = undefined;
@@ -114,14 +118,15 @@ const source = processorSource({
     this.compile = ({ code, staged }) => {
       try {
         const made = new Function(
-          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop', 'plot', 'bars',
+          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop', 'plot', 'bars', 'patched',
           '"use strict";\\n' + code,
         );
         this.rounds = 0;
         this.tick = staged
           ? made(
               this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
-              this.loop, this.plot, this.bars)
+              this.loop, this.plot, this.bars,
+              this.patched)
           : made;
         this.report();
       } catch (error) {
@@ -131,7 +136,10 @@ const source = processorSource({
     // There is none where what was written could not be read.
     if (options.processorOptions.code !== undefined) this.compile(options.processorOptions);
   `,
-  hear: `this.compile(data);`,
+  hear: `
+    if (data.patched && data.code === undefined) this.patch(data.patched);
+    else this.compile(data);
+  `,
   block: `
     if (!this.tick) return !this.done;
 
@@ -146,7 +154,7 @@ const source = processorSource({
 
         const result = this.tick(
           this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
-          this.loop, this.plot, this.bars);
+          this.loop, this.plot, this.bars, this.patched);
         if (typeof result === 'number') this.out[0] = result;
 
         for (let port = 0; port < 4; port += 1) {

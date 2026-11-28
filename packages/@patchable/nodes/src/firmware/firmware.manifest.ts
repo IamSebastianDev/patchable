@@ -18,7 +18,7 @@ return () => {
  * Runs code of your own. Code that ends in `return () => { ... }` runs once, and
  * what it returns runs once per sample; other code is itself run per sample.
  * Either is the body of a function given:
- * `inputs`, the eight signals; `p`, the eight values; `out`, four to write,
+ * `inputs`, the eight signals; `patched`, whether something is patched to each; `p`, the eight values; `out`, four to write,
  * zero until written; `state`, which is kept; `sampleRate`; `rising(slot,
  * value)`, true as a value goes above 0.5, told apart by slot; and `show(text)`,
  * `plot(a, b)` and `bars(values)`, for a display wired to `view`: text, one or
