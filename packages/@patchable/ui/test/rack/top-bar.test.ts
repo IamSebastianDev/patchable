@@ -104,3 +104,21 @@ test('records only while powered, and shows that it does', async () => {
   expect(asked).toEqual(['record']);
   await expect.poll(() => button.dataset['recording']).toBe('true');
 });
+
+const pressM = (target: Element, init: KeyboardEventInit = {}) =>
+  target.dispatchEvent(new KeyboardEvent('keydown', { key: 'm', bubbles: true, ...init }));
+
+test('mutes and unmutes with M, but not while typing or with Cmd', async () => {
+  const { volume } = bar();
+  await expect.poll(() => part('mute')).toBeTruthy();
+  const field = document.body.appendChild(document.createElement('input'));
+
+  pressM(field);
+  pressM(document.body, { metaKey: true });
+  expect(volume()).toBe(0.8);
+  pressM(document.body);
+  expect(volume()).toBe(0);
+  pressM(part('mute'), { key: 'M' });
+
+  expect(volume()).toBe(0.8);
+});

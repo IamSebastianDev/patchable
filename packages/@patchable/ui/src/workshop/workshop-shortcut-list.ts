@@ -12,5 +12,6 @@ export const workshopShortcutList: readonly Shortcut[] = [
   ['Scroll', 'move, zoom with ⌘'],
   ['⌘Z  ⇧⌘Z', 'undo, redo'],
   ['⌘S', 'save the module'],
+  ['M', 'mute'],
   ['?', 'hide this'],
 ];
