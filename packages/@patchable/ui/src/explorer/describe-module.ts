@@ -2,31 +2,40 @@ import type { Control, ModuleSpec } from '@patchable/spec';
 import { jackTitle } from '../jack/jack-title.js';
 import { formatValue } from '../shared/format-value.js';
 
-/** A part by name, and what there is to say about it. */
-export type Part = { readonly name: string; readonly about: string };
+/** A part by name, what can be told from the spec, and what its maker says of it. */
+export type Part = {
+  readonly name: string;
+  readonly about: string;
+  readonly description?: string | undefined;
+};
 
 type Of<K> = Extract<Control, { kind: K }>;
 
-/** Ids are what parts are called, written the way a program likes them. */
-const named = (id: string) => id.replaceAll('_', ' ');
+/** Without a name of its own, a part goes by its id, written to be read. */
+const named = ({ id, name }: { readonly id: string; readonly name?: string | undefined }) =>
+  name || id.replaceAll('_', ' ');
 
-const range = ({ id, min, max, default: initial, format }: Of<'knob' | 'slider'>) => {
+const range = (control: Of<'knob' | 'slider'>) => {
+  const { min, max, default: initial, format } = control;
   const printed = (value: number) => formatValue(value, format);
 
   return {
-    name: named(id),
+    name: named(control),
     about: `${printed(min)} to ${printed(max)}, starts at ${printed(initial)}`,
+    description: control.description,
   };
 };
 
-const options = ({ id, options: all, labels = all }: Of<'switch'>) => ({
-  name: named(id),
-  about: labels.join(', '),
+const options = (control: Of<'switch'>) => ({
+  name: named(control),
+  about: (control.labels ?? control.options).join(', '),
+  description: control.description,
 });
 
-const pressed = ({ id, mode }: Of<'button'>) => ({
-  name: named(id),
-  about: mode === 'toggle' ? 'stays on when pressed' : 'on while held',
+const pressed = (control: Of<'button'>) => ({
+  name: named(control),
+  about: control.mode === 'toggle' ? 'stays on when pressed' : 'on while held',
+  description: control.description,
 });
 
 /** What can be worked by hand on a panel, and how far. */
@@ -45,9 +54,12 @@ export const describeModule = (spec: ModuleSpec) => {
 
       // `Gate in` says its direction, which the list it is in does already.
       const [carries] = jackTitle(spec, control.id, dir).split(' ');
-      const normal = control.normal ? `, from ${named(control.normal)} while unpatched` : '';
+      const source = spec.controls.find(({ id }) => id === control.normal);
+      const from = source?.kind === 'jack' ? `, from ${named(source)} while unpatched` : '';
 
-      return [{ name: named(control.id), about: `${carries}${normal}` }];
+      return [
+        { name: named(control), about: `${carries}${from}`, description: control.description },
+      ];
     });
 
   return {

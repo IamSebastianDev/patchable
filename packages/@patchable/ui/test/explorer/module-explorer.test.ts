@@ -2,7 +2,9 @@ import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
 import { oscillator, output } from '@patchable/modules';
 import { expect, test, vi } from 'vitest';
+import type { ModuleSpec } from '@patchable/spec';
 import '../../src/theme/theme.css';
+import { describeModule } from '../../src/explorer/describe-module.js';
 import { ModuleExplorer } from '../../src/explorer/module-explorer.component.js';
 import type { ModuleChoice } from '../../src/rack/module-choice.js';
 
@@ -81,4 +83,28 @@ test('picks another from the shelf, and deletes it only once confirmed', async (
   find('[data-answer="confirm"]').click();
 
   await expect.poll(() => asked).toEqual(['delete mine']);
+});
+
+test("goes by a part's name and description where it has them", () => {
+  const spec: ModuleSpec = {
+    name: 'Named',
+    controls: [
+      {
+        id: 'tune',
+        kind: 'knob',
+        name: 'Pitch',
+        description: 'How high it sounds.',
+        min: 0,
+        max: 1,
+        default: 0,
+      },
+    ],
+    nodes: [],
+    wires: [],
+  };
+
+  expect(describeModule(spec).controls[0]).toMatchObject({
+    name: 'Pitch',
+    description: 'How high it sounds.',
+  });
 });

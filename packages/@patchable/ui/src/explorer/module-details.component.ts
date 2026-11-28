@@ -26,9 +26,12 @@ const section = (title: string, parts: readonly Part[]) => html`
     <h3 class="text-muted text-xs font-bold tracking-wider uppercase">${title}</h3>
     <dl class="explorer-parts">
       ${parts.map(
-        ({ name, about }) =>
+        ({ name, about, description }) =>
           html`<dt>${name}</dt>
-            <dd>${about}</dd>`,
+            <dd>
+              <p class="text-panel-ink m-0" hidden="${!description}">${description ?? ''}</p>
+              ${about}
+            </dd>`,
       )}
     </dl>
   </section>

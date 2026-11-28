@@ -12,31 +12,30 @@ const base = ({ id, x, y, locked }: Pick<ControlModel, 'id' | 'x' | 'y' | 'locke
   ...present({ x: x(), y: y(), locked: locked() || undefined }),
 });
 
+/** An emptied field says nothing, as one never filled in does. */
+const about = ({ name, description }: ModelBy['knob' | 'slider' | 'switch' | 'button' | 'jack']) =>
+  present({ name: name() || undefined, description: description() || undefined });
+
 type Ranged = ModelBy['knob' | 'slider'];
 
-const range = ({
-  min,
-  max,
-  default: initial,
-  curve,
-  size,
-  format,
-  color,
-  cap,
-  ...rest
-}: Ranged) => ({
-  ...base(rest),
-  min: min(),
-  max: max(),
-  default: initial(),
-  ...present({
-    curve: curve(),
-    size: size(),
-    format: format() || undefined,
-    color: color(),
-    cap: cap(),
-  }),
-});
+const range = (model: Ranged) => {
+  const { min, max, default: initial, curve, size, format, color, cap, ...rest } = model;
+
+  return {
+    ...base(rest),
+    ...about(model),
+    min: min(),
+    max: max(),
+    default: initial(),
+    ...present({
+      curve: curve(),
+      size: size(),
+      format: format() || undefined,
+      color: color(),
+      cap: cap(),
+    }),
+  };
+};
 
 /** How the spec of each kind of control is read back from its model. */
 const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
@@ -49,6 +48,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   switch: (model) => ({
     kind: 'switch',
     ...base(model),
+    ...about(model),
     options: model.options(),
     ...present({
       appearance: model.appearance() || undefined,
@@ -62,6 +62,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   button: (model) => ({
     kind: 'button',
     ...base(model),
+    ...about(model),
     ...present({
       mode: model.mode(),
       shape: model.shape() || undefined,
@@ -73,6 +74,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   jack: (model) => ({
     kind: 'jack',
     ...base(model),
+    ...about(model),
     dir: model.dir(),
     ...present({ gate: model.gate(), color: model.color(), normal: model.normal()?.id() }),
   }),

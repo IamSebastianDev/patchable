@@ -15,6 +15,13 @@ const base = ({ id, x, y, locked }: Control, create: CreateGrain) => ({
   locked: create(locked),
 });
 
+type About = { readonly name?: string | undefined; readonly description?: string | undefined };
+
+const about = ({ name, description }: About, create: CreateGrain) => ({
+  name: create(name),
+  description: create(description),
+});
+
 type Ranged<K> = {
   readonly kind: K;
   readonly spec: SpecOf['knob' | 'slider'];
@@ -24,6 +31,7 @@ type Ranged<K> = {
 const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) => ({
   kind,
   ...base(spec, create),
+  ...about(spec, create),
   min: create(spec.min),
   max: create(spec.max),
   default: create(spec.default),
@@ -46,6 +54,7 @@ const builders: {
   switch: (spec, create) => ({
     kind: 'switch',
     ...base(spec, create),
+    ...about(spec, create),
     options: create(spec.options),
     appearance: create(spec.appearance),
     style: create(spec.style),
@@ -57,6 +66,7 @@ const builders: {
   button: (spec, create) => ({
     kind: 'button',
     ...base(spec, create),
+    ...about(spec, create),
     mode: create(spec.mode),
     shape: create(spec.shape),
     color: create(spec.color),
@@ -66,6 +76,7 @@ const builders: {
   jack: (spec, create) => ({
     kind: 'jack',
     ...base(spec, create),
+    ...about(spec, create),
     dir: create(spec.dir),
     gate: create(spec.gate),
     color: create(spec.color),

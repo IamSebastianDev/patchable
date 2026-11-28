@@ -30,8 +30,8 @@ export const everything: ModuleSpec = {
       labels: ['SIN', 'SQR'],
       default: 'sine',
     },
-    { id: 'push', kind: 'button', mode: 'toggle', default: true, locked: true },
-    { id: 'l', kind: 'jack', dir: 'in' },
+    { id: 'push', kind: 'button', name: 'Push', mode: 'toggle', default: true, locked: true },
+    { id: 'l', kind: 'jack', dir: 'in', name: 'Left', description: 'The left of a pair.' },
     { id: 'r', kind: 'jack', dir: 'in', gate: true, normal: 'l' },
     { id: 'out', kind: 'jack', dir: 'out', color: 'teal' },
     {

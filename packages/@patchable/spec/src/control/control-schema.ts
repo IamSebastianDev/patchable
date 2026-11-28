@@ -18,6 +18,12 @@ const base = {
   locked: v.optional(v.boolean()),
 };
 
+/** What a part is called and what it does, for whoever reads about the module. */
+const about = {
+  name: v.optional(v.string()),
+  description: v.optional(v.string()),
+};
+
 /** What a part that lights shines in; left out, in the light of its module. */
 const light = v.optional(v.picklist(colors));
 
@@ -30,6 +36,7 @@ const dial = v.optional(v.picklist(knobStyles));
 /** Knobs and sliders differ only in looks. All their numbers are real units. */
 const range = {
   ...base,
+  ...about,
   min: NumberSchema,
   max: NumberSchema,
   curve: v.optional(v.picklist(['linear', 'exp', 'square'])),
@@ -75,6 +82,7 @@ export const ControlSchema = v.variant('kind', [
   v.strictObject({
     kind: v.literal('switch'),
     ...base,
+    ...about,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
     appearance: v.optional(v.picklist(['toggle', 'rotary', 'leds'])),
     // The shape of its dial, while it is a rotary one.
@@ -88,6 +96,7 @@ export const ControlSchema = v.variant('kind', [
   v.strictObject({
     kind: v.literal('button'),
     ...base,
+    ...about,
     mode: v.optional(v.picklist(['momentary', 'toggle'])),
     // A square one is a pad, which lights up while it is down.
     shape: v.optional(v.picklist(['round', 'square'])),
@@ -98,6 +107,7 @@ export const ControlSchema = v.variant('kind', [
   v.strictObject({
     kind: v.literal('jack'),
     ...base,
+    ...about,
     dir: v.picklist(['in', 'out']),
     // A hint for whoever draws the jack. It does not restrict patching.
     gate: v.optional(v.boolean()),
