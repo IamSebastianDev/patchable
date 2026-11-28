@@ -78,3 +78,15 @@ test('keeps the amplified output shut until Gain CV opens it', async () => {
   expect((await heard(playing)).peak).toBe(0);
   expect((await heard({ ...playing, volts: { gain_cv: 1 } })).peak).toBeGreaterThan(0.15);
 });
+
+/** What it sings at with one volt on FM and the FM knob turned so far. */
+const sung = async (fm: number) =>
+  (await heard({ settings: { ...at(440, 1), fm }, volts: { fm_cv: 1 } })).hertz;
+
+test('moves its frequency by what is on FM, as far and which way the FM knob says', async () => {
+  // The knob stands in the middle, where FM does nothing.
+  expect(Math.abs((await sung(0)) - 440)).toBeLessThan(12);
+  // A fifth of the way is an octave, up one way and down the other.
+  expect(Math.abs((await sung(0.2)) - 880)).toBeLessThan(24);
+  expect(Math.abs((await sung(-0.2)) - 220)).toBeLessThan(12);
+});
