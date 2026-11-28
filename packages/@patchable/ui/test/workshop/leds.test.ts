@@ -77,6 +77,8 @@ const mountLamp = (settings: Settings) => {
         onPowerAll: () => undefined,
         onPlug: nothing,
         onUnplug: nothing,
+        onProbe: nothing,
+        reading: grain(undefined),
         onScrews: nothing,
       }),
     { to: host },

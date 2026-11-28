@@ -1,0 +1,34 @@
+/* A probe's small screen, in a jack's tooltip or by a cable. */
+@reference '../theme/theme.css';
+
+.probe {
+  @apply mt-1.5 flex w-44 flex-col gap-1 tabular-nums;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.probe-screen {
+  @apply block h-16 overflow-hidden rounded-sm;
+  /* The same glass as a module's display. */
+  background: var(--color-jack-hole);
+
+  /* The glass is lit whatever finish the panel it floats over has. */
+  & .traces .traces-a {
+    stroke: var(--color-glow);
+  }
+}
+
+.cable-probe {
+  @apply border-button-edge bg-readout text-readout-ink transition-hover pointer-events-none fixed z-50 rounded-md border px-2 pb-1.5 text-xs shadow-lg;
+
+  /* Only for a pointer that stays, as with a jack's tooltip. */
+  @starting-style {
+    opacity: 0;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}

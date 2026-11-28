@@ -42,6 +42,8 @@ export const RackPage = () => {
     onPower: rack.togglePower,
     onPowerAll: rack.toggleAll,
     onPlug: rack.plug,
+    onProbe: rack.probe,
+    reading: rack.reading,
     onUnplug: rack.unplug,
     onScrews: rack.setScrews,
     onCaseStyle: rack.setCaseStyle,

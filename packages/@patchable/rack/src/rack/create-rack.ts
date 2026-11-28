@@ -10,6 +10,7 @@ import {
   type Color,
   type Place,
   type Plug,
+  type ProbeReading,
   type ScrewHead,
   type SupplyPower,
   type Wiring,
@@ -95,6 +96,18 @@ export const createRack = (options: Options) => {
   const volume = grain(1);
   /** Silenced for the moment, whatever the volume. */
   const muted = grain(false);
+  /** The jack listened in on, and what is heard there. */
+  const probed = grain<Plug | undefined>(undefined);
+  const reading = grain<ProbeReading | undefined>(undefined);
+
+  /** Listens in on a jack, or on none. */
+  const probe = (plug?: Plug) => {
+    const current = probed();
+    // Pointing at the same jack again keeps what has been seen of it.
+    if (current && plug ? isSamePlug(current, plug) : current === plug) return;
+
+    probed.set(plug);
+  };
   /** The supplies that are switched on, and those that have cut out. */
   const switched = grain<readonly string[]>([]);
   const tripped = grain<readonly string[]>([]);
@@ -393,7 +406,14 @@ export const createRack = (options: Options) => {
     audio = context;
     if (options.midi) setMidiSource(context, options.midi);
     if (options.samples) setSampleStore(context, options.samples);
-    const stop = startEngine({ modules: live, cables, strain, context, repeat });
+    const stop = startEngine({
+      modules: live,
+      cables,
+      strain,
+      context,
+      repeat,
+      probe: { probed, reading },
+    });
     // Squared, so that a turn is heard as evenly as it is made.
     const apply = () => setOutputLevel(context, muted() ? 0 : volume() ** 2);
     apply();
@@ -439,6 +459,8 @@ export const createRack = (options: Options) => {
     volume: readonly(volume),
     setVolume: (turned: number) => volume.set(Math.min(1, Math.max(0, turned))),
     toggleAll,
+    probe,
+    reading: readonly(reading),
     mute: (on: boolean) => muted.set(on),
     recording: recorder.recording,
     toggleRecording: () => recorder.toggle(audio),

@@ -1,7 +1,7 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
-import type { Cable, Color, ScrewHead, CaseStyle, CaseSize } from '@patchable/spec';
+import type { Cable, Color, ScrewHead, CaseStyle, CaseSize, ProbeReading } from '@patchable/spec';
 import '../../src/theme/theme.css';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
@@ -41,6 +41,9 @@ export const mountRack = () => {
     { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
   ]);
   const presses: true[] = [];
+  /** Which jacks were listened in on, in order. */
+  const probes: (string | undefined)[] = [];
+  const reading = grain<ProbeReading | undefined>(undefined);
   const memory = memoryPatches();
 
   const host = document.createElement('div');
@@ -73,6 +76,8 @@ export const mountRack = () => {
         },
         cables,
         power,
+        onProbe: (plug) => void probes.push(plug && `${plug.module}.${plug.jack}`),
+        reading,
         wired: derived(wired, (ids) => ({ psu: ids })),
         screws,
         caseStyle,
@@ -121,6 +126,8 @@ export const mountRack = () => {
     screws,
     size,
     presses,
+    probes,
+    reading,
     tripped,
     load,
     brownout,

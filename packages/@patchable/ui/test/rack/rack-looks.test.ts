@@ -68,6 +68,8 @@ test('draws a module in a rack as it was designed', () => {
         onPowerAll: nothing,
         onPlug: nothing,
         onUnplug: nothing,
+        onProbe: nothing,
+        reading: grain(undefined),
         onScrews: nothing,
       }),
     { to: host },

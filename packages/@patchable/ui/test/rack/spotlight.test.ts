@@ -46,11 +46,13 @@ test('fades the cables that have nothing to do with the jack pointed at', async 
 
 const tip = (jack: Element) => jack.querySelector<HTMLElement>('[data-part="jack-tip"]')!;
 
+const said = (found: Element) => tip(found).querySelector('.jack-tip-text')!.textContent;
+
 test('says what a jack takes or gives', async () => {
   const { jack } = mountRack();
   await expect.poll(() => jack('out', 'l')).toBeTruthy();
 
-  expect([tip(jack('out', 'l')).textContent, tip(jack('vco', 'out')).textContent]).toEqual([
+  expect([said(jack('out', 'l')), said(jack('vco', 'out'))]).toEqual([
     'Left · Signal in\nAudio for the left side. Heard on both while Right is unpatched.',
     'Out · Signal out\nA sine wave.',
   ]);

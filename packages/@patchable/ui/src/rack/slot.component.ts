@@ -15,10 +15,12 @@ import type { RackModule } from '../panel/rack-module.js';
 import { carried } from './carried.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import { powerOf } from './power-state.js';
+import type { ProbeShown } from '../probe/probe-shown.js';
 
 type SlotProps = {
   readonly module: RackModule;
   readonly patching: Patching;
+  readonly probe: ProbeShown;
   /** How each supply stands, by its id. */
   readonly power: Grain<Readonly<Record<string, SupplyPower>>>;
   readonly wired: Grain<Wiring>;
@@ -34,7 +36,7 @@ type SlotProps = {
 
 /** A module in its place in the case. */
 export const Slot = (props: SlotProps) => {
-  const { module, patching, power, wired, onPower, focused, onMove, dimmed, size } = props;
+  const { module, patching, power, wired, onPower, focused, onMove, dimmed, size, probe } = props;
   const { id, spec, at } = module;
   /** The supply that feeds it, which a supply is to itself. */
   const feeder = derived(wired, (all) =>
@@ -64,7 +66,7 @@ export const Slot = (props: SlotProps) => {
       style="${style}"
       ${carried({ at, size, onMove: (place) => onMove(id, place) })}
     >
-      ${Panel({ module, patching, power: powerOf({ supply: id, power, onPower }) })}
+      ${Panel({ module, patching, probe, power: powerOf({ supply: id, power, onPower }) })}
       <span class="slot-unplugged">no power</span>
     </div>
   `;

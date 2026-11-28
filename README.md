@@ -6,6 +6,9 @@ browser.
 The record button in the top bar takes down what the rack plays while it is
 switched on, and downloads it as a WAV file.
 
+Resting the pointer on a jack or a cable in the rack probes it: a small live trace of the signal
+there, with its pitch or level.
+
 The app keeps your modules, patches and preferences in the browser's IndexedDB
 (`apps/rack/src/storage`). Modules and patches are saved when you say; the rack
 you are working on and which module is open are kept as they change. A rack names

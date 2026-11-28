@@ -15,13 +15,15 @@ type JackProps = {
   readonly patched: Grain<boolean>;
   /** What floats by it while pointed at; nothing does while this is empty. */
   readonly tip?: string | Grain<string>;
+  /** What a probe hears here, shown in the tip while it is on this jack. */
+  readonly probe?: Fragment | undefined;
   /** What the jack does when pressed. */
   readonly behaviour: Fragment;
 };
 
 /** The given point is the centre of the socket. */
 export const Jack = (props: JackProps) => {
-  const { dir, module, jack, style, state, patched, tip = '', behaviour } = props;
+  const { dir, module, jack, style, state, patched, tip = '', probe, behaviour } = props;
 
   return html`
     <button
@@ -36,9 +38,10 @@ export const Jack = (props: JackProps) => {
       ${behaviour}
     >
       <span class="jack-socket"></span>
-      <span class="jack-tip" popover="manual" data-part="jack-tip" data-axis="inline" ${floating}
-        >${tip}</span
-      >
+      <span class="jack-tip" popover="manual" data-part="jack-tip" data-axis="inline" ${floating}>
+        <span class="jack-tip-text">${tip}</span>
+        ${probe ?? ''}
+      </span>
     </button>
   `;
 };

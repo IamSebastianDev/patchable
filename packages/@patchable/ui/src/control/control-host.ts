@@ -53,5 +53,7 @@ export type ControlHost = {
     readonly behaviour: Fragment;
     /** What floats by it while pointed at. */
     readonly tip?: Grain<string>;
+    /** What a probe hears there, shown with that. */
+    readonly probe?: Fragment;
   };
 };

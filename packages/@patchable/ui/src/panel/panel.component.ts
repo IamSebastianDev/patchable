@@ -9,21 +9,23 @@ import { stencilsOf } from '../stencil/stencils-of.js';
 import { ModulePanel } from './module-panel.component.js';
 import type { RackModule } from './rack-module.js';
 import type { PowerState } from '../rack/power-state.js';
+import type { ProbeShown } from '../probe/probe-shown.js';
 
 type PanelProps = {
   readonly module: RackModule;
   readonly patching: Patching;
   readonly power: PowerState;
+  readonly probe?: ProbeShown | undefined;
 };
 
 /**
  * The front of a module in a rack. It is drawn from the same model the workshop
  * edits, which in a rack simply never changes.
  */
-export const Panel = ({ module, patching, power }: PanelProps) => {
+export const Panel = ({ module, patching, power, probe }: PanelProps) => {
   const model = createModel({ spec: module.spec, manifests });
   const layout = layoutModel(model);
-  const played = rackHost({ module, patching, power });
+  const played = rackHost({ module, patching, power, probe });
   const host = { ...played, ...stencilsOf({ model, layout, glow: played.glow }) };
 
   return ModulePanel({

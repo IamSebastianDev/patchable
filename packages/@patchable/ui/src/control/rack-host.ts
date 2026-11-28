@@ -1,5 +1,8 @@
 import { combined, derived, grain } from '@grainular/grains';
+import { $if, html } from '@grainular/nord';
 import { isSamePlug, supplyIn } from '@patchable/spec';
+import { ProbeView } from '../probe/probe-view.component.js';
+import type { ProbeShown } from '../probe/probe-shown.js';
 import type { Patching } from '../cable/create-patching.js';
 import { distinct } from '../shared/distinct.js';
 import { jackTooltip } from '../jack/jack-tooltip.js';
@@ -17,6 +20,8 @@ type Options = {
   readonly module: RackModule;
   readonly patching: Patching;
   readonly power: PowerState;
+  /** Where there is anything to listen with. */
+  readonly probe?: ProbeShown | undefined;
 };
 
 /**
@@ -24,7 +29,7 @@ type Options = {
  * follow its levels and jacks take cables. What is wired to or from a supply node
  * is about the rack's power instead.
  */
-export const rackHost = ({ module, patching, power }: Options): ControlHost => {
+export const rackHost = ({ module, patching, power, probe }: Options): ControlHost => {
   const supply = supplyIn(module.spec);
 
   const strength = (led: string) =>
@@ -116,6 +121,12 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
           all.some(({ from, to }) => isSamePlug(from, plug) || isSamePlug(to, plug)),
         ),
         behaviour: patchable({ patching, plug }),
+        // Only the jack probed has a screen, rather than every jack one unseen.
+        ...(probe && {
+          probe: html`${$if(
+            derived(probe.jack, (name) => name === `${plug.module}.${plug.jack}`),
+          ).$then(() => ProbeView(probe.reading))}`,
+        }),
         // Out of the way while a cable is in the hand.
         tip: derived(patching.drag, (drag) =>
           !drag && spoken?.kind === 'jack' ? jackTooltip(module.spec, spoken) : '',

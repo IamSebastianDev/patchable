@@ -4,6 +4,7 @@ import {
   type Cable as CablePatch,
   type Place,
   type Plug,
+  type ProbeReading,
   type SupplyPower,
   type Wiring,
 } from '@patchable/spec';
@@ -23,6 +24,9 @@ import { BackView } from '../back/back-view.component.js';
 import { Cable } from '../cable/cable.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { createPatching } from '../cable/create-patching.js';
+import { CableProbe } from '../probe/cable-probe.component.js';
+import { createProbing } from '../probe/create-probing.js';
+import { probedAt } from '../probe/probed-at.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
 import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
@@ -48,6 +52,10 @@ type RackProps = RackSidebarProps & {
   readonly modules: Grain<readonly RackModule[]>;
   readonly cables: Grain<readonly CablePatch[]>;
   readonly onPlug: (cable: CablePatch) => void;
+  /** Listens in on a jack, or on none. */
+  readonly onProbe: (plug?: Plug) => void;
+  /** What is heard there, while anything is. */
+  readonly reading: Grain<ProbeReading | undefined>;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
   /** How each supply stands, by its id. */
@@ -98,7 +106,13 @@ export const Rack = (props: RackProps) => {
   // Which side of the case is looked at, which is nothing to keep. Neither until
   // it is first turned, so that it does not come on screen turning.
   const side = grain<'front' | 'back' | ''>('');
-  const turnOver = () => side.update((current) => (current === 'back' ? 'front' : 'back'));
+  const probing = createProbing(props.onProbe);
+  const probe = { jack: probing.jack, reading: props.reading };
+  const turnOver = () => {
+    // The jacks and cables go out of sight, and what was heard on them.
+    probing.probe();
+    side.update((current) => (current === 'back' ? 'front' : 'back'));
+  };
   const { power, wired, onPower } = props;
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
@@ -136,6 +150,9 @@ export const Rack = (props: RackProps) => {
         : '';
 
     spot.set(!busy && found && isPatched(found) ? found : '');
+    // Any jack can be probed, patched or not, but not while something is dragged.
+    const dragging = busy || event.buttons > 0;
+    probing.probe(dragging ? undefined : probedAt({ jack, input, cables: cables(), event }));
   };
 
   // A module's cables are let go before it, but their drawing is torn down a
@@ -311,6 +328,7 @@ export const Rack = (props: RackProps) => {
     const { currentTarget, target, clientX, clientY } = event;
     if (!(currentTarget instanceof Element && target instanceof Element)) return;
     event.preventDefault();
+    probing.probe();
 
     const jack = target.closest<HTMLElement>('[data-jack]');
     const slot = target.closest<HTMLElement>('[data-slot], [data-board]');
@@ -345,6 +363,7 @@ export const Rack = (props: RackProps) => {
       Slot({
         module,
         patching,
+        probe,
         power,
         wired,
         size,
@@ -371,6 +390,8 @@ export const Rack = (props: RackProps) => {
           ${on('pointermove', point)}
           ${on('pointermove', level)}
           ${on('pointerleave', () => spot.set(''))}
+          ${on('pointerleave', () => probing.probe())}
+          ${on('pointerdown', () => probing.probe())}
           ${on('pointerleave', () => pointed.set(undefined))}
           ${on('contextmenu', askMenu)}
           ${on('dblclick', addWhere)}
@@ -443,6 +464,7 @@ export const Rack = (props: RackProps) => {
           </button>
         </div>
       </div>
+      ${CableProbe({ at: probing.cable, reading: props.reading })}
       ${RackSidebar({ ...props, files: loading, picked, focused, onFocus, onHover, shown })}
       ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
         // Only its own closing counts: another may have been asked for meanwhile.

@@ -1,6 +1,7 @@
 import { createButtons } from '../button/create-buttons.js';
 import { createSetters } from '../control/create-setters.js';
 import { createJacks } from '../jack/create-jacks.js';
+import { tapJack } from '../jack/tap-jack.js';
 import { createLeds } from '../led/create-leds.js';
 import { createNodes } from '../node/create-nodes.js';
 import { tellPatched } from '../node/tell-patched.js';
@@ -72,6 +73,27 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     if (!found) throw new Error(`No input jack "${jack}".`);
 
     return found;
+  };
+
+  /**
+   * Listens in on any jack, input or output, or nothing where there is no such
+   * jack. An input gives what it hears, from a cable or its normal.
+   */
+  const tap = (jack: string) => {
+    assertRunning();
+
+    const node = jacks.nodes.get(jack);
+    if (!node) return undefined;
+
+    const { read, dispose } = tapJack(node);
+
+    return {
+      read,
+      dispose: () => {
+        // Disposing has already disconnected everything.
+        if (!disposed) dispose();
+      },
+    };
   };
 
   /** How strong the signal into an LED or meter is right now, from 0 up. */
@@ -152,6 +174,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     set,
     connect,
     inlet,
+    tap,
     level,
     view,
     choose,

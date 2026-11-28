@@ -4,6 +4,7 @@ import { instantiate, type ModuleInstance } from '@patchable/runtime';
 import type { Cable } from '@patchable/spec';
 import { createBrownout } from './create-brownout.js';
 import { followCables } from './follow-cables.js';
+import { followProbe, type Probe } from './follow-probe.js';
 import { followLeds } from './follow-leds.js';
 
 type EngineModule = {
@@ -27,6 +28,8 @@ type Options = {
   readonly strain: Grain<Readonly<Record<string, number>>>;
   readonly context: BaseAudioContext;
   readonly repeat: (tick: () => void) => () => void;
+  /** The jack being listened in on, and where to say what is heard. */
+  readonly probe?: Probe;
 };
 
 /** A running module, and the way to take it down again. */
@@ -76,7 +79,8 @@ const build = (module: EngineModule, context: BaseAudioContext) => {
  * cables and the strain on its supplies. The engine only listens: changing the
  * rack is nothing but setting its grains. Returns the way to take it all down again.
  */
-export const startEngine = ({ modules, cables, strain, context, repeat }: Options) => {
+export const startEngine = (options: Options) => {
+  const { modules, cables, strain, context, repeat, probe } = options;
   const running = new Map<string, ReturnType<typeof build>>();
   const instances = new Map<string, ModuleInstance>();
 
@@ -119,7 +123,10 @@ export const startEngine = ({ modules, cables, strain, context, repeat }: Option
   ];
   const unfollow = followLeds({ modules, instances, repeat });
 
+  const unprobe = probe && followProbe({ ...probe, instances, context, repeat });
+
   return () => {
+    unprobe?.();
     unfollow();
     subscriptions.forEach((unsubscribe) => unsubscribe());
     running.forEach(({ dispose }) => dispose());

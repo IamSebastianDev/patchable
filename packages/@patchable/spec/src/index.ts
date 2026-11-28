@@ -32,6 +32,7 @@ export { type CaseStyle, caseStyles } from './patch/case-styles.js';
 export { type ScrewHead, screwHeads } from './patch/screw-heads.js';
 export { TRIP_AT } from './patch/trip-at.js';
 export type { SupplyPower } from './patch/supply-power.js';
+export type { ProbeReading } from './patch/probe-reading.js';
 export type { Wiring } from './patch/wiring.js';
 export { SUPPLY_DEFAULTS } from './supply/supply-defaults.js';
 export { supplyIn } from './supply/supply-in.js';

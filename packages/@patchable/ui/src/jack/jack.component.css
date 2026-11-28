@@ -38,7 +38,7 @@
  * cable can be dropped on whatever it lies over.
  */
 .jack-tip {
-  @apply border-button-edge bg-readout text-readout-ink pointer-events-none m-0 w-max max-w-56 rounded-md border px-2 py-1.5 text-left text-xs font-normal tracking-normal whitespace-pre-line normal-case shadow-lg;
+  @apply border-button-edge bg-readout text-readout-ink pointer-events-none m-0 w-max max-w-56 rounded-md border px-2 py-1.5 text-left text-xs font-normal tracking-normal normal-case shadow-lg;
   position: fixed;
   inset: auto;
   overflow: visible;
@@ -76,7 +76,12 @@
     }
   }
 
-  &:empty {
+  /* Nothing to say, as while a cable is in the hand. */
+  &:has(> .jack-tip-text:empty) {
     display: none;
   }
+}
+
+.jack-tip-text {
+  @apply block whitespace-pre-line;
 }
