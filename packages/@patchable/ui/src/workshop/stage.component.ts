@@ -77,7 +77,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
 
     return html`
       <div class="relative w-max" style="${anchor}">
-        ${FlipButton({ onFlip: editor.flip })}
+        <div class="absolute top-0 right-full mr-3">${FlipButton({ onFlip: editor.flip })}</div>
         <div class="absolute top-11 right-full mr-3 grid w-9 justify-items-center gap-2">
           ${GridTools(editor)} ${bench ? RunButton({ editor, bench }) : ''}
         </div>

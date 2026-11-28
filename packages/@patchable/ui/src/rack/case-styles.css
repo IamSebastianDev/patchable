@@ -5,8 +5,29 @@
  */
 @reference '../theme/theme.css';
 
+/*
+ * How thick the lid of each style is: the stack of buttons beside the case starts
+ * that far down, level with the first row.
+ */
+.rack[data-case='wood'] {
+  --lid: 14px;
+}
+
+.rack[data-case='metallic'] {
+  --lid: 12px;
+}
+
+.rack[data-case='minimal'] {
+  --lid: 1px;
+}
+
 .case {
   @apply relative box-content select-none;
+}
+
+.case-side {
+  @apply relative flex flex-col gap-1;
+  padding-top: var(--lid);
 }
 
 /*
@@ -28,8 +49,7 @@
 .case[data-case='wood'] {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.00625 0.1875' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 0 0.02 2.4 0 0 0 -0.85'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url%28%23n%29'/%3E%3C/svg%3E");
   border: solid transparent;
-  --cheek: 22px;
-  border-width: 14px var(--cheek);
+  border-width: var(--lid) 22px;
   border-radius: 10px;
   background:
     linear-gradient(var(--color-rail), var(--color-rail)) padding-box,
@@ -53,8 +73,7 @@
 .case[data-case='metallic'] {
   --brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0041667 0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url%28%23n%29' opacity='0.7'/%3E%3C/svg%3E");
   border: solid transparent;
-  --cheek: 18px;
-  border-width: 12px var(--cheek);
+  border-width: var(--lid) 18px;
   border-radius: 8px;
   background:
     linear-gradient(var(--color-rail), var(--color-rail)) padding-box,
@@ -78,7 +97,6 @@
 
 /* Minimal: a hairline around a dark well, and the strips hardly there. */
 .case[data-case='minimal'] {
-  --cheek: 1px;
   background: var(--color-rail);
   border: 1px solid var(--color-line);
   border-radius: 4px;

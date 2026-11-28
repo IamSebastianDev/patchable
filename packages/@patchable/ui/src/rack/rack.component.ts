@@ -186,8 +186,9 @@ export const Rack = (props: RackProps) => {
 
     // The case is anchored a little in from the corner, further from the left for
     // the flip button, and wants a little room beyond.
-    // The flip button to the left of the case, and the row buttons to its right.
-    const margin = { across: 124, down: 48 };
+    // The case is anchored in from the corner, further from the left for the
+    // buttons beside it, and wants a little room beyond.
+    const margin = { across: 88, down: 48 };
     const { width, height } = stage.getBoundingClientRect();
     camera.fit({
       content: { width: frame.offsetWidth, height: frame.offsetHeight },
@@ -263,7 +264,7 @@ export const Rack = (props: RackProps) => {
     if (sure) props.onRowKind(row, utility);
   };
 
-  // Which row the pointer is level with, over the case or just beside it.
+  // Which row the pointer is level with, over the case or just left of it.
   const pointed = grain<number | undefined>(undefined);
   /** As far beside the case as its row buttons stand. */
   const BESIDE = 70;
@@ -273,7 +274,7 @@ export const Rack = (props: RackProps) => {
     const frame = currentTarget.querySelector<HTMLElement>('[data-rail]')!;
     const { left, right, top, bottom } = frame.getBoundingClientRect();
     const near =
-      clientX >= left && clientX <= right + BESIDE && clientY >= top && clientY <= bottom;
+      clientX >= left - BESIDE && clientX <= right && clientY >= top && clientY <= bottom;
     const down = (clientY - top) / scaleOf(frame) - frame.clientTop;
     const row = caseGeometry(size()).rowAt(down);
 
@@ -368,8 +369,24 @@ export const Rack = (props: RackProps) => {
             if (input) shown.set('setup');
           })}
         >
-          <div class="absolute top-6 left-16 origin-top-left" style="${world}" data-world>
-            ${FlipButton({ onFlip: turnOver })}
+          <div
+            class="rack absolute top-6 left-4 flex origin-top-left items-start gap-3"
+            style="${world}"
+            data-case="${props.caseStyle}"
+            data-world
+          >
+            <div class="case-side">
+              <div class="absolute top-0 left-0">${FlipButton({ onFlip: turnOver })}</div>
+              <div class="contents" hidden="${derived(side, (current) => current === 'back')}">
+                ${$each(
+                  derived(size, ({ rows }) => Array.from({ length: rows }, (_, row) => row)),
+                ).$as((row) =>
+                  RowButton({ row, size, pointed, onConvert: (at) => void convertRow(at) }),
+                )}
+              </div>
+              <!-- As wide as a button, while there are none to be. -->
+              <span class="w-9"></span>
+            </div>
             <div
               class="case"
               style="${dimensions}"
@@ -382,13 +399,6 @@ export const Rack = (props: RackProps) => {
                 (top) =>
                   html`<div class="case-rail h-3" style="top: ${top}px" data-part="strip"></div>`,
               )}
-              <div class="contents" hidden="${derived(side, (current) => current === 'back')}">
-                ${$each(
-                  derived(size, ({ rows }) => Array.from({ length: rows }, (_, row) => row)),
-                ).$as((row) =>
-                  RowButton({ row, size, pointed, onConvert: (at) => void convertRow(at) }),
-                )}
-              </div>
               ${$if(derived(side, (current) => current !== 'back'))
                 .$then(front)
                 .$else(() =>
