@@ -80,6 +80,20 @@ test('quantiser snaps pitch down into its scale', async () => {
   expect(await play({ ...given, type: 'quantiser' }, [0.05])).toEqual([0.25]);
 });
 
+// Each of these once kept the audio thread looking for a note forever.
+test.each([
+  ['not a number', Number.NaN, 0],
+  ['endless', Number.POSITIVE_INFINITY, 0],
+  ['too large to count down from', 1e30, 1e30],
+])('quantiser gets through input that is %s', async (_, given, expected) => {
+  const played = await play(
+    { type: 'quantiser', params: { scale: 'min' }, feed: { in: constant(given) } },
+    [0.05],
+  );
+
+  expect(played[0]).toBeCloseTo(expected, -25);
+});
+
 test('selector lets one through, and moves on with each step', async () => {
   const feed = { a: constant(0.1), b: constant(0.2), step: (time: number) => Number(time > 0.05) };
 

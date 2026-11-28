@@ -14,9 +14,13 @@ const source = processorSource({
     const scale = ${JSON.stringify(SCALE_INTERVALS)}[parameters.scale[0]];
 
     for (let i = 0; i < out.length; i += 1) {
-      let note = Math.round((signal?.[i] ?? 0) * 12);
-      while (!scale.includes(((note % 12) + 12) % 12)) note -= 1;
-      out[i] = note / 12;
+      // Looked up, never counted down to: what is no number, or is too large to
+      // count down from, must not hold up the audio thread. No number reads as 0.
+      const pitch = (signal?.[i] ?? 0) * 12;
+      const note = Number.isFinite(pitch) ? Math.round(pitch) : 0;
+      const within = ((note % 12) + 12) % 12;
+      // Every scale has its root, so there is always a step at or below.
+      out[i] = (note - within + scale.findLast((step) => step <= within)) / 12;
     }
 `,
 });
