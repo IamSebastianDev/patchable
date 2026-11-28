@@ -1,0 +1,30 @@
+/*
+ * As slim as its sockets. On a screen too low to hold them all, they carry on in
+ * a second column.
+ */
+@reference '../../theme/theme.css';
+
+.bench-rail {
+  @apply bg-surface border-line shrink-0 overflow-y-auto border-r py-2;
+  width: --spacing(13);
+  columns: 1;
+  column-gap: 0;
+
+  &[data-running='false'] {
+    & .bench-group > :not(span) {
+      @apply pointer-events-none opacity-40;
+    }
+  }
+}
+
+.bench-group {
+  @apply grid justify-items-center pb-2.5;
+  break-inside: avoid;
+}
+
+@media (max-height: 760px) {
+  .bench-rail {
+    width: --spacing(26);
+    columns: 2;
+  }
+}

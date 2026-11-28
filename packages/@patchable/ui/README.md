@@ -124,3 +124,7 @@ picked from the parts or dropped on the panel: it is redrawn no larger than 768
 pixels and carried in the module as a data URL. Both lie behind everything else,
 take no part in wiring and work in every finish. A selected one has a grip at its
 corner to resize it, and either can blend with the panel under it.
+
+Given a `bench`, the workshop shows its rail of sources and listeners down the left, and
+a run button: running, the module is played and patched to the rail by hand; any change
+to it stops the run.

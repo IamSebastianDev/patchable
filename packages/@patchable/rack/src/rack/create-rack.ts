@@ -75,6 +75,8 @@ export const createRack = (options: Options) => {
   const autowire = grain(start.autowire);
   /** How loud the whole rack is, as a knob stands, from 0 to 1. */
   const volume = grain(1);
+  /** Silenced for the moment, whatever the volume. */
+  const muted = grain(false);
   /** The supplies that are switched on, and those that have cut out. */
   const switched = grain<readonly string[]>([]);
   const tripped = grain<readonly string[]>([]);
@@ -344,9 +346,9 @@ export const createRack = (options: Options) => {
     const { context, close } = openAudio();
     const stop = startEngine({ modules: live, cables, strain, context, repeat });
     // Squared, so that a turn is heard as evenly as it is made.
-    const apply = (turned: number) => setOutputLevel(context, turned * turned);
-    apply(volume());
-    const follow = volume.subscribe(apply);
+    const apply = () => setOutputLevel(context, muted() ? 0 : volume() ** 2);
+    apply();
+    const follow = combined([volume, muted]).subscribe(apply);
     // What is plugged in later can be too much as well.
     const watch = power.subscribe(() =>
       switched().forEach((id) => {
@@ -385,6 +387,7 @@ export const createRack = (options: Options) => {
     volume: readonly(volume),
     setVolume: (turned: number) => volume.set(Math.min(1, Math.max(0, turned))),
     toggleAll,
+    mute: (on: boolean) => muted.set(on),
     /** Whether there is a supply to switch. */
     hasSupply: derived(modules, () => units().length > 0),
     modules: readonly(modules),

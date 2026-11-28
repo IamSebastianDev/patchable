@@ -6,12 +6,12 @@ import { Grid3x3 } from 'lucide';
 import { Icon } from '../../shared/icon.component.js';
 
 /**
- * Shows and hides the grid, under the flip button, and while it shows, how far
+ * Shows and hides the grid, and while it shows, how far
  * apart its horizontal lines are. The back has no grid.
  */
 export const GridTools = ({ side, grid: { shown, step } }: Editor) => html`
   <div
-    class="absolute top-11 right-full mr-3 grid w-9 justify-items-center gap-2"
+    class="grid justify-items-center gap-2"
     hidden="${derived(side, (facing) => facing !== 'front')}"
   >
     <button

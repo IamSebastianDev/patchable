@@ -1,0 +1,97 @@
+import { derived, grain, readonly, type Grain } from '@grainular/grains';
+import { setOutputLevel } from '@patchable/nodes/factories';
+import { isSamePlug, type Cable, type ModuleSpec, type Plug } from '@patchable/spec';
+import { eachFrame } from '../engine/each-frame.js';
+import { startEngine } from '../engine/start-engine.js';
+import { createRackModule, type RackModule } from '../rack/create-rack-module.js';
+import { fittingCables } from '../rack/fitting-cables.js';
+import { benchSpec } from './bench-spec.js';
+
+type Options = {
+  /** Where the sound goes. Injected, so that a bench can also render offline. */
+  readonly openAudio: () => { readonly context: BaseAudioContext; readonly close: () => void };
+  /** How loud, as the rack's volume stands. */
+  readonly volume: Grain<number>;
+  readonly repeat?: (tick: () => void) => () => void;
+};
+
+const placed = { row: 0, x: 0 };
+const kept = ({ values }: RackModule) =>
+  Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value()]));
+
+/**
+ * A rack of two for trying a module out: the bench's own sources, and the module,
+ * patched to each other by hand. Needs no supply. Cables and knobs are kept from
+ * one run to the next, and none of it is part of the module.
+ */
+export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) => {
+  const rail = createRackModule({ id: 'bench', spec: benchSpec, at: placed });
+  const module = grain<RackModule | undefined>(undefined);
+  const cables = grain<readonly Cable[]>([]);
+  // What the module's knobs stood at when it last ran.
+  let values: Readonly<Record<string, number>> = {};
+  let shutDown: (() => void) | undefined;
+
+  const stop = () => {
+    const running = module();
+    if (running) values = kept(running);
+
+    shutDown?.();
+    shutDown = undefined;
+    module.set(undefined);
+  };
+
+  const start = (spec: ModuleSpec) => {
+    stop();
+
+    const draft = createRackModule({ id: 'draft', spec, at: placed, values });
+    // What has lost its jack since the last run has nowhere to go.
+    cables.set(fittingCables({ modules: [rail, draft], cables: cables() }));
+
+    const { context, close } = openAudio();
+    const unplugged = grain<Readonly<Record<string, number>>>({});
+    const end = startEngine({
+      modules: grain<readonly RackModule[]>([rail, draft]),
+      cables,
+      strain: unplugged,
+      context,
+      repeat,
+    });
+    const apply = (turned: number) => setOutputLevel(context, turned * turned);
+    apply(volume());
+    const follow = volume.subscribe(apply);
+
+    shutDown = () => {
+      follow();
+      end();
+      close();
+    };
+    module.set(draft);
+  };
+
+  /** Patches a cable, replacing the one its input may already hold. */
+  const plug = (cable: Cable) =>
+    cables.update((all) => [...all.filter(({ to }) => !isSamePlug(to, cable.to)), cable]);
+
+  const unplug = (input: Plug) =>
+    cables.update((all) => all.filter(({ to }) => !isSamePlug(to, input)));
+
+  /** Forgets how the last module was patched, for another one. */
+  const clear = () => {
+    cables.set([]);
+    values = {};
+  };
+
+  return {
+    rail,
+    /** The module as it runs, or none while stopped. */
+    module: readonly(module),
+    running: derived(module, (found) => found !== undefined),
+    cables: readonly(cables),
+    plug,
+    unplug,
+    clear,
+    start,
+    stop,
+  };
+};

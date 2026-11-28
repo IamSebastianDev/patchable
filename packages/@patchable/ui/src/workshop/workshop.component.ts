@@ -15,6 +15,6 @@ export const Workshop = (props: WorkshopProps) => html`
     ${shortcuts(props)}
     ${keepPage}
   >
-    ${Stage({ editor: props.editor })} ${Sidebar(props)}
+    ${Stage({ editor: props.editor, bench: props.bench })} ${Sidebar(props)}
   </main>
 `;

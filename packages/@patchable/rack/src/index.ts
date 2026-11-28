@@ -1,3 +1,5 @@
+export { createBench } from './bench/create-bench.js';
+export { moduleDraw } from './power/module-draw.js';
 export { openLiveAudio } from './audio/open-live-audio.js';
 export type { PatchModule, RackPatch } from './patch/rack-patch.js';
 export type { RackModule } from './rack/create-rack-module.js';

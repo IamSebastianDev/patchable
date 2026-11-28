@@ -9,6 +9,8 @@ type CableProps = {
   /** Where it is plugged in, or nowhere while there is no cable. */
   readonly ends: Grain<Ends | undefined>;
   readonly color: Grain<Color>;
+  /** How it runs between its ends; left out, it hangs. */
+  readonly route?: (a: Ends['a'], b: Ends['b']) => string;
   readonly selected?: Grain<boolean>;
   /** Whether it steps back for what is pointed at. */
   readonly faded?: Grain<boolean>;
@@ -26,8 +28,8 @@ const plugAt = (ends: Grain<Ends | undefined>, end: keyof Ends) =>
  * A line with a dot at either end. Each is a whole `<svg>`: everything in it has
  * to be written inside the same template to be parsed as SVG.
  */
-export const Cable = ({ ends, color, selected, faded, input }: CableProps) => {
-  const path = derived(ends, (current) => (current ? hang(current.a, current.b) : ''));
+export const Cable = ({ ends, color, selected, faded, input, route = hang }: CableProps) => {
+  const path = derived(ends, (current) => (current ? route(current.a, current.b) : ''));
 
   return html`
     <svg

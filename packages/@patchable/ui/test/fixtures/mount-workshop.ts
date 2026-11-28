@@ -2,6 +2,7 @@ import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
 import { createEditor } from '@patchable/editor';
 import '../../src/theme/theme.css';
+import type { Bench } from '../../src/workshop/bench/bench.js';
 import type { SavedModule } from '../../src/workshop/saved-module.js';
 import { Workshop } from '../../src/workshop/workshop.component.js';
 
@@ -22,7 +23,7 @@ const change = (element: HTMLInputElement | HTMLSelectElement, value: string) =>
 const usedBy = () => ['“Drone”'];
 
 /** Mounts a workshop into the page. */
-export const mountWorkshop = () => {
+export const mountWorkshop = (bench?: Bench) => {
   const editor = createEditor();
   // A library kept in memory, saving as an app would.
   const library = grain<readonly SavedModule[]>([]);
@@ -41,7 +42,9 @@ export const mountWorkshop = () => {
 
   const host = document.createElement('div');
   document.body.replaceChildren(host);
-  mount(() => Workshop({ editor, library, onSave: save, onDeleteModule, usedBy }), { to: host });
+  mount(() => Workshop({ editor, library, onSave: save, onDeleteModule, usedBy, bench }), {
+    to: host,
+  });
 
   const find = (selector: string) => host.querySelector<HTMLElement>(selector)!;
   const all = (selector: string) => [...host.querySelectorAll<HTMLElement>(selector)];
