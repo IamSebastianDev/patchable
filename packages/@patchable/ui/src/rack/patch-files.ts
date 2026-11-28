@@ -4,6 +4,8 @@ import type { Grain } from '@grainular/grains';
 export type SavedPatch = {
   readonly id: string;
   readonly name: string;
+  /** One that is always there, and cannot be renamed or deleted. */
+  readonly fixed?: boolean | undefined;
 };
 
 /** The saved patches, and what can be done with them. Keeping them is the app's. */
@@ -14,6 +16,8 @@ export type PatchFiles = {
   readonly unsaved: Grain<boolean>;
   /** Writes the rack: over the patch with that id, or as a new one. */
   readonly onSave: (patch: { readonly id?: string; readonly name: string }) => Promise<void>;
+  readonly onRename: (id: string, name: string) => Promise<void>;
+  readonly onDelete: (id: string) => Promise<void>;
   /** Puts a saved patch in the rack, or an empty one for none. */
   readonly onOpen: (id: string | undefined) => void;
   /** What that file would hold, as things stand. */

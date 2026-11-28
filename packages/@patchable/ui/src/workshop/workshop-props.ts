@@ -9,4 +9,7 @@ export type WorkshopProps = {
   readonly library: Grain<readonly SavedModule[]>;
   /** Keeps the module being edited. */
   readonly onSave: () => Promise<void>;
+  readonly onDeleteModule: (id: string) => Promise<void>;
+  /** What else holds on to a saved module: patches, or the rack as it is. */
+  readonly usedBy: (id: string) => readonly string[];
 };

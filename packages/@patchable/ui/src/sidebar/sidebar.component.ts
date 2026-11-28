@@ -1,7 +1,7 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { blankModule, existingModules } from '@patchable/editor';
-import { FolderOpen, Plus, Save, Trash2 } from 'lucide';
+import { FolderOpen, Plus, Save, SaveAll, Trash2 } from 'lucide';
 import { Inspector } from '../inspector/inspector.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
@@ -19,7 +19,7 @@ import './sidebar.component.css';
  * only hidden, so that what is folded, scrolled or typed in stays as it was.
  */
 export const Sidebar = (props: WorkshopProps) => {
-  const { editor, library, onSave } = props;
+  const { editor, library, onSave, onDeleteModule, usedBy } = props;
   const shown = grain('design');
   const inspecting = new Set(sections.filter(({ inspects }) => inspects).map(({ name }) => name));
   // Problems are counted on the rail, as their section may be out of sight.
@@ -42,10 +42,20 @@ export const Sidebar = (props: WorkshopProps) => {
   const openExisting = async () => {
     const chosen = await openDialog(openModuleDialog, {
       caption: 'Open a module',
-      props: { existing: existingModules, library },
+      props: { existing: existingModules, library, onDeleteModule, usedBy },
     });
     if (chosen && (await mayLeave({ editor, onSave }))) editor.start(chosen.spec, chosen.id);
   };
+
+  /** Saves what is open as a module of its own, leaving the one it came from. */
+  const saveCopy = async () => {
+    const spec = editor.spec();
+    editor.start({ ...spec, name: `${spec.name} copy` });
+    await onSave();
+  };
+  const broken = derived(editor.issues, (issues) =>
+    issues.some(({ severity }) => severity === 'error'),
+  );
 
   return html`
     <aside
@@ -98,6 +108,16 @@ export const Sidebar = (props: WorkshopProps) => {
           ${on('click', () => void onSave())}
         >
           ${Icon({ src: Save })}
+        </button>
+        <button
+          type="button"
+          class="rail-button"
+          title="Save as a copy"
+          data-part="save-copy"
+          disabled="${broken}"
+          ${on('click', () => void saveCopy())}
+        >
+          ${Icon({ src: SaveAll })}
         </button>
         ${HistoryButtons({ editor })}
         <hr class="border-line m-0 mb-1 border-0 border-t" />

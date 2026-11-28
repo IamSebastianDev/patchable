@@ -7,7 +7,8 @@ import type { PatchFiles } from './patch-files.js';
 export type PatchActions = ReturnType<typeof patchActions>;
 
 /** Binds the patch files once: what the rail and the sidebar do with them. */
-export const patchActions = ({ patches, current, unsaved, onSave, onOpen }: PatchFiles) => {
+export const patchActions = (files: PatchFiles) => {
+  const { patches, current, unsaved, onSave, onOpen, onRename, onDelete } = files;
   const named = () => patches().find(({ id }) => id === current());
 
   const saveAs = async () => {
@@ -39,7 +40,10 @@ export const patchActions = ({ patches, current, unsaved, onSave, onOpen }: Patc
   };
 
   const open = async () => {
-    const chosen = await openDialog(openPatchDialog, { caption: 'Patches', props: { patches } });
+    const chosen = await openDialog(openPatchDialog, {
+      caption: 'Patches',
+      props: { patches, onRename, onDelete },
+    });
     if (chosen && (await mayReplace())) onOpen(chosen.id);
   };
 

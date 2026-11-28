@@ -3,9 +3,8 @@ import { mkPwr } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
 import { starter } from '../patch/starter.js';
-import { createPatches } from '../storage/create-patches.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
-import { database } from './database.js';
+import { patches as saved } from './patches.js';
 import { fromKept } from './from-kept.js';
 import { library } from './library.js';
 import { rack } from './rack.js';
@@ -13,10 +12,8 @@ import { session, unsaved } from './session.js';
 import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
-const saved = createPatches(database);
-
 /** The patch that is always there: the one a new rack starts with. */
-const INTRO = { id: 'intro', name: 'INTRO' };
+const INTRO = { id: 'intro', name: 'INTRO', fixed: true };
 
 /** Writes the rack as a patch, over one or as a new one. */
 const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
@@ -83,7 +80,20 @@ const onImport: PatchFiles['onImport'] = async (text) => {
   return undefined;
 };
 
+const onRename: PatchFiles['onRename'] = async (id, name) => {
+  const found = saved.patches().find((patch) => patch.id === id);
+  if (found) await saved.save({ id, name, rack: found.rack });
+};
+
+/** The rack keeps what it holds; it only stops being that patch. */
+const onDelete: PatchFiles['onDelete'] = async (id) => {
+  await saved.remove(id);
+  if (session().patch === id) session.set({ patch: undefined, saved: '' });
+};
+
 export const patchFiles: PatchFiles = {
+  onRename,
+  onDelete,
   patches: derived(saved.patches, (all) => [INTRO, ...all]),
   current: derived(session, ({ patch }) => patch),
   unsaved,

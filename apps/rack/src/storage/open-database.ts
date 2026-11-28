@@ -34,6 +34,9 @@ export const openDatabase = () => {
       settled((await store(name, 'readonly')).getAll()),
     get: async (name: Store, id: string): Promise<unknown> =>
       settled((await store(name, 'readonly')).get(id)),
+    remove: async (name: Store, id: string) => {
+      await settled((await store(name, 'readwrite')).delete(id));
+    },
     put: async (name: Store, record: { readonly id: string }) => {
       await settled((await store(name, 'readwrite')).put(record));
     },

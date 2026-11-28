@@ -18,6 +18,9 @@ const change = (element: HTMLInputElement | HTMLSelectElement, value: string) =>
   element.dispatchEvent(new Event('change', { bubbles: true }));
 };
 
+/** As if one saved patch used every module. */
+const usedBy = () => ['“Drone”'];
+
 /** Mounts a workshop into the page. */
 export const mountWorkshop = () => {
   const editor = createEditor();
@@ -30,9 +33,15 @@ export const mountWorkshop = () => {
     markSaved({ id, text: JSON.stringify(spec()) });
   };
 
+  const deleted: string[] = [];
+  const onDeleteModule = async (id: string) => {
+    deleted.push(id);
+    library.update((all) => all.filter((module) => module.id !== id));
+  };
+
   const host = document.createElement('div');
   document.body.replaceChildren(host);
-  mount(() => Workshop({ editor, library, onSave: save }), { to: host });
+  mount(() => Workshop({ editor, library, onSave: save, onDeleteModule, usedBy }), { to: host });
 
   const find = (selector: string) => host.querySelector<HTMLElement>(selector)!;
   const all = (selector: string) => [...host.querySelectorAll<HTMLElement>(selector)];
@@ -51,6 +60,7 @@ export const mountWorkshop = () => {
   return {
     editor,
     library,
+    deleted,
     find,
     all,
     part,

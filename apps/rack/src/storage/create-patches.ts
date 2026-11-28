@@ -40,5 +40,10 @@ export const createPatches = (database: Database) => {
     return id;
   };
 
-  return { patches: readonly(patches), ready, save };
+  const remove = async (id: string) => {
+    await database.remove('patches', id);
+    patches.update((all) => all.filter((patch) => patch.id !== id));
+  };
+
+  return { patches: readonly(patches), ready, save, remove };
 };

@@ -22,6 +22,12 @@ export const memoryPatches = () => {
       opened.push(id);
       current.set(id);
     },
+    onRename: async (id, name) => {
+      patches.update((all) => all.map((patch) => (patch.id === id ? { id, name } : patch)));
+    },
+    onDelete: async (id) => {
+      patches.update((all) => all.filter((patch) => patch.id !== id));
+    },
     text: grain('{ "patchable": "patch" }'),
     onExport: () => ({ name: 'patch.patch.json', text: '{}' }),
     onImport: async (text) => {

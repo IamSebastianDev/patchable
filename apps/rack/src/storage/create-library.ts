@@ -31,5 +31,10 @@ export const createLibrary = (database: Database) => {
     return id;
   };
 
-  return { modules: readonly(modules), ready, save };
+  const remove = async (id: string) => {
+    await database.remove('modules', id);
+    modules.update((all) => all.filter((module) => module.id !== id));
+  };
+
+  return { modules: readonly(modules), ready, save, remove };
 };

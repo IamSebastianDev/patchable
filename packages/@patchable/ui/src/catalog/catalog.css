@@ -33,7 +33,7 @@ dialog[ui-dialog]:has(.catalog) {
     @apply text-muted max-w-24 truncate text-xs;
   }
 
-  & > button {
+  & > button:not(.catalog-remove) {
     @apply absolute inset-0 cursor-pointer rounded-md border border-transparent bg-transparent p-0;
 
     &:hover,
@@ -46,4 +46,12 @@ dialog[ui-dialog]:has(.catalog) {
 /* Half the size of the real thing, taking half the room. */
 .catalog-preview {
   zoom: 0.5;
+}
+
+.catalog-remove {
+  @apply border-button-edge bg-button text-muted absolute top-1 right-1 z-10 grid size-7 cursor-pointer place-items-center rounded-md border p-0;
+
+  &:hover {
+    @apply text-danger;
+  }
 }

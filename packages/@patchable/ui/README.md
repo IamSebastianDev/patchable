@@ -38,6 +38,9 @@ Everything in the rack is also listed beside it, where a click brings a module
 into view. A patch can be exported to a file, which carries its modules, and
 imported again.
 
+Saved patches can be renamed and deleted where they are opened, and your modules
+deleted from the workshop's list, which first says what uses them.
+
 ## Patching
 
 Drag from jack to jack, either way round. Grab a patched input to move its cable,
