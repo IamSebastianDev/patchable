@@ -45,5 +45,8 @@ export const createSampleStore = ({ kept, keep }: Options = {}) => {
     },
   };
 
-  return { ...store, ready };
+  /** A sound there is, at once. */
+  const peek = (id: string) => sounds.get(id);
+
+  return { ...store, peek, ready };
 };

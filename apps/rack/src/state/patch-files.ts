@@ -2,6 +2,7 @@ import { combined, derived } from '@grainular/grains';
 import { mkPwr } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
+import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
 import { generative } from '../patch/generative.js';
 import { starter } from '../patch/starter.js';
@@ -10,6 +11,7 @@ import { patches as saved } from './patches.js';
 import { fromKept } from './from-kept.js';
 import { library } from './library.js';
 import { rack } from './rack.js';
+import { samples } from './samples.js';
 import { session, unsaved } from './session.js';
 import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
@@ -54,14 +56,37 @@ const onOpen: PatchFiles['onOpen'] = (id) => {
   session.set({ ...own, saved: JSON.stringify(toKept(rack.patch())) });
 };
 
-/** The rack as a file, under the name of its patch. */
-const onExport: PatchFiles['onExport'] = () => {
+/** The rack as a file would be written, but for the sounds it plays. */
+const written = () => {
   const current = saved.patches().find((patch) => patch.id === session().patch);
   const patch = rack.patch();
   const modules = Object.fromEntries(patch.modules.map(({ source = '', spec }) => [source, spec]));
 
-  return patchFile({ name: current?.name ?? 'Patch', rack: toKept(patch), modules });
+  return { name: current?.name ?? 'Patch', rack: toKept(patch), modules };
 };
+
+/** The sounds picked anywhere in a rack: what is picked that is a sound's id. */
+const soundsOf = ({ modules }: RackPatch) =>
+  Object.fromEntries(
+    modules
+      .flatMap(({ choices = {} }) => Object.values(choices))
+      .flatMap((id) => {
+        const sound = samples.peek(id);
+        return sound ? [[id, soundToText(sound)] as const] : [];
+      }),
+  );
+
+/** The rack as a file, under the name of its patch. */
+const onExport: PatchFiles['onExport'] = () =>
+  patchFile({ ...written(), sounds: soundsOf(rack.patch()) });
+
+/** Takes into the library what a file carries and is not there yet. */
+const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sounds']) =>
+  Promise.all(
+    Object.entries(sounds)
+      .filter(([id]) => !samples.peek(id))
+      .map(([id, sound]) => samples.add(soundFromText(sound), id)),
+  );
 
 /**
  * Where an imported module is to be had from here. One that is not known goes
@@ -78,6 +103,12 @@ const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
 const onImport: PatchFiles['onImport'] = async (text) => {
   const read = readPatchFile(text);
   if (!read) return 'That file is not a patch, or holds a module that is broken.';
+
+  try {
+    await takeSounds(read.sounds);
+  } catch {
+    return 'A sound in that file is broken.';
+  }
 
   const sources = new Map(await Promise.all([...read.modules].map(adopt)));
   const modules = read.rack.modules.map((module) => ({
@@ -121,8 +152,9 @@ export const patchFiles: PatchFiles = {
   unsaved,
   onSave,
   onOpen,
-  // Follows the rack, and the name it goes by.
-  text: derived(combined([rack.patch, session, saved.patches]), () => onExport().text),
+  // Follows the rack, and the name it goes by. Sounds are left out: they are
+  // long, and it is looked at.
+  text: derived(combined([rack.patch, session, saved.patches]), () => patchFile(written()).text),
   onExport,
   onImport,
 };
