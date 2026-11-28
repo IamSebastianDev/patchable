@@ -5,16 +5,16 @@ import { mkRipples } from '../../src/standard/mk-ripples.js';
 const RATE = 48_000;
 
 type Options = {
-  readonly out?: 'hp' | 'bp' | 'lp';
+  readonly out?: 'bp2' | 'lp2' | 'lp4' | 'vca';
   readonly settings?: Readonly<Record<string, number>>;
-  /** A sine into In 2, which is the clean one. */
+  /** A sine into In. */
   readonly tone?: number;
   /** Steady voltages into jacks. */
   readonly volts?: Readonly<Record<string, number>>;
 };
 
 /** The last half of half a second: how loud it is, and how high. */
-const heard = async ({ out = 'lp', settings = {}, tone, volts = {} }: Options = {}) => {
+const heard = async ({ out = 'lp4', settings = {}, tone, volts = {} }: Options = {}) => {
   const context = new OfflineAudioContext(1, RATE / 2, RATE);
   const module = instantiate(mkRipples, context);
   Object.entries(settings).forEach(([control, value]) => module.set(control, value));
@@ -26,7 +26,7 @@ const heard = async ({ out = 'lp', settings = {}, tone, volts = {} }: Options = 
     source.connect(gain).connect(inlet.node);
     source.start();
   };
-  if (tone) feed('in2', new OscillatorNode(context, { frequency: tone }), 0.2);
+  if (tone) feed('in', new OscillatorNode(context, { frequency: tone }), 0.2);
   Object.entries(volts).forEach(([jack, offset]) =>
     feed(jack, new ConstantSourceNode(context, { offset })),
   );
@@ -40,28 +40,27 @@ const heard = async ({ out = 'lp', settings = {}, tone, volts = {} }: Options = 
   return { peak, hertz: rises * 4 };
 };
 
-const at = (frequency: number, reso = 0) => ({ frequency, reso, slope: 1 });
+const at = (freq: number, res = 0) => ({ freq, res });
 
-test('passes what is below the frequency low, and what is above it high', async () => {
+test('passes what is below the frequency, and cuts what is above more with four poles', async () => {
   const low = await heard({ settings: at(1000), tone: 100 });
-  const cut = await heard({ settings: at(1000), tone: 8000 });
-  const high = await heard({ out: 'hp', settings: at(1000), tone: 8000 });
-
-  expect(low.peak).toBeGreaterThan(0.15);
-  expect(cut.peak).toBeLessThan(0.005);
-  expect(high.peak).toBeGreaterThan(0.1);
-});
-
-test('cuts more steeply with four poles than with two', async () => {
-  const two = await heard({ settings: { ...at(500), slope: 0 }, tone: 4000 });
+  const two = await heard({ out: 'lp2', settings: at(500), tone: 4000 });
   const four = await heard({ settings: at(500), tone: 4000 });
 
+  expect(low.peak).toBeGreaterThan(0.15);
   expect(four.peak).toBeLessThan(two.peak / 4);
+});
+
+test('passes what is around the frequency on the band pass', async () => {
+  const around = await heard({ out: 'bp2', settings: at(1000), tone: 1000 });
+  const below = await heard({ out: 'bp2', settings: at(1000), tone: 50 });
+
+  expect(below.peak).toBeLessThan(around.peak / 4);
 });
 
 test('sings at its frequency with the resonance up, an octave higher per volt', async () => {
   const sung = await heard({ settings: at(440, 1) });
-  const raised = await heard({ settings: at(440, 1), volts: { voct: 1 } });
+  const raised = await heard({ settings: at(440, 1), volts: { freq_cv: 1 } });
 
   expect(sung.peak).toBeGreaterThan(0.2);
   expect(sung.peak).toBeLessThan(1.5);
@@ -73,9 +72,9 @@ test('is quiet without resonance or input', async () => {
   expect((await heard({ settings: at(440) })).peak).toBeLessThan(0.001);
 });
 
-test('closes the low pass, and only it, with nothing on a patched Level', async () => {
-  const closed = { settings: at(1000), tone: 1000, volts: { level: 0 } };
+test('keeps the amplified output shut until Gain CV opens it', async () => {
+  const playing = { out: 'vca', settings: at(2000), tone: 200 } as const;
 
-  expect((await heard(closed)).peak).toBe(0);
-  expect((await heard({ ...closed, out: 'bp' })).peak).toBeGreaterThan(0.02);
+  expect((await heard(playing)).peak).toBe(0);
+  expect((await heard({ ...playing, volts: { gain_cv: 1 } })).peak).toBeGreaterThan(0.15);
 });
