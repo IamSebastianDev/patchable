@@ -1,6 +1,6 @@
 import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Cable, CaseSize, Color, Place, Plug, ScrewHead } from '@patchable/spec';
+import type { Cable, CaseSize, CaseStyle, Color, Place, Plug, ScrewHead } from '@patchable/spec';
 import { Braces, FolderOpen, Layers, PencilRuler, Plus, Save, SaveAll } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
@@ -13,12 +13,14 @@ import { patchActions } from './patch-actions.js';
 import { PatchBar } from './patch-bar.component.js';
 import { PowerSettings } from './power-settings.component.js';
 import type { PatchFiles } from './patch-files.js';
+import { CaseStylePicker } from './case-style-picker.component.js';
 import { ScrewPicker } from './screw-picker.component.js';
 import '../sidebar/sidebar.component.css';
 import './rack.component.css';
 
 export type RackSidebarProps = {
   readonly screws: Grain<ScrewHead>;
+  readonly caseStyle: Grain<CaseStyle>;
   readonly size: Grain<CaseSize>;
   /** What can be added to the rack. */
   readonly choices: Grain<readonly ModuleChoice[]>;
@@ -30,6 +32,7 @@ export type RackSidebarProps = {
   /** With a place, where in the case it is wanted. */
   readonly onAdd: (choice: ModuleChoice & { readonly at?: Place }) => void;
   readonly onScrews: (head: ScrewHead) => void;
+  readonly onCaseStyle: (style: CaseStyle) => void;
   readonly onResize: (size: CaseSize) => void;
   readonly cableColor: Grain<Color>;
   readonly onCableColor: (color: Color) => void;
@@ -59,6 +62,7 @@ export const RackSidebar = (
     },
 ) => {
   const { screws, size, files, history, onScrews, onResize, shown } = props;
+  const { caseStyle, onCaseStyle } = props;
   const unless = (name: SidebarSection) => derived(shown, (current) => current !== name);
   const { startNew, save, saveAs, open, mayReplace } = patchActions(files);
   const actions = [
@@ -82,6 +86,7 @@ export const RackSidebar = (
             title: 'Case',
             children: html`<div class="grid gap-3">
               ${CaseSizeFields({ size, onResize })}
+              ${CaseStylePicker({ value: caseStyle, onPick: onCaseStyle })}
               ${ScrewPicker({ value: screws, onPick: onScrews })}
             </div>`,
           })}

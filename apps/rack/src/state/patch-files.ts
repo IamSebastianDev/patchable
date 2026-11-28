@@ -42,7 +42,7 @@ const contents = (id: string | undefined) => {
   const source = `builtin:${mkPwr.name}`;
   const unit = { id: 'psu', spec: mkPwr, source, at: { row: 0, x: 0 } };
 
-  return { modules: [unit], cables: [], screws: rack.screws() };
+  return { modules: [unit], cables: [], screws: rack.screws(), caseStyle: rack.caseStyle() };
 };
 
 /** Swaps the rack for another. A built-in is only ever copied, so saving asks a name. */

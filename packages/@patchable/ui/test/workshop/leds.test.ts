@@ -64,6 +64,8 @@ const mountLamp = (settings: Settings) => {
         onDisconnectPower: () => undefined,
         wired: grain({ psu: ['one'] }),
         screws: grain('slit'),
+        caseStyle: grain('wood'),
+        onCaseStyle: nothing,
         size: grain({ hp: 30, rows: 1 }),
         onResize: nothing,
         onMove: nothing,

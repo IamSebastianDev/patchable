@@ -1,7 +1,7 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
-import type { Cable, Color, ScrewHead } from '@patchable/spec';
+import type { Cable, Color, ScrewHead, CaseStyle } from '@patchable/spec';
 import '../../src/theme/theme.css';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
@@ -34,6 +34,7 @@ export const mountRack = () => {
   };
   const wired = grain<readonly string[]>(['vco', 'out']);
   const screws = grain<ScrewHead>('slit');
+  const caseStyle = grain<CaseStyle>('wood');
   const size = grain({ hp: 30, rows: 2 });
   const cableColor = grain<Color>('rust');
   const cables = grain<readonly Cable[]>([
@@ -72,6 +73,8 @@ export const mountRack = () => {
         power,
         wired: derived(wired, (ids) => ({ psu: ids })),
         screws,
+        caseStyle,
+        onCaseStyle: (style) => caseStyle.set(style),
         size,
         cableColor,
         onCableColor: (color) => cableColor.set(color),

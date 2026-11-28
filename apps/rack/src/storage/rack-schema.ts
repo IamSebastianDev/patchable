@@ -1,4 +1,4 @@
-import { colors, screwHeads } from '@patchable/spec';
+import { caseStyles, colors, screwHeads } from '@patchable/spec';
 import * as v from 'valibot';
 
 const plug = v.object({ module: v.string(), jack: v.string() });
@@ -11,6 +11,7 @@ const color = v.optional(v.picklist(colors));
  */
 export const RackSchema = v.object({
   screws: v.picklist(screwHeads),
+  caseStyle: v.optional(v.picklist(caseStyles)),
   modules: v.array(
     v.object({
       id: v.string(),

@@ -70,3 +70,14 @@ test('lays the rails behind the screw holes of the panels', () => {
   expect(Math.abs(middle(upper!) - middle(holes[0]!))).toBeLessThanOrEqual(1);
   expect(Math.abs(middle(lower!) - middle(holes[2]!))).toBeLessThanOrEqual(1);
 });
+
+test('makes the case of what is picked', async () => {
+  const { find } = mountRack();
+  await expect.poll(() => find('[data-case-pick="metallic"]')).toBeTruthy();
+  expect(find('[data-rail]').dataset['case']).toBe('wood');
+
+  find('[data-case-pick="minimal"]').click();
+
+  expect(find('[data-rail]').dataset['case']).toBe('minimal');
+  expect(getComputedStyle(find('[data-rail]')).borderTopWidth).toBe('1px');
+});

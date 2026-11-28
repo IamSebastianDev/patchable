@@ -38,6 +38,7 @@ import {
 import { Slot } from './slot.component.js';
 import '../workshop/workshop.component.css';
 import './rack.component.css';
+import './case-styles.css';
 import './brownout.css';
 
 type RackProps = RackSidebarProps & {
@@ -332,6 +333,7 @@ export const Rack = (props: RackProps) => {
               data-rail
               data-side="${side}"
               data-screws="${screws}"
+              data-case="${props.caseStyle}"
             >
               ${$each(strips).$as(
                 (top) =>

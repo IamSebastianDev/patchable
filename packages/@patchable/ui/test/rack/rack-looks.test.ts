@@ -55,6 +55,8 @@ test('draws a module in a rack as it was designed', () => {
         onDisconnectPower: () => undefined,
         wired: grain({ psu: ['one'] }),
         screws: grain('slit'),
+        caseStyle: grain('wood'),
+        onCaseStyle: nothing,
         size: grain({ hp: 30, rows: 1 }),
         onResize: nothing,
         onMove: nothing,

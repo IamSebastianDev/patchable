@@ -1,23 +1,6 @@
 /* The case, its rails and the things that sit around them. */
 @reference '../theme/theme.css';
 
-/* A cabinet the rows are set into. */
-.case {
-  @apply bg-rail relative box-content rounded-lg border-8 shadow-2xl select-none;
-  border-color: var(--color-case);
-}
-
-/*
- * A mounting strip behind the panels, with a threaded hole every HP, lined up
- * with those of a panel.
- */
-.case-rail {
-  @apply pointer-events-none absolute inset-x-0;
-  background:
-    radial-gradient(circle, var(--color-shade) 2px, transparent 2.5px) 2.5px 0 / 15px 100% repeat-x,
-    linear-gradient(var(--color-jack), var(--color-jack-shade));
-}
-
 /*
  * Where there is power, lights flicker: each gets a layer of its own, so that the
  * panel under it is not painted again each time. Only there, as layers make

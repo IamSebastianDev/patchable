@@ -24,6 +24,7 @@ export type { Cable, Plug } from './patch/cable.js';
 export { DEFAULT_CABLE_COLOR } from './patch/default-cable-color.js';
 export { type CaseSize, DEFAULT_CASE, DEFAULT_HP, type Place } from './patch/case-size.js';
 export { isSamePlug } from './patch/is-same-plug.js';
+export { type CaseStyle, caseStyles } from './patch/case-styles.js';
 export { type ScrewHead, screwHeads } from './patch/screw-heads.js';
 export { TRIP_AT } from './patch/trip-at.js';
 export type { SupplyPower } from './patch/supply-power.js';

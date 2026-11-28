@@ -26,10 +26,12 @@ const isList = (wired: NonNullable<RackPatch['wired']>): wired is readonly strin
 
 /** A rack as it is kept: modules by source, without their specs. */
 export const toKept = (patch: RackPatch): KeptRack => {
-  const { modules, cables, screws = screwHeads[0], size, cableColor, wired, autowire } = patch;
+  const { modules, cables, size, cableColor, wired, autowire } = patch;
+  const { screws = screwHeads[0], caseStyle } = patch;
 
   return {
     screws,
+    ...(caseStyle && { caseStyle }),
     ...(size && { size: { ...size } }),
     ...(cableColor && { cableColor }),
     ...(wired && { wired: keptWiring(wired) }),

@@ -5,6 +5,7 @@ import {
   supplyIn,
   TRIP_AT,
   type Cable,
+  type CaseStyle,
   type CaseSize,
   type Color,
   type Place,
@@ -41,6 +42,7 @@ type State = {
   readonly modules: readonly RackModule[];
   readonly cables: readonly Cable[];
   readonly screws: ScrewHead;
+  readonly caseStyle: CaseStyle;
   readonly size: CaseSize;
   readonly cableColor: Color;
   readonly wired: Wiring;
@@ -69,6 +71,7 @@ export const createRack = (options: Options) => {
   const modules = grain<readonly RackModule[]>(start.modules);
   const cables = grain<readonly Cable[]>(start.cables);
   const screws = grain<ScrewHead>(start.screws);
+  const caseStyle = grain<CaseStyle>(start.caseStyle);
   const size = grain<CaseSize>(start.size);
   const cableColor = grain<Color>(start.cableColor);
   const wired = grain<Wiring>(start.wired);
@@ -135,12 +138,13 @@ export const createRack = (options: Options) => {
   );
   /** The rack as plain data, kept current: what to save. */
   const patch = derived(
-    combined([modules, cables, screws, size, cableColor, wired, autowire, states]),
+    combined([modules, cables, screws, caseStyle, size, cableColor, wired, autowire, states]),
     () =>
       written({
         modules: modules(),
         cables: cables(),
         screws: screws(),
+        caseStyle: caseStyle(),
         size: size(),
         cableColor: cableColor(),
         wired: wired(),
@@ -290,6 +294,7 @@ export const createRack = (options: Options) => {
     autowire.set(state.autowire);
     cables.set(state.cables);
     screws.set(state.screws);
+    caseStyle.set(state.caseStyle);
     cableColor.set(state.cableColor);
   };
 
@@ -331,6 +336,7 @@ export const createRack = (options: Options) => {
     wired.set(state.wired);
     cables.set(state.cables);
     screws.set(state.screws);
+    caseStyle.set(state.caseStyle);
     cableColor.set(state.cableColor);
     // Another rack has no past of its own here.
     history.clear();
@@ -397,6 +403,7 @@ export const createRack = (options: Options) => {
     /** How each supply stands, by its id. */
     power,
     screws: readonly(screws),
+    caseStyle: readonly(caseStyle),
     size: readonly(size),
     cableColor: readonly(cableColor),
     wired: readonly(wired),
@@ -406,6 +413,7 @@ export const createRack = (options: Options) => {
     setAutowire,
     patch,
     setScrews: (head: ScrewHead) => screws.set(head),
+    setCaseStyle: (style: CaseStyle) => caseStyle.set(style),
     setCableColor: (color: Color) => cableColor.set(color),
     move,
     resize,

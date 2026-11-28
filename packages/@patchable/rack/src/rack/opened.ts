@@ -1,4 +1,4 @@
-import { DEFAULT_CABLE_COLOR, needsPower, screwHeads, supplyIn } from '@patchable/spec';
+import { caseStyles, DEFAULT_CABLE_COLOR, needsPower, screwHeads, supplyIn } from '@patchable/spec';
 import type { RackPatch } from '../patch/rack-patch.js';
 import { moduleDraw } from '../power/module-draw.js';
 import { plugIn } from '../power/plug-in.js';
@@ -29,6 +29,7 @@ export const opened = (patch: RackPatch) => {
     modules: modules.map(createRackModule),
     cables: fittingCables(patch),
     screws: patch.screws ?? screwHeads[0],
+    caseStyle: patch.caseStyle ?? caseStyles[0],
     size,
     cableColor: patch.cableColor ?? DEFAULT_CABLE_COLOR,
     wired,
