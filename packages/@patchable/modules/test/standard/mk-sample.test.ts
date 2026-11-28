@@ -114,3 +114,28 @@ test('shows the waveform with its part marked, and the sounds to pick', async ()
   expect(module.view('wave')).toMatchObject({ kind: 'traces', points: 256, marks: [0.25, 0.75] });
   expect(module.view('screen')).toMatchObject({ kind: 'menu' });
 });
+
+test('starts where Start CV stands at the instant it is triggered', async () => {
+  const context = new OfflineAudioContext(1, RATE / 5, RATE);
+  setSampleStore(context, memory().store);
+  const module = instantiate(mkSample, context);
+  // Both change together, part of the way into a block of 128, as from a sequencer.
+  const at = 1000 / RATE;
+  const feed = (jack: string, level: number) => {
+    const inlet = module.inlet(jack);
+    inlet.occupy();
+    const source = new ConstantSourceNode(context, { offset: 0 });
+    source.offset.setValueAtTime(level, at);
+    source.connect(inlet.node);
+    source.start();
+  };
+  feed('start_cv', 0.5);
+  feed('trig', 1);
+  module.connect('out', context.destination);
+  module.choose('screen', 'sample', 'ramp');
+  await module.ready;
+  await arrive();
+  const samples = (await context.startRendering()).getChannelData(0);
+
+  expect(Math.round(samples[1000 + 480]! * 10) / 10).toBe(0.6);
+});

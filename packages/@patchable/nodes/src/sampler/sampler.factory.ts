@@ -52,10 +52,12 @@ const source = processorSource({
     const [trigger, pitch, startCv, input, record] = inputs.map((port) => port[0]);
     const mode = parameters.mode[0];
     const total = this.data?.length ?? 0;
-    // The part there is to play, as the knobs and the CV have it now.
-    const opens = Math.min(0.999, Math.max(0, parameters.start[0] + (startCv?.[0] ?? 0)));
-    const from = opens * total;
-    const to = Math.min(total, from + Math.max(64, parameters.length[0] * total));
+    // The part there is to play, as the knobs and the CV have it at a sample.
+    const part = (i) => {
+      const opens = Math.min(0.999, Math.max(0, parameters.start[0] + (startCv?.[i] ?? 0)));
+      const from = opens * total;
+      return [from, Math.min(total, from + Math.max(64, parameters.length[0] * total))];
+    };
     const fade = 96;
 
     for (let i = 0; i < 128; i += 1) {
@@ -73,9 +75,8 @@ const source = processorSource({
 
       const up = (trigger?.[i] ?? 0) > 0.5;
       if (up && !this.high && total) {
-        this.from = from;
-        this.to = to;
-        this.at = mode === 2 ? to - 1 : from;
+        [this.from, this.to] = part(i);
+        this.at = mode === 2 ? this.to - 1 : this.from;
         this.playing = true;
         this.level = 0;
       }
@@ -107,7 +108,7 @@ const source = processorSource({
     this.since += 128;
     if (total && this.since >= sampleRate / 30) {
       this.since = 0;
-      const marks = [from / total, to / total];
+      const marks = part(0).map((place) => place / total);
       if (this.playing) marks.push(this.at / total);
       const told = marks.join();
       if (told !== this.told) {
