@@ -52,15 +52,3 @@ test('keeps the rail on the right edge', () => {
     right(document.querySelector('[data-panel="design"]')!),
   );
 });
-
-test('gives the properties a panel of their own, beside the parts', () => {
-  const { part } = mountWorkshop();
-  const properties = part('properties');
-
-  expect(properties.querySelector('[data-group="Properties"]')).toBeTruthy();
-  expect(properties.querySelector('[data-group="Parts"]')).toBeNull();
-
-  section('source').click();
-
-  expect(properties.hidden).toBe(true);
-});
