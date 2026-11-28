@@ -10,7 +10,7 @@
   }
 
   &[data-faded='true'] {
-    @apply opacity-10;
+    @apply transition-hover opacity-10;
   }
 
   &[data-selected='true'] .cable-body {

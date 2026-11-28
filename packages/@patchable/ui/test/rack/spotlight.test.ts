@@ -32,9 +32,15 @@ test('fades the cables that have nothing to do with the jack pointed at', async 
   ]);
   await expect.poll(() => jack('out', 'l')).toBeTruthy();
 
+  // Styled once as they stand, so that there is something to fade from.
+  expect(getComputedStyle(find('svg.cable')).opacity).toBe('1');
   over(jack('out', 'r'), 'pointermove');
 
   await expect.poll(faded).toEqual(['true', 'false']);
+  // Only after a moment, so that a pointer passing over changes nothing.
+  const first = find('svg.cable[data-faded="true"]');
+  expect(getComputedStyle(first).opacity).toBe('1');
+  await expect.poll(() => getComputedStyle(first).opacity).toBe('0.1');
   expect(find('[data-part="stage"]')).toBeTruthy();
 });
 

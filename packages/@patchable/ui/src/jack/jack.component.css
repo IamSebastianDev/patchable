@@ -68,8 +68,8 @@
 
   /* Only for a pointer that stays: one on its way across the jacks sees none. */
   &:popover-open {
+    @apply transition-hover;
     opacity: 1;
-    transition: opacity 150ms ease-in 500ms;
 
     @starting-style {
       opacity: 0;

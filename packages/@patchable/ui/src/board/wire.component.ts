@@ -26,7 +26,7 @@ type WireProps = {
  */
 export const Wire = ({ path, type = 'sig', faded, onPoint }: WireProps) => html`
   <svg
-    class="data-[faded=true]:opacity-10 pointer-events-none absolute inset-0 size-full overflow-visible"
+    class="data-[faded=true]:transition-hover data-[faded=true]:opacity-10 pointer-events-none absolute inset-0 size-full overflow-visible"
     data-faded="${faded ?? false}"
   >
     <path

@@ -129,6 +129,15 @@
   overscroll-behavior: none;
 }
 
+/*
+ * For what only answers a pointer that stays, so that one on its way across
+ * changes nothing: put it on the state that is arrived at, which then fades in or
+ * out after a moment, and is left at once.
+ */
+@utility transition-hover {
+  transition: opacity 150ms ease-in 500ms;
+}
+
 /* Tailwind has no utility for the ends of a stroke. */
 @utility stroke-round {
   stroke-linecap: round;
