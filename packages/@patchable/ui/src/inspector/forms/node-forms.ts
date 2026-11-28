@@ -8,6 +8,7 @@ import { EnvelopeForm } from './envelope-form.component.js';
 import { GainForm } from './gain-form.component.js';
 import { LimiterForm } from './limiter-form.component.js';
 import { OscillatorForm } from './oscillator-form.component.js';
+import { SequencerForm } from './sequencer-form.component.js';
 import { SupplyForm } from './supply-form.component.js';
 
 const nothingMore = () => html``;
@@ -20,6 +21,7 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   biquadFilter: BiquadFilterForm,
   gain: GainForm,
   envelope: EnvelopeForm,
+  sequencer: SequencerForm,
   constantSource: ConstantSourceForm,
   delay: DelayForm,
   channelMerger: nothingMore,

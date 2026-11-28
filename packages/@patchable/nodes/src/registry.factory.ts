@@ -10,6 +10,7 @@ import { createLimiter } from './limiter/limiter.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
 import type { NodeType } from './registry.manifest.js';
+import { createSequencer } from './sequencer/sequencer.factory.js';
 import { createSupply } from './supply/supply.factory.js';
 
 /** One factory per manifest. The type makes a missing one a compile error. */
@@ -20,6 +21,7 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   biquadFilter: createBiquadFilter,
   gain: createGain,
   envelope: createEnvelope,
+  sequencer: createSequencer,
   constantSource: createConstantSource,
   delay: createDelay,
   channelMerger: createChannelMerger,

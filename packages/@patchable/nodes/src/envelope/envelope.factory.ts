@@ -1,10 +1,11 @@
 import type { NodeFactory } from '../instance/node-instance.factory.js';
+import { processorLoader } from '../instance/processor-loader.factory.js';
 import { signalInput } from '../instance/signal-input.factory.js';
 import { envelope } from './envelope.manifest.js';
-import { ENVELOPE_PROCESSOR } from './envelope.processor.js';
-import { loadEnvelope } from './load-envelope.js';
+import { ENVELOPE_PROCESSOR, envelopeSource } from './envelope.processor.js';
 
 const TIMES = ['attack', 'decay', 'sustain', 'release'] as const;
+const loadEnvelope = processorLoader(envelopeSource);
 
 /**
  * A processor takes a moment to load and nodes are made at once, so the gate and

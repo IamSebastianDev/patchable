@@ -3,6 +3,8 @@ export { biquadFilter } from './biquad-filter/biquad-filter.manifest.js';
 export { channelMerger } from './channel-merger/channel-merger.manifest.js';
 export { constantSource } from './constant-source/constant-source.manifest.js';
 export { delay } from './delay/delay.manifest.js';
+export { sequencer } from './sequencer/sequencer.manifest.js';
+export { STEPS } from './sequencer/sequencer-steps.manifest.js';
 export { MAX_DELAY_SECONDS } from './delay/max-delay-seconds.manifest.js';
 export { destination } from './destination/destination.manifest.js';
 export { envelope } from './envelope/envelope.manifest.js';

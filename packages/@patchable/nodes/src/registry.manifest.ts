@@ -9,6 +9,7 @@ import { gain } from './gain/gain.manifest.js';
 import { limiter } from './limiter/limiter.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
+import { sequencer } from './sequencer/sequencer.manifest.js';
 import { supply } from './supply/supply.manifest.js';
 
 /** Every node type this package implements, keyed by type. */
@@ -19,6 +20,7 @@ export const manifests = {
   biquadFilter,
   gain,
   envelope,
+  sequencer,
   constantSource,
   delay,
   channelMerger,

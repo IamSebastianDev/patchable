@@ -1,6 +1,7 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { envelope } from '../envelope/envelope.js';
 import { limiter } from '../limiter/limiter.js';
+import { sequencer } from '../sequencer/sequencer.js';
 import { supplies } from '../supply/supplies.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkFltr } from './mk-fltr.js';
@@ -15,6 +16,7 @@ const [, medium, large] = supplies;
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
+  sequencer,
   mkNoise,
   mkFltr,
   envelope,
