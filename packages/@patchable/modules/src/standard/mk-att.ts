@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkAtt: ModuleSpec = {
   name: 'MK ATT',
+  description: 'Two attenuverters with voltage offsets.',
   label: 'MK ATT',
   category: 'Utility',
   hp: 8,

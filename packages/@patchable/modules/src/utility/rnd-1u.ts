@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** Noise, and a random voltage taken from it at each trigger. */
 export const rnd1u: ModuleSpec = {
   name: 'MK RND 1U',
+  description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',
   category: 'Utility',
   hp: 10,

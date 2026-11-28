@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** A signal scaled down, or turned upside down. */
 export const att1u: ModuleSpec = {
   name: 'MK ATT 1U',
+  description: 'Attenuates or inverts a signal.',
   label: 'ATT',
   category: 'Utility',
   hp: 6,

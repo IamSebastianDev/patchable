@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** Slows a voltage down, as much up as down. */
 export const slew1u: ModuleSpec = {
   name: 'MK SLEW 1U',
+  description: 'Smooths rising and falling voltages.',
   label: 'SLEW',
   category: 'Utility',
   hp: 6,

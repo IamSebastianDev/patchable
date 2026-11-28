@@ -5,6 +5,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkSlew: ModuleSpec = {
   name: 'MK SLEW',
+  description: 'Smooths changes in voltage.',
   label: 'MK SLEW',
   category: 'Utility',
   hp: 6,

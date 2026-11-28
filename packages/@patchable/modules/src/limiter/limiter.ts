@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** Keeps a loud patch in check: wire it in before the output. */
 export const limiter: ModuleSpec = {
   name: 'Limiter',
+  description: 'Limits loud signals before the output.',
   label: 'LIM',
   category: 'Utility',
   hp: 6,

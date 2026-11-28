@@ -26,6 +26,7 @@ const jacks = [
  */
 export const mkSeq: ModuleSpec = {
   name: 'MK SEQ',
+  description: 'Eight-step pitch sequencer with an internal or external clock.',
   label: 'MK SEQ',
   category: 'Sources',
   hp: 12,

@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** One signal, three times over. Passive: it needs no power. */
 export const mult1u: ModuleSpec = {
   name: 'MK MULT 1U',
+  description: 'Splits one signal into three passive outputs.',
   label: 'MULT',
   category: 'Utility',
   hp: 6,

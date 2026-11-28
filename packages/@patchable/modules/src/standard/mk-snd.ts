@@ -3,6 +3,8 @@ import type { ModuleSpec } from '@patchable/spec';
 /** An oscillator with an output per waveform, tuned together and by CV. */
 export const mkSnd: ModuleSpec = {
   name: 'MK SND',
+  description: 'Oscillator with sine, triangle, saw and square outputs.',
+  category: 'Sources',
   label: 'MK SND',
   hp: 10,
   color: 'graphite',

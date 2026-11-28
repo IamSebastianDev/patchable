@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** To the speakers, in stereo: a lone left input is heard on both sides. */
 export const out1u: ModuleSpec = {
   name: 'MK OUT 1U',
+  description: 'Stereo output to the speakers.',
   label: 'OUT',
   category: 'Utility',
   hp: 8,

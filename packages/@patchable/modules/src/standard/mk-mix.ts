@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** Four signals into one, each at its own level. */
 export const mkMix: ModuleSpec = {
   name: 'MK MIX',
+  description: 'Mixes four signals, each with its own level.',
   label: 'MK MIX',
   category: 'Utility',
   hp: 8,

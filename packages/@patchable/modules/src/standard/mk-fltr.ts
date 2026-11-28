@@ -3,6 +3,8 @@ import type { ModuleSpec } from '@patchable/spec';
 /** A resonant low-pass filter whose cutoff CV can sweep. */
 export const mkFltr: ModuleSpec = {
   name: 'MK FLTR',
+  description: 'Resonant low-pass filter with cutoff modulation.',
+  category: 'Filters',
   label: 'MK FLTR',
   hp: 8,
   color: 'graphite',

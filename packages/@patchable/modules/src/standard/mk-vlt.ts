@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** A volume that voltage turns, with a light on its CV. */
 export const mkVlt: ModuleSpec = {
   name: 'MK VLT',
+  description: 'Voltage-controlled amplifier with a CV indicator.',
   label: 'MK VLT',
   category: 'Utility',
   hp: 6,

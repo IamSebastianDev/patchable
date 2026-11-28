@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** A small power supply with a light of its own. */
 export const mkPwr: ModuleSpec = {
   name: 'MK PWR',
+  description: 'Power supply for modules in the rack.',
   label: 'MK PWR',
   category: 'Power',
   hp: 6,

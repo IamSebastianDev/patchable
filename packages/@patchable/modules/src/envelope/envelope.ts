@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const envelope: ModuleSpec = {
   name: 'Envelope',
+  description: 'Envelope generator for shaping a signal over time.',
   label: 'ENV',
   category: 'Modulation',
   hp: 8,

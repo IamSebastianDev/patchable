@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkRnd: ModuleSpec = {
   name: 'MK RND',
+  description: 'Clocked random voltages and sample and hold.',
   label: 'MK RND',
   category: 'Modulation',
   hp: 8,

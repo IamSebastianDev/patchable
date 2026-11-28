@@ -128,6 +128,7 @@ const shape = (id: string, curve: string) => ({ id, type: 'shaper', params: { cu
  */
 export const wednesday: ModuleSpec = {
   name: 'Wednesday',
+  description: 'Procedural sequencer for repeating melodies and gates.',
   label: 'WEDNESDAY',
   category: 'Sources',
   hp: 24,

@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkDelay: ModuleSpec = {
   name: 'MK DELAY',
+  description: 'Delay effect with time and feedback controls.',
   label: 'MK DELAY',
   category: 'Effects',
   hp: 8,

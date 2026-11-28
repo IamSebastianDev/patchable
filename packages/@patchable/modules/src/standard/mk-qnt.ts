@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkQnt: ModuleSpec = {
   name: 'MK QNT',
+  description: 'Quantizes pitch voltages to a musical scale.',
   label: 'MK QNT',
   category: 'Pitch',
   hp: 6,

@@ -3,6 +3,8 @@ import type { ModuleSpec } from '@patchable/spec';
 /** A narrow blank panel, to fill a gap. It needs no power. */
 export const blank2hp: ModuleSpec = {
   name: '2Hp Blank',
+  description: 'A narrow blank panel to fill a gap.',
+  category: 'Utility',
   hp: 2,
   color: 'graphite',
   finish: 'machined',

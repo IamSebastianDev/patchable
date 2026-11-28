@@ -5,6 +5,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkVerb: ModuleSpec = {
   name: 'MK VERB',
+  description: 'Reverb effect for adding space.',
   label: 'MK VERB',
   category: 'Effects',
   hp: 6,

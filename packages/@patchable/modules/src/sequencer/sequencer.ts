@@ -39,6 +39,7 @@ const jacks = [
  */
 export const sequencer: ModuleSpec = {
   name: 'Sequencer',
+  description: 'Eight-step sequencer for pitch and gate patterns.',
   label: 'SEQ·8',
   category: 'Sources',
   hp: 28,

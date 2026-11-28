@@ -3,6 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** The way to the speakers, metered and limited. */
 export const mkLoud: ModuleSpec = {
   name: 'MK LOUD',
+  description: 'Speaker output with metering and limiting.',
   label: 'MK LOUD',
   category: 'Utility',
   hp: 6,

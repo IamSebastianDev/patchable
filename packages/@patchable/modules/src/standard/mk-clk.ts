@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkClk: ModuleSpec = {
   name: 'MK CLK',
+  description: 'Clock generator with divisions and reset.',
   label: 'MK CLK',
   category: 'Clock',
   hp: 8,

@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkLfo: ModuleSpec = {
   name: 'MK LFO',
+  description: 'Low-frequency oscillator with four shapes and bipolar and unipolar outputs.',
   label: 'MK LFO',
   category: 'Modulation',
   hp: 8,

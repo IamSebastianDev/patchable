@@ -6,6 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const mkSwitch: ModuleSpec = {
   name: 'MK SWITCH',
+  description: 'Steps through four inputs with each pulse.',
   label: 'MK SW',
   category: 'Utility',
   hp: 6,
