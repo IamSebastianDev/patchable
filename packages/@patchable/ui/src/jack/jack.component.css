@@ -43,6 +43,16 @@
   inset: auto;
   translate: -50% 0;
 
+  /* Only for a pointer that stays: one on its way across the jacks sees none. */
+  &:popover-open {
+    opacity: 1;
+    transition: opacity 150ms ease-in 500ms;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
   &:empty {
     display: none;
   }

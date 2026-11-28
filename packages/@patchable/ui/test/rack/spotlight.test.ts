@@ -71,6 +71,9 @@ test('floats what a jack says while pointed at, but not with a cable in the hand
 
   await userEvent.hover(source);
   await expect.poll(shown).toBe(true);
+  // Not to be seen until the pointer has stayed.
+  expect(getComputedStyle(tip(source)).opacity).toBe('0');
+  await expect.poll(() => getComputedStyle(tip(source)).opacity).toBe('1');
   source.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
   await expect.poll(shown).toBe(false);
   window.dispatchEvent(new PointerEvent('pointercancel'));
