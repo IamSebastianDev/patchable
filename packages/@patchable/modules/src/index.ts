@@ -20,3 +20,7 @@ export { mkMix } from './standard/mk-mix.js';
 export { mkDelay } from './standard/mk-delay.js';
 export { mkRnd } from './standard/mk-rnd.js';
 export { mkVerb } from './standard/mk-verb.js';
+export { mkClk } from './standard/mk-clk.js';
+export { mkQnt } from './standard/mk-qnt.js';
+export { mkSlew } from './standard/mk-slew.js';
+export { mkSwitch } from './standard/mk-switch.js';
