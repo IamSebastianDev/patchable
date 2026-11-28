@@ -3,6 +3,7 @@ import { html } from '@grainular/nord';
 import { $outlet, active } from '@grainular/router';
 import { TopBar } from '@patchable/ui';
 import { router } from './router.js';
+import { editor } from './state/editor.js';
 import { patchFiles } from './state/patch-files.js';
 import { prefer, preferences } from './state/preferences.js';
 import { rack } from './state/rack.js';
@@ -13,6 +14,20 @@ const views = [
   ['/workshop', 'Workshop'],
 ] as const;
 
+/** Whether the workshop is what is looked at. */
+const inWorkshop = derived(router.state, ({ path }) => path === '/workshop');
+
+// What the bar names is what is being worked on: the module in the workshop,
+// and everywhere else the patch in the rack.
+const title = derived(
+  combined([inWorkshop, patchFiles.title, editor.spec]),
+  ([workshop, patch, { name }]) => (workshop ? name : patch),
+);
+const unsaved = derived(
+  combined([inWorkshop, patchFiles.unsaved, editor.unsaved]),
+  ([workshop, patch, module]) => (workshop ? module : patch),
+);
+
 /** The frame around every view: a way to switch between them, and what holds in each. */
 export const App = () => html`
   <div class="flex h-screen flex-col">
@@ -21,8 +36,8 @@ export const App = () => html`
     >
       ${views.map(([href, name]) => html`<a href="${href}" ${active('text-accent')}>${name}</a>`)}
       ${TopBar({
-        title: patchFiles.title,
-        unsaved: patchFiles.unsaved,
+        title,
+        unsaved,
         powered: rack.powered,
         hasSupply: rack.hasSupply,
         onPower: rack.toggleAll,

@@ -6,7 +6,7 @@ import { Icon } from '../shared/icon.component.js';
 import { type Settings, settingsDialog } from './settings.dialog.js';
 
 type TopBarProps = Settings & {
-  /** The patch in the rack, and whether it has changes not saved. */
+  /** What is being worked on, and whether it has changes not saved. */
   readonly title: Grain<string>;
   readonly unsaved: Grain<boolean>;
   readonly powered: Grain<boolean>;
@@ -23,7 +23,7 @@ type TopBarProps = Settings & {
 const button =
   'border-button-edge bg-button text-panel-ink hover:border-accent grid size-8 cursor-pointer place-items-center rounded-md border p-0 disabled:cursor-default disabled:opacity-40';
 
-/** What holds wherever you are: the patch, the power, how loud, and the settings. */
+/** What holds wherever you are: what is open, the power, how loud, and the settings. */
 export const TopBar = (props: TopBarProps) => {
   const { title, unsaved, powered, hasSupply, onPower, volume, onVolume, hint } = props;
   // What the volume was before it was muted.
