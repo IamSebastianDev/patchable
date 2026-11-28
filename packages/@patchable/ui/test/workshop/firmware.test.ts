@@ -92,3 +92,9 @@ test('calls the ports on the board what the code calls them', async () => {
     .poll(() => [port('in1'), port('p1'), port('in2')])
     .toEqual(['Strike', 'Pitch of it', 'in2']);
 });
+
+test('lets the wheel over the code through to what scrolls it', async () => {
+  const { field } = await mounted();
+
+  expect(getComputedStyle(field()).overscrollBehaviorY).toBe('auto');
+});

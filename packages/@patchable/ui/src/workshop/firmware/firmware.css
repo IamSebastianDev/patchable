@@ -60,4 +60,6 @@
   @apply caret-panel-ink resize-none overflow-hidden bg-transparent text-transparent outline-none;
   field-sizing: content;
   min-width: 100%;
+  /* It never scrolls itself, and passes the wheel on to what holds it. */
+  overscroll-behavior: auto;
 }
