@@ -3,6 +3,7 @@ import { $each, $if, html, on } from '@grainular/nord';
 import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
 import { BackView } from '../back/back-view.component.js';
 import { Cable } from '../cable/cable.component.js';
+import { openDialog } from '../dialog/open-dialog.js';
 import { createPatching } from '../cable/create-patching.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
 import { createCamera } from '../canvas/create-camera.js';
@@ -10,6 +11,7 @@ import { pannable } from '../canvas/pannable.directive.js';
 import { locateJacks } from '../jack/locate-jacks.js';
 import { HP } from '../layout/panel-size.js';
 import type { RackModule } from '../panel/rack-module.js';
+import { addModuleDialog } from './add-module.dialog.js';
 import { caseGeometry } from './case-geometry.js';
 import {
   RackSidebar,
@@ -131,6 +133,14 @@ export const Rack = (props: RackProps) => {
   );
   const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
 
+  const addModule = async () => {
+    const chosen = await openDialog(addModuleDialog, {
+      caption: 'Add a module',
+      props: { choices: props.choices },
+    });
+    if (chosen) props.onAdd(chosen);
+  };
+
   const front = () => html`
     ${$each(derived(modules, (all) => [...all])).$as((module) =>
       Slot({
@@ -187,6 +197,14 @@ export const Rack = (props: RackProps) => {
           </div>
         </div>
         <div class="absolute right-3 bottom-3 flex gap-2">
+          <button
+            type="button"
+            class="tool"
+            data-part="add-module"
+            ${on('click', () => void addModule())}
+          >
+            + Module
+          </button>
           <button type="button" class="tool" data-part="turn-over" ${on('click', turnOver)}>
             ${derived(side, (current) => (current === 'back' ? 'Look at front' : 'Look behind'))}
           </button>

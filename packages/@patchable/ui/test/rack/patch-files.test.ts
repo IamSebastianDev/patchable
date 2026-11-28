@@ -8,6 +8,12 @@ const choose = (input: HTMLElement, text: string) => {
   input.dispatchEvent(new Event('change', { bubbles: true }));
 };
 
+test('shows what an exported file would hold', () => {
+  const { find } = mountRack();
+
+  expect(find('[data-panel="patch"] [data-part="source"]').textContent).toContain('patchable');
+});
+
 test('hands an imported file over, and says when it is refused', async () => {
   const { find, memory } = mountRack();
 

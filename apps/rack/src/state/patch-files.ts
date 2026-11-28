@@ -1,4 +1,4 @@
-import { derived } from '@grainular/grains';
+import { combined, derived } from '@grainular/grains';
 import { mkPwr } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
@@ -89,6 +89,8 @@ export const patchFiles: PatchFiles = {
   unsaved,
   onSave,
   onOpen,
+  // Follows the rack, and the name it goes by.
+  text: derived(combined([rack.patch, session, saved.patches]), () => onExport().text),
   onExport,
   onImport,
 };

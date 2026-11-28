@@ -1,15 +1,14 @@
 import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { Cable, CaseSize, Color, Plug, ScrewHead } from '@patchable/spec';
-import { Files, Layers, PencilRuler, Plus } from 'lucide';
-import { openDialog } from '../dialog/open-dialog.js';
+import { Braces, FolderOpen, Layers, PencilRuler, Save, SaveAll } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
-import { addModuleDialog } from './add-module.dialog.js';
 import { CableSettings } from './cable-settings.component.js';
 import { CaseSizeFields } from './case-size.component.js';
 import type { ModuleChoice } from './module-choice.js';
 import { ModuleList, type ModuleListProps } from './module-list.component.js';
+import { patchActions } from './patch-actions.js';
 import { PatchBar } from './patch-bar.component.js';
 import { PowerSettings } from './power-settings.component.js';
 import type { PatchFiles } from './patch-files.js';
@@ -39,7 +38,7 @@ export type RackSidebarProps = {
 const sections = [
   { name: 'modules', title: 'Modules', icon: Layers },
   { name: 'setup', title: 'Setup', icon: PencilRuler },
-  { name: 'patch', title: 'Patch', icon: Files },
+  { name: 'patch', title: 'Patch', icon: Braces },
 ] as const;
 
 export type SidebarSection = (typeof sections)[number]['name'];
@@ -53,16 +52,14 @@ export const RackSidebar = (
       readonly shown: WritableGrain<SidebarSection>;
     },
 ) => {
-  const { screws, size, choices, files, onAdd, onScrews, onResize, shown } = props;
+  const { screws, size, files, onScrews, onResize, shown } = props;
   const unless = (name: SidebarSection) => derived(shown, (current) => current !== name);
-
-  const addModule = async () => {
-    const chosen = await openDialog(addModuleDialog, {
-      caption: 'Add a module',
-      props: { choices },
-    });
-    if (chosen) onAdd(chosen);
-  };
+  const { save, saveAs, open, mayReplace } = patchActions(files);
+  const actions = [
+    { part: 'save-patch', title: 'Save patch', icon: Save, run: save },
+    { part: 'save-patch-as', title: 'Save patch as', icon: SaveAll, run: saveAs },
+    { part: 'open-patch', title: 'Open a patch', icon: FolderOpen, run: open },
+  ];
 
   return html`
     <aside
@@ -85,19 +82,24 @@ export const RackSidebar = (
           ${Collapsible({ title: 'Power', children: PowerSettings(props) })}
         </div>
         <div data-panel="patch" hidden="${unless('patch')}">
-          ${Collapsible({ title: 'Patch', children: PatchBar(files) })}
+          ${Collapsible({ title: 'Patch', children: PatchBar({ ...files, mayReplace }) })}
         </div>
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
-        <button
-          type="button"
-          class="rail-button"
-          title="Add a module"
-          data-part="add-module"
-          ${on('click', () => void addModule())}
-        >
-          ${Icon({ src: Plus })}
-        </button>
+        ${actions.map(
+          ({ part, title, icon, run }) => html`
+            <button
+              type="button"
+              class="rail-button"
+              title="${title}"
+              data-part="${part}"
+              data-unsaved="${derived(files.unsaved, (changed) => changed && part === 'save-patch')}"
+              ${on('click', () => void run())}
+            >
+              ${Icon({ src: icon })}
+            </button>
+          `,
+        )}
         <hr class="border-line m-0 mb-1 border-0 border-t" />
         ${sections.map(
           ({ name, title, icon }) => html`

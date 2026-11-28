@@ -22,6 +22,7 @@ export const memoryPatches = () => {
       opened.push(id);
       current.set(id);
     },
+    text: grain('{ "patchable": "patch" }'),
     onExport: () => ({ name: 'patch.patch.json', text: '{}' }),
     onImport: async (text) => {
       imported.push(text);
