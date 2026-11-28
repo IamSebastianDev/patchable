@@ -34,6 +34,10 @@ export const Slot = (props: SlotProps) => {
   );
   // How badly it browns out, with the supply it is fed by.
   const strain = derived(combined([power, wired]), () => power()[feeder() ?? '']?.brownout ?? 0);
+  const powered = derived(
+    combined([power, wired]),
+    () => power()[feeder() ?? '']?.powered ?? false,
+  );
   const style = derived(
     combined([at, strain]),
     ([{ row, x }, sag]) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px; --strain: ${sag}`,
@@ -45,6 +49,7 @@ export const Slot = (props: SlotProps) => {
       data-slot="${id}"
       data-focused="${focused}"
       data-brownout="${derived(strain, (sag) => sag > 0)}"
+      data-powered="${powered}"
       data-unplugged="${derived(feeder, (supply) => supply === undefined && needsPower(spec))}"
       style="${style}"
       ${carried({ at, onMove: (place) => onMove(id, place) })}

@@ -74,7 +74,8 @@ section[data-finish='machined'] {
 [data-finish='machined'] .jack-socket {
   position: relative;
   background: none;
-  filter: drop-shadow(2px 3px 2px color-mix(in srgb, var(--color-shade) 45%, transparent));
+  /* A box shadow: a filter on every jack made a full rack slow. */
+  box-shadow: 2px 3px 3px 1px color-mix(in srgb, var(--color-shade) 45%, transparent);
 
   &::before,
   &::after {
@@ -151,7 +152,12 @@ section[data-finish='machined'] {
  * the end it is thrown to, casting its shadow below.
  */
 [data-finish='machined'] .switch {
-  filter: drop-shadow(1px 2px 2px color-mix(in srgb, var(--color-shade) 40%, transparent));
+  /* The nut's shadow, drawn rather than filtered, which is slow. */
+  background: radial-gradient(
+    circle at calc(50% + 1px) calc(50% + 2px),
+    color-mix(in srgb, var(--color-shade) 40%, transparent) 9px,
+    transparent 12px
+  );
 
   &::before {
     inset: calc(50% - 10px) 4px;
@@ -207,6 +213,7 @@ section[data-finish='machined'] {
     var(--color-jack) 35%,
     var(--color-jack-shade)
   );
+  box-shadow: 1px 2px 3px color-mix(in srgb, var(--color-shade) 40%, transparent);
 }
 
 /* A metal bezel around the glass, with a glint on it. */

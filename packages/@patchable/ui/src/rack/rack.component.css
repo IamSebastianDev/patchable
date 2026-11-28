@@ -30,6 +30,15 @@
   }
 }
 
+/*
+ * Where there is power, lights flicker: each gets a layer of its own, so that the
+ * panel under it is not painted again each time. Only there, as layers make
+ * panning dearer.
+ */
+[data-powered='true'] .led-lamp::after {
+  will-change: opacity;
+}
+
 /* A module without power: dull, and saying so. */
 .slot-unplugged {
   @apply bg-surface text-muted border-line text-label pointer-events-none absolute inset-x-2 top-1/2 hidden rounded-sm border py-1 text-center tracking-widest uppercase;
