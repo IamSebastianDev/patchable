@@ -59,8 +59,8 @@ const controls: ModuleSpec['controls'] = [
     labels: ['Rand', 'Walk', 'Wobble', 'Stomp', 'Arp', 'Climb', 'Trance', 'Hold'],
     default: 'd',
     color,
-    x: 240,
-    y: 196,
+    x: 395,
+    y: 150,
   },
   {
     id: 'scale',
@@ -70,8 +70,8 @@ const controls: ModuleSpec['controls'] = [
     labels: ['Maj', 'Min', 'Dor', 'Blues', 'Penta', 'Maj 3', 'Min 3', 'Chrom'],
     default: 'min',
     color,
-    x: 325,
-    y: 196,
+    x: 450,
+    y: 150,
   },
   ...lamps.map(({ id, x }) => ({
     id,
@@ -100,7 +100,7 @@ const controls: ModuleSpec['controls'] = [
   })),
   ...knobs.map(({ id, text, x, y, size }) => lettering({ id, text, x, y: y + size / 2 + 12 })),
   ...lamps.map((lamp) => lettering({ ...lamp, y: 240 })),
-  ...inputs.map((jack) => lettering({ ...jack, y: 265 })),
+  ...inputs.map((jack) => lettering({ ...jack, y: 267 })),
   ...outputs.map((jack) => lettering({ ...jack, y: 322, plate: true })),
 ];
 
@@ -126,7 +126,7 @@ export const wednesday: ModuleSpec = {
   name: 'Wednesday',
   label: 'WEDNESDAY',
   category: 'Sources',
-  hp: 25,
+  hp: 32,
   color: 'graphite',
   finish: 'lit',
   controls,
