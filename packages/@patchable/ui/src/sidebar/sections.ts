@@ -17,7 +17,7 @@ type Section = {
   readonly title: string;
   readonly icon: IconNode;
   readonly groups: readonly Group[];
-  /** Whether the properties of what is selected follow below. */
+  /** Whether the properties of what is selected are shown beside it. */
   readonly inspects?: boolean;
 };
 

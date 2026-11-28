@@ -15,8 +15,10 @@ import { sections } from './sections.js';
 import './sidebar.component.css';
 
 /**
- * A section, and a rail on the window's edge to pick it. Every section is kept and
- * only hidden, so that what is folded, scrolled or typed in stays as it was.
+ * The properties of what is selected, a section, and a rail on the window's edge
+ * to pick it. The two scroll apart, so a long list of parts never pushes the
+ * properties out of sight. Every section is kept and only hidden, so that what is
+ * folded, scrolled or typed in stays as it was.
  */
 export const Sidebar = (props: WorkshopProps) => {
   const { editor, library, onSave, onDeleteModule, usedBy } = props;
@@ -59,25 +61,27 @@ export const Sidebar = (props: WorkshopProps) => {
 
   return html`
     <aside
-      class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l"
+      class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-auto lg:border-t-0 lg:border-l"
       data-part="aside"
     >
-      <div class="flex min-w-0 flex-1 flex-col">
-        <div class="min-h-0 flex-1 overflow-y-auto">
-          ${sections.map(
-            ({ name, groups }) => html`
-              <div data-panel="${name}" hidden="${derived(shown, (current) => current !== name)}">
-                ${groups.map(({ title, content }) =>
-                  Collapsible({ title, children: content(props) }),
-                )}
-              </div>
-            `,
-          )}
-          <!-- Kept once, below whichever section edits what is selected. -->
-          <div hidden="${derived(shown, (current) => !inspecting.has(current))}">
-            ${Collapsible({ title: 'Properties', children: Inspector(props) })}
-          </div>
-        </div>
+      <!-- Kept once, beside whichever section edits what is selected. -->
+      <div
+        class="border-line min-w-0 flex-1 overflow-y-auto border-r lg:w-80 lg:flex-none"
+        data-part="properties"
+        hidden="${derived(shown, (current) => !inspecting.has(current))}"
+      >
+        ${Collapsible({ title: 'Properties', children: Inspector(props) })}
+      </div>
+      <div class="min-w-0 flex-1 overflow-y-auto lg:w-72 lg:flex-none">
+        ${sections.map(
+          ({ name, groups }) => html`
+            <div data-panel="${name}" hidden="${derived(shown, (current) => current !== name)}">
+              ${groups.map(({ title, content }) =>
+                Collapsible({ title, children: content(props) }),
+              )}
+            </div>
+          `,
+        )}
       </div>
       <nav class="border-line flex flex-col gap-1 overflow-y-auto border-l p-1.5">
         <button

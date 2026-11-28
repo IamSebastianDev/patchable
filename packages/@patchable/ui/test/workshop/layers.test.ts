@@ -109,7 +109,7 @@ test('draws the new order on a face that is opened afresh too', async () => {
   );
 });
 
-test('shows the properties of what is picked, right below the list', async () => {
+test('shows the properties of what is picked, beside the list', async () => {
   const { part, input } = await stacked();
   document.querySelector<HTMLElement>('[data-section="layers"]')!.click();
 
