@@ -11,6 +11,9 @@ const LIMIT = 10;
  * than there is time for in earnest, and enough to fill a long memory at once.
  */
 const ROUNDS = 1_000_000;
+/** As many columns and bars as a screen has any use for. */
+const COLUMNS = 256;
+const BARS = 64;
 
 /*
  * The code is compiled here, on the audio thread, where there is no page to
@@ -32,7 +35,8 @@ const source = processorSource({
     this.out = new Array(4).fill(0);
     this.high = [];
     this.state = {};
-    this.shown = undefined;
+    // What there is to show, until it is handed over, and the text last handed.
+    this.pending = undefined;
     this.told = undefined;
     this.since = 0;
 
@@ -41,7 +45,55 @@ const source = processorSource({
       this.high[slot] = value > 0.5;
       return this.high[slot] && !was;
     };
-    this.show = (value) => { this.shown = value; };
+    this.show = (value) => { this.pending = { kind: 'text', value }; };
+    this.plot = (a, b) => { this.pending = { kind: 'traces', a, b }; };
+    this.bars = (values) => { this.pending = { kind: 'bars', values }; };
+
+    // A column holds the lowest and highest of its share, so that none is lost.
+    this.columns = (values, points) => {
+      if (!values) return undefined;
+
+      const columns = new Float32Array(points * 2);
+      for (let column = 0; column < points; column += 1) {
+        const from = Math.floor((column * values.length) / points);
+        const to = Math.max(from + 1, Math.floor(((column + 1) * values.length) / points));
+        let low = Infinity;
+        let high = -Infinity;
+        for (let at = from; at < to; at += 1) {
+          const value = Number.isFinite(values[at]) ? values[at] : 0;
+          low = Math.min(low, value);
+          high = Math.max(high, value);
+        }
+        columns[column * 2] = low;
+        columns[column * 2 + 1] = high;
+      }
+
+      return columns;
+    };
+
+    // What is pending as a view, or nothing where it is the text there already.
+    this.view = ({ kind, value, a, b, values }) => {
+      if (kind === 'text') {
+        const text = String(value);
+        if (text === this.told) return undefined;
+
+        this.told = text;
+        return { kind, text };
+      }
+      this.told = undefined;
+
+      if (kind === 'bars') {
+        const held = Float32Array.from(Array.prototype.slice.call(values ?? [], 0, ${BARS}),
+          (level) => (level > 0 ? Math.min(1, level) : 0));
+        return { kind, values: held };
+      }
+
+      const points = Math.min(${COLUMNS}, Math.max(a?.length ?? 0, b?.length ?? 0));
+      return {
+        kind, points, filled: points,
+        a: this.columns(a, points), b: this.columns(b, points),
+      };
+    };
     this.rounds = 0;
     this.loop = () => {
       this.rounds += 1;
@@ -62,14 +114,14 @@ const source = processorSource({
     this.compile = ({ code, staged }) => {
       try {
         const made = new Function(
-          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop',
+          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop', 'plot', 'bars',
           '"use strict";\\n' + code,
         );
         this.rounds = 0;
         this.tick = staged
           ? made(
               this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
-              this.loop)
+              this.loop, this.plot, this.bars)
           : made;
         this.report();
       } catch (error) {
@@ -94,7 +146,7 @@ const source = processorSource({
 
         const result = this.tick(
           this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
-          this.loop);
+          this.loop, this.plot, this.bars);
         if (typeof result === 'number') this.out[0] = result;
 
         for (let port = 0; port < 4; port += 1) {
@@ -105,11 +157,12 @@ const source = processorSource({
         }
       }
 
-      // Text is handed over when it changes, some thirty times a second at most.
+      // A display is handed what there is some thirty times a second at most.
       this.since += 128;
-      if (this.shown !== this.told && this.since >= sampleRate / 30) {
-        this.port.postMessage({ kind: 'text', text: String(this.shown) });
-        this.told = this.shown;
+      if (this.pending && this.since >= sampleRate / 30) {
+        const view = this.view(this.pending);
+        if (view) this.port.postMessage(view);
+        this.pending = undefined;
         this.since = 0;
       }
     } catch (error) {

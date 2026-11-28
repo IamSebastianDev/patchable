@@ -1,6 +1,7 @@
 import type { Grain } from '@grainular/grains';
 import type { ComponentFragment } from '@grainular/nord';
 import type { DisplayStyle, View } from '@patchable/spec';
+import { BarsDrawing } from './views/bars-view.component.js';
 import { SegmentDrawing } from './views/segment-view.component.js';
 import { TextDrawing } from './views/text-view.component.js';
 import { TracesDrawing } from './views/traces-view.component.js';
@@ -16,6 +17,7 @@ type Drawings = {
 const glass: Drawings = {
   text: TextDrawing,
   traces: TracesDrawing,
+  bars: BarsDrawing,
 };
 
 /**

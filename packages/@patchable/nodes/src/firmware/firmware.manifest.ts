@@ -21,7 +21,9 @@ return () => {
  * `inputs`, the eight signals; `p`, the eight values; `out`, four to write,
  * zero until written; `state`, which is kept; `sampleRate`; `rising(slot,
  * value)`, true as a value goes above 0.5, told apart by slot; and `show(text)`,
- * for a display wired to `view`. A number returned is `out1`. A switch wired to a
+ * `plot(a, b)` and `bars(values)`, for a display wired to `view`: text, one or
+ * two lists of levels from -1 to 1 drawn as lines, or levels from 0 to 1 side by
+ * side. The latest of them is what shows. A number returned is `out1`. A switch wired to a
  * value gives it the number of its position, from 0.
  */
 export const firmware = {

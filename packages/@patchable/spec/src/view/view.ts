@@ -16,9 +16,16 @@ export type TracesView = {
   readonly b: Float32Array | undefined;
 };
 
+/** Levels side by side, as a meter or a spectrum has them. */
+export type BarsView = {
+  readonly kind: 'bars';
+  /** Each from 0, empty, to 1, full. */
+  readonly values: Float32Array;
+};
+
 /**
  * What a display can be given to show. Whatever is wired to one says what by
  * `kind`, and the display draws it by that: something new to show is a new kind
  * here and a way to draw it, and no new part.
  */
-export type View = TextView | TracesView;
+export type View = TextView | TracesView | BarsView;

@@ -1,10 +1,13 @@
 import { expect, test } from 'vitest';
-import type { TextView } from '@patchable/spec';
+import type { TextView, TracesView } from '@patchable/spec';
 import { factories } from '../src/registry.factory.js';
 import { offline } from './fixtures/offline.js';
 import { render } from './fixtures/render.js';
 
 type Params = Readonly<Record<string, number>>;
+
+const isTraces = (told: unknown): told is TracesView =>
+  typeof told === 'object' && told !== null && 'points' in told;
 
 // A report and a view are still on their way from the audio thread.
 const arrive = () => new Promise((resolve) => setTimeout(resolve, 200));
@@ -149,4 +152,20 @@ test('guards the loops of what is returned', async () => {
   const { fault } = await run('return () => {\n  while (true) {}\n};');
 
   expect(fault).toEqual({ message: 'RangeError: a loop ran too long', line: 2 });
+});
+
+test('draws lists of levels as lines, keeping the extremes of long ones', async () => {
+  const code = `const wave = Float32Array.from({ length: 1024 }, (_, i) => (i % 4 === 1 ? 1 : -0.5));
+return () => plot(wave);`;
+  const { view } = await run(code);
+  if (!isTraces(view)) throw new Error('No traces were drawn.');
+
+  expect([view.kind, view.points, view.filled, view.b]).toEqual(['traces', 256, 256, undefined]);
+  expect(Array.from(view.a!.slice(0, 2))).toEqual([-0.5, 1]);
+});
+
+test('stands levels side by side as bars, held between empty and full', async () => {
+  const { view } = await run('bars([0.5, 2, -1, NaN]);');
+
+  expect(view).toEqual({ kind: 'bars', values: Float32Array.from([0.5, 1, 0, 0]) });
 });
