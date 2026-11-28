@@ -19,7 +19,7 @@ import './sidebar.component.css';
  */
 export const Sidebar = (props: WorkshopProps) => {
   const { editor, library, onSave, onDeleteModule, usedBy } = props;
-  const shown = grain('design');
+  const shown = grain('properties');
   // Problems are counted on the rail, as their section may be out of sight.
   const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
 

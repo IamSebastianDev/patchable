@@ -4,6 +4,7 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const mounted = async () => {
   const workshop = mountWorkshop();
+  workshop.find('[data-section="design"]').click();
   workshop.editor.flip();
   await expect.poll(() => workshop.part('node-search')).toBeTruthy();
   const search = (text: string) => {

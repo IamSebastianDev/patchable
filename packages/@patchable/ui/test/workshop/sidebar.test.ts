@@ -9,7 +9,7 @@ const section = (name: string) => document.querySelector<HTMLElement>(`[data-sec
 
 test('shows one section at a time, picked on the rail', () => {
   const { all } = mountWorkshop();
-  expect(shown(all('[data-panel]'))).toEqual(['design']);
+  expect(shown(all('[data-panel]'))).toEqual(['properties']);
 
   section('source').click();
 
@@ -18,6 +18,7 @@ test('shows one section at a time, picked on the rail', () => {
 
 test('keeps what was folded when coming back to a section', () => {
   mountWorkshop();
+  section('design').click();
   const parts = document.querySelector<HTMLDetailsElement>('[data-group="Parts"]')!;
   parts.open = false;
 
@@ -45,6 +46,7 @@ test('draws its icons', () => {
 
 test('keeps the rail on the right edge', () => {
   const { part } = mountWorkshop();
+  section('design').click();
   const rail = section('design').closest('nav')!;
 
   expect(right(rail)).toBe(right(part('aside')));

@@ -3,7 +3,6 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 test('offers no module colour in gilt, and keeps the one picked', () => {
   const { editor, find } = mountWorkshop();
-  find('[data-section="properties"]').click();
   find('[data-colors="color"] [data-swatch="moss"]').click();
 
   find('[data-finish-pick="gilt"]').click();

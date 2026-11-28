@@ -23,16 +23,16 @@ type Section = {
 /** What the sidebar holds, in the order of its rail. */
 export const sections: readonly Section[] = [
   {
-    name: 'design',
-    title: 'Design',
-    icon: PencilRuler,
-    groups: [{ title: 'Parts', content: Palette }],
-  },
-  {
     name: 'properties',
     title: 'Properties',
     icon: SlidersHorizontal,
     groups: [{ title: 'Properties', content: Inspector }],
+  },
+  {
+    name: 'design',
+    title: 'Design',
+    icon: PencilRuler,
+    groups: [{ title: 'Parts', content: Palette }],
   },
   {
     name: 'layers',
