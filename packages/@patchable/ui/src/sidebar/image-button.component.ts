@@ -16,8 +16,11 @@ export const ImageButton = ({ editor: { illustrate } }: { readonly editor: Edito
   };
 
   return html`
-    <label class="tool relative col-span-2 flex items-center justify-center">
-      + Image
+    <label
+      class="tool relative flex items-center justify-center"
+      title="A picture printed on the panel; one can be dropped on it too"
+    >
+      Image
       <input
         class="sr-only"
         type="file"

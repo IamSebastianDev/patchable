@@ -90,6 +90,9 @@ freely.
 Modules are imported and exported as JSON files, under Source. A file that is not
 a valid module is refused with the reasons, and what is open stays.
 
+On the front, the parts are grouped too, and pointing at one floats a card with
+what it is for and the part itself, drawn in the module's colour and finish.
+
 On the back, the parts are listed by group and can be searched by name or by
 what they do. Pointing at one floats a card beside the list, saying what it is
 for and showing its ports; a click adds it. A new node type needs an entry in
