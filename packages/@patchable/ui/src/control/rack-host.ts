@@ -2,6 +2,7 @@ import { combined, derived, grain } from '@grainular/grains';
 import { isSamePlug, supplyIn } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { distinct } from '../shared/distinct.js';
+import { jackTitle } from '../jack/jack-title.js';
 import { cableState } from '../jack/cable-state.js';
 import { patchable } from '../jack/patchable.directive.js';
 import { brightness } from '../led/brightness.js';
@@ -101,6 +102,7 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
           all.some(({ from, to }) => isSamePlug(from, plug) || isSamePlug(to, plug)),
         ),
         behaviour: patchable({ patching, plug }),
+        title: jackTitle(module.spec, control.id(), control.dir()),
       };
     },
   };

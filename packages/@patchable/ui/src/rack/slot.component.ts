@@ -1,12 +1,10 @@
 import { combined, derived, type Grain } from '@grainular/grains';
-import { html, on } from '@grainular/nord';
+import { html } from '@grainular/nord';
 import { type Place, needsPower, supplyIn, type SupplyPower, type Wiring } from '@patchable/spec';
-import { X } from 'lucide';
 import type { Patching } from '../cable/create-patching.js';
 import { HP } from '../layout/panel-size.js';
 import { Panel } from '../panel/panel.component.js';
 import type { RackModule } from '../panel/rack-module.js';
-import { Icon } from '../shared/icon.component.js';
 import { carried } from './carried.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import { powerOf } from './power-state.js';
@@ -21,12 +19,13 @@ type SlotProps = {
   /** Whether it is the one picked out in the list. */
   readonly focused: Grain<boolean>;
   readonly onMove: (id: string, place: Place) => void;
-  readonly onRemove: (id: string) => void;
+  /** Whether another module is being pointed at, which this one gives way to. */
+  readonly dimmed: Grain<boolean>;
 };
 
-/** A module in its place in the case, with the way to take it out. */
+/** A module in its place in the case. */
 export const Slot = (props: SlotProps) => {
-  const { module, patching, power, wired, onPower, focused, onMove, onRemove } = props;
+  const { module, patching, power, wired, onPower, focused, onMove, dimmed } = props;
   const { id, spec, at } = module;
   /** The supply that feeds it, which a supply is to itself. */
   const feeder = derived(wired, (all) =>
@@ -45,9 +44,10 @@ export const Slot = (props: SlotProps) => {
 
   return html`
     <div
-      class="group absolute cursor-grab touch-none active:cursor-grabbing"
+      class="absolute cursor-grab touch-none active:cursor-grabbing"
       data-slot="${id}"
       data-focused="${focused}"
+      data-dimmed="${dimmed}"
       data-brownout="${derived(strain, (sag) => sag > 0)}"
       data-powered="${powered}"
       data-unplugged="${derived(feeder, (supply) => supply === undefined && needsPower(spec))}"
@@ -56,15 +56,6 @@ export const Slot = (props: SlotProps) => {
     >
       ${Panel({ module, patching, power: powerOf({ supply: id, power, onPower }) })}
       <span class="slot-unplugged">no power</span>
-      <button
-        type="button"
-        class="slot-remove"
-        title="Take ${spec.name} out"
-        data-part="take-out"
-        ${on('click', () => onRemove(id))}
-      >
-        ${Icon({ src: X, size: 16 })}
-      </button>
     </div>
   `;
 };

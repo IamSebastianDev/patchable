@@ -5,7 +5,8 @@ import { decalPaths } from '../decal/decal-paths.js';
 
 /** A button per shape, which puts one on the panel. */
 export const DecalPalette = ({ editor: { decorate } }: { readonly editor: Editor }) => html`
-  <div class="col-span-2 mt-2 grid grid-cols-10 gap-1">
+  <span class="text-muted col-span-2 mt-2 text-xs">Decals</span>
+  <div class="col-span-2 grid grid-cols-10 gap-1">
     ${decalShapes.map(
       (shape) => html`
         <button

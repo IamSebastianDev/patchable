@@ -37,5 +37,7 @@ export type ControlHost = {
     readonly state: Grain<string>;
     readonly patched: Grain<boolean>;
     readonly behaviour: Fragment;
+    /** What it says when pointed at, where that is worth saying. */
+    readonly title?: string;
   };
 };

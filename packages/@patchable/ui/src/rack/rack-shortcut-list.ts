@@ -1,0 +1,13 @@
+import type { Shortcut } from '../shared/shortcut-legend.component.js';
+
+export const rackShortcutList: readonly Shortcut[] = [
+  ['Right click', 'menu, and remove'],
+  ['Double click', 'add a module, or reset a knob'],
+  ['Drag knob', 'turn it, finer with Shift'],
+  ['Scroll', 'move, zoom with ⌘'],
+  ['F', 'fit to view'],
+  ['Delete', 'remove what is picked'],
+  ['⌘Z  ⇧⌘Z', 'undo, redo'],
+  ['⌘S', 'save the patch'],
+  ['?', 'hide this'],
+];

@@ -37,7 +37,7 @@ test('shows which modules have no power, which a supply never is', () => {
 test('is taken out like any module', () => {
   const { find, all } = mountRack();
 
-  find('[data-slot="psu"] [data-part="take-out"]').click();
+  find('[data-remove="psu"]').click();
 
   expect(all('[data-part="switch"]')).toEqual([]);
 });

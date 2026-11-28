@@ -1,5 +1,5 @@
 import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
-import { $each, $if, html, on } from '@grainular/nord';
+import { $each, $if, createDirective, html, on } from '@grainular/nord';
 import {
   type Cable as CablePatch,
   type Place,
@@ -12,6 +12,9 @@ import { ContextMenu } from './menu/context-menu.component.js';
 import { menuFor } from './menu/menu-for.js';
 import type { RackMenu } from './menu/rack-menu.js';
 import { placeAtPoint } from './place-at-point.js';
+import { ShortcutLegend } from '../shared/shortcut-legend.component.js';
+import { rackShortcutList } from './rack-shortcut-list.js';
+import { isLit, type Spot } from './spotlight.js';
 import { BackView } from '../back/back-view.component.js';
 import { Cable } from '../cable/cable.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
@@ -103,6 +106,29 @@ export const Rack = (props: RackProps) => {
     all.find(({ to }) => nameOf(to) === input),
   );
 
+  // What the pointer is on, in the list or the case, which the rest gives way to.
+  const spot = grain<Spot>('');
+  const onHover = (id?: string) => spot.set(id ? `module:${id}` : '');
+  const isPatched = (found: Spot) => cables().some((cable) => isLit(found, cable));
+
+  /** Notes the jack or cable under the pointer, if there is a cable to show. */
+  const point = (event: PointerEvent) => {
+    const { currentTarget, target } = event;
+    if (!(currentTarget instanceof Element && target instanceof Element)) return;
+
+    const jack = target.closest<HTMLElement>('[data-jack]');
+    // A cable in the hand has the jacks to show, and a control is itself.
+    const busy = patching.drag() || (!jack && target.closest('button'));
+    const input = busy || jack ? undefined : cableAt(currentTarget, event);
+    const found: Spot = jack
+      ? `jack:${jack.dataset['module']}.${jack.dataset['jack']}`
+      : input
+        ? `cable:${input}`
+        : '';
+
+    spot.set(!busy && found && isPatched(found) ? found : '');
+  };
+
   // A module's cables are let go before it, but their drawing is torn down a
   // moment later, and may be asked for once more with an end already gone.
   const there = ({ module }: Plug) => modules().some(({ id }) => id === module);
@@ -116,6 +142,7 @@ export const Rack = (props: RackProps) => {
       ),
       color: derived(cableColor, (usual) => cable.color ?? usual),
       selected: derived(picked, (current) => current === cable),
+      faded: derived(spot, (current) => !isLit(current, cable)),
       input: nameOf(to),
     });
   };
@@ -145,7 +172,7 @@ export const Rack = (props: RackProps) => {
 
   const { history, files, onUnplug: pull } = props;
 
-  const fitView = () => {
+  const fitView = (most?: number) => {
     const stage = document.querySelector('[data-part="stage"]');
     const frame = stage?.querySelector<HTMLElement>('[data-rail]');
     if (!stage || !frame) return;
@@ -156,6 +183,7 @@ export const Rack = (props: RackProps) => {
     camera.fit({
       content: { width: frame.offsetWidth, height: frame.offsetHeight },
       room: { width: width - margin, height: height - margin },
+      ...(most !== undefined && { most }),
     });
   };
 
@@ -175,12 +203,31 @@ export const Rack = (props: RackProps) => {
     pull(cable.to);
   };
 
+  // A patch that is loaded is shown whole, though never larger than it is.
+  const fitSoon = () => requestAnimationFrame(() => fitView(1));
+  const loading = {
+    ...files,
+    onOpen: (id: string | undefined) => {
+      files.onOpen(id);
+      fitSoon();
+    },
+    onImport: async (text: string) => {
+      const refused = await files.onImport(text);
+      fitSoon();
+      return refused;
+    },
+  };
+  const fitsAtFirst = createDirective(() => {
+    const frame = fitSoon();
+    return () => cancelAnimationFrame(frame);
+  });
+
   const keys = rackShortcuts({
     onUndo: history.undo,
     onRedo: history.redo,
     onSave: () => void patchActions(files).save(),
     onDelete: discard,
-    onFit: fitView,
+    onFit: () => fitView(),
   });
 
   const addModule = async (at?: Place) => {
@@ -201,7 +248,7 @@ export const Rack = (props: RackProps) => {
       focused.set(id);
     },
     turnOver,
-    fitView,
+    fitView: () => fitView(),
     resetView: camera.reset,
   });
 
@@ -245,7 +292,10 @@ export const Rack = (props: RackProps) => {
         onPower,
         focused: derived(focused, (current) => current === module.id),
         onMove,
-        onRemove,
+        dimmed: derived(
+          spot,
+          (current) => current.startsWith('module:') && current !== `module:${module.id}`,
+        ),
       }),
     )}
     ${$each(derived(cables, (all) => [...all])).$as(drawn)}
@@ -258,6 +308,9 @@ export const Rack = (props: RackProps) => {
         <div
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
           data-part="stage"
+          ${fitsAtFirst}
+          ${on('pointermove', point)}
+          ${on('pointerleave', () => spot.set(''))}
           ${on('contextmenu', askMenu)}
           ${on('dblclick', addWhere)}
           ${pannable(camera)}
@@ -294,15 +347,8 @@ export const Rack = (props: RackProps) => {
             </div>
           </div>
         </div>
+        ${ShortcutLegend({ shortcuts: rackShortcutList })}
         <div class="absolute right-3 bottom-3 flex gap-2">
-          <button
-            type="button"
-            class="tool"
-            data-part="add-module"
-            ${on('click', () => void addModule())}
-          >
-            + Module
-          </button>
           <button type="button" class="tool" data-part="turn-over" ${on('click', turnOver)}>
             ${derived(side, (current) => (current === 'back' ? 'Look at front' : 'Look behind'))}
           </button>
@@ -317,7 +363,7 @@ export const Rack = (props: RackProps) => {
           </button>
         </div>
       </div>
-      ${RackSidebar({ ...props, picked, focused, onFocus, shown })}
+      ${RackSidebar({ ...props, files: loading, picked, focused, onFocus, onHover, shown })}
       ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
         ContextMenu({ ...open, close: () => menu.set(undefined) }),
       )}

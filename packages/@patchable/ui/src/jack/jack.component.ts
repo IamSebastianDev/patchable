@@ -12,23 +12,30 @@ type JackProps = {
   readonly state: string | Grain<string>;
   /** Whether a cable is in it. */
   readonly patched: Grain<boolean>;
+  /** What it says when pointed at. */
+  readonly title?: string | Grain<string>;
   /** What the jack does when pressed. */
   readonly behaviour: Fragment;
 };
 
 /** The given point is the centre of the socket. */
-export const Jack = ({ dir, module, jack, style, state, patched, behaviour }: JackProps) => html`
-  <button
-    type="button"
-    class="jack"
-    data-module="${module}"
-    data-jack="${jack}"
-    data-dir="${dir}"
-    data-state="${state}"
-    data-patched="${patched}"
-    style="${style}"
-    ${behaviour}
-  >
-    <span class="jack-socket"></span>
-  </button>
-`;
+export const Jack = (props: JackProps) => {
+  const { dir, module, jack, style, state, patched, title = '', behaviour } = props;
+
+  return html`
+    <button
+      type="button"
+      class="jack"
+      data-module="${module}"
+      data-jack="${jack}"
+      data-dir="${dir}"
+      data-state="${state}"
+      data-patched="${patched}"
+      title="${title}"
+      style="${style}"
+      ${behaviour}
+    >
+      <span class="jack-socket"></span>
+    </button>
+  `;
+};

@@ -13,6 +13,8 @@ export type ModuleListProps = {
   /** The module picked out in the list. */
   readonly focused: Grain<string | undefined>;
   readonly onFocus: (id: string, from: HTMLElement) => void;
+  /** Which module's entry the pointer is on, or none. */
+  readonly onHover: (id?: string) => void;
   readonly onRemove: (id: string) => void;
   readonly onDuplicate: (id: string) => void;
   /** Puts the knobs of a module, or of all, back to their defaults. */
@@ -35,7 +37,8 @@ const inPlace = (modules: readonly RackModule[]) =>
 
 /** Everything in the rack. A click picks a module out and brings it into view. */
 export const ModuleList = (props: ModuleListProps) => {
-  const { modules, wired, focused, onFocus, onRemove, onDuplicate, onReset, onUnpatch } = props;
+  const { modules, wired, focused, onFocus, onHover, onRemove, onDuplicate, onReset, onUnpatch } =
+    props;
   // Follows where they are, so the order stays that of the case.
   const placed = flattened(
     derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
@@ -46,7 +49,12 @@ export const ModuleList = (props: ModuleListProps) => {
     const { id, spec } = module;
 
     return html`
-      <div class="flex items-center gap-1">
+      <div
+        class="flex items-center gap-1"
+        data-entry="${id}"
+        ${on('pointerenter', () => onHover(id))}
+        ${on('pointerleave', () => onHover())}
+      >
         <button
           type="button"
           class="layer min-w-0 flex-1"

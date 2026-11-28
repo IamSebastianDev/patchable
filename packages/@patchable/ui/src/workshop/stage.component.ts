@@ -8,6 +8,8 @@ import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import type { Point } from '../layout/point.js';
 import { deselects } from './deselects.directive.js';
 import { droppable } from './droppable.directive.js';
+import { ShortcutLegend } from '../shared/shortcut-legend.component.js';
+import { workshopShortcutList } from './workshop-shortcut-list.js';
 import { FlipButton } from './flip-button.component.js';
 import { GridTools } from './grid/grid-tools.component.js';
 import { Front } from './front/front.component.js';
@@ -86,7 +88,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
   return html`
     <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
       <div
-        class="bg-textured focus-visible:outline-accent absolute inset-0 cursor-grab touch-none overflow-hidden select-none active:cursor-grabbing focus-visible:-outline-offset-2 focus-visible:outline-2"
+        class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden outline-none select-none active:cursor-grabbing"
         style="${texture}"
         tabindex="0"
         data-part="stage"
@@ -100,6 +102,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
           ${$each(derived(editor.model, (model) => [model])).$as(drawing)}
         </div>
       </div>
+      ${ShortcutLegend({ shortcuts: workshopShortcutList })}
       <button
         type="button"
         class="tool absolute right-3 bottom-3"

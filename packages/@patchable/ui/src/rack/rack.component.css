@@ -18,18 +18,6 @@
     linear-gradient(var(--color-jack), var(--color-jack-shade));
 }
 
-.slot-remove {
-  @apply border-button-edge bg-button text-muted absolute -top-3 left-1/2 z-10 grid size-6 -translate-x-1/2 cursor-pointer place-items-center rounded-full border p-0 opacity-0;
-
-  &:hover {
-    @apply text-danger opacity-100;
-  }
-
-  &:focus-visible {
-    @apply outline-accent opacity-100 outline-2;
-  }
-}
-
 /*
  * Where there is power, lights flicker: each gets a layer of its own, so that the
  * panel under it is not painted again each time. Only there, as layers make
@@ -54,8 +42,12 @@
   }
 }
 
-.group:hover > .slot-remove {
-  @apply opacity-100;
+/* Pointing at one thing lets the rest step back. */
+/* A shade over them: seen through, they would show the rails behind. */
+[data-dimmed='true']::after {
+  @apply pointer-events-none absolute inset-0 z-10;
+  content: '';
+  background: color-mix(in srgb, var(--color-shade) 70%, transparent);
 }
 
 [data-focused='true'] {

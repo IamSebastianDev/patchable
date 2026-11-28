@@ -9,6 +9,10 @@
     stroke-linecap: round;
   }
 
+  &[data-faded='true'] {
+    @apply opacity-10;
+  }
+
   &[data-selected='true'] .cable-body {
     filter: drop-shadow(0 0 4px var(--color-accent));
   }
