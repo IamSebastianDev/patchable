@@ -2,6 +2,7 @@ import { combined, derived } from '@grainular/grains';
 import { mkPwr } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
+import { acid } from '../patch/acid.js';
 import { generative } from '../patch/generative.js';
 import { starter } from '../patch/starter.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
@@ -14,12 +15,13 @@ import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
 /**
- * The patches that are always there: the one a new rack starts with, and one that
- * plays itself at length.
+ * The patches that are always there: the one a new rack starts with, one that
+ * plays itself at length, and an acid beat.
  */
 const BUILT_IN = [
   { id: 'intro', name: 'INTRO', fixed: true, patch: starter },
   { id: 'generative', name: 'GENERATIVE', fixed: true, patch: generative },
+  { id: 'acid', name: 'ACID', fixed: true, patch: acid },
 ];
 const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id === id);
 
