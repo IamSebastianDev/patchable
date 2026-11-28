@@ -2,7 +2,7 @@ import { derived, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { Editor, ModuleModel, NodeModel } from '@patchable/editor';
 import type { ModelLayout } from '../layout/layout-model.js';
-import { chipPlaces } from './chip-places.js';
+import { chipHeight } from './chip-height.js';
 import type { Point } from '../layout/point.js';
 import { nodeLines } from '../snap/node-lines.js';
 import type { Guides } from '../snap/snap.js';
@@ -25,7 +25,7 @@ const within = ({ x, y }: Point) => ({ x: Math.max(0, x), y: Math.max(0, y) });
 export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
   const { selection, select } = editor;
   const at = layout.nodeAt(node);
-  const { ports, rows, height } = chipPlaces(node);
+  const height = chipHeight(node);
 
   const dragging = createDragging({
     editor,
@@ -42,8 +42,12 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
     ({ x, y }) => `left: ${x}px; top: ${y}px; width: ${CHIP.width}px; height: ${height}px`,
   );
 
-  // Those on the edges are named one by one; a shared row is named once.
-  const edge = [...ports].filter(([, place]) => !place.shared);
+  // Ports are listed in two columns, each from the top.
+  const ports = Object.values(node.ports);
+  const rowOf = (index: number) => {
+    const { role } = ports[index]!;
+    return ports.slice(0, index).filter((port) => port.role === role).length;
+  };
 
   return html`
     <div
@@ -59,24 +63,14 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
       >
         ${derived(node.id, (id) => `${id} · ${node.type}`)}
       </div>
-      ${edge.map(
-        ([port, { y }]) => html`
+      ${ports.map(
+        (port, index) => html`
           <span
             class="text-muted data-[role=source]:right-2 data-[role=target]:left-2 pointer-events-none absolute -translate-y-1/2 text-label"
             data-role="${port.role}"
-            style="top: ${y}px"
+            style="top: ${CHIP.header + (rowOf(index) + 0.5) * CHIP.row}px"
           >
             ${port.name}
-          </span>
-        `,
-      )}
-      ${rows.map(
-        ({ name, y }) => html`
-          <span
-            class="text-muted pointer-events-none absolute left-1.5 -translate-y-1/2 text-label"
-            style="top: ${y}px"
-          >
-            ${name}
           </span>
         `,
       )}
