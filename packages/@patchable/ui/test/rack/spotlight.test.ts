@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
+import { userEvent } from 'vitest/browser';
 import { jackTooltip } from '../../src/jack/jack-tooltip.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
@@ -37,11 +38,13 @@ test('fades the cables that have nothing to do with the jack pointed at', async 
   expect(find('[data-part="stage"]')).toBeTruthy();
 });
 
+const tip = (jack: Element) => jack.querySelector<HTMLElement>('[data-part="jack-tip"]')!;
+
 test('says what a jack takes or gives', async () => {
   const { jack } = mountRack();
   await expect.poll(() => jack('out', 'l')).toBeTruthy();
 
-  expect([jack('out', 'l').title, jack('vco', 'out').title]).toEqual([
+  expect([tip(jack('out', 'l')).textContent, tip(jack('vco', 'out')).textContent]).toEqual([
     'Left · Signal in\nAudio for the left side. Heard on both while Right is unpatched.',
     'Out · Signal out\nA sine wave.',
   ]);
@@ -58,4 +61,18 @@ test('names and describes a jack that has both', () => {
   const spec: ModuleSpec = { name: 'Tone', controls: [jack], nodes: [], wires: [] };
 
   expect(jackTooltip(spec, jack)).toBe('Sine · Signal out\nSmooth.');
+});
+
+test('floats what a jack says while pointed at, but not with a cable in the hand', async () => {
+  const { jack } = mountRack();
+  await expect.poll(() => jack('out', 'l')).toBeTruthy();
+  const source = jack('vco', 'out');
+  const shown = () => tip(source).matches(':popover-open') && tip(source).checkVisibility();
+
+  await userEvent.hover(source);
+  await expect.poll(shown).toBe(true);
+  source.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+  await expect.poll(shown).toBe(false);
+  window.dispatchEvent(new PointerEvent('pointercancel'));
+  await userEvent.unhover(source);
 });

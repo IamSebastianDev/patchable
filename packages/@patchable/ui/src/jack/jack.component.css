@@ -32,3 +32,18 @@
     var(--color-jack-shade)
   );
 }
+
+/*
+ * What a jack says of itself, floating by it. It takes no pointer, so that a
+ * cable can be dropped on whatever it lies over.
+ */
+.jack-tip {
+  @apply border-button-edge bg-readout text-readout-ink pointer-events-none m-0 w-max max-w-56 rounded-md border px-2 py-1.5 text-left text-xs font-normal tracking-normal whitespace-pre-line normal-case shadow-lg;
+  position: fixed;
+  inset: auto;
+  translate: -50% 0;
+
+  &:empty {
+    display: none;
+  }
+}

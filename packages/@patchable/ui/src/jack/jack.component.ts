@@ -1,5 +1,6 @@
 import type { Grain } from '@grainular/grains';
 import { html, type Fragment } from '@grainular/nord';
+import { floating } from '../shared/floating.directive.js';
 import './jack.component.css';
 
 type JackProps = {
@@ -12,15 +13,15 @@ type JackProps = {
   readonly state: string | Grain<string>;
   /** Whether a cable is in it. */
   readonly patched: Grain<boolean>;
-  /** What it says when pointed at. */
-  readonly title?: string | Grain<string>;
+  /** What floats by it while pointed at; nothing does while this is empty. */
+  readonly tip?: string | Grain<string>;
   /** What the jack does when pressed. */
   readonly behaviour: Fragment;
 };
 
 /** The given point is the centre of the socket. */
 export const Jack = (props: JackProps) => {
-  const { dir, module, jack, style, state, patched, title = '', behaviour } = props;
+  const { dir, module, jack, style, state, patched, tip = '', behaviour } = props;
 
   return html`
     <button
@@ -31,11 +32,11 @@ export const Jack = (props: JackProps) => {
       data-dir="${dir}"
       data-state="${state}"
       data-patched="${patched}"
-      title="${title}"
       style="${style}"
       ${behaviour}
     >
       <span class="jack-socket"></span>
+      <span class="jack-tip" popover="manual" data-part="jack-tip" ${floating}>${tip}</span>
     </button>
   `;
 };

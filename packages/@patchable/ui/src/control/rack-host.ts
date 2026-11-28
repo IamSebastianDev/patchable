@@ -104,7 +104,10 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
           all.some(({ from, to }) => isSamePlug(from, plug) || isSamePlug(to, plug)),
         ),
         behaviour: patchable({ patching, plug }),
-        title: spoken?.kind === 'jack' ? jackTooltip(module.spec, spoken) : '',
+        // Out of the way while a cable is in the hand.
+        tip: derived(patching.drag, (drag) =>
+          !drag && spoken?.kind === 'jack' ? jackTooltip(module.spec, spoken) : '',
+        ),
       };
     },
   };
