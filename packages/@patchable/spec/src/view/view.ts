@@ -33,6 +33,8 @@ export type MenuItem = {
   readonly options: readonly { readonly value: string; readonly label: string }[];
   /** Where a file may be offered to pick instead: the kinds of file, as `accept` has them. */
   readonly accept?: string | undefined;
+  /** What there is a place to look after, where there is one: `sounds`. */
+  readonly manage?: string | undefined;
 };
 
 /**

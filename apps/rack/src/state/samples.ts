@@ -13,6 +13,7 @@ export const samples = createSampleStore({
     }),
   ),
   keep: (sample) => database.put('samples', sample),
+  drop: (id) => database.remove('samples', id),
 });
 
 // A patch may be playing one of them at once.

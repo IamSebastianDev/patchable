@@ -35,5 +35,15 @@
 }
 
 .screen-load {
-  @apply cursor-pointer text-center opacity-60 hover:opacity-100;
+  @apply cursor-pointer border-0 bg-transparent p-0 text-center uppercase opacity-60 hover:opacity-100;
+  color: inherit;
+  font: inherit;
+}
+
+.screen-actions {
+  @apply flex justify-center gap-4;
+
+  &:empty {
+    display: none;
+  }
 }

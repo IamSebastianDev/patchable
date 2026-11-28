@@ -8,13 +8,15 @@ type Options = {
   readonly kept?: Promise<readonly KeptSample[]>;
   /** Writes one away. */
   readonly keep?: (sample: KeptSample) => Promise<void>;
+  /** Throws one away. */
+  readonly drop?: (id: string) => Promise<void>;
 };
 
 /**
  * The sounds there are, held in memory. Where they last is up to whoever makes
  * it; left to itself they are gone with the page.
  */
-export const createSampleStore = ({ kept, keep }: Options = {}) => {
+export const createSampleStore = ({ kept, keep, drop }: Options = {}) => {
   const sounds = new Map<string, KeptSample>();
   const watchers = new Set<() => void>();
   const changed = () => watchers.forEach((told) => told());
@@ -48,5 +50,16 @@ export const createSampleStore = ({ kept, keep }: Options = {}) => {
   /** A sound there is, at once. */
   const peek = (id: string) => sounds.get(id);
 
-  return { ...store, peek, ready };
+  const rename = async (id: string, name: string) => {
+    const found = sounds.get(id);
+    if (found) await store.add({ ...found, name }, id);
+  };
+
+  const remove = async (id: string) => {
+    sounds.delete(id);
+    changed();
+    await drop?.(id);
+  };
+
+  return { ...store, peek, rename, remove, ready };
 };

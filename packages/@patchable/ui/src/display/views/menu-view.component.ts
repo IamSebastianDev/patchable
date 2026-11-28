@@ -1,6 +1,7 @@
 import { derived, type Grain } from '@grainular/grains';
-import { $each, createDirective, html } from '@grainular/nord';
+import { $each, createDirective, html, on } from '@grainular/nord';
 import type { MenuItem, MenuView } from '@patchable/spec';
+import { MANAGE } from '../../sounds/manage-event.js';
 import './menu-view.component.css';
 
 type Choose = (item: string, value: string) => void;
@@ -74,6 +75,9 @@ const takes = (item: Grain<MenuItem>, offer: Offer) => {
   });
 };
 
+/** Asks whoever looks after such things to open them. */
+const ask = (what: string) => window.dispatchEvent(new CustomEvent(MANAGE, { detail: what }));
+
 /** A line for each thing there is to pick: its name, and a native list. */
 export const MenuDrawing = (
   view: Grain<MenuView>,
@@ -81,27 +85,41 @@ export const MenuDrawing = (
 ) => {
   const line = (id: string) => {
     const item = derived(view, ({ items }) => items.find((found) => found.id === id)!);
-    const { accept } = item();
+    const { accept, manage } = item();
 
     return html`
       <label class="screen-line">
         <span>${derived(item, ({ label }) => label)}</span>
         <select data-menu="${id}" ${offers(item, onChoose)}></select>
       </label>
-      ${
-        accept
-          ? html`<label class="screen-load">
-              Load a file
-              <input
-                class="sr-only"
-                type="file"
-                accept="${accept}"
-                data-load="${id}"
-                ${takes(item, onOffer)}
-              />
-            </label>`
-          : ''
-      }
+      <span class="screen-actions">
+        ${
+          accept
+            ? html`<label class="screen-load">
+                Load
+                <input
+                  class="sr-only"
+                  type="file"
+                  accept="${accept}"
+                  data-load="${id}"
+                  ${takes(item, onOffer)}
+                />
+              </label>`
+            : ''
+        }
+        ${
+          manage
+            ? html`<button
+                type="button"
+                class="screen-load"
+                data-manage="${manage}"
+                ${on('click', () => ask(manage))}
+              >
+                Edit
+              </button>`
+            : ''
+        }
+      </span>
     `;
   };
   // Which lines there are, by what names them.

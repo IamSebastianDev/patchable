@@ -26,3 +26,15 @@ test('keeps sounds under their ids, tells of them and lists them by name', async
   expect([store.peek(id)?.name, (await store.read('two'))?.name]).toEqual(['Take 10', 'Take 2']);
   expect([changes >= 2, kept]).toEqual([true, ['Take 10', 'Take 2']]);
 });
+
+test('renames a sound under the same id, and throws one away', async () => {
+  const dropped: string[] = [];
+  const store = createSampleStore({ drop: async (id) => void dropped.push(id) });
+  await store.add({ name: 'Take 1', data: new Float32Array(4), rate: 48_000 }, 'one');
+
+  await store.rename('one', 'Kick');
+  expect(store.list()).toEqual([{ id: 'one', name: 'Kick' }]);
+
+  await store.remove('one');
+  expect([store.list(), store.peek('one'), dropped]).toEqual([[], undefined, ['one']]);
+});

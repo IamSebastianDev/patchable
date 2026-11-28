@@ -20,6 +20,8 @@ export const samplerExtension = (context: BaseAudioContext, send: Send): Extensi
   const store = sampleStoreOf(context);
   let picked = '';
   let drawn = new Float32Array(0);
+  // Whether the processor has what is picked.
+  let held = false;
   let marks: readonly number[] = [];
   let own: { item: string; value: string } | undefined;
   // The same until something about them changes, so that nothing is drawn anew.
@@ -31,6 +33,7 @@ export const samplerExtension = (context: BaseAudioContext, send: Send): Extensi
     // Another may have been picked while this one was fetched.
     if (picked !== id) return;
 
+    held = found !== undefined;
     drawn = found ? peaks(found.data, COLUMNS) : new Float32Array(0);
     wave = undefined;
     send({ sample: found?.data ?? null, rate: found?.rate ?? context.sampleRate });
@@ -77,6 +80,7 @@ export const samplerExtension = (context: BaseAudioContext, send: Send): Extensi
           label: 'Snd',
           value: picked,
           accept: 'audio/*',
+          manage: 'sounds',
           options: [
             { value: '', label: 'None' },
             ...sounds.map(({ id, name }) => ({ value: id, label: name })),
@@ -100,7 +104,12 @@ export const samplerExtension = (context: BaseAudioContext, send: Send): Extensi
     };
   };
 
-  const unwatch = store?.watch(() => (menu = undefined));
+  const unwatch = store?.watch(() => {
+    menu = undefined;
+    // One deleted is let go of, and one that turns up is fetched.
+    const there = store.list().some(({ id }) => id === picked);
+    if (there !== held) void load(picked);
+  });
 
   return {
     hear,

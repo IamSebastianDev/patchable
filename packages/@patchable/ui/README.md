@@ -48,7 +48,8 @@ A `sampler` node plays sounds from a library the app keeps in the browser. Its
 menu picks one, and a file can be loaded there or dropped on it; its `view` draws
 the waveform with the part and the playing head marked. While `record` is up it
 records `in`, which becomes a "Take" in the library and the sound it plays. An exported patch
-carries the sounds picked in it.
+carries the sounds picked in it. "Edit" on the screen opens the library, where a
+sound can be renamed or deleted; the app answers that with `manageSounds`.
 
 A knob, slider, switch, button or jack can have a `name` and a `description`, both
 optional. Without a name it goes by its id.
