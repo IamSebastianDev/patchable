@@ -1,4 +1,4 @@
-import { html, type ComponentFragment } from '@grainular/nord';
+import type { ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import type { ControlFormProps } from './control-form-props.js';
 import { ButtonForm } from './button-form.component.js';
@@ -11,8 +11,6 @@ import { LedForm } from './led-form.component.js';
 import { MeterForm } from './meter-form.component.js';
 import { RangeForm } from './range-form.component.js';
 import { SwitchForm } from './switch-form.component.js';
-
-const nothingMore = () => html``;
 
 type Kind = ControlModel['kind'];
 
@@ -30,7 +28,6 @@ export const kindForms: {
   button: ButtonForm,
   led: LedForm,
   meter: MeterForm,
-  scope: nothingMore,
   display: DisplayForm,
   decal: DecalForm,
   image: ImageForm,

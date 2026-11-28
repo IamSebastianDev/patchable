@@ -93,7 +93,6 @@ const builders: {
     size: create(spec.size),
     color: create(spec.color),
   }),
-  scope: (spec, create) => ({ kind: 'scope', ...base(spec, create) }),
   decal: (spec, create) => ({
     kind: 'decal',
     ...base(spec, create),

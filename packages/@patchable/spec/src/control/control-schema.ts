@@ -130,7 +130,6 @@ export const ControlSchema = v.variant('kind', [
     size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
     color: light,
   }),
-  v.strictObject({ kind: v.literal('scope'), ...base }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.
   v.strictObject({
     kind: v.literal('decal'),

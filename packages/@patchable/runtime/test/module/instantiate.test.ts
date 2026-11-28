@@ -65,15 +65,6 @@ test('connects a node into a param', async () => {
   expect(Math.abs(cycles(await render(context)) - 880)).toBeLessThanOrEqual(1);
 });
 
-test('says so when a valid spec needs something not built yet', () => {
-  const withScope: ModuleSpec = {
-    ...tone,
-    controls: [...tone.controls, { id: 'view', kind: 'scope' }],
-  };
-
-  expect(() => instantiate(withScope, offline())).toThrow('a scope is not supported yet');
-});
-
 test('sets what a switch is wired to, by the number of the option', async () => {
   const context = offline();
   const switched: ModuleSpec = {

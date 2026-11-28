@@ -134,9 +134,6 @@ const meter = ({ control, at, host }: ViewProps<'meter'>) =>
     style: positionStyle(at),
   });
 
-/** Kinds there is no drawing for yet are left blank. */
-const blank = () => html``;
-
 /** The cap of what has none. */
 const capless = grain<undefined>(undefined);
 
@@ -164,7 +161,6 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   meter,
   button: inItsColors(button),
   led,
-  scope: blank,
   display: inItsColors(display),
   decal,
   image,

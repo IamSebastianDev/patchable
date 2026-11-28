@@ -4,7 +4,6 @@ import { createJacks } from '../jack/create-jacks.js';
 import { createLeds } from '../led/create-leds.js';
 import { createNodes } from '../node/create-nodes.js';
 import { connectWires } from '../wire/connect-wires.js';
-import { assertSupported } from './assert-supported.js';
 import { parseSpec } from './parse-spec.js';
 
 /**
@@ -14,7 +13,6 @@ import { parseSpec } from './parse-spec.js';
 export const instantiate = (input: unknown, context: BaseAudioContext) => {
   // Everything that can be refused is refused before anything is created.
   const spec = parseSpec(input);
-  assertSupported(spec);
 
   const nodes = createNodes({ spec, context });
   const jacks = createJacks({ spec, context });

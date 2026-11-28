@@ -37,7 +37,7 @@ test('stays quiet when a field is set to what it holds', () => {
 test('follows what is added, and lets go of what is removed', () => {
   const { model, control, seen } = watched();
   const lamp = control('lamp');
-  const view = control('view');
+  const view = control('says');
 
   model.controls.update((all) => all.filter((item) => item !== view));
   seen.length = 0;

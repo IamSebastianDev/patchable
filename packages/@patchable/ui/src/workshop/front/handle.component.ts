@@ -36,7 +36,6 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   led: '-translate-y-1/2',
   // Small, so above whatever else it lies near.
   label: 'z-1 -translate-y-1/2',
-  scope: 'size-9 -translate-y-1/2',
   // As big as what is printed, which is a style, and behind the other handles as
   // it is behind the other controls.
   decal: '-z-10 -translate-y-1/2',

@@ -18,3 +18,8 @@ test('refuses a colour or finish there is no drawing for', () => {
   expect(passes({ color: 'beige' })).toBe(false);
   expect(passes({ finish: 'chrome' })).toBe(false);
 });
+
+// A kind is in the format once it can be drawn and played, and not before.
+test('refuses a control there is nothing to draw or play yet', () => {
+  expect(passes({ controls: [{ id: 'view', kind: 'scope' }] })).toBe(false);
+});
