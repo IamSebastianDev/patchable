@@ -29,7 +29,6 @@ const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) =
   default: create(spec.default),
   curve: create(spec.curve),
   size: create(spec.size),
-  readout: create(spec.readout),
   color: create(spec.color),
   cap: create(spec.cap),
   format: create(spec.format),

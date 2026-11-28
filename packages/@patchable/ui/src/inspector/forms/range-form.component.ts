@@ -15,12 +15,6 @@ export const RangeForm = ({ model, control }: ControlFormProps<'knob' | 'slider'
   ${NumberRow({ name: 'default', value: control.default })}
   ${NumberRow({ name: 'size', value: control.size, placeholder: control.kind === 'slider' ? controlSizes.slider : controlSizes.knob })}
   ${'style' in control ? DialRow({ value: control.style }) : ''}
-  ${PickRow({
-    name: 'readout',
-    value: control.readout,
-    options: ['', 'always', 'never'],
-    empty: 'on hover',
-  })}
   ${PickRow({ name: 'format', value: control.format, options: ['', ...valueFormats], empty: 'number' })}
   ${PickRow({
     name: 'curve',

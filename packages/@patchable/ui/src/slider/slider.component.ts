@@ -1,9 +1,8 @@
 import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Readout, ValueFormat } from '@patchable/spec';
+import type { ValueFormat } from '@patchable/spec';
 import { sizedStyle } from '../shared/sized-style.js';
-import { readout } from '../shared/readout.js';
-import '../shared/readout.css';
+import { ValuePopover } from '../shared/value-popover.component.js';
 import { createTurning, type Range } from '../knob/create-turning.js';
 import { turnable } from '../knob/turnable.directive.js';
 import './slider.component.css';
@@ -19,16 +18,14 @@ type SliderProps = {
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
-  /** The length of the track. The value below stays the same size. */
+  /** The length of the track. */
   readonly size: Grain<number | undefined>;
-  /** When the value is printed; left out, on hover. */
-  readonly shown: Grain<Readout | undefined>;
   readonly format: Grain<ValueFormat | undefined>;
 };
 
 /** A knob laid out straight: the same turning, shown and dragged along a track. */
 export const Slider = (props: SliderProps) => {
-  const { value, range, initial, style, size, shown, format } = props;
+  const { value, range, initial, style, size, format } = props;
   const turning = createTurning({ value, range });
   const length = () => size() || controlSizes.slider;
 
@@ -37,7 +34,6 @@ export const Slider = (props: SliderProps) => {
     combined([value, range]),
     ([current]) => `--at: ${turning.positionOf(current)}`,
   );
-  const text = readout({ value, format });
 
   // The given point is the middle of the track. The cap follows the pointer.
   return html`
@@ -52,13 +48,7 @@ export const Slider = (props: SliderProps) => {
       >
         <span class="slider-cap" style="${position}" data-part="slider-cap"></span>
       </button>
-      <output
-        class="readout text-label"
-        data-readout="${derived(shown, (when) => when || 'hover')}"
-        data-part="slider-value"
-      >
-        ${text}
-      </output>
+      ${ValuePopover({ value, range, format, part: 'slider-value' })}
     </div>
   `;
 };

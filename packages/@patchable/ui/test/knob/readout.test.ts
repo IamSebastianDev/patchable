@@ -1,34 +1,52 @@
 import { expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
+import { parseValue } from '../../src/shared/parse-value.js';
 import { mountRack } from '../fixtures/mount-rack.js';
-import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
-const value = () => document.querySelector<HTMLElement>('[data-part="knob-value"]')!;
-const opacity = () => getComputedStyle(value()).opacity;
+const field = () => document.querySelector<HTMLInputElement>('[data-part="knob-value"]')!;
+const shown = () => field().closest('[popover]')!.matches(':popover-open');
 
-test('prints a value only while the knob is pointed at or in use', async () => {
+test('floats the value by a knob only while it is pointed at or in use', async () => {
   const { dial } = mountRack();
   await userEvent.unhover(dial());
-  expect(opacity()).toBe('0');
+  await expect.poll(shown).toBe(false);
 
   await userEvent.hover(dial());
-  expect(opacity()).toBe('0.7');
+  await expect.poll(shown).toBe(true);
 
   await userEvent.unhover(dial());
+  await expect.poll(shown).toBe(false);
   dial().focus();
-  expect(opacity()).toBe('0.7');
+  await expect.poll(shown).toBe(true);
 });
 
-test('prints it always or never, as picked', async () => {
-  const { editor, find, change, input } = mountWorkshop();
-  editor.select(editor.model().controls()[0]);
-  await expect.poll(() => input('size')).toBeTruthy();
-  const pick = find('[data-field="readout"]');
-  if (!(pick instanceof HTMLSelectElement)) throw new Error('expected a select');
+test('sets the value to what is typed, kept within its range', async () => {
+  const { dial, tune } = mountRack();
+  await userEvent.hover(dial());
 
-  change(pick, 'always');
-  expect(opacity()).toBe('0.7');
+  await userEvent.fill(field(), '880');
+  await userEvent.keyboard('{Enter}');
+  expect(tune()).toBe(880);
 
-  change(pick, 'never');
-  expect(getComputedStyle(value()).visibility).toBe('hidden');
+  await userEvent.fill(field(), '99999');
+  await userEvent.keyboard('{Enter}');
+  expect(tune()).toBe(2000);
+
+  await userEvent.fill(field(), 'nonsense');
+  await userEvent.keyboard('{Enter}');
+  expect([tune(), field().value]).toEqual([2000, '2000']);
+});
+
+test.each([
+  [undefined, '0,5', 0, 0.5],
+  ['note', 'c#2', 0, 13],
+  ['note', '7', 0, 7],
+  ['percent', '40 %', 0, 0.4],
+  ['hz', '2 kHz', 0, 2000],
+  ['hz', '440', 2000, 440],
+  ['time', '30', 0.02, 0.03],
+  ['time', '2 s', 0.02, 2],
+  ['whole', '', 0, undefined],
+] as const)('reads %s typed as %s', (format, text, current, value) => {
+  expect(parseValue({ text, format, current })).toBe(value);
 });

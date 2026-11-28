@@ -52,5 +52,5 @@ test('shows its value, however it was changed', () => {
   const { tune, find } = mountRack();
   tune.set(220.4);
 
-  expect(find('[data-module="vco"] [data-part="knob-value"]').textContent.trim()).toBe('220');
+  expect(find('[data-module="vco"] [data-part="knob-value"]')).toHaveProperty('value', '220');
 });

@@ -36,7 +36,7 @@ export type ViewProps<K extends Kind = Kind> = {
 const range =
   (draw: typeof Knob) =>
   ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
-    const { min, max, curve, size, readout, format } = control;
+    const { min, max, curve, size, format } = control;
 
     return draw({
       value: host.value(control),
@@ -50,7 +50,6 @@ const range =
       initial: control.default,
       style: positionStyle(at),
       size,
-      shown: readout,
       format,
       // A slider has no dial, and takes no notice.
       look: 'style' in control ? control.style : undefined,

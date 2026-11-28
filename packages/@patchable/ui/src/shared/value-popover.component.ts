@@ -1,0 +1,23 @@
+import type { Grain, WritableGrain } from '@grainular/grains';
+import { html } from '@grainular/nord';
+import type { ValueFormat } from '@patchable/spec';
+import type { Range } from '../knob/create-turning.js';
+import { valuePopover } from './value-popover.directive.js';
+import './value-popover.css';
+
+type ValuePopoverProps = {
+  readonly value: WritableGrain<number>;
+  readonly range: Grain<Range>;
+  readonly format: Grain<ValueFormat | undefined>;
+  readonly part: string;
+};
+
+/**
+ * The value of a control, floating by it while it is pointed at or in use, and
+ * typed over to set it. It goes inside what it belongs to.
+ */
+export const ValuePopover = ({ value, range, format, part }: ValuePopoverProps) => html`
+  <label class="value-popover" popover="manual" ${valuePopover({ value, range, format })}>
+    <input class="value-input" type="text" inputmode="decimal" data-part="${part}" />
+  </label>
+`;

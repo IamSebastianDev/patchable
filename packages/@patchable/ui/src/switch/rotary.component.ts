@@ -74,9 +74,7 @@ export const Rotary = ({ throwAt, options, labels, select, style, look = plain }
         <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
-      <output class="readout text-label" data-readout="hover" data-part="rotary-value"
-        >${text}</output
-      >
+      <output class="readout text-label" data-part="rotary-value">${text}</output>
     </div>
   `;
 };

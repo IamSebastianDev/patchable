@@ -75,7 +75,6 @@ export const sequencer: ModuleSpec = {
       max: 24,
       default: tune[step - 1]!,
       format: 'note' as const,
-      readout: 'always' as const,
       size: 30,
       x,
       y: 184,

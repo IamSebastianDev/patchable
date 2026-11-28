@@ -9,7 +9,9 @@ type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
  * `kind` stays a plain value: an object never changes what it is.
  */
 type ModelOf<S> = { readonly kind: S extends { kind: infer K } ? K : never } & {
-  readonly [K in Exclude<keyof Required<S>, 'kind' | 'normal'>]: WritableGrain<S[K & keyof S]>;
+  readonly [K in Exclude<keyof Required<S>, 'kind' | 'normal' | 'readout'>]: WritableGrain<
+    S[K & keyof S]
+  >;
 };
 
 /** A jack is normalled to another jack itself, not to that jack's id. */

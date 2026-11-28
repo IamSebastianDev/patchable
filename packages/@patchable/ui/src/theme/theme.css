@@ -62,6 +62,10 @@
 
   /* Everything around the hardware, such as the workshop's side panes. */
   --color-surface: #141518;
+
+  /* A value floating by its control. Of its own, as panels change the others. */
+  --color-readout: #141518;
+  --color-readout-ink: #ece7db;
   --color-line: #2b2d31;
   --color-muted: #a6a297;
   --color-danger: #ff9a7a;

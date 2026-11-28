@@ -5,7 +5,6 @@ import { decalShapes } from '../look/decal-shapes.js';
 import { knobStyles } from '../look/knob-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
-import { readouts } from '../look/readouts.js';
 import { valueFormats } from '../look/value-formats.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
@@ -37,7 +36,9 @@ const range = {
   default: NumberSchema,
   // How large it is drawn, in panel pixels: a knob across, a slider along.
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
-  readout: v.optional(v.picklist(readouts)),
+  // No longer used: a value always floats by its control. Still accepted, so that
+  // a module which says when to print it still opens.
+  readout: v.optional(v.picklist(['hover', 'always', 'never'])),
   color: light,
   cap,
   format: v.optional(v.picklist(valueFormats)),

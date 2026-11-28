@@ -80,5 +80,5 @@ test('draws a module in a rack as it was designed', () => {
   expect(find('[data-part="picture"]').style.rotate).toBe('15deg');
 
   level.set(0.75);
-  expect(find('[data-part="slider-value"]').textContent.trim()).toBe('0.75');
+  expect(find('[data-part="slider-value"]')).toHaveProperty('value', '0.75');
 });

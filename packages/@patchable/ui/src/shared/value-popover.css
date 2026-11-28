@@ -1,0 +1,15 @@
+/* The value floating by a control, over everything and cut off by nothing. */
+@reference '../theme/theme.css';
+
+.value-popover {
+  @apply border-button-edge bg-readout text-readout-ink m-0 cursor-text rounded-md border px-1.5 py-1 shadow-lg;
+  position: fixed;
+  inset: auto;
+  translate: -50% 0;
+}
+
+.value-input {
+  @apply text-readout-ink border-0 bg-transparent p-0 text-center text-xs outline-none;
+  field-sizing: content;
+  min-width: 3ch;
+}

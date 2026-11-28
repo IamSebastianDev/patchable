@@ -20,7 +20,6 @@ const range = ({
   default: initial,
   curve,
   size,
-  readout,
   format,
   color,
   cap,
@@ -33,7 +32,6 @@ const range = ({
   ...present({
     curve: curve(),
     size: size(),
-    readout: readout(),
     format: format() || undefined,
     color: color(),
     cap: cap(),

@@ -46,7 +46,6 @@ export const mkSeq: ModuleSpec = {
       max: 24,
       default: note,
       format: 'note' as const,
-      readout: 'always' as const,
       size: 28,
       x,
       y: y + 26,

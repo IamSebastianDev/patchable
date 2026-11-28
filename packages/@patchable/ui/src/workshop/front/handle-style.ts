@@ -3,8 +3,7 @@ import type { Point } from '../../layout/point.js';
 import type { Resizable } from './is-resizable.js';
 import { sizeLimits } from './size-limits.js';
 
-/** The room the value takes below a dial or track, and the margin around. */
-const READOUT = 20;
+/** The room around a dial or track. */
 const MARGIN = 6;
 const NARROWEST = 44;
 
@@ -20,12 +19,12 @@ type Boxed = {
   readonly letters: number;
 };
 
-/** From just above the thing down past its value. */
-const withReadout =
+/** The thing itself, and the margin around it. */
+const tall =
   (widthFor: (side: number) => number) =>
   ({ point: { x, y }, side }: Boxed) => {
     const top = y - side / 2 - MARGIN;
-    const height = side + MARGIN + READOUT;
+    const height = side + MARGIN * 2;
 
     return `left: ${x}px; top: ${top}px; width: ${widthFor(side)}px; height: ${height}px`;
   };
@@ -46,8 +45,8 @@ const aroundDecal = ({ point, side, height }: Boxed) =>
   decalStyle({ ...point, size: side, height });
 
 const boxes = {
-  knob: withReadout((side) => Math.max(NARROWEST, side + MARGIN * 2)),
-  slider: withReadout(() => NARROWEST),
+  knob: tall((side) => Math.max(NARROWEST, side + MARGIN * 2)),
+  slider: tall(() => NARROWEST),
   led: around(MARGIN),
   label: aroundLabel,
   decal: aroundDecal,
