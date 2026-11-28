@@ -2,6 +2,7 @@ import { combined, derived } from '@grainular/grains';
 import { mkPwr } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
+import { generative } from '../patch/generative.js';
 import { starter } from '../patch/starter.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
@@ -12,8 +13,15 @@ import { session, unsaved } from './session.js';
 import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
-/** The patch that is always there: the one a new rack starts with. */
-const INTRO = { id: 'intro', name: 'INTRO', fixed: true };
+/**
+ * The patches that are always there: the one a new rack starts with, and one that
+ * plays itself at length.
+ */
+const BUILT_IN = [
+  { id: 'intro', name: 'INTRO', fixed: true, patch: starter },
+  { id: 'generative', name: 'GENERATIVE', fixed: true, patch: generative },
+];
+const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id === id);
 
 /** Writes the rack as a patch, over one or as a new one. */
 const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
@@ -22,9 +30,10 @@ const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
   session.set({ patch, saved: JSON.stringify(kept) });
 };
 
-/** What the rack holds when a patch is opened: INTRO, a saved one, or an empty one. */
+/** What the rack holds when a patch is opened: a built-in, a saved one, or an empty one. */
 const contents = (id: string | undefined) => {
-  if (id === INTRO.id) return starter;
+  const own = builtIn(id);
+  if (own) return own.patch;
 
   const found = saved.patches().find((patch) => patch.id === id);
   if (found) return fromKept(found.rack);
@@ -36,10 +45,10 @@ const contents = (id: string | undefined) => {
   return { modules: [unit], cables: [], screws: rack.screws() };
 };
 
-/** Swaps the rack for another. INTRO is only ever copied, so saving asks a name. */
+/** Swaps the rack for another. A built-in is only ever copied, so saving asks a name. */
 const onOpen: PatchFiles['onOpen'] = (id) => {
   rack.replace(contents(id));
-  const patch = id === INTRO.id ? undefined : id;
+  const patch = builtIn(id) ? undefined : id;
   session.set({ patch, saved: JSON.stringify(toKept(rack.patch())) });
 };
 
@@ -94,7 +103,10 @@ const onDelete: PatchFiles['onDelete'] = async (id) => {
 export const patchFiles: PatchFiles = {
   onRename,
   onDelete,
-  patches: derived(saved.patches, (all) => [INTRO, ...all]),
+  patches: derived(saved.patches, (all) => [
+    ...BUILT_IN.map(({ id, name, fixed }) => ({ id, name, fixed })),
+    ...all,
+  ]),
   current: derived(session, ({ patch }) => patch),
   unsaved,
   onSave,

@@ -1,30 +1,7 @@
 import { blank2hp, mkFltr, mkLoud, mkNoise, mkPwr, mkSnd, mkVlt } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
-import type { ModuleSpec } from '@patchable/spec';
-
-type Mounted = {
-  readonly id: string;
-  readonly spec: ModuleSpec;
-  /** How far along the one row, in HP. */
-  readonly x: number;
-  /** Where its knobs stand, where not at their defaults. */
-  readonly values?: Readonly<Record<string, number>>;
-};
-
-const mounted = ({ id, spec, x, values = {} }: Mounted) => ({
-  id,
-  spec,
-  source: `builtin:${spec.name}`,
-  at: { row: 0, x },
-  values,
-});
-
-const cable = (from: string, to: string) => {
-  const [source = '', output = ''] = from.split('.');
-  const [target = '', input = ''] = to.split('.');
-
-  return { from: { module: source, jack: output }, to: { module: target, jack: input } };
-};
+import { cable } from './cable.js';
+import { mounted } from './mounted.js';
 
 /**
  * The intro patch, a small one that plays itself: a sawtooth through the filter
