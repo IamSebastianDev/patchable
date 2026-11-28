@@ -12,6 +12,8 @@ type EngineModule = {
   readonly values: Readonly<Record<string, WritableGrain<number>>>;
   readonly levels: Readonly<Record<string, WritableGrain<number>>>;
   readonly views?: Readonly<Record<string, WritableGrain<View | undefined>>>;
+  /** What was picked on its screens, by `display.item`. */
+  readonly choices?: Grain<Readonly<Record<string, string>>>;
   /** Code by node id, for a module whose code may change while it runs. */
   readonly code?: Grain<Readonly<Record<string, string | undefined>>>;
   /** Where to say what is wrong with that code. */
@@ -29,7 +31,7 @@ type Options = {
 
 /** A running module, and the way to take it down again. */
 const build = (module: EngineModule, context: BaseAudioContext) => {
-  const { spec, values, levels, views = {}, code, faults } = module;
+  const { spec, values, levels, views = {}, code, faults, choices } = module;
   const instance = instantiate(spec, context);
   // Each its own, as modules may be fed by different supplies.
   const brownout = createBrownout(context);
@@ -41,12 +43,21 @@ const build = (module: EngineModule, context: BaseAudioContext) => {
     return value.subscribe((next) => instance.set(control, next));
   });
 
+  const pick = (all: Readonly<Record<string, string>>) =>
+    Object.entries(all).forEach(([key, value]) => {
+      const [display = '', item = ''] = key.split('.');
+      instance.choose(display, item, value);
+    });
+  pick(choices?.() ?? {});
+  const unpick = choices?.subscribe(pick);
+
   const unwrite = code?.subscribe((all) =>
     Object.entries(all).forEach(([node, text]) => instance.rewrite(node, text)),
   );
 
   const dispose = () => {
     unwrite?.();
+    unpick?.();
     faults?.set({});
     subscriptions.forEach((unsubscribe) => unsubscribe());
     steady();

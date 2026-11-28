@@ -18,6 +18,8 @@ export type PatchModule = {
   readonly source?: string;
   /** Where its knobs and sliders stand, where not at their defaults. */
   readonly values?: Readonly<Record<string, number>>;
+  /** What was picked on its screens, by `display.item`. */
+  readonly choices?: Readonly<Record<string, string>> | undefined;
   /** Where in the case it sits; left out, wherever there is room. */
   readonly at?: Place | undefined;
 };

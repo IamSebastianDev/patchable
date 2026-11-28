@@ -17,6 +17,7 @@ export const RackSchema = v.object({
       id: v.string(),
       source: v.string(),
       values: v.record(v.string(), v.number()),
+      choices: v.optional(v.record(v.string(), v.string())),
       at: v.optional(place),
     }),
   ),

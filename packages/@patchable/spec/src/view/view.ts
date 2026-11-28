@@ -23,9 +23,26 @@ export type BarsView = {
   readonly values: Float32Array;
 };
 
+/** One thing to pick on a screen, and what there is to pick it from. */
+export type MenuItem = {
+  readonly id: string;
+  readonly label: string;
+  readonly value: string;
+  readonly options: readonly { readonly value: string; readonly label: string }[];
+};
+
+/**
+ * Choices for whoever looks to make. What is picked goes back to the node that
+ * offers them, and is kept with the patch.
+ */
+export type MenuView = {
+  readonly kind: 'menu';
+  readonly items: readonly MenuItem[];
+};
+
 /**
  * What a display can be given to show. Whatever is wired to one says what by
  * `kind`, and the display draws it by that: something new to show is a new kind
  * here and a way to draw it, and no new part.
  */
-export type View = TextView | TracesView | BarsView;
+export type View = TextView | TracesView | BarsView | MenuView;

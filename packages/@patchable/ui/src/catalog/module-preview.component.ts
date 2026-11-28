@@ -32,7 +32,9 @@ export const ModulePreview = ({ spec, most = 0.36, within = 106 }: ModulePreview
       const [from] = spec.wires.find(([, to]) => to === id()) ?? [];
       const source = from?.includes('.') ? 'node' : 'switch';
 
-      return grain(sampleView(from === undefined ? undefined : source));
+      const node = spec.nodes.find(({ id: other }) => other === from?.split('.')[0]);
+
+      return grain(sampleView(from === undefined ? undefined : source, node?.type));
     },
   };
 

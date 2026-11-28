@@ -130,6 +130,7 @@ const button = ({ control, at, host }: ViewProps<'button'>) =>
 const display = ({ control, at, host }: ViewProps<'display'>) =>
   Display({
     view: host.view(control),
+    onChoose: (item, value) => host.choose?.(control, item, value),
     size: control.size,
     height: control.height,
     look: control.style,

@@ -1,6 +1,7 @@
 import { createRack, openLiveAudio } from '@patchable/rack';
 import { starter } from '../patch/starter.js';
 import { fromKept } from './from-kept.js';
+import { midi } from './midi.js';
 import { saveRecording } from './save-recording.js';
 import { working } from './working.js';
 
@@ -8,5 +9,6 @@ import { working } from './working.js';
 export const rack = createRack({
   patch: working ? fromKept(working.rack) : starter,
   openAudio: openLiveAudio,
+  midi,
   onRecorded: saveRecording,
 });

@@ -7,6 +7,8 @@ export type NodeInstance = {
   readonly outputs: Readonly<Record<string, AudioNode>>;
   /** For a node with something to show: the latest it has, if anything yet. */
   readonly view?: () => unknown;
+  /** For a node that offers a menu: takes what was picked on it. */
+  readonly choose?: (item: string, value: string) => void;
   /** For a node that runs code: gives it other code, or its own again. */
   readonly rewrite?: (code: string | undefined) => void;
   /** For a node that wants to know: which of its inputs something is patched to. */

@@ -17,7 +17,9 @@ import { mkDelay } from './mk-delay.js';
 import { mkDrum } from './mk-drum.js';
 import { mkFltr } from './mk-fltr.js';
 import { mkLfo } from './mk-lfo.js';
+import { mkKeys } from './mk-keys.js';
 import { mkLoud } from './mk-loud.js';
+import { mkMidi } from './mk-midi.js';
 import { mkMacro } from './mk-macro.js';
 import { mkMix } from './mk-mix.js';
 import { mkNoise } from './mk-noise.js';
@@ -36,6 +38,8 @@ import { mkVlt } from './mk-vlt.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
+  mkMidi,
+  mkKeys,
   mkSnd,
   mkMacro,
   mkCode,

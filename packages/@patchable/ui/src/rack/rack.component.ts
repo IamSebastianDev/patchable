@@ -127,7 +127,7 @@ export const Rack = (props: RackProps) => {
 
     const jack = target.closest<HTMLElement>('[data-jack]');
     // A cable in the hand has the jacks to show, and a control is itself.
-    const busy = patching.drag() || (!jack && target.closest('button, label'));
+    const busy = patching.drag() || (!jack && target.closest('button, label, select'));
     const input = busy || jack ? undefined : cableAt(currentTarget, event);
     const found: Spot = jack
       ? `jack:${jack.dataset['module']}.${jack.dataset['jack']}`
@@ -331,7 +331,10 @@ export const Rack = (props: RackProps) => {
   const addWhere = (event: MouseEvent) => {
     const { currentTarget, target } = event;
     if (!(currentTarget instanceof Element && target instanceof Element)) return;
-    if (target.closest('[data-slot], [data-board], button') || cableAt(currentTarget, event))
+    if (
+      target.closest('[data-slot], [data-board], button, select') ||
+      cableAt(currentTarget, event)
+    )
       return;
 
     void addModule(placeAtPoint({ stage: currentTarget, event, size: size() }));

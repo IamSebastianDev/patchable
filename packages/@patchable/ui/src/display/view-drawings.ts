@@ -2,6 +2,7 @@ import type { Grain } from '@grainular/grains';
 import type { ComponentFragment } from '@grainular/nord';
 import type { DisplayStyle, View } from '@patchable/spec';
 import { BarsDrawing } from './views/bars-view.component.js';
+import { MenuDrawing } from './views/menu-view.component.js';
 import { SegmentDrawing } from './views/segment-view.component.js';
 import { TextDrawing } from './views/text-view.component.js';
 import { TracesDrawing } from './views/traces-view.component.js';
@@ -10,7 +11,10 @@ type Kind = View['kind'];
 type ViewOf<K extends Kind> = Extract<View, { kind: K }>;
 
 type Drawings = {
-  readonly [K in Kind]: (view: Grain<ViewOf<K>>) => ComponentFragment;
+  readonly [K in Kind]: (
+    view: Grain<ViewOf<K>>,
+    choose: (item: string, value: string) => void,
+  ) => ComponentFragment;
 };
 
 /** How each kind of view is drawn. A new kind needs one, as the type asks. */
@@ -18,6 +22,7 @@ const glass: Drawings = {
   text: TextDrawing,
   traces: TracesDrawing,
   bars: BarsDrawing,
+  menu: MenuDrawing,
 };
 
 /**

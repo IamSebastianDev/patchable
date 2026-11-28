@@ -21,7 +21,8 @@ export const carried = ({ at, size, onMove }: Options) =>
   createDirective<HTMLElement>((slot) => {
     const press = (down: PointerEvent) => {
       const { target, clientX, clientY } = down;
-      if (target instanceof Element && target.closest('button, label, input')) return undefined;
+      if (target instanceof Element && target.closest('button, label, input, select'))
+        return undefined;
 
       down.preventDefault();
       const from = at();

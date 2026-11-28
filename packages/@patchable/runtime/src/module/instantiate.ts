@@ -103,6 +103,12 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return () => pitches.forEach((pitch) => source.disconnect(pitch));
   };
 
+  /** Hands what was picked on a display to the node whose menu it shows. */
+  const choose = (display: string, item: string, value: string) => {
+    const [from = ''] = spec.wires.find(([, to]) => to === display) ?? [];
+    nodes.get(from.split('.')[0]!)?.choose?.(item, value);
+  };
+
   /** Gives a node that runs code other code, without taking anything down. */
   const rewrite = (node: string, code: string | undefined) => nodes.get(node)?.rewrite?.(code);
 
@@ -128,7 +134,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     });
   };
 
-  return { set, connect, inlet, level, view, rewrite, faults, drift, ready, dispose };
+  return { set, connect, inlet, level, view, choose, rewrite, faults, drift, ready, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

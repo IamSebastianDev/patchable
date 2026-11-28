@@ -10,6 +10,8 @@ export type RackModule = {
   readonly values: Readonly<Record<string, WritableGrain<number>>>;
   /** How lit each LED is, from 0 to 1. */
   readonly levels: Readonly<Record<string, Grain<number>>>;
+  /** What was picked on its screens, by `display.item`. */
+  readonly choices?: WritableGrain<Readonly<Record<string, string>>>;
   /** What each display is given by a node. */
   readonly views?: Readonly<Record<string, Grain<View | undefined>>>;
 };

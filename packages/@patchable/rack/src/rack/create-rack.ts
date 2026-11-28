@@ -17,7 +17,7 @@ import {
 import { eachFrame } from '../engine/each-frame.js';
 import { createRecorder } from '../recording/create-recorder.js';
 import { createRackHistory } from '../history/create-rack-history.js';
-import { setOutputLevel } from '@patchable/nodes/factories';
+import { type MidiSource, setMidiSource, setOutputLevel } from '@patchable/nodes/factories';
 import { startEngine } from '../engine/start-engine.js';
 import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
@@ -33,6 +33,8 @@ type Options = {
   readonly patch: RackPatch;
   /** Where the sound goes. Injected, so that a rack can also render offline. */
   readonly openAudio: () => { readonly context: BaseAudioContext; readonly close: () => void };
+  /** Where notes come from, for modules that listen for them. */
+  readonly midi?: MidiSource | undefined;
   /** What drives the LEDs: every screen frame, unless a test says otherwise. */
   readonly repeat?: (tick: () => void) => () => void;
   /** How long the rack is still before that makes a step to undo. */
@@ -55,10 +57,11 @@ type State = {
 /** The rack as plain data, as it is at this moment. */
 const written = ({ modules, ...rest }: State) => ({
   ...rest,
-  modules: modules.map(({ id, spec, source, values, at }) => ({
+  modules: modules.map(({ id, spec, source, values, choices, at }) => ({
     id,
     spec,
     ...(source !== undefined && { source }),
+    ...(Object.keys(choices()).length > 0 && { choices: choices() }),
     at: at(),
     values: Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value()])),
   })),
@@ -137,7 +140,7 @@ export const createRack = (options: Options) => {
   // Follows every knob and place of every module there is, whichever those are.
   const states = flattened(
     derived(modules, (all) =>
-      combined(all.flatMap(({ values, at }) => [at, ...Object.values(values)])),
+      combined(all.flatMap(({ values, choices, at }) => [at, choices, ...Object.values(values)])),
     ),
   );
   /** The rack as plain data, kept current: what to save. */
@@ -301,6 +304,7 @@ export const createRack = (options: Options) => {
       if (!old || old.spec !== fresh.spec) return fresh;
 
       old.at.set(fresh.at());
+      old.choices.set(fresh.choices());
       Object.entries(fresh.values).forEach(([name, value]) => old.values[name]?.set(value()));
       return old;
     });
@@ -332,7 +336,9 @@ export const createRack = (options: Options) => {
       Object.entries(module.values).map(([name, value]) => [name, value()]),
     );
 
-    return add({ spec, values, ...(source !== undefined && { source }) });
+    const choices = module.choices();
+
+    return add({ spec, values, choices, ...(source !== undefined && { source }) });
   };
 
   /** Puts the knobs of one module, or of all, back to their defaults. */
@@ -376,6 +382,7 @@ export const createRack = (options: Options) => {
   const startAudio = () => {
     const { context, close } = openAudio();
     audio = context;
+    if (options.midi) setMidiSource(context, options.midi);
     const stop = startEngine({ modules: live, cables, strain, context, repeat });
     // Squared, so that a turn is heard as evenly as it is made.
     const apply = () => setOutputLevel(context, muted() ? 0 : volume() ** 2);

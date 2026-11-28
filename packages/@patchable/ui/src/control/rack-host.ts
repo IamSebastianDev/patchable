@@ -80,6 +80,8 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         text: labels[index] ?? '',
       }));
     },
+    choose: ({ id }, item, value) =>
+      module.choices?.update((all) => ({ ...all, [`${id()}.${item}`]: value })),
     // A toggle changes over with each push; any other is down while it is held.
     push: ({ id, mode }) => {
       const value = module.values[id()]!;

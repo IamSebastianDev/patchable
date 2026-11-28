@@ -31,7 +31,9 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
       derived(combined([model.wires]), ([wires]) => {
         const from = wires.find(({ to }) => to === display)?.from;
 
-        return sampleView(from && ('node' in from ? 'node' : 'switch'));
+        if (from && 'node' in from) return sampleView('node', from.node.type);
+
+        return sampleView(from && 'switch');
       }),
   };
 

@@ -1,0 +1,35 @@
+/* A menu on the glass of a display, in the light of the screen. */
+@reference '../../theme/theme.css';
+
+.screen-menu {
+  @apply pointer-events-auto grid w-full content-center gap-0.5 px-1 font-bold uppercase;
+  font-size: var(--text-label);
+}
+
+.screen-line {
+  @apply flex items-center gap-1;
+
+  & > span {
+    @apply w-4 shrink-0 opacity-60;
+  }
+
+  & select {
+    appearance: base-select;
+    @apply min-h-0 min-w-0 flex-1 cursor-pointer gap-0.5 overflow-hidden rounded-xs border-0 bg-transparent p-0 text-left leading-tight whitespace-nowrap uppercase;
+    color: inherit;
+    font: inherit;
+  }
+
+  & select::picker-icon {
+    @apply opacity-60;
+  }
+
+  & select::picker(select) {
+    appearance: base-select;
+    @apply border-button-edge bg-readout text-readout-ink rounded-md border p-1 text-xs normal-case;
+  }
+
+  & option {
+    @apply cursor-pointer rounded-sm px-2 py-1;
+  }
+}

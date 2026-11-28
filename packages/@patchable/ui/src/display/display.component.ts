@@ -5,7 +5,12 @@ import { controlSizes } from '../layout/control-sizes.js';
 import { styleFor, viewDrawings } from './view-drawings.js';
 import './display.component.css';
 
+/** What is picked on a menu. */
+type Choose = (item: string, value: string) => void;
+
 type DisplayProps = {
+  /** Told what is picked, while what is shown is a menu. */
+  readonly onChoose?: Choose;
   /** What to show, which is nothing while nothing is wired or there is no power. */
   readonly view: Grain<View | undefined>;
   /** Where on the panel it sits, as `left` and `top`. */
@@ -24,13 +29,14 @@ type Kind = View['kind'];
 type Shown = `${DisplayStyle}:${Kind}`;
 
 /** Draws one kind of view, and goes on drawing what comes of that kind. */
-const drawn = (view: Grain<View | undefined>) => (shown: Shown) => {
+const drawn = (view: Grain<View | undefined>, onChoose: Choose) => (shown: Shown) => {
   // The two halves of the text it was made of, which the type cannot follow.
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const [style, kind] = shown.split(':') as [DisplayStyle, Kind];
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion
   const draw = (viewDrawings[style][kind] ?? viewDrawings.glass[kind]) as (
     of: Grain<View>,
+    choose: Choose,
   ) => ReturnType<typeof html>;
   let last: View;
 
@@ -40,6 +46,7 @@ const drawn = (view: Grain<View | undefined>) => (shown: Shown) => {
 
       return last;
     }),
+    onChoose,
   );
 };
 
@@ -47,7 +54,8 @@ const drawn = (view: Grain<View | undefined>) => (shown: Shown) => {
  * A small screen centred on its place, and an outlet: it draws whatever it is
  * given, by the kind of that, in the style it has.
  */
-export const Display = ({ view, style, size, height, look }: DisplayProps) => {
+export const Display = (props: DisplayProps) => {
+  const { view, style, size, height, look, onChoose = () => undefined } = props;
   const placed = derived(combined([style, size, height]), ([at, wide, tall]) => {
     const width = wide || controlSizes.display;
 
@@ -64,7 +72,7 @@ export const Display = ({ view, style, size, height, look }: DisplayProps) => {
 
   return html`
     <div class="display" data-part="display" data-style="${dressed}" style="${placed}">
-      ${$each(shown).$as(drawn(view))}
+      ${$each(shown).$as(drawn(view, onChoose))}
     </div>
   `;
 };

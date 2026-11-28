@@ -37,6 +37,13 @@ of a `firmware` node. Its `style` is lit `glass`, an
 `lcd` panel, or 14-`segment` letters (text only; traces stay on glass). It is an outlet for views, each
 a kind with a drawing of its own (`display/view-drawings.ts`).
 
+A node can offer a menu to a display, which draws it as native lists. What is
+picked goes back to the node and is kept with the patch, not the module. A
+`midi` node's menu picks the device and channel it hears; "Computer keys" is one
+of the devices (`A W S E D …` from middle C, `Z` and `X` for octaves). Without
+power the screen is blank and nothing can be picked. A `keys` node turns thirteen
+buttons into pitch, gate and trigger.
+
 A knob, slider, switch, button or jack can have a `name` and a `description`, both
 optional. Without a name it goes by its id.
 

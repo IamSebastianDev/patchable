@@ -38,7 +38,7 @@ export { supplyIn } from './supply/supply-in.js';
 export { ID_PATTERN, IdSchema } from './shared/id-schema.js';
 export { canConnect } from './port/can-connect.js';
 export type { PortType } from './port/port-type.js';
-export type { BarsView, TextView, TracesView, View } from './view/view.js';
+export type { BarsView, MenuItem, MenuView, TextView, TracesView, View } from './view/view.js';
 export { createValidator, type ValidationResult } from './validation/create-validator.js';
 export type { Issue, IssueCode } from './validation/issue.js';
 export { createEndpointResolver } from './wire/create-endpoint-resolver.js';

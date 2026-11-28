@@ -1,5 +1,5 @@
 import { derived, grain, readonly, type Grain } from '@grainular/grains';
-import { setOutputLevel } from '@patchable/nodes/factories';
+import { type MidiSource, setMidiSource, setOutputLevel } from '@patchable/nodes/factories';
 import { isSamePlug, type Cable, type Fault, type ModuleSpec, type Plug } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { startEngine } from '../engine/start-engine.js';
@@ -13,6 +13,8 @@ type Options = {
   /** How loud, as the rack's volume stands. */
   readonly volume: Grain<number>;
   readonly repeat?: (tick: () => void) => () => void;
+  /** Where notes come from, for modules that listen for them. */
+  readonly midi?: MidiSource | undefined;
 };
 
 const placed = { row: 0, x: 0 };
@@ -26,7 +28,7 @@ const kept = ({ values }: RackModule) =>
  * patched to each other by hand. Needs no supply. Cables and knobs are kept from
  * one run to the next, and none of it is part of the module.
  */
-export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) => {
+export const createBench = ({ openAudio, volume, repeat = eachFrame, midi }: Options) => {
   const rail = createRackModule({ id: 'bench', spec: benchSpec, at: placed });
   const module = grain<RackModule | undefined>(undefined);
   const cables = grain<readonly Cable[]>([]);
@@ -35,11 +37,16 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
   const faults = grain<Readonly<Record<string, Fault>>>({});
   // What the module's knobs stood at when it last ran.
   let values: Readonly<Record<string, number>> = {};
+  // And what was picked on its screens.
+  let choices: Readonly<Record<string, string>> = {};
   let shutDown: (() => void) | undefined;
 
   const stop = () => {
     const running = module();
-    if (running) values = kept(running);
+    if (running) {
+      values = kept(running);
+      choices = running.choices();
+    }
 
     shutDown?.();
     shutDown = undefined;
@@ -50,11 +57,12 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
     stop();
     code.set(codeOf(spec));
 
-    const draft = createRackModule({ id: 'draft', spec, at: placed, values });
+    const draft = createRackModule({ id: 'draft', spec, at: placed, values, choices });
     // What has lost its jack since the last run has nowhere to go.
     cables.set(fittingCables({ modules: [rail, draft], cables: cables() }));
 
     const { context, close } = openAudio();
+    if (midi) setMidiSource(context, midi);
     const unplugged = grain<Readonly<Record<string, number>>>({});
     const end = startEngine({
       modules: grain([rail, { ...draft, code, faults }]),
@@ -89,6 +97,7 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
   const clear = () => {
     cables.set([]);
     values = {};
+    choices = {};
   };
 
   return {
