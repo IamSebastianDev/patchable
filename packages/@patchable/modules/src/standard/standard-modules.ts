@@ -15,6 +15,7 @@ import { mkNoise } from './mk-noise.js';
 import { mkPwr } from './mk-pwr.js';
 import { mkQnt } from './mk-qnt.js';
 import { mkRnd } from './mk-rnd.js';
+import { mkSeq } from './mk-seq.js';
 import { mkSlew } from './mk-slew.js';
 import { mkSnd } from './mk-snd.js';
 import { mkSwitch } from './mk-switch.js';
@@ -24,6 +25,7 @@ import { mkVlt } from './mk-vlt.js';
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
+  mkSeq,
   sequencer,
   wednesday,
   mkClk,

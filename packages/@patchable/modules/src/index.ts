@@ -24,3 +24,4 @@ export { mkClk } from './standard/mk-clk.js';
 export { mkQnt } from './standard/mk-qnt.js';
 export { mkSlew } from './standard/mk-slew.js';
 export { mkSwitch } from './standard/mk-switch.js';
+export { mkSeq } from './standard/mk-seq.js';
