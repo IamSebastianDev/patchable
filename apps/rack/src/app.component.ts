@@ -12,6 +12,7 @@ import { resetData } from './state/reset-data.js';
 const views = [
   ['/', 'Rack'],
   ['/workshop', 'Workshop'],
+  ['/modules', 'Modules'],
 ] as const;
 
 /** Whether the workshop is what is looked at. */

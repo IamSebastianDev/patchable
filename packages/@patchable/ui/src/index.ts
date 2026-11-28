@@ -4,6 +4,8 @@ export { legendOpen } from './shared/shortcut-legend.component.js';
 export { TopBar } from './top-bar/top-bar.component.js';
 export { saveBlob } from './shared/save-blob.js';
 export { announceBrowser } from './browser/announce-browser.js';
+export { ModuleExplorer } from './explorer/module-explorer.component.js';
+export { download } from './shared/download.js';
 export { isChrome } from './browser/is-chrome.js';
 export type { Theme } from './top-bar/settings.dialog.js';
 export { Workshop } from './workshop/workshop.component.js';

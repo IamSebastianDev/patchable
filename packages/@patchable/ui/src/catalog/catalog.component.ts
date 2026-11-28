@@ -21,6 +21,10 @@ type CatalogProps<T> = {
   readonly onRemove?: ((item: T) => void) | undefined;
   readonly initialHeight?: ModuleHeight | undefined;
   readonly action?: ComponentFragment;
+  /** Draws the panel of a card, where not as small as usual. */
+  readonly preview?: (spec: ModuleSpec) => ComponentFragment;
+  /** Whether a card is the one being looked at. */
+  readonly selected?: (item: T) => Grain<boolean>;
 };
 
 const views = [
@@ -55,7 +59,8 @@ const chipFor =
 
 /** Modules to choose from, as their panels look, searchable across both collections. */
 export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
-  const { builtin, custom, onPick, onRemove, initialHeight, action } = props;
+  const { builtin, custom, onPick, onRemove, initialHeight, action, selected: isShown } = props;
+  const { preview = (spec: ModuleSpec) => ModulePreview({ spec }) } = props;
   const view = grain<View>('name');
   const search = grain('');
   const category = grain('');
@@ -119,8 +124,8 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
       : '';
 
   const card = (item: T) => html`
-    <figure class="catalog-card">
-      <div class="catalog-panel">${ModulePreview({ spec: item.spec })}</div>
+    <figure class="catalog-card" data-selected="${isShown?.(item) ?? false}">
+      <div class="catalog-panel">${preview(item.spec)}</div>
       <figcaption class="catalog-details">
         <button
           type="button"

@@ -1,5 +1,6 @@
 export { endRole } from './action/end-role.js';
 export { removeControl } from './action/remove-control.js';
+export { moduleFile } from './file/module-file.js';
 export { rewire } from './action/rewire.js';
 export type { Part } from './action/add-control.js';
 export type { PlaceOf, Point } from './clipboard/place.js';

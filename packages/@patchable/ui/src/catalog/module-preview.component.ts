@@ -7,12 +7,20 @@ import { layoutModel } from '../layout/layout-model.js';
 import { ModulePanel } from '../panel/module-panel.component.js';
 import { previewHost } from './preview-host.js';
 
+type ModulePreviewProps = {
+  readonly spec: ModuleSpec;
+  /** How large it may be, of its size in the rack. */
+  readonly most?: number;
+  /** How wide it may be, in pixels. */
+  readonly within?: number;
+};
+
 /** The front of a module, small, drawn as a rack would draw it. */
-export const ModulePreview = ({ spec }: { readonly spec: ModuleSpec }) => {
+export const ModulePreview = ({ spec, most = 0.36, within = 106 }: ModulePreviewProps) => {
   const model = createModel({ spec, manifests });
   const layout = layoutModel(model);
   // Wide panels keep their proportions inside the preview well.
-  const zoom = Math.min(0.36, 106 / layout.width());
+  const zoom = Math.min(most, within / layout.width());
 
   // `inert`: it holds knobs and jacks, none of which is there to be used.
   return html`

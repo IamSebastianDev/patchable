@@ -1,0 +1,36 @@
+/* The module page: the catalog with room to read, and one module up close. */
+@reference '../theme/theme.css';
+
+.explorer {
+  & .catalog-shelf {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  }
+
+  /* The panel above its words, as large as the card is wide. */
+  & .catalog-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    &[data-selected='true'] {
+      @apply border-accent;
+    }
+  }
+
+  & .catalog-panel {
+    @apply min-h-60 rounded-l-none rounded-t-md border-r-0 border-b py-3;
+  }
+}
+
+.explorer-parts {
+  @apply m-0 grid gap-x-3 gap-y-1 text-xs;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  overflow-wrap: anywhere;
+
+  & dt {
+    @apply font-bold;
+  }
+
+  & dd {
+    @apply text-muted m-0;
+  }
+}

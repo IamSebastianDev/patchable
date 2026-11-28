@@ -30,6 +30,10 @@ Two clicks on bare case, or beside it, ask for another module, which goes where 
 clicks were if there is room. A right click offers what can be done with the module,
 cable or jack there, or with the rack as a whole.
 
+`ModuleExplorer` is a page to look through every module at length: the catalog with
+larger panels, and beside it the inputs, outputs, controls and power of one, which
+can be added to the rack, opened in the workshop, exported or, if yours, deleted.
+
 Space switches the whole rack on or off, wherever the focus is short of a field or
 menu.
 
