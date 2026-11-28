@@ -1,7 +1,7 @@
-import type { Grain } from '@grainular/grains';
+import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { Cable, CaseSize, Color, Plug, ScrewHead } from '@patchable/spec';
-import { Plus } from 'lucide';
+import { Files, Layers, PencilRuler, Plus } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
@@ -35,11 +35,26 @@ export type RackSidebarProps = {
   readonly onAutowire: (on: boolean) => void;
 };
 
-/** What is set up about a rack, and the rail with what is done to it. */
+/** What the sidebar holds, in the order of its rail. */
+const sections = [
+  { name: 'modules', title: 'Modules', icon: Layers },
+  { name: 'setup', title: 'Setup', icon: PencilRuler },
+  { name: 'patch', title: 'Patch', icon: Files },
+] as const;
+
+export type SidebarSection = (typeof sections)[number]['name'];
+
+/** What the rail has chosen to show of a rack, and what is done to it. */
 export const RackSidebar = (
-  props: RackSidebarProps & ModuleListProps & { readonly picked: Grain<Cable | undefined> },
+  props: RackSidebarProps &
+    ModuleListProps & {
+      readonly picked: Grain<Cable | undefined>;
+      /** Which of its sections is shown. */
+      readonly shown: WritableGrain<SidebarSection>;
+    },
 ) => {
-  const { screws, size, choices, files, onAdd, onScrews, onResize } = props;
+  const { screws, size, choices, files, onAdd, onScrews, onResize, shown } = props;
+  const unless = (name: SidebarSection) => derived(shown, (current) => current !== name);
 
   const addModule = async () => {
     const chosen = await openDialog(addModuleDialog, {
@@ -55,17 +70,23 @@ export const RackSidebar = (
       data-part="aside"
     >
       <div class="min-h-0 min-w-0 flex-1 overflow-y-auto">
-        ${Collapsible({ title: 'Patch', children: PatchBar(files) })}
-        ${Collapsible({ title: 'Modules', children: ModuleList(props) })}
-        ${Collapsible({
-          title: 'Case',
-          children: html`<div class="grid gap-3">
-            ${CaseSizeFields({ size, onResize })}
-            ${ScrewPicker({ value: screws, onPick: onScrews })}
-          </div>`,
-        })}
-        ${Collapsible({ title: 'Cables', children: CableSettings(props) })}
-        ${Collapsible({ title: 'Power', children: PowerSettings(props) })}
+        <div data-panel="modules" hidden="${unless('modules')}">
+          ${Collapsible({ title: 'Modules', children: ModuleList(props) })}
+        </div>
+        <div data-panel="setup" hidden="${unless('setup')}">
+          ${Collapsible({
+            title: 'Case',
+            children: html`<div class="grid gap-3">
+              ${CaseSizeFields({ size, onResize })}
+              ${ScrewPicker({ value: screws, onPick: onScrews })}
+            </div>`,
+          })}
+          ${Collapsible({ title: 'Cables', children: CableSettings(props) })}
+          ${Collapsible({ title: 'Power', children: PowerSettings(props) })}
+        </div>
+        <div data-panel="patch" hidden="${unless('patch')}">
+          ${Collapsible({ title: 'Patch', children: PatchBar(files) })}
+        </div>
       </div>
       <nav class="border-line flex flex-col gap-1 border-l p-1.5">
         <button
@@ -77,6 +98,21 @@ export const RackSidebar = (
         >
           ${Icon({ src: Plus })}
         </button>
+        <hr class="border-line m-0 mb-1 border-0 border-t" />
+        ${sections.map(
+          ({ name, title, icon }) => html`
+            <button
+              type="button"
+              class="rail-button"
+              title="${title}"
+              data-section="${name}"
+              data-shown="${derived(shown, (current) => current === name)}"
+              ${on('click', () => shown.set(name))}
+            >
+              ${Icon({ src: icon })}
+            </button>
+          `,
+        )}
       </nav>
     </aside>
   `;

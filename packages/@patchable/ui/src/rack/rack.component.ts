@@ -11,7 +11,11 @@ import { locateJacks } from '../jack/locate-jacks.js';
 import { HP } from '../layout/panel-size.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { caseGeometry } from './case-geometry.js';
-import { RackSidebar, type RackSidebarProps } from './rack-sidebar.component.js';
+import {
+  RackSidebar,
+  type RackSidebarProps,
+  type SidebarSection,
+} from './rack-sidebar.component.js';
 import { Slot } from './slot.component.js';
 import '../workshop/workshop.component.css';
 import './rack.component.css';
@@ -45,6 +49,8 @@ const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
 export const Rack = (props: RackProps) => {
   const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
+  // What the sidebar shows.
+  const shown = grain<SidebarSection>('modules');
   // The module picked out in the list.
   const focused = grain<string | undefined>(undefined);
 
@@ -148,7 +154,11 @@ export const Rack = (props: RackProps) => {
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
           data-part="stage"
           ${pannable(camera)}
-          ${picksCables((input) => clicked.set(input))}
+          ${picksCables((input) => {
+            clicked.set(input);
+            // A cable is given its colour among the settings, so those come up.
+            if (input) shown.set('setup');
+          })}
         >
           <div class="absolute top-6 left-6 origin-top-left" style="${world}" data-world>
             <div
@@ -191,7 +201,7 @@ export const Rack = (props: RackProps) => {
           </button>
         </div>
       </div>
-      ${RackSidebar({ ...props, picked, focused, onFocus })}
+      ${RackSidebar({ ...props, picked, focused, onFocus, shown })}
     </main>
   `;
 };

@@ -8,6 +8,7 @@ const behind = async () => {
   // Wide enough that the second row, where the supply is, can be dropped on.
   await page.viewport(1280, 900);
   const rack = mountRack();
+  rack.find('main').style.height = '880px';
   rack.find('[data-part="turn-over"]').click();
   // Nothing is where it will be until the case has finished turning.
   await expect.poll(() => rack.all('[data-board]').length).toBeGreaterThan(0);
