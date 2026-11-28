@@ -38,6 +38,7 @@ These apply to all code in this repository, including tests and configuration.
 
 ## Styling
 
+- Prefer fluid layouts that adapt to the viewport by themselves, such as flex wrapping and intrinsic sizing, over breakpoints. A measured breakpoint goes stale as soon as the content changes.
 - Use Tailwind utilities inline. Where that gets unreadable, move to a CSS file beside the component and use `@apply`.
 - Colours and fonts are theme tokens in `@patchable/ui/theme.css`; don't hard-code them in components. Panels, knobs and LEDs will be themeable by overriding tokens.
 - Avoid arbitrary values such as `text-[13px]`. Use the scale, or add the value to the theme when there is a good reason to deviate.
