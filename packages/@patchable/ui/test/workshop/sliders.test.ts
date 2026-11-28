@@ -36,6 +36,18 @@ test('moves the cap as far as the pointer is dragged', async () => {
   expect(editor.spec().controls.at(-1)).toMatchObject({ default: 0.75 });
 });
 
+test('keeps the cap under the pointer on a magnified panel', async () => {
+  const { find } = await withSlider();
+  find('[data-world]').style.transform = 'scale(2)';
+  const before = capAt();
+
+  track().dispatchEvent(new PointerEvent('pointerdown', at(100)));
+  window.dispatchEvent(new PointerEvent('pointermove', at(78)));
+  window.dispatchEvent(new PointerEvent('pointerup', at(78)));
+
+  expect(before - capAt()).toBeCloseTo(22);
+});
+
 test('grows longer from its corner', async () => {
   const { editor, all } = await withSlider();
   const grip = all('[data-part="resize"]').find((found) => !found.hidden)!;

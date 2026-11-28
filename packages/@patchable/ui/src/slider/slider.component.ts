@@ -1,6 +1,7 @@
 import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { ValueFormat } from '@patchable/spec';
+import { scaleOf } from '../shared/scale-of.js';
 import { sizedStyle } from '../shared/sized-style.js';
 import { ValuePopover } from '../shared/value-popover.component.js';
 import { createTurning, type Range } from '../knob/create-turning.js';
@@ -38,7 +39,8 @@ export const Slider = (props: SliderProps) => {
     ([current]) => `--at: ${turning.positionOf(current)}`,
   );
 
-  // The given point is the middle of the track. The cap follows the pointer.
+  // The given point is the middle of the track. The cap follows the pointer, so
+  // its travel is measured as it is on screen, however far the panel is zoomed.
   return html`
     <div class="slider absolute grid justify-items-center gap-1" style="${placed}">
       <button
@@ -46,7 +48,7 @@ export const Slider = (props: SliderProps) => {
         class="slider-track focus-visible:outline-accent relative w-5.5 cursor-ns-resize touch-none border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2"
         data-part="slider-track"
         style="${position}"
-        ${turnable(turning, () => length() - CAP_HEIGHT)}
+        ${turnable(turning, (track) => (length() - CAP_HEIGHT) * scaleOf(track))}
         ${on('dblclick', () => value.set(initial()))}
       >
         <span class="slider-cap" style="${position}" data-part="slider-cap">

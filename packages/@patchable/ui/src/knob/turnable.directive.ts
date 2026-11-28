@@ -2,7 +2,7 @@ import { createDirective } from '@grainular/nord';
 import { onPress } from '../shared/on-press.js';
 import type { Turning } from './create-turning.js';
 
-/** Pixels of vertical drag for the whole range; Shift makes it five times finer. */
+/** Pixels of vertical drag on screen for the whole range; Shift makes it five times finer. */
 const TRAVEL = 180;
 const FINE = 5;
 
@@ -19,7 +19,7 @@ const KEY_STEPS: Readonly<Record<string, number>> = {
  */
 export const turnable = (
   { moveBy, step: nudgeBy }: Turning,
-  travel: () => number = () => TRAVEL,
+  travel: (element: HTMLElement) => number = () => TRAVEL,
 ) => {
   const nudge = (event: KeyboardEvent) => {
     const step = KEY_STEPS[event.key];
@@ -35,9 +35,10 @@ export const turnable = (
       knob.focus({ preventScroll: true });
 
       let last = start.clientY;
+      const whole = travel(knob);
 
       const move = ({ clientY, shiftKey }: PointerEvent) => {
-        moveBy((last - clientY) / (shiftKey ? travel() * FINE : travel()));
+        moveBy((last - clientY) / (shiftKey ? whole * FINE : whole));
         last = clientY;
       };
 
