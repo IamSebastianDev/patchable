@@ -1,5 +1,6 @@
 export { envelope } from './envelope/envelope.js';
 export { sequencer } from './sequencer/sequencer.js';
+export { sequoiaMini } from './sequencer/sequoia-mini.js';
 export { wednesday } from './wednesday/wednesday.js';
 export { limiter } from './limiter/limiter.js';
 export { oscillator } from './oscillator/oscillator.js';

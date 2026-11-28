@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(29);
+  expect(panels).toHaveLength(30);
   const oscillator = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="MK SND"]'),
   )!;
@@ -81,11 +81,11 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   view('name');
   search('');
   chip('height', '1u').click();
-  await expect.poll(() => names()).toEqual([]);
+  await expect.poll(() => names()).toEqual(['Sequoia Mini']);
   chip('category', 'Sources').click();
   await expect
     .poll(() => names())
-    .toEqual(['MK ATT 1U', 'MK MULT 1U', 'MK OUT 1U', 'MK RND 1U', 'MK SLEW 1U']);
+    .toEqual(['MK ATT 1U', 'MK MULT 1U', 'MK OUT 1U', 'MK RND 1U', 'MK SLEW 1U', 'Sequoia Mini']);
 });
 
 test('distinguishes an empty collection from no matching results', async () => {

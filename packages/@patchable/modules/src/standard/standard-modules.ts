@@ -2,6 +2,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import { envelope } from '../envelope/envelope.js';
 import { limiter } from '../limiter/limiter.js';
 import { sequencer } from '../sequencer/sequencer.js';
+import { sequoiaMini } from '../sequencer/sequoia-mini.js';
 import { wednesday } from '../wednesday/wednesday.js';
 import { mult1u } from '../utility/mult-1u.js';
 import { att1u } from '../utility/att-1u.js';
@@ -34,6 +35,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
   mkSeq,
   sequencer,
+  sequoiaMini,
   wednesday,
   mkClk,
   mkLfo,
