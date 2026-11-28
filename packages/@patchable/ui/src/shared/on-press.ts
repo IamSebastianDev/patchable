@@ -16,6 +16,9 @@ export const onPress = (element: HTMLElement, { press, keydown }: Presses) => {
   let release: (() => void) | undefined;
 
   const start = (down: PointerEvent) => {
+    // Other buttons are for menus, and press nothing.
+    if (down.button > 0) return;
+
     const follow = press(down);
     if (!follow) return;
 

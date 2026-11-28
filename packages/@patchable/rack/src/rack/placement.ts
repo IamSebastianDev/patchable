@@ -58,6 +58,17 @@ export const freePlace = ({ spec, others, size }: Search): Place => {
   return free ?? { row: size.rows, x: 0 };
 };
 
+type Wanted = Search & { readonly at: Place };
+
+/**
+ * Where a module goes that was asked for at a place: there, or as little to the
+ * left as makes it fit and still cover the place, or nowhere.
+ */
+export const placeAt = ({ spec, at: { row, x }, others, size }: Wanted) =>
+  Array.from({ length: widthOf(spec) }, (_, back) => ({ row, x: x - back })).find((at) =>
+    fits({ occupant: { id: '', spec, at }, others, size }),
+  );
+
 /** The smallest case that still holds everything where it is. */
 export const smallestCase = (occupants: readonly Occupant[]): CaseSize => ({
   hp: Math.max(1, ...occupants.map(({ at, spec }) => at.x + widthOf(spec))),

@@ -25,6 +25,10 @@ panel to any free place; power and adding are on the rail beside it, with the
 patch, the case size and the screws. Cables are plain lines in any of the sixteen
 colours: the rack has a usual one, and a clicked cable can be given its own.
 
+Two clicks on bare case, or beside it, ask for another module, which goes where the
+clicks were if there is room. A right click offers what can be done with the module,
+cable or jack there, or with the rack as a whole.
+
 A rack can hold several supplies, each with its own switch, headers and load.
 A power supply is a module like any other: a switch and a meter wired to a
 `supply` node. Three are built in and you can design your own. A module

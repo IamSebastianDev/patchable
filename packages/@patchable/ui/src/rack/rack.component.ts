@@ -7,6 +7,11 @@ import {
   type SupplyPower,
   type Wiring,
 } from '@patchable/spec';
+import { cableAt } from '../cable/cable-at.js';
+import { ContextMenu } from './menu/context-menu.component.js';
+import { menuFor } from './menu/menu-for.js';
+import type { RackMenu } from './menu/rack-menu.js';
+import { placeAtPoint } from './place-at-point.js';
 import { BackView } from '../back/back-view.component.js';
 import { Cable } from '../cable/cable.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
@@ -176,12 +181,56 @@ export const Rack = (props: RackProps) => {
     onFit: fitView,
   });
 
-  const addModule = async () => {
+  const addModule = async (at?: Place) => {
     const chosen = await openDialog(addModuleDialog, {
       caption: 'Add a module',
       props: { choices: props.choices },
     });
-    if (chosen) props.onAdd(chosen);
+    if (chosen) props.onAdd(at ? { ...chosen, at } : chosen);
+  };
+
+  const menu = grain<RackMenu | undefined>(undefined);
+  const openFor = menuFor({
+    ...props,
+    behind: () => side() === 'back',
+    addModule: (at) => void addModule(at),
+    onShow: (id) => {
+      shown.set('modules');
+      focused.set(id);
+    },
+    turnOver,
+    fitView,
+    resetView: camera.reset,
+  });
+
+  /** A right click asks what can be done with what is there. */
+  const askMenu = (event: MouseEvent) => {
+    const { currentTarget, target, clientX, clientY } = event;
+    if (!(currentTarget instanceof Element && target instanceof Element)) return;
+    event.preventDefault();
+
+    const jack = target.closest<HTMLElement>('[data-jack]');
+    const slot = target.closest<HTMLElement>('[data-slot], [data-board]');
+    menu.set(
+      openFor({
+        x: clientX,
+        y: clientY,
+        module: jack?.dataset['module'] ?? slot?.dataset['slot'] ?? slot?.dataset['board'],
+        jack: jack?.dataset['jack'],
+        cable: jack ? undefined : cableAt(currentTarget, event),
+        place: placeAtPoint(currentTarget, event),
+      }),
+    );
+  };
+
+  // Two clicks on bare case, or beside it, are a wish for another module there.
+  const addWhere = (event: MouseEvent) => {
+    const { currentTarget, target } = event;
+    if (!(currentTarget instanceof Element && target instanceof Element)) return;
+    if (target.closest('[data-slot], [data-board], button') || cableAt(currentTarget, event))
+      return;
+
+    void addModule(placeAtPoint(currentTarget, event));
   };
 
   const front = () => html`
@@ -207,6 +256,8 @@ export const Rack = (props: RackProps) => {
         <div
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
           data-part="stage"
+          ${on('contextmenu', askMenu)}
+          ${on('dblclick', addWhere)}
           ${pannable(camera)}
           ${picksCables((input) => {
             clicked.set(input);
@@ -265,6 +316,9 @@ export const Rack = (props: RackProps) => {
         </div>
       </div>
       ${RackSidebar({ ...props, picked, focused, onFocus, shown })}
+      ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
+        ContextMenu({ ...open, close: () => menu.set(undefined) }),
+      )}
     </main>
   `;
 };

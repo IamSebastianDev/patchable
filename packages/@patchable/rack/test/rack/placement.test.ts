@@ -49,6 +49,26 @@ test('fills gaps first, and adds a row when the case is full', () => {
   expect(rack.size().rows).toBe(2);
 });
 
+test('puts a module where it is asked for, if there is room there', () => {
+  const { rack } = offlineRack();
+  const at = (id: string) =>
+    rack
+      .modules()
+      .find((module) => module.id === id)!
+      .at();
+  rack.resize({ hp: 80, rows: 3 });
+
+  const there = rack.add({ spec: oscillator, at: { row: 2, x: 40 } });
+  // Just short of that one, so it moves over to the left to cover the place.
+  const beside = rack.add({ spec: oscillator, at: { row: 2, x: 38 } });
+  // On top of it, so it goes to the first room instead.
+  const taken = rack.add({ spec: oscillator, at: { row: 2, x: 42 } });
+
+  expect(at(there)).toEqual({ row: 2, x: 40 });
+  expect(at(beside).x + (oscillator.hp ?? 0)).toBeLessThanOrEqual(40);
+  expect(at(taken)).not.toEqual({ row: 2, x: 42 });
+});
+
 test('gives one cable a colour of its own, and the rest the usual one', () => {
   const { rack } = offlineRack();
   const [cable] = rack.cables();

@@ -1,6 +1,6 @@
 import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Cable, CaseSize, Color, Plug, ScrewHead } from '@patchable/spec';
+import type { Cable, CaseSize, Color, Place, Plug, ScrewHead } from '@patchable/spec';
 import { Braces, FolderOpen, Layers, PencilRuler, Save, SaveAll } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
@@ -27,7 +27,8 @@ export type RackSidebarProps = {
   readonly onDuplicate: ModuleListProps['onDuplicate'];
   readonly onReset: ModuleListProps['onReset'];
   readonly onUnpatch: ModuleListProps['onUnpatch'];
-  readonly onAdd: (choice: ModuleChoice) => void;
+  /** With a place, where in the case it is wanted. */
+  readonly onAdd: (choice: ModuleChoice & { readonly at?: Place }) => void;
   readonly onScrews: (head: ScrewHead) => void;
   readonly onResize: (size: CaseSize) => void;
   readonly cableColor: Grain<Color>;

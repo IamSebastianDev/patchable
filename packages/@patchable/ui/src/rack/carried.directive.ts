@@ -18,8 +18,8 @@ type Options = {
 export const carried = ({ at, onMove }: Options) =>
   createDirective<HTMLElement>((slot) => {
     const press = (down: PointerEvent) => {
-      const { target, button, clientX, clientY } = down;
-      if (button > 0 || (target instanceof Element && target.closest('button'))) return undefined;
+      const { target, clientX, clientY } = down;
+      if (target instanceof Element && target.closest('button')) return undefined;
 
       down.preventDefault();
       const from = at();

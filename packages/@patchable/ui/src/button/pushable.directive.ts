@@ -5,8 +5,7 @@ import type { ButtonHandling } from './button-handling.js';
 /** Binds the button once, and answers each press of it. */
 const pressing =
   ({ onDown, onUp }: ButtonHandling) =>
-  ({ button }: PointerEvent) => {
-    if (button > 0) return undefined;
+  () => {
     onDown();
 
     return { move: () => undefined, end: onUp, cancel: onUp };

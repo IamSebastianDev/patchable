@@ -24,7 +24,7 @@ import { plugHeader } from '../power/plug-header.js';
 import { plugIn } from '../power/plug-in.js';
 import { strainOf } from '../power/strain-of.js';
 import { opened } from './opened.js';
-import { fits, freePlace, smallestCase } from './placement.js';
+import { fits, freePlace, placeAt, smallestCase } from './placement.js';
 
 type Options = {
   readonly patch: RackPatch;
@@ -183,9 +183,13 @@ export const createRack = (options: Options) => {
   const plug = (cable: Cable) =>
     cables.update((current) => [...current.filter(({ to }) => !isSamePlug(to, cable.to)), cable]);
 
-  /** Puts a module in the first room there is, adding a row to a full case. */
-  const add = (module: Omit<PatchModule, 'id' | 'at'>) => {
-    const at = freePlace({ spec: module.spec, others: occupants(), size: size() });
+  /**
+   * Puts a module where it is asked for, if there is room there, or else in the
+   * first room there is, adding a row to a full case.
+   */
+  const add = (module: Omit<PatchModule, 'id'>) => {
+    const room = { spec: module.spec, others: occupants(), size: size() };
+    const at = (module.at && placeAt({ ...room, at: module.at })) ?? freePlace(room);
     const added = createRackModule({ ...module, id: crypto.randomUUID(), at });
 
     size.update(({ hp, rows }) => ({ hp, rows: Math.max(rows, at.row + 1) }));
