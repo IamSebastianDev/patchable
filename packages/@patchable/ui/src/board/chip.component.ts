@@ -52,9 +52,10 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
 
   return html`
     <div
-      class="bg-chip data-[selected=true]:outline-accent absolute cursor-move touch-none rounded-sm data-[selected=true]:outline-2"
+      class="bg-chip data-[selected=true]:outline-accent data-[locked=true]:cursor-default absolute cursor-move touch-none rounded-sm data-[selected=true]:outline-2"
       data-chip="${node.id}"
       data-selected="${derived(chosen, (all) => all.includes(node))}"
+      data-locked="${derived(node.locked, Boolean)}"
       style="${style}"
       ${movable(dragging)}
     >

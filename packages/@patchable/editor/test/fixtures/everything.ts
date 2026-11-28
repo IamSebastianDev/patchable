@@ -31,7 +31,7 @@ export const everything: ModuleSpec = {
       labels: ['SIN', 'SQR'],
       default: 'sine',
     },
-    { id: 'push', kind: 'button', mode: 'toggle', default: true },
+    { id: 'push', kind: 'button', mode: 'toggle', default: true, locked: true },
     { id: 'l', kind: 'jack', dir: 'in' },
     { id: 'r', kind: 'jack', dir: 'in', gate: true, normal: 'l' },
     { id: 'out', kind: 'jack', dir: 'out', color: 'teal' },
@@ -80,7 +80,7 @@ export const everything: ModuleSpec = {
   ],
   nodes: [
     { id: 'osc', type: 'oscillator', x: 150, y: 10, params: { type: 'sine', detune: 0 } },
-    { id: 'amp', type: 'gain' },
+    { id: 'amp', type: 'gain', locked: true },
   ],
   wires: [
     ['tune', 'osc.frequency'],

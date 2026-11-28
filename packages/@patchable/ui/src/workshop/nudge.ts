@@ -10,9 +10,10 @@ type Options = {
   readonly by: Point;
 };
 
-/** Moves whatever is chosen by a few pixels. */
+/** Moves whatever is chosen, and not locked, by a few pixels. */
 export const nudge = ({ editor: { chosen }, layout, by }: Options) =>
   chosen()
+    .filter((item) => !item.locked())
     // Where they all are, before any of them moves.
     .map((item) => ({ item, at: placeOf(layout)(item) }))
     .forEach(({ item, at }) => moveTo(item, { x: at.x + by.x, y: at.y + by.y }));

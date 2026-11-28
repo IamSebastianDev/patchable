@@ -6,9 +6,10 @@ import { present } from './present.js';
 type Kind = Control['kind'];
 type ModelBy = { [K in Kind]: Extract<ControlModel, { kind: K }> };
 
-const base = ({ id, x, y }: Pick<ControlModel, 'id' | 'x' | 'y'>) => ({
+const base = ({ id, x, y, locked }: Pick<ControlModel, 'id' | 'x' | 'y' | 'locked'>) => ({
   id: id(),
-  ...present({ x: x(), y: y() }),
+  // Loose is what everything is anyway.
+  ...present({ x: x(), y: y(), locked: locked() || undefined }),
 });
 
 type Ranged = ModelBy['knob' | 'slider'];

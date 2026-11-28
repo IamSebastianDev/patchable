@@ -15,6 +15,7 @@ export type NodeModel = {
   readonly id: WritableGrain<string>;
   readonly x: WritableGrain<number | undefined>;
   readonly y: WritableGrain<number | undefined>;
+  readonly locked: WritableGrain<boolean | undefined>;
   /** A starting value per input that can take one; `undefined` is the default. */
   readonly params: Readonly<Record<string, WritableGrain<number | string | undefined>>>;
   readonly ports: Readonly<Record<string, PortModel>>;

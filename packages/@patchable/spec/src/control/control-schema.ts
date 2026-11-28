@@ -14,6 +14,8 @@ const base = {
   id: IdSchema,
   x: v.optional(NumberSchema),
   y: v.optional(NumberSchema),
+  // Held where it is while being designed: it cannot be moved or deleted by hand.
+  locked: v.optional(v.boolean()),
 };
 
 /** What a part that lights shines in; left out, in the light of its module. */

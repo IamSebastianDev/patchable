@@ -80,7 +80,10 @@ export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
       class="border-accent bg-surface absolute z-10 size-3 -translate-x-1/2 -translate-y-1/2 cursor-nwse-resize touch-none rounded-sm border-2 p-0"
       title="Drag to resize"
       data-part="resize"
-      hidden="${derived(selection, (current) => current !== control)}"
+      hidden="${derived(
+        combined([selection, control.locked]),
+        ([current, locked]) => current !== control || locked,
+      )}"
       style="${style}"
       ${movable(resizing)}
     ></button>

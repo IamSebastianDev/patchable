@@ -27,9 +27,10 @@ const pasteControls = (options: Options<Extract<Clip, { side: 'front' }>>): Sele
   );
   const by = shiftFor({ points: clip.controls, standing: there.map(placeOf), at });
 
+  // A copy is there to be carried off, so it starts loose.
   const pasted = clip.controls.map((spec) =>
     createControlModel(
-      { ...spec, id: ids.get(spec.id)!, x: spec.x + by.x, y: spec.y + by.y },
+      { ...spec, id: ids.get(spec.id)!, x: spec.x + by.x, y: spec.y + by.y, locked: undefined },
       create,
     ),
   );
@@ -58,7 +59,8 @@ const pasteNodes = (options: Options<Extract<Clip, { side: 'back' }>>): Selectio
 
   const pasted = new Map(
     clip.nodes.map((spec) => {
-      const placed = { ...spec, id: ids.get(spec.id)!, x: spec.x + by.x, y: spec.y + by.y };
+      const moved = { x: spec.x + by.x, y: spec.y + by.y };
+      const placed = { ...spec, ...moved, id: ids.get(spec.id)!, locked: undefined };
       const node = createNodeModel({ spec: placed, manifest: manifests[spec.type]!, create });
 
       return [spec.id, node] as const;

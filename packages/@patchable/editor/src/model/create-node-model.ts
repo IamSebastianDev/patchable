@@ -11,7 +11,7 @@ type Options = {
 
 /** The manifest decides which ports a node has, and which take a starting value. */
 export const createNodeModel = ({ spec, manifest, create = grain }: Options) => {
-  const { id, type, x, y, params: values = {} } = spec;
+  const { id, type, x, y, locked, params: values = {} } = spec;
   const inputs = Object.entries(manifest.inputs);
 
   const params = Object.fromEntries(
@@ -20,7 +20,15 @@ export const createNodeModel = ({ spec, manifest, create = grain }: Options) => 
       .map(([name]) => [name, create(values[name])] as const),
   );
   const ports: Record<string, PortModel> = {};
-  const node: NodeModel = { type, id: create(id), x: create(x), y: create(y), params, ports };
+  const node: NodeModel = {
+    type,
+    id: create(id),
+    x: create(x),
+    y: create(y),
+    locked: create(locked),
+    params,
+    ports,
+  };
 
   // Ports point back at their node, so they can only be made once it exists.
   inputs.forEach(([name, port]) => {

@@ -10,6 +10,8 @@ export const NodeSchema = v.strictObject({
   params: v.optional(v.record(v.string(), v.union([NumberSchema, v.string()]))),
   x: v.optional(NumberSchema),
   y: v.optional(NumberSchema),
+  // Held where it is while being designed: it cannot be moved or deleted by hand.
+  locked: v.optional(v.boolean()),
 });
 
 export type ModuleNode = v.InferOutput<typeof NodeSchema>;

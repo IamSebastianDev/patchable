@@ -8,10 +8,11 @@ type Kind = Control['kind'];
 type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
 type SpecFor<K extends Kind> = SpecOf[K] & { kind: K };
 
-const base = ({ id, x, y }: Control, create: CreateGrain) => ({
+const base = ({ id, x, y, locked }: Control, create: CreateGrain) => ({
   id: create(id),
   x: create(x),
   y: create(y),
+  locked: create(locked),
 });
 
 type Ranged<K> = {

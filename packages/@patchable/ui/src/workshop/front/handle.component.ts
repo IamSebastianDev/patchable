@@ -94,12 +94,13 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
 
   return html`
     <div
-      class="data-[selected=true]:border-accent hover:bg-accent/10 absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${
+      class="data-[selected=true]:border-accent hover:bg-accent/10 data-[locked=true]:cursor-default absolute -translate-x-1/2 cursor-move touch-none rounded-md border border-dashed border-transparent ${
         boxes[control.kind]
       }"
       data-handle="${control.id}"
       data-look="${control.kind === 'meter' ? control.style : control.kind === 'switch' ? control.appearance : ''}"
       data-selected="${derived(chosen, (all) => all.includes(control))}"
+      data-locked="${derived(control.locked, Boolean)}"
       style="${style}"
       ${movable(dragging)}
     ></div>

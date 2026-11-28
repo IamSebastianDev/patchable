@@ -7,7 +7,7 @@ import {
   type NodeModel,
   type Selection,
 } from '@patchable/editor';
-import { Box, type IconNode } from 'lucide';
+import { Box, Lock, type IconNode } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import type { WorkshopProps } from '../workshop/workshop-props.js';
 import { layerIcons } from './layer-icons.js';
@@ -57,19 +57,31 @@ const Group = ({ editor, title, part, rows, hidden }: GroupProps) => {
   };
 
   const row = ({ item, icon, name }: Row) => html`
-    <button
-      type="button"
-      class="layer"
-      data-layer="${item.id}"
-      data-selected="${derived(chosen, (all) => all.includes(item))}"
-      ${on('click', ({ shiftKey, metaKey, ctrlKey }: MouseEvent) =>
-        (shiftKey || metaKey || ctrlKey ? toggle : select)(item),
-      )}
-      ${sortable({ item, held, onMove: move })}
-    >
-      ${Icon({ src: icon, size: 16 })}
-      <span>${name}</span>
-    </button>
+    <div class="flex gap-1">
+      <button
+        type="button"
+        class="layer min-w-0 flex-1"
+        data-layer="${item.id}"
+        data-selected="${derived(chosen, (all) => all.includes(item))}"
+        ${on('click', ({ shiftKey, metaKey, ctrlKey }: MouseEvent) =>
+          (shiftKey || metaKey || ctrlKey ? toggle : select)(item),
+        )}
+        ${sortable({ item, held, onMove: move })}
+      >
+        ${Icon({ src: icon, size: 16 })}
+        <span>${name}</span>
+      </button>
+      <button
+        type="button"
+        class="layer"
+        title="Locked in place. Click to unlock."
+        data-unlock="${item.id}"
+        hidden="${derived(item.locked, (locked) => !locked)}"
+        ${on('click', () => item.locked.set(undefined))}
+      >
+        ${Icon({ src: Lock, size: 16 })}
+      </button>
+    </div>
   `;
 
   return html`

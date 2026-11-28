@@ -149,18 +149,27 @@ export const createEditor = () => {
     if (!('ports' in target)) controls.update((all) => moved(all, item, target));
   };
 
-  const removeSelected = () => {
-    const current = chosen();
-    select(undefined);
+  /** Holds what is chosen where it is, or lets it go. */
+  const setLocked = (locked: boolean) =>
+    chosen().forEach((item) => item.locked.set(locked || undefined));
 
-    current.forEach((item) => {
+  /** What is chosen and not locked, which is all that can be taken away. */
+  const loose = () => chosen().filter((item) => !item.locked());
+
+  /** What is locked stays, and stays chosen. */
+  const removeSelected = () => {
+    const going = loose();
+    chosen.update((all) => all.filter((item) => !going.includes(item)));
+
+    going.forEach((item) => {
       if ('ports' in item) return removeNode(model(), item);
 
       removeControl(model(), item);
     });
   };
 
-  const copied = (placeOf: PlaceOf) => copyParts({ model: model(), items: chosen(), placeOf });
+  const copied = (placeOf: PlaceOf, items = chosen()) =>
+    copyParts({ model: model(), items, placeOf });
 
   /** Keeps what is chosen to be pasted. With nothing chosen, keeps what there was. */
   const copy = (placeOf: PlaceOf) => {
@@ -168,8 +177,10 @@ export const createEditor = () => {
     if (clip) clipboard.set(clip);
   };
 
+  /** Takes only what it can remove, so that nothing is both cut and still there. */
   const cut = (placeOf: PlaceOf) => {
-    copy(placeOf);
+    const clip = copied(placeOf, loose());
+    if (clip) clipboard.set(clip);
     removeSelected();
   };
 
@@ -239,6 +250,7 @@ export const createEditor = () => {
     illustrate,
     insert,
     removeSelected,
+    setLocked,
     reorder,
     canPaste,
     copy,

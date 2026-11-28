@@ -118,6 +118,11 @@ A finish says how a panel and its hardware are drawn: a style sheet in
 colours from the tokens. `machined`, the default, and
 `print` are drawn; `lit` is accepted but still looks plain.
 
+A part or node can be locked from its right click menu. It can still be chosen and
+its properties edited, but not dragged, nudged, resized, cut or deleted. The layer
+list marks it with a padlock, which unlocks it. The lock is saved with the module,
+and a copy starts without it.
+
 Decals are geometric shapes placed on a panel like any control, in the colour's
 second ink, or in a colour of their own. A picture can be placed the same way,
 picked from the parts or dropped on the panel: it is redrawn no larger than 768
