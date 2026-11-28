@@ -50,6 +50,7 @@ const boxes = {
   led: around(MARGIN),
   label: aroundLabel,
   decal: aroundDecal,
+  screen: aroundDecal,
   image: around(0),
 };
 

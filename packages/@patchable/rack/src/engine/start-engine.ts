@@ -1,4 +1,5 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
+import type { ScopeFrame } from '@patchable/nodes';
 import { instantiate, type ModuleInstance } from '@patchable/runtime';
 import type { Cable } from '@patchable/spec';
 import { createBrownout } from './create-brownout.js';
@@ -10,6 +11,7 @@ type EngineModule = {
   readonly spec: unknown;
   readonly values: Readonly<Record<string, WritableGrain<number>>>;
   readonly levels: Readonly<Record<string, WritableGrain<number>>>;
+  readonly traces?: Readonly<Record<string, WritableGrain<ScopeFrame | undefined>>>;
 };
 
 type Options = {
@@ -22,7 +24,8 @@ type Options = {
 };
 
 /** A running module, and the way to take it down again. */
-const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext) => {
+const build = (module: EngineModule, context: BaseAudioContext) => {
+  const { spec, values, levels, traces = {} } = module;
   const instance = instantiate(spec, context);
   // Each its own, as modules may be fed by different supplies.
   const brownout = createBrownout(context);
@@ -41,6 +44,7 @@ const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext
     instance.dispose();
     // Without power nothing is lit.
     Object.values(levels).forEach((level) => level.set(0));
+    Object.values(traces).forEach((frame) => frame.set(undefined));
   };
 
   return { instance, strain: brownout.strain, dispose };

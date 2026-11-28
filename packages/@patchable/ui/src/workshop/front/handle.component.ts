@@ -33,6 +33,7 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   meter: 'h-20 w-8 -translate-y-1/2 data-[look=circular]:size-12',
   button: 'size-9 -translate-y-1/2',
   display: 'h-6 w-14 -translate-y-1/2',
+  screen: '-translate-y-1/2',
   led: '-translate-y-1/2',
   // Small, so above whatever else it lies near.
   label: 'z-1 -translate-y-1/2',

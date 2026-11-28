@@ -89,6 +89,7 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         },
       };
     },
+    trace: ({ id }) => module.traces?.[id()] ?? grain(undefined),
     meter: ({ id }) =>
       supply?.readouts.includes(id())
         ? loadMeter({ ...power, capacity: supply.capacity })

@@ -86,6 +86,10 @@
   --color-trace-enum: #b892f2;
   --color-trace-trace: #6fd39a;
 
+  /* What a screen draws its grid and second channel in; the first is the lamp's. */
+  --color-screen-grid: #ffffff1f;
+  --color-screen-b: #62b8ea;
+
   --color-button: #1a1b1f;
   --color-button-edge: #3a3c41;
 

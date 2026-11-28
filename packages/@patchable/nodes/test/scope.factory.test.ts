@@ -13,7 +13,6 @@ const watch = async (params: Readonly<Record<string, number>>) => {
   const tone = new OscillatorNode(context, { frequency: 100 });
   node.inputs['a']!.connect!(tone);
   tone.start();
-  node.outputs['trace']!.connect(context.destination);
   await node.ready;
 
   await context.startRendering();

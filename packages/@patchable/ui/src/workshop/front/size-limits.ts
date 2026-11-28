@@ -31,5 +31,6 @@ export const sizeLimits = {
     smallest: 6,
   },
   decal: { ...square, fallback: controlSizes.decal, smallest: 8 },
+  screen: { ...square, fallback: controlSizes.screen, smallest: 24 },
   image: { ...square, fallback: controlSizes.image, smallest: 8 },
 };

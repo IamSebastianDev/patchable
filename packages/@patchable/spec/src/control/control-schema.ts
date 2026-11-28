@@ -143,6 +143,15 @@ export const ControlSchema = v.variant('kind', [
     size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
     color: light,
   }),
+  // Draws what the node wired to it has seen, such as a scope.
+  v.strictObject({
+    kind: v.literal('screen'),
+    ...base,
+    // Width and height in panel pixels; without a height it is square.
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    height: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    color: light,
+  }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.
   v.strictObject({
     kind: v.literal('decal'),

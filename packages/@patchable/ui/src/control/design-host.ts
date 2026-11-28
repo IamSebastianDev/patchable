@@ -1,5 +1,6 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { createDirective } from '@grainular/nord';
+import { demoFrame } from '../screen/demo-frame.js';
 import type { ControlHost } from './control-host.js';
 import { switchThrow } from './switch-throw.js';
 
@@ -29,6 +30,7 @@ export const designHost: ControlHost = {
   }),
   // Nothing is chosen on a panel being drawn, so it stands blank.
   screen: () => grain('····'),
+  trace: () => grain(demoFrame),
   meter: () => ({ level: grain(0.6), text: grain(''), state: grain('ok') }),
   jack: () => ({ state: grain('idle'), patched: grain(false), behaviour: inert }),
 };

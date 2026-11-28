@@ -1,3 +1,4 @@
+import type { ScopeFrame } from '@patchable/nodes';
 import type { Grain, WritableGrain } from '@grainular/grains';
 import type { Fragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
@@ -30,6 +31,8 @@ export type ControlHost = {
   readonly push: (control: ModelBy['button']) => ButtonHandling;
   /** What a display reads. */
   readonly screen: (control: ModelBy['display']) => Grain<string>;
+  /** What a screen draws. */
+  readonly trace: (control: ModelBy['screen']) => Grain<ScopeFrame | undefined>;
   /** What a meter shows. */
   readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */

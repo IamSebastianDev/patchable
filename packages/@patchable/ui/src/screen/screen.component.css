@@ -1,0 +1,35 @@
+/* The glass of a screen, and what is drawn on it. */
+@reference '../theme/theme.css';
+
+.screen {
+  @apply bg-jack-hole border-knob-edge pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-sm border-2;
+
+  & svg {
+    @apply block size-full;
+  }
+
+  & path {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    /* As thin as it is meant, however the drawing is stretched. */
+    vector-effect: non-scaling-stroke;
+  }
+
+  & .screen-grid {
+    @apply stroke-screen-grid;
+    stroke-width: 1;
+  }
+
+  & .screen-a {
+    stroke: var(--color-glow);
+  }
+
+  & .screen-b {
+    @apply stroke-screen-b;
+  }
+
+  &:not([data-color='theme']) .screen-a {
+    stroke: var(--color-panel);
+  }
+}

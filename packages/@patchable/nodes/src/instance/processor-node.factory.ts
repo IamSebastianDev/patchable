@@ -14,7 +14,9 @@ type Processor = {
 /**
  * Binds a processor once, and returns the factory of its nodes. Its `sig` inputs
  * are the processor's inputs, in order; its other inputs are parameters, an
- * `enum` as the number of its option; its outputs are one channel each.
+ * `enum` as the number of its option; its outputs are one channel each. A `trace`
+ * output is none of the processor's: what it has seen, it says. A processor with
+ * no output of its own is run without one being listened to.
  *
  * A processor takes a moment to load and nodes are made at once, so both ends are
  * there from the start. Only the inputs that are wired are joined to it, so that
@@ -24,6 +26,9 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
   const load = processorLoader(source);
   const ports = Object.entries(manifest.inputs);
   const signals = ports.flatMap(([port, { type }]) => (type === 'sig' ? [port] : []));
+  const sounded = Object.entries(manifest.outputs).flatMap(([port, { type }]) =>
+    type === 'sig' ? [port] : [],
+  );
 
   return (context: BaseAudioContext, params: Params = {}): NodeInstance => {
     const gates = new Map(signals.map((port) => [port, new GainNode(context)]));
@@ -74,8 +79,8 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
 
       node = new AudioWorkletNode(context, name, {
         numberOfInputs: signals.length,
-        numberOfOutputs: ends.length,
-        outputChannelCount: ends.map(() => 1),
+        numberOfOutputs: sounded.length,
+        outputChannelCount: sounded.map(() => 1),
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
@@ -84,7 +89,7 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
       signals.forEach((port, index) => {
         if (wired.has(port)) gates.get(port)!.connect(node!, 0, index);
       });
-      ends.forEach(([, end], index) => node!.connect(end, index));
+      sounded.forEach((port, index) => node!.connect(new Map(ends).get(port)!, index));
     };
     const ready = insert();
 

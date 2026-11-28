@@ -9,7 +9,17 @@ import { NumberRow } from '../rows/number-row.component.js';
 import { sharedGrain } from '../shared-grain.js';
 
 /** The kinds whose colour is a light; of the others that have one, it is ink. */
-const lights = new Set(['knob', 'slider', 'switch', 'button', 'jack', 'led', 'meter', 'display']);
+const lights = new Set([
+  'knob',
+  'slider',
+  'switch',
+  'button',
+  'jack',
+  'led',
+  'meter',
+  'display',
+  'screen',
+]);
 
 const controls = (items: readonly Selection[]) =>
   items.flatMap((item): ControlModel[] => ('ports' in item ? [] : [item]));

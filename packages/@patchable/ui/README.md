@@ -30,6 +30,9 @@ Two clicks on bare case, or beside it, ask for another module, which goes where 
 clicks were if there is room. A right click offers what can be done with the module,
 cable or jack there, or with the rack as a whole.
 
+A screen draws what the `scope` node wired to it has seen: the first channel in
+the lamp colour or its own, the second in blue.
+
 A knob, slider, switch, button or jack can have a `name` and a `description`, both
 optional. Without a name it goes by its id.
 

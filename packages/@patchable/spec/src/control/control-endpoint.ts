@@ -24,6 +24,8 @@ export const controlEndpoint = (control: Facing) => {
       return { role: 'source', type: 'sig' } satisfies Endpoint;
     case 'jack':
       return { role: control.dir === 'in' ? 'source' : 'target', type: 'sig' } satisfies Endpoint;
+    case 'screen':
+      return { role: 'target', type: 'trace' } satisfies Endpoint;
     case 'led':
     case 'meter':
       return { role: 'target', type: 'sig' } satisfies Endpoint;

@@ -98,6 +98,13 @@ const builders: {
     style: create(spec.style),
     color: create(spec.color),
   }),
+  screen: (spec, create) => ({
+    kind: 'screen',
+    ...base(spec, create),
+    size: create(spec.size),
+    height: create(spec.height),
+    color: create(spec.color),
+  }),
   display: (spec, create) => ({
     kind: 'display',
     ...base(spec, create),

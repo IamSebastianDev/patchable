@@ -11,4 +11,5 @@ export const controlSizes = {
   decal: 48,
   // Most of a narrow panel.
   image: 80,
+  screen: 80,
 };
