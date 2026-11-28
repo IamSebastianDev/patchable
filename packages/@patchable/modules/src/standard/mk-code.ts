@@ -2,19 +2,35 @@ import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
 
 /** A struck voice, to take apart: tone, noise and a falling level. */
-const code = `// p[0] pitch, p[1] decay, p[2] noise, p[3] level
-// inputs[0] strikes, inputs[1] is pitch at 1 per octave
-if (rising(0, inputs[0])) state.level = 1;
-state.level = (state.level ?? 0) * (1 - 1 / (p[1] * sampleRate + 1));
+const code = `// A comment like these names a port on the board.
+// @in1 Strike
+// @in2 Pitch
+// @p1 Pitch
+// @p2 Decay
+// @p3 Noise
+// @p4 Level
+// @out1 Voice
+// @out2 Envelope
 
-const hertz = p[0] * 2 ** inputs[1];
-state.phase = ((state.phase ?? 0) + hertz / sampleRate) % 1;
-const tone = Math.sin(2 * Math.PI * state.phase);
-const noise = Math.random() * 2 - 1;
+// Above the return runs once.
+const wave = (phase) => Math.sin(2 * Math.PI * phase);
+let level = 0;
+let phase = 0;
 
-show(Math.round(p[0]) + 'HZ');
-out[1] = state.level;
-return (tone + (noise - tone) * p[2]) * state.level * p[3];
+// What is returned runs once per sample.
+return () => {
+  if (rising(0, inputs[0])) level = 1;
+  level *= 1 - 1 / (p[1] * sampleRate + 1);
+
+  // With nothing patched to Pitch, the knob alone decides.
+  const hertz = p[0] * (patched[1] ? 2 ** inputs[1] : 1);
+  phase = (phase + hertz / sampleRate) % 1;
+  const noise = Math.random() * 2 - 1;
+
+  show(Math.round(hertz) + 'HZ');
+  out[1] = level;
+  return (wave(phase) + (noise - wave(phase)) * p[2]) * level * p[3];
+};
 `;
 
 const parts: PartTexts = {

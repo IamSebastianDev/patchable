@@ -79,3 +79,16 @@ test('draws the code behind the field, and marks the line that is wrong', async 
 
   await expect.poll(() => lines()[1]?.hasAttribute('data-wrong')).toBe(true);
 });
+
+test('calls the ports on the board what the code calls them', async () => {
+  const { chip, write } = await mounted();
+  const port = (name: string) =>
+    chip('firmware1').querySelector(`[data-port="${name}"]`)?.textContent?.trim();
+  expect(port('in1')).toBe('in1');
+
+  write('// @in1 Strike\n//@p1  Pitch of it  \nreturn 0;');
+
+  await expect
+    .poll(() => [port('in1'), port('p1'), port('in2')])
+    .toEqual(['Strike', 'Pitch of it', 'in2']);
+});

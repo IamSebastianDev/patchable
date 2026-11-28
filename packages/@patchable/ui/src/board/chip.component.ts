@@ -1,6 +1,8 @@
 import { derived, type WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { Editor, ModuleModel, NodeModel } from '@patchable/editor';
+import { manifests, portNames } from '@patchable/nodes';
+import type { ManifestRegistry } from '@patchable/spec';
 import type { ModelLayout } from '../layout/layout-model.js';
 import { chipHeight } from './chip-height.js';
 import type { Point } from '../layout/point.js';
@@ -18,6 +20,8 @@ type ChipProps = {
   readonly node: NodeModel;
   readonly guides: WritableGrain<Guides>;
 };
+
+const registry: ManifestRegistry = manifests;
 
 /** The board ends at its top and left edges. */
 const within = ({ x, y }: Point) => ({ x: Math.max(0, x), y: Math.max(0, y) });
@@ -42,6 +46,10 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
     at,
     ({ x, y }) => `left: ${x}px; top: ${y}px; width: ${CHIP.width}px; height: ${height}px`,
   );
+
+  // A node that runs code is the one to say what its ports are called.
+  const standard = registry[node.type]?.code?.default ?? '';
+  const names = derived(node.code, (code) => portNames(code ?? standard));
 
   // Ports are listed in two columns, each from the top.
   const ports = Object.values(node.ports);
@@ -68,11 +76,12 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
       ${ports.map(
         (port, index) => html`
           <span
-            class="text-muted data-[role=source]:right-2 data-[role=target]:left-2 pointer-events-none absolute -translate-y-1/2 text-label"
+            class="text-muted data-[role=source]:right-2 data-[role=target]:left-2 pointer-events-none absolute max-w-1/2 -translate-y-1/2 truncate text-label"
             data-role="${port.role}"
+            data-port="${port.name}"
             style="top: ${CHIP.header + (rowOf(index) + 0.5) * CHIP.row}px"
           >
-            ${port.name}
+            ${derived(names, (all) => all[port.name] ?? port.name)}
           </span>
         `,
       )}
