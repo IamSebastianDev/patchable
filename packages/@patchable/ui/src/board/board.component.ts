@@ -4,6 +4,7 @@ import {
   endRole,
   isWired,
   type Editor,
+  type EndModel,
   type ModuleModel,
   type NodeModel,
   type WireModel,
@@ -16,6 +17,7 @@ import { Chip } from './chip.component.js';
 import { createWiring } from './create-wiring.js';
 import { Pad } from './pad.component.js';
 import { Pin } from './pin.component.js';
+import { litWires } from './lit-wires.js';
 import { tracePath } from './trace-path.js';
 import { Wire } from './wire.component.js';
 
@@ -30,22 +32,43 @@ export const Board = ({ editor, model, layout }: BoardProps) => {
   const guides = grain<Lines>({});
   const wiring = createWiring(model);
 
+  // What the pointer is on, which the other wires give way to. A wire in the
+  // hand has the pins to show, so nothing steps back for it.
+  const spot = grain<EndModel | WireModel | undefined>(undefined);
+  const lit = derived(combined([spot, model.wires, wiring.drag]), ([at, wires, drag]) =>
+    drag ? [] : litWires(at, wires),
+  );
+  const pointing = (at: EndModel | WireModel) => (over: boolean) => spot.set(over ? at : undefined);
+
   const control = (item: WiredModel) => html`
-    ${Pad({ editor, layout, control: item })} ${Pin({ end: item, name: item.id, layout, wiring })}
+    ${Pad({ editor, layout, control: item })}
+    ${Pin({ end: item, name: item.id, layout, wiring, onPoint: pointing(item) })}
   `;
 
-  const wire = ({ from, to }: WireModel) => {
+  const wire = (drawn: WireModel) => {
+    const { from, to } = drawn;
     const path = derived(combined([layout.endAt(from), layout.endAt(to)]), ([a, b]) =>
       tracePath(a, b),
     );
 
-    return Wire({ path, type: endRole(from).type });
+    return Wire({
+      path,
+      type: endRole(from).type,
+      faded: derived(lit, (current) => current.length > 0 && !current.includes(drawn)),
+      onPoint: pointing(drawn),
+    });
   };
 
   const node = (item: NodeModel) => html`
     ${Chip({ editor, model, layout, node: item, guides })}
     ${Object.values(item.ports).map((port) =>
-      Pin({ end: port, name: derived(item.id, (id) => `${id}.${port.name}`), layout, wiring }),
+      Pin({
+        end: port,
+        name: derived(item.id, (id) => `${id}.${port.name}`),
+        layout,
+        wiring,
+        onPoint: pointing(port),
+      }),
     )}
   `;
 
@@ -69,12 +92,13 @@ export const Board = ({ editor, model, layout }: BoardProps) => {
   return html`
     <div class="bg-board relative select-none" data-board style="${size}">
       <div
-        class="border-muted/40 absolute inset-y-0 left-0 border-r border-dashed"
+        class="border-muted/40 pointer-events-none absolute inset-y-0 left-0 border-r border-dashed"
         style="${edge}"
       ></div>
+      <!-- Wires lie under the pins, which are not to be covered by their reach. -->
+      ${$each(model.wires).$as(wire)}
       ${$each(derived(model.controls, (all) => all.filter(isWired))).$as(control)}
-      ${$each(model.wires).$as(wire)} ${$each(model.nodes).$as(node)} ${Wire({ path: held })}
-      ${Guides({ guides })}
+      ${$each(model.nodes).$as(node)} ${Wire({ path: held })} ${Guides({ guides })}
     </div>
   `;
 };

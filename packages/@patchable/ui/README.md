@@ -118,6 +118,8 @@ A finish says how a panel and its hardware are drawn: a style sheet in
 colours from the tokens. `machined`, the default, and
 `print` are drawn; `lit` is accepted but still looks plain.
 
+On the board, pointing at a wire, or at a pin with wires, fades all the others.
+
 A part or node can be locked from its right click menu. It can still be chosen and
 its properties edited, but not dragged, nudged, resized, cut or deleted. The layer
 list marks it with a padlock, which unlocks it. The lock is saved with the module,

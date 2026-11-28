@@ -1,5 +1,5 @@
 import { derived, type Grain } from '@grainular/grains';
-import { html } from '@grainular/nord';
+import { html, on } from '@grainular/nord';
 import { endRole, type EndModel } from '@patchable/editor';
 import type { ModelLayout } from '../layout/layout-model.js';
 import { positionStyle } from '../layout/position-style.js';
@@ -13,9 +13,11 @@ type PinProps = {
   readonly name: Grain<string>;
   readonly layout: ModelLayout;
   readonly wiring: Wiring;
+  /** Told as the pointer comes and goes. */
+  readonly onPoint: (over: boolean) => void;
 };
 
-export const Pin = ({ end, name, layout, wiring }: PinProps) => {
+export const Pin = ({ end, name, layout, wiring, onPoint }: PinProps) => {
   const { type, role } = endRole(end);
 
   // While a wire is in the hand, every pin shows whether it could take it.
@@ -36,6 +38,8 @@ export const Pin = ({ end, name, layout, wiring }: PinProps) => {
       data-state="${state}"
       style="${positionStyle(layout.endAt(end))}"
       ${wirable({ wiring, end })}
+      ${on('pointerenter', () => onPoint(true))}
+      ${on('pointerleave', () => onPoint(false))}
     ></button>
   `;
 };

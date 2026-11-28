@@ -1,0 +1,4 @@
+/* The reach of a wire: only its stroke is there to the pointer, seen or not. */
+.wire-hit {
+  pointer-events: stroke;
+}

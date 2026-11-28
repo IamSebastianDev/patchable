@@ -185,3 +185,43 @@ test('keeps the stage and the panel in place on a flip', () => {
   // The board grows to the right of where the panel was.
   expect(box('[data-board]')).toMatchObject({ x: panel.x, y: panel.y });
 });
+
+const point = (element: Element, type: string) => element.dispatchEvent(new PointerEvent(type));
+
+/** What the pointer would find half way along a path. */
+const midway = (hit: Element) => {
+  if (!(hit instanceof SVGPathElement)) return null;
+  const { x, y } = hit
+    .getPointAtLength(hit.getTotalLength() / 2)
+    .matrixTransform(hit.getScreenCTM()!);
+
+  return document.elementFromPoint(x, y);
+};
+
+test('has every wire under the pointer, along its run', () => {
+  const { all } = mountBoard();
+  const hits = all('[data-part="wire-hit"]').filter((hit) => hit.getAttribute('d'));
+
+  expect(hits.map(midway)).toEqual(hits);
+});
+
+test('fades the other wires while a wire, or a pin of one, is pointed at', async () => {
+  const { all, pin } = mountBoard();
+  const faded = () =>
+    all('[data-part="wire"]')
+      .slice(0, 2)
+      .map((wire) => wire.closest('svg')!.dataset['faded']);
+  const hit = () => all('[data-part="wire-hit"]')[0]!;
+
+  point(hit(), 'pointerenter');
+  await expect.poll(faded).toEqual(['false', 'true']);
+  point(hit(), 'pointerleave');
+  await expect.poll(faded).toEqual(['false', 'false']);
+
+  point(pin('out'), 'pointerenter');
+  await expect.poll(faded).toEqual(['true', 'false']);
+  point(pin('out'), 'pointerleave');
+  // A pin without wires has nothing to show.
+  point(pin('osc.detune'), 'pointerenter');
+  await expect.poll(faded).toEqual(['false', 'false']);
+});
