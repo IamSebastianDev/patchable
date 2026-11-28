@@ -243,7 +243,10 @@ export const Rack = (props: RackProps) => {
   const addModule = async (at?: Place) => {
     const chosen = await openDialog(addModuleDialog, {
       caption: 'Add a module',
-      props: { choices: props.choices },
+      props: {
+        choices: props.choices,
+        initialHeight: at ? (size().utility?.includes(at.row) ? '1u' : '3u') : undefined,
+      },
     });
     if (chosen) props.onAdd(at ? { ...chosen, at } : chosen);
   };

@@ -1,16 +1,84 @@
-/* Modules to choose from, as small panels side by side. */
 @reference '../theme/theme.css';
 
-/* A catalog wants more room than a question does. */
 dialog[ui-dialog]:has(.catalog) {
-  @apply max-w-2xl;
+  width: min(72rem, calc(100% - 2rem));
+  height: min(48rem, calc(100dvh - 2rem));
+  max-width: none;
+  max-height: none;
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  & > .dialog-body {
+    @apply min-h-0 p-0;
+  }
+}
+
+.catalog {
+  @apply grid h-full min-h-0;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.catalog-toolbar {
+  @apply border-line grid gap-3 border-b px-4 pt-4 pb-2;
+}
+
+.catalog-search-row {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.catalog-search-row > .tool {
+  @apply inline-flex min-h-10 items-center gap-2;
+}
+
+.catalog-search {
+  @apply text-muted relative min-w-44 flex-1;
+
+  & svg {
+    @apply pointer-events-none absolute top-1/2 left-3 -translate-y-1/2;
+  }
+
+  & .input {
+    @apply min-h-10 w-full pl-9 text-sm;
+  }
+}
+
+.catalog-filters {
+  @apply flex flex-wrap items-start gap-x-3 gap-y-2;
+}
+
+.catalog-chips {
+  @apply flex min-w-0 flex-wrap gap-1.5;
+
+  & label {
+    @apply border-line bg-rack text-muted relative max-w-full cursor-pointer rounded-full border px-2.5 py-1 text-xs;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      @apply border-button-edge text-panel-ink;
+    }
+
+    &:has(:checked) {
+      @apply border-accent/50 bg-accent/10 text-accent;
+    }
+
+    &:has(:focus-visible) {
+      @apply outline-accent outline-2 outline-offset-2;
+    }
+  }
 }
 
 .catalog-switch {
-  @apply border-line bg-rack flex w-fit gap-1 rounded-md border p-1;
+  @apply border-line bg-rack flex w-fit gap-0.5 rounded-md border p-0.5;
 
   & label {
-    @apply text-muted relative cursor-pointer rounded-sm px-3 py-1 text-xs;
+    @apply text-muted relative cursor-pointer rounded-sm px-3 py-1.5 text-xs whitespace-nowrap;
+
+    &:hover {
+      @apply text-panel-ink;
+    }
 
     &:has(:checked) {
       @apply bg-button text-panel-ink;
@@ -22,38 +90,82 @@ dialog[ui-dialog]:has(.catalog) {
   }
 }
 
-.catalog-shelf {
-  @apply flex max-h-96 flex-wrap items-start gap-3 overflow-y-auto;
+.catalog-status {
+  @apply text-muted flex min-h-6 items-center justify-between gap-3 text-xs;
+}
 
-  &[hidden] {
-    @apply hidden;
-  }
+.catalog-clear {
+  @apply text-panel-ink hover:decoration-accent focus-visible:outline-accent cursor-pointer rounded-sm underline underline-offset-4;
+}
+
+.catalog-results {
+  @apply bg-rack grid min-h-0 content-start gap-5 overflow-y-auto p-4;
+  scrollbar-gutter: stable;
+}
+
+.catalog-heading {
+  @apply text-muted mb-2 text-xs font-bold tracking-wider uppercase;
+}
+
+.catalog-shelf {
+  @apply grid gap-3;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
 }
 
 .catalog-card {
-  @apply relative m-0 grid justify-items-center gap-1 rounded-md p-2;
+  @apply border-line bg-surface relative m-0 grid min-w-0 items-stretch rounded-md border;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
 
-  & figcaption {
-    @apply text-muted max-w-24 truncate text-xs;
+  &:hover,
+  &:focus-within {
+    @apply border-button-edge;
   }
 
-  & > button:not(.catalog-remove) {
-    @apply absolute inset-0 cursor-pointer rounded-md border border-transparent bg-transparent p-0;
-
-    &:hover,
-    &:focus-visible {
-      @apply border-accent bg-accent/10;
-    }
+  &:has(.catalog-pick:focus-visible) {
+    @apply outline-accent outline-2;
   }
 }
 
-/* Half the size of the real thing, taking half the room. */
+.catalog-panel {
+  @apply bg-textured border-line grid min-h-40 place-items-center rounded-l-md border-r p-1;
+}
+
 .catalog-preview {
-  zoom: 0.5;
+  @apply shadow-md;
+}
+
+.catalog-details {
+  @apply grid min-w-0 grid-rows-[auto_1fr_auto] items-start gap-1.5 p-3;
+  overflow-wrap: anywhere;
+}
+
+.catalog-pick {
+  @apply text-panel-ink w-fit cursor-pointer rounded-sm text-left text-sm font-bold;
+
+  &::after {
+    @apply absolute inset-0 rounded-md;
+    content: '';
+  }
+
+  &:hover {
+    @apply underline decoration-accent underline-offset-4;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.catalog-description {
+  @apply text-muted text-xs leading-relaxed;
+}
+
+.catalog-meta {
+  @apply text-muted flex flex-wrap items-center justify-between gap-1 text-xs;
 }
 
 .catalog-remove {
-  @apply border-button-edge bg-button text-muted absolute top-1 right-1 z-10 grid size-7 cursor-pointer place-items-center rounded-md border p-0;
+  @apply border-button-edge bg-button text-muted focus-visible:outline-accent relative z-10 grid size-7 cursor-pointer place-items-center rounded-md border;
 
   &:hover {
     @apply text-danger;

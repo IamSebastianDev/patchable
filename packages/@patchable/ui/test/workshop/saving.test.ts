@@ -60,7 +60,7 @@ test('opens a saved module from the plus dialog', async () => {
 
   part('new').click();
   await vi.waitUntil(() => dialog()?.open);
-  press('[data-shelf="custom"] [data-pick="Mine"]');
+  press('[data-pick="Mine"]');
 
   await expect.poll(() => editor.spec().name).toBe('Mine');
   expect([editor.saved().id, editor.unsaved()]).toEqual(['saved1', false]);

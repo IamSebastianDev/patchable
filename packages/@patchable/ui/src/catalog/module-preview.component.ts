@@ -11,10 +11,12 @@ import { previewHost } from './preview-host.js';
 export const ModulePreview = ({ spec }: { readonly spec: ModuleSpec }) => {
   const model = createModel({ spec, manifests });
   const layout = layoutModel(model);
+  // Wide panels keep their proportions inside the preview well.
+  const zoom = Math.min(0.36, 106 / layout.width());
 
   // `inert`: it holds knobs and jacks, none of which is there to be used.
   return html`
-    <div class="catalog-preview" inert>
+    <div class="catalog-preview" style="zoom: ${zoom}" inert>
       ${ModulePanel({
         module: 'preview',
         model,

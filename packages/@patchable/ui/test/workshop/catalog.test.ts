@@ -1,13 +1,28 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
-// A catalog of previews takes a while to come and go on a busy machine.
 const SLOW = { timeout: 5000 };
-
 const dialog = () => document.querySelector('dialog');
-const shelf = (name: string) => document.querySelector<HTMLElement>(`[data-shelf="${name}"]`)!;
-const names = (name: string) =>
-  [...shelf(name).querySelectorAll<HTMLElement>('[data-pick]')].map((card) => card.dataset['pick']);
+const results = () => dialog()!.querySelector('.catalog-results')!;
+const names = (within = results()) =>
+  [...within.querySelectorAll<HTMLElement>('[data-pick]')].map((card) => card.dataset['pick']);
+const inCategory = (name: string) => {
+  const section = results().querySelector(`[data-category="${name}"]`);
+  return section ? names(section) : [];
+};
+const view = (name: string) =>
+  document.querySelector<HTMLElement>(`[data-switch="${name}"]`)!.click();
+const chip = (filter: 'category' | 'height', value: string) =>
+  dialog()!.querySelector<HTMLInputElement>(
+    `[data-part="catalog-${filter}"] input[value="${value}"]`,
+  )!;
+const input = (part: string) =>
+  document.querySelector<HTMLInputElement>(`[data-part="catalog-${part}"]`)!;
+const search = (value: string) => {
+  const field = input('search');
+  field.value = value;
+  field.dispatchEvent(new Event('input', { bubbles: true }));
+};
 
 afterEach(async () => {
   dialog()?.close();
@@ -17,65 +32,76 @@ afterEach(async () => {
 const asked = async (workshop = mountWorkshop()) => {
   workshop.part('new').click();
   await vi.waitUntil(() => dialog()?.open, SLOW);
-
   return workshop;
 };
 
-test('shows each module as its panel looks, with nothing in it to use', async () => {
+test('shows the actual panels and useful descriptions', async () => {
   await asked();
-
-  const panels = [...shelf('builtin').querySelectorAll('section[data-module="preview"]')];
+  const panels = [...results().querySelectorAll('section[data-module="preview"]')];
   expect(panels).toHaveLength(27);
-  expect(panels[0]!.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK SND');
-  expect(panels[0]!.closest('[inert]')).not.toBeNull();
-  expect(panels[0]!.getBoundingClientRect().height).toBe(190);
+  const oscillator = panels.find((panel) =>
+    panel.closest('.catalog-card')?.querySelector('[data-pick="MK SND"]'),
+  )!;
+  expect(oscillator.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK SND');
+  expect(oscillator.closest('[inert]')).not.toBeNull();
+  const wide = panels.find((panel) =>
+    panel.closest('.catalog-card')?.querySelector('[data-pick="Sequencer"]'),
+  )!;
+  expect(wide.getBoundingClientRect().width).toBeLessThan(
+    wide.closest('.catalog-panel')!.getBoundingClientRect().width,
+  );
+  expect(results().textContent).toContain('Oscillator with sine');
+  expect(document.activeElement).toBe(input('search'));
 });
 
-test('keeps your modules apart from the built in ones, behind a switch', async () => {
+test('browses alphabetically, by category, or among saved modules', async () => {
   const workshop = mountWorkshop();
-  workshop.library.set([{ id: 'one', spec: { ...workshop.editor.spec(), name: 'Mine' } }]);
-
+  workshop.library.set([
+    {
+      id: 'one',
+      spec: {
+        ...workshop.editor.spec(),
+        name: 'Mine',
+        description: 'A special oscillator',
+        category: 'Sources',
+      },
+    },
+  ]);
   await asked(workshop);
 
-  expect([shelf('custom').hidden, shelf('builtin').hidden]).toEqual([false, true]);
-  expect([names('custom'), names('builtin')]).toEqual([
-    ['Mine'],
-    [
-      'MK SND',
-      'MK SEQ',
-      'Sequencer',
-      'Wednesday',
-      'MK CLK',
-      'MK LFO',
-      'MK RND',
-      'MK NOISE',
-      'MK FLTR',
-      'Envelope',
-      'MK VLT',
-      'MK MIX',
-      'MK ATT',
-      'MK QNT',
-      'MK SLEW',
-      'MK SWITCH',
-      'MK DELAY',
-      'MK VERB',
-      'Limiter',
-      'MK LOUD',
-      'MK MULT 1U',
-      'MK ATT 1U',
-      'MK RND 1U',
-      'MK SLEW 1U',
-      'MK OUT 1U',
-      'MK PWR',
-      '2Hp Blank',
-    ],
-  ]);
-  document.querySelector<HTMLElement>('[data-switch="builtin"]')!.click();
-  expect([shelf('custom').hidden, shelf('builtin').hidden]).toEqual([true, false]);
+  search('oscillator');
+  await expect.poll(() => names()).toEqual(['Mine', 'MK LFO', 'MK SND']);
+  view('category');
+  await expect.poll(() => inCategory('Sources')).toEqual(['Mine', 'MK SND']);
+  expect(inCategory('Modulation')).toEqual(['MK LFO']);
+  chip('category', 'Sources').click();
+  await expect.poll(() => names()).toEqual(['Mine', 'MK SND']);
+  view('custom');
+  await expect.poll(() => names()).toEqual(['Mine']);
+  view('name');
+  search('');
+  chip('height', '1u').click();
+  await expect.poll(() => names()).toEqual([]);
+  chip('category', 'Sources').click();
+  await expect
+    .poll(() => names())
+    .toEqual(['MK ATT 1U', 'MK MULT 1U', 'MK OUT 1U', 'MK RND 1U', 'MK SLEW 1U']);
 });
 
-test('says how to fill an empty shelf', async () => {
+test('distinguishes an empty collection from no matching results', async () => {
   await asked();
+  view('custom');
+  await expect
+    .poll(() => document.querySelector('[role="status"]')?.textContent)
+    .toContain('Nothing saved yet');
+  search('missing');
+  await expect
+    .poll(() => document.querySelector('[role="status"]')?.textContent)
+    .toContain('No modules match');
 
-  expect(shelf('custom').textContent).toContain('Nothing saved yet');
+  dialog()!.querySelector<HTMLButtonElement>('.catalog-clear')!.click();
+  await expect
+    .poll(() => document.querySelector('[role="status"]')?.textContent)
+    .toContain('Nothing saved yet');
+  expect(input('search').value).toBe('');
 });
