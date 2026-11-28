@@ -139,8 +139,12 @@ export const Rack = (props: RackProps) => {
   };
 
   // A module's cables are let go before it, but their drawing is torn down a
-  // moment later, and may be asked for once more with an end already gone.
-  const there = ({ module }: Plug) => modules().some(({ id }) => id === module);
+  // moment later, and may be asked for once more with an end already gone. In
+  // another patch the same id may be a module without that jack.
+  const there = ({ module, jack }: Plug) =>
+    modules().some(
+      ({ id, spec }) => id === module && spec.controls.some((control) => control.id === jack),
+    );
 
   const drawn = (cable: CablePatch) => {
     const { from, to } = cable;
