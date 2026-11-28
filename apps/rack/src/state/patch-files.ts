@@ -27,7 +27,7 @@ const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
 
 /** What the rack holds when a patch is opened: INTRO, a saved one, or an empty one. */
 const contents = (id: string | undefined) => {
-  if (id === INTRO.id) return { ...starter, screws: rack.screws() };
+  if (id === INTRO.id) return starter;
 
   const found = saved.patches().find((patch) => patch.id === id);
   if (found) return fromKept(found.rack);

@@ -10,3 +10,5 @@ export { mkNoise } from './standard/mk-noise.js';
 export { mkPwr } from './standard/mk-pwr.js';
 export { mkSnd } from './standard/mk-snd.js';
 export { standardModules } from './standard/standard-modules.js';
+export { blank2hp } from './standard/blank-2hp.js';
+export { mkVlt } from './standard/mk-vlt.js';

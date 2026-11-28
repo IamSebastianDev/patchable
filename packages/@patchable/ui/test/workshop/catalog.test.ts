@@ -22,7 +22,7 @@ test('shows each module as its panel looks, with nothing in it to use', async ()
   await asked();
 
   const panels = [...shelf('builtin').querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(10);
+  expect(panels).toHaveLength(12);
   expect(panels[0]!.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK SND');
   expect(panels[0]!.closest('[inert]')).not.toBeNull();
   expect(panels[0]!.getBoundingClientRect().height).toBe(190);
@@ -42,12 +42,14 @@ test('keeps your modules apart from the built in ones, behind a switch', async (
       'MK NOISE',
       'MK FLTR',
       'Envelope',
+      'MK VLT',
       'VCA',
       'Limiter',
       'MK LOUD',
       'MK PWR',
       'Supply M',
       'Supply L',
+      '2Hp Blank',
     ],
   ]);
   document.querySelector<HTMLElement>('[data-switch="builtin"]')!.click();
