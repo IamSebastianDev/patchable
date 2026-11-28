@@ -23,6 +23,7 @@ import { mkMix } from './mk-mix.js';
 import { mkNoise } from './mk-noise.js';
 import { mkPwr } from './mk-pwr.js';
 import { mkQnt } from './mk-qnt.js';
+import { mkRipples } from './mk-ripples.js';
 import { mkRnd } from './mk-rnd.js';
 import { mkScope } from './mk-scope.js';
 import { mkSeq } from './mk-seq.js';
@@ -48,6 +49,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkNoise,
   mkDrum,
   mkFltr,
+  mkRipples,
   envelope,
   mkVlt,
   mkMix,
