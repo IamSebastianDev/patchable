@@ -1,7 +1,8 @@
-import { grain } from '@grainular/grains';
+import { derived, grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { createModel, type ControlModel } from '@patchable/editor';
+import { createModel, type ControlModel, type Editor } from '@patchable/editor';
 import { manifests } from '@patchable/nodes';
+import { Display } from '../../display/display.component.js';
 import type { Patching } from '../../cable/create-patching.js';
 import { controlView } from '../../control/control-view.js';
 import { rackHost } from '../../control/rack-host.js';
@@ -23,12 +24,18 @@ const grouped = (controls: readonly ControlModel[]) => {
 };
 
 type BenchRailProps = {
+  readonly editor: Editor;
   readonly bench: Bench;
   readonly patching: Patching;
 };
 
-/** The bench's sources and listeners, each under its name, down the left edge of the canvas. */
-export const BenchRail = ({ bench: { rail, running }, patching }: BenchRailProps) => {
+/**
+ * The bench's sources and listeners, each under its name, down the left edge of the
+ * canvas, and at the foot what the module would draw in a rack.
+ */
+export const BenchRail = ({ editor, bench, patching }: BenchRailProps) => {
+  const { rail, running, draw } = bench;
+  const drawn = derived(editor.spec, (spec) => String(draw(spec)));
   const model = createModel({ spec: rail.spec, manifests });
   const host = rackHost({ module: rail, patching, power: idlePower });
 
@@ -50,6 +57,12 @@ export const BenchRail = ({ bench: { rail, running }, patching }: BenchRailProps
       ${grouped(model.controls()).map(
         (group) => html`<div class="bench-group">${group.map(placed)}</div>`,
       )}
+      <div class="bench-group" title="What the module would draw in a rack">
+        <span class="text-muted text-label">mA</span>
+        <div class="relative h-6 w-11" data-part="draw">
+          ${Display({ text: drawn, size: grain(40), style: grain('left: 22px; top: 12px') })}
+        </div>
+      </div>
     </div>
   `;
 };

@@ -15,7 +15,7 @@ const mounted = async () => {
 
 test('runs the module, patched by hand from the rail, and stops it again', async () => {
   const { part, jack, cables, asked, handle } = await mounted();
-  expect(part('draw').textContent?.trim()).toBe('42 mA');
+  expect(part('draw').textContent?.trim()).toBe('42');
 
   part('run').click();
   await expect.poll(() => handle('tune')).toBeNull();

@@ -5,7 +5,7 @@ import { Play, Square } from 'lucide';
 import { Icon } from '../../shared/icon.component.js';
 import type { Bench } from './bench.js';
 
-/** Runs the module on the bench, or stops it to be worked on; under it, what it would draw. */
+/** Runs the module on the bench, or stops it to be worked on. */
 export const RunButton = ({
   editor,
   bench,
@@ -13,7 +13,7 @@ export const RunButton = ({
   readonly editor: Editor;
   readonly bench: Bench;
 }) => {
-  const { running, start, stop, draw } = bench;
+  const { running, start, stop } = bench;
   const broken = derived(editor.issues, (issues) =>
     issues.some(({ severity }) => severity === 'error'),
   );
@@ -40,8 +40,5 @@ export const RunButton = ({
         ${Icon({ src: Square, size: 16 })}
       </span>
     </button>
-    <span class="text-muted text-label whitespace-nowrap" data-part="draw">
-      ${derived(editor.spec, (spec) => `${draw(spec)} mA`)}
-    </span>
   `;
 };

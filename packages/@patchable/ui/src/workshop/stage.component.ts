@@ -132,7 +132,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
       data-rail
       ${patched?.holds ?? unheld}
     >
-      ${bench && patched ? BenchRail({ bench, patching: patched.patching }) : ''}
+      ${bench && patched ? BenchRail({ editor, bench, patching: patched.patching }) : ''}
       <div class="relative min-w-0 flex-1" ${stopsOnChange}>
         <div
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden outline-none select-none active:cursor-grabbing"
