@@ -6,7 +6,7 @@ import '../knob/knob.component.css';
 import '../knob/knob-styles.css';
 import type { KnobStyle } from '@patchable/spec';
 import { KnobRing } from '../knob/knob-ring.component.js';
-import '../shared/readout.css';
+import { OptionPopover } from './option-popover.component.js';
 
 type Props = {
   readonly throwAt: Grain<number>;
@@ -52,10 +52,8 @@ export const Rotary = ({ throwAt, options, labels, select, style, look = plain }
     }),
   );
   const rotation = derived(throwAt, (at) => `--turn: ${at * 270 - 135}deg; --at: ${at}`);
-  const text = derived(combined([throwAt, options, labels]), ([at, choices, names]) => {
-    const selected = Math.round(at * (choices.length - 1));
-    return names?.[selected] ?? choices[selected] ?? '';
-  });
+  // Where it is thrown to, or the options changing under it, moves the choice.
+  const standing = derived(combined([throwAt, options]), index);
 
   return html`
     <div
@@ -74,7 +72,7 @@ export const Rotary = ({ throwAt, options, labels, select, style, look = plain }
         <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
-      <output class="readout text-label" data-part="rotary-value">${text}</output>
+      ${OptionPopover({ options, labels, chosen: standing, select, part: 'rotary-value' })}
     </div>
   `;
 };

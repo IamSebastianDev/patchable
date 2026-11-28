@@ -1,4 +1,4 @@
-/* The value floating by a control, over everything and cut off by nothing. */
+/* What floats by a control, over everything and cut off by nothing. */
 @reference '../theme/theme.css';
 
 .value-popover {
@@ -12,4 +12,9 @@
   @apply text-readout-ink border-0 bg-transparent p-0 text-center text-xs outline-none;
   field-sizing: content;
   min-width: 3ch;
+}
+
+.value-select {
+  @apply bg-readout text-readout-ink cursor-pointer border-0 p-0 text-xs outline-none;
+  field-sizing: content;
 }

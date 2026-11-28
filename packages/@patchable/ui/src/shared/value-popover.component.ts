@@ -2,7 +2,8 @@ import type { Grain, WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ValueFormat } from '@patchable/spec';
 import type { Range } from '../knob/create-turning.js';
-import { valuePopover } from './value-popover.directive.js';
+import { floating } from './floating.directive.js';
+import { typedValue } from './typed-value.directive.js';
 import './value-popover.css';
 
 type ValuePopoverProps = {
@@ -17,7 +18,13 @@ type ValuePopoverProps = {
  * typed over to set it. It goes inside what it belongs to.
  */
 export const ValuePopover = ({ value, range, format, part }: ValuePopoverProps) => html`
-  <label class="value-popover" popover="manual" ${valuePopover({ value, range, format })}>
-    <input class="value-input" type="text" inputmode="decimal" data-part="${part}" />
+  <label class="value-popover" popover="manual" ${floating}>
+    <input
+      class="value-input"
+      type="text"
+      inputmode="decimal"
+      data-part="${part}"
+      ${typedValue({ value, range, format })}
+    />
   </label>
 `;

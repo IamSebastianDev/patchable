@@ -20,6 +20,9 @@ test('configures a rotary switch and keeps its options in the module', async () 
     labels: ['Sine', 'Tri', 'Saw', 'Square'],
     default: 'sawtooth',
   });
-  expect(part('rotary-value').textContent?.trim()).toBe('Saw');
+  const picker = part('rotary-value');
+  await expect
+    .poll(() => picker instanceof HTMLSelectElement && picker.selectedOptions[0]?.text)
+    .toBe('Saw');
   expect(editor.issues()).toEqual([]);
 });
