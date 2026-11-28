@@ -1,8 +1,14 @@
-import type { NodeManifest } from '@patchable/spec';
+import type { Fault, NodeManifest } from '@patchable/spec';
 import type { InputBinding } from './input-binding.factory.js';
 import type { NodeInstance, Params } from './node-instance.factory.js';
 import { processorLoader } from './processor-loader.factory.js';
 import { signalInput } from './signal-input.factory.js';
+
+/** What a processor with code says of it: what is wrong, or that nothing is. */
+type Report = { readonly kind: 'fault'; readonly fault: Fault | undefined };
+
+const isReport = (told: unknown): told is Report =>
+  typeof told === 'object' && told !== null && 'kind' in told && told.kind === 'fault';
 
 type Processor = {
   /** The name it is registered under. */
@@ -18,6 +24,10 @@ type Processor = {
  * output is none of the processor's: what it has to show, it says. A processor with
  * no output of its own is run without one being listened to.
  *
+ * A node whose manifest has `code` hands it to the processor, which says when
+ * something is wrong with it. It is run whether or not it is listened to, as it
+ * may have something to show or to say without a cable on it.
+ *
  * A processor takes a moment to load and nodes are made at once, so both ends are
  * there from the start. Only the inputs that are wired are joined to it, so that
  * it can tell which are not.
@@ -30,7 +40,7 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
     type === 'sig' ? [port] : [],
   );
 
-  return (context: BaseAudioContext, params: Params = {}): NodeInstance => {
+  return (context: BaseAudioContext, params: Params = {}, code?: string): NodeInstance => {
     const gates = new Map(signals.map((port) => [port, new GainNode(context)]));
     const ends = Object.keys(manifest.outputs).map(
       (port) => [port, new GainNode(context)] as const,
@@ -41,7 +51,16 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
     let disposed = false;
     // The latest the processor has said, for those that say anything.
     let latest: unknown;
-    const hear = ({ data }: MessageEvent<unknown>) => (latest = data);
+    let fault: Fault | undefined;
+    const hear = ({ data }: MessageEvent<unknown>) => {
+      if (isReport(data)) return ({ fault } = data);
+
+      latest = data;
+    };
+    let written = code ?? manifest.code?.default;
+    // Only what is heard is run: this hears a node, and lets nothing through.
+    const unheard = manifest.code && new GainNode(context, { gain: 0 });
+    unheard?.connect(context.destination);
 
     const apply = (port: string, value: number) => {
       settings.set(port, value);
@@ -81,6 +100,8 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
         numberOfInputs: signals.length,
         numberOfOutputs: sounded.length,
         outputChannelCount: sounded.map(() => 1),
+        // Goes along, so that it is there from the first sample.
+        processorOptions: { code: written },
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
@@ -90,19 +111,33 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
         if (wired.has(port)) gates.get(port)!.connect(node!, 0, index);
       });
       sounded.forEach((port, index) => node!.connect(new Map(ends).get(port)!, index));
+      if (unheard) node.connect(unheard);
     };
     const ready = insert();
+
+    const rewrite = (next: string | undefined) => {
+      const text = next ?? manifest.code?.default;
+      if (text === written) return;
+
+      written = text;
+      // A port to the audio thread has no origin to name.
+      // oxlint-disable-next-line unicorn/require-post-message-target-origin
+      node?.port.postMessage({ code: text });
+    };
 
     const dispose = () => {
       disposed = true;
       // A port to the audio thread has no origin to name.
       // oxlint-disable-next-line unicorn/require-post-message-target-origin
       node?.port.postMessage('stop');
-      [...gates.values(), ...ends.map(([, end]) => end), ...(node ? [node] : [])].forEach((part) =>
-        part.disconnect(),
+      [...gates.values(), ...ends.map(([, end]) => end), node, unheard].forEach((part) =>
+        part?.disconnect(),
       );
     };
 
-    return { inputs, outputs: Object.fromEntries(ends), ready, view: () => latest, dispose };
+    const coded = manifest.code && { rewrite, fault: () => fault };
+    const outputs = Object.fromEntries(ends);
+
+    return { inputs, outputs, ready, view: () => latest, ...coded, dispose };
   };
 };

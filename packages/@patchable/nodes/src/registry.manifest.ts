@@ -9,6 +9,7 @@ import { envelope } from './envelope/envelope.manifest.js';
 import { gain } from './gain/gain.manifest.js';
 import { limiter } from './limiter/limiter.manifest.js';
 import { macro } from './macro/macro.manifest.js';
+import { firmware } from './firmware/firmware.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { scope } from './scope/scope.manifest.js';
@@ -62,6 +63,7 @@ export const manifests = {
   scope,
   drum,
   macro,
+  firmware,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

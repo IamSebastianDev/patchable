@@ -1,3 +1,4 @@
+import type { Fault } from '@patchable/spec';
 import type { InputBinding } from './input-binding.factory.js';
 
 /** A created node, addressed by the port names of its manifest. */
@@ -6,6 +7,10 @@ export type NodeInstance = {
   readonly outputs: Readonly<Record<string, AudioNode>>;
   /** For a node with something to show: the latest it has, if anything yet. */
   readonly view?: () => unknown;
+  /** For a node that runs code: gives it other code, or its own again. */
+  readonly rewrite?: (code: string | undefined) => void;
+  /** What is wrong with that code, if anything. */
+  readonly fault?: () => Fault | undefined;
   /** For a node that is not at once complete: settles when it is. */
   readonly ready?: Promise<void>;
   /** Pitch in cents, for what has one: a failing supply pulls it out of tune. */
@@ -21,4 +26,8 @@ export type Params = Readonly<Record<string, number | string>>;
  * Params are expected to have passed the spec validator, which is the boundary;
  * factories do not check them a second time.
  */
-export type NodeFactory = (context: BaseAudioContext, params?: Params) => NodeInstance;
+export type NodeFactory = (
+  context: BaseAudioContext,
+  params?: Params,
+  code?: string,
+) => NodeInstance;

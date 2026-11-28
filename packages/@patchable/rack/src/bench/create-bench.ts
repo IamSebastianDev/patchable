@@ -1,6 +1,6 @@
 import { derived, grain, readonly, type Grain } from '@grainular/grains';
 import { setOutputLevel } from '@patchable/nodes/factories';
-import { isSamePlug, type Cable, type ModuleSpec, type Plug } from '@patchable/spec';
+import { isSamePlug, type Cable, type Fault, type ModuleSpec, type Plug } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { startEngine } from '../engine/start-engine.js';
 import { createRackModule, type RackModule } from '../rack/create-rack-module.js';
@@ -16,6 +16,8 @@ type Options = {
 };
 
 const placed = { row: 0, x: 0 };
+const codeOf = ({ nodes }: ModuleSpec) =>
+  Object.fromEntries(nodes.map(({ id, code }) => [id, code]));
 const kept = ({ values }: RackModule) =>
   Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value()]));
 
@@ -28,6 +30,9 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
   const rail = createRackModule({ id: 'bench', spec: benchSpec, at: placed });
   const module = grain<RackModule | undefined>(undefined);
   const cables = grain<readonly Cable[]>([]);
+  // What the running module's nodes run, and what is wrong with it.
+  const code = grain<Readonly<Record<string, string | undefined>>>({});
+  const faults = grain<Readonly<Record<string, Fault>>>({});
   // What the module's knobs stood at when it last ran.
   let values: Readonly<Record<string, number>> = {};
   let shutDown: (() => void) | undefined;
@@ -43,6 +48,7 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
 
   const start = (spec: ModuleSpec) => {
     stop();
+    code.set(codeOf(spec));
 
     const draft = createRackModule({ id: 'draft', spec, at: placed, values });
     // What has lost its jack since the last run has nowhere to go.
@@ -51,7 +57,7 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
     const { context, close } = openAudio();
     const unplugged = grain<Readonly<Record<string, number>>>({});
     const end = startEngine({
-      modules: grain<readonly RackModule[]>([rail, draft]),
+      modules: grain([rail, { ...draft, code, faults }]),
       cables,
       strain: unplugged,
       context,
@@ -68,6 +74,9 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
     };
     module.set(draft);
   };
+
+  /** Hands the running module its code as the spec now has it. */
+  const rewrite = (spec: ModuleSpec) => code.set(codeOf(spec));
 
   /** Patches a cable, replacing the one its input may already hold. */
   const plug = (cable: Cable) =>
@@ -93,5 +102,7 @@ export const createBench = ({ openAudio, volume, repeat = eachFrame }: Options) 
     clear,
     start,
     stop,
+    rewrite,
+    faults: readonly(faults),
   };
 };

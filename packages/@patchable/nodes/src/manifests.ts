@@ -11,6 +11,7 @@ export { MAX_DELAY_SECONDS } from './delay/max-delay-seconds.manifest.js';
 export { destination } from './destination/destination.manifest.js';
 export { drum } from './drum/drum.manifest.js';
 export { envelope } from './envelope/envelope.manifest.js';
+export { firmware } from './firmware/firmware.manifest.js';
 export { gain } from './gain/gain.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';
 export { macro } from './macro/macro.manifest.js';

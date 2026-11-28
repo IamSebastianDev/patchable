@@ -1,4 +1,4 @@
-import type { View } from '@patchable/spec';
+import type { Fault, View } from '@patchable/spec';
 import type { Grain, WritableGrain } from '@grainular/grains';
 import type { ModuleInstance } from '@patchable/runtime';
 import { fade } from './fade.js';
@@ -9,6 +9,7 @@ type Options = {
       readonly id: string;
       readonly levels: Readonly<Record<string, WritableGrain<number>>>;
       readonly views?: Readonly<Record<string, WritableGrain<View | undefined>>>;
+      readonly faults?: WritableGrain<Readonly<Record<string, Fault>>>;
     }[]
   >;
   readonly instances: ReadonlyMap<string, ModuleInstance>;
@@ -17,8 +18,8 @@ type Options = {
 };
 
 /**
- * Reads every LED's signal, and what every display is given, into its grain, over
- * and over, whichever modules there are at the time. Returns the way to stop,
+ * Reads every LED's signal, what every display is given, and what is wrong with
+ * any code, into their grains, over and over, whichever modules there are at the time. Returns the way to stop,
  * which puts them all out.
  */
 export const followLeds = ({ modules, instances, repeat }: Options) => {
@@ -41,6 +42,11 @@ export const followLeds = ({ modules, instances, repeat }: Options) => {
     displays().forEach(({ id, display, view }) => {
       const given = instances.get(id)?.view(display);
       if (given) view.set(given);
+    });
+    modules().forEach(({ id, faults }) => {
+      const found = faults && instances.get(id)?.faults();
+      // A grain tells apart by identity, so the same faults are not set again.
+      if (found && JSON.stringify(found) !== JSON.stringify(faults())) faults.set(found);
     });
   });
 

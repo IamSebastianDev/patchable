@@ -1,0 +1,48 @@
+import type { NodeManifest } from '@patchable/spec';
+
+const signal = { type: 'sig' } as const;
+const setting = { type: 'value', default: 0 } as const;
+
+/** A tone on `p1` hertz above A3, to start from. */
+const starter = `// Runs once per sample. Return a number for out1.
+state.phase = ((state.phase ?? 0) + (220 + p[0]) / sampleRate) % 1;
+return Math.sin(2 * Math.PI * state.phase) * 0.5;
+`;
+
+/**
+ * Runs code of your own, once per sample, as the body of a function given:
+ * `inputs`, the eight signals; `p`, the eight values; `out`, four to write,
+ * zero until written; `state`, which is kept; `sampleRate`; `rising(slot,
+ * value)`, true as a value goes above 0.5, told apart by slot; and `show(text)`,
+ * for a display wired to `view`. A number returned is `out1`.
+ */
+export const firmware = {
+  type: 'firmware',
+  draw: 60,
+  code: { default: starter },
+  inputs: {
+    in1: signal,
+    in2: signal,
+    in3: signal,
+    in4: signal,
+    in5: signal,
+    in6: signal,
+    in7: signal,
+    in8: signal,
+    p1: setting,
+    p2: setting,
+    p3: setting,
+    p4: setting,
+    p5: setting,
+    p6: setting,
+    p7: setting,
+    p8: setting,
+  },
+  outputs: {
+    out1: signal,
+    out2: signal,
+    out3: signal,
+    out4: signal,
+    view: { type: 'view' },
+  },
+} as const satisfies NodeManifest;

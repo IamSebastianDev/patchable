@@ -14,6 +14,7 @@ export { type Finish, finishes } from './look/finishes.js';
 export { type ModuleSpec, ModuleSpecSchema } from './module/module-schema.js';
 export { needsPower } from './module/needs-power.js';
 export { upgradeSpec } from './module/upgrade-spec.js';
+export type { Fault } from './node/fault.js';
 export type {
   InputPort,
   ManifestRegistry,

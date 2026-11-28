@@ -1,6 +1,7 @@
 import { derived, grain } from '@grainular/grains';
 import { $each, createDirective, html, on } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
+import type { ModuleSpec } from '@patchable/spec';
 import { FlipButton } from '../shared/flip-button.component.js';
 import { Panel } from '../panel/panel.component.js';
 import { benchPatching } from './bench/bench-patching.js';
@@ -19,11 +20,16 @@ import { ShortcutLegend } from '../shared/shortcut-legend.component.js';
 import { workshopShortcutList } from './workshop-shortcut-list.js';
 import { GridTools } from './grid/grid-tools.component.js';
 import { Front } from './front/front.component.js';
+import { FirmwareDrawer } from './firmware/firmware-drawer.component.js';
 import { nudge } from './nudge.js';
 import { stageMenu } from './menu/stage-menu.js';
 
 /** Without a bench nothing has to be found. */
 const unheld = createDirective(() => undefined);
+
+/** A module apart from its code, which may change while it runs. */
+const shapeOf = ({ nodes, ...rest }: ModuleSpec) =>
+  JSON.stringify({ ...rest, nodes: nodes.map(({ code: _code, ...node }) => node) });
 
 const arrows: Readonly<Record<string, Point>> = {
   ArrowLeft: { x: -1, y: 0 },
@@ -47,12 +53,20 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
   const menu = stageMenu({ editor, bench });
   const patched = bench && benchPatching(bench, camera.view);
 
-  // A change to the module is for editing, which ends its run; another module
-  // has nothing to do with how the last was patched.
+  // A change to the module is for editing, which ends its run, unless only code
+  // changed, which is handed to it; another module has nothing to do with how
+  // the last was patched.
   const stopsOnChange = createDirective(() => {
     if (!bench) return () => undefined;
 
-    const edited = editor.spec.subscribe(bench.stop);
+    let shape = shapeOf(editor.spec());
+    const edited = editor.spec.subscribe((spec) => {
+      const next = shapeOf(spec);
+      if (next === shape) return bench.rewrite(spec);
+
+      shape = next;
+      bench.stop();
+    });
     const swapped = editor.model.subscribe(() => {
       bench.stop();
       bench.clear();
@@ -137,33 +151,36 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
       ${patched?.holds ?? unheld}
     >
       ${bench && patched ? BenchRail({ editor, bench, patching: patched.patching }) : ''}
-      <div class="relative min-w-0 flex-1" ${stopsOnChange}>
-        <div
-          class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden outline-none select-none active:cursor-grabbing"
-          style="${texture}"
-          tabindex="0"
-          data-part="stage"
-          ${pannable(camera)}
-          ${droppable(editor)}
-          ${deselects(editor)}
-          ${on('pointerdown', takeFocus)}
-          ${on('keydown', press)}
-          ${on('contextmenu', menu.ask)}
-        >
-          <div class="absolute top-12 left-1/3 origin-top-left" style="${world}" data-world>
-            ${$each(derived(editor.model, (model) => [model])).$as(drawing)}
+      <div class="flex min-w-0 flex-1 flex-col" ${stopsOnChange}>
+        <div class="relative min-h-0 flex-1">
+          <div
+            class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden outline-none select-none active:cursor-grabbing"
+            style="${texture}"
+            tabindex="0"
+            data-part="stage"
+            ${pannable(camera)}
+            ${droppable(editor)}
+            ${deselects(editor)}
+            ${on('pointerdown', takeFocus)}
+            ${on('keydown', press)}
+            ${on('contextmenu', menu.ask)}
+          >
+            <div class="absolute top-12 left-1/3 origin-top-left" style="${world}" data-world>
+              ${$each(derived(editor.model, (model) => [model])).$as(drawing)}
+            </div>
           </div>
+          ${ShortcutLegend({ shortcuts: workshopShortcutList })}
+          <button
+            type="button"
+            class="tool absolute right-3 bottom-3"
+            title="Reset the view"
+            data-part="reset-view"
+            ${on('click', camera.reset)}
+          >
+            ${percent}
+          </button>
         </div>
-        ${ShortcutLegend({ shortcuts: workshopShortcutList })}
-        <button
-          type="button"
-          class="tool absolute right-3 bottom-3"
-          title="Reset the view"
-          data-part="reset-view"
-          ${on('click', camera.reset)}
-        >
-          ${percent}
-        </button>
+        ${FirmwareDrawer({ editor, bench })}
       </div>
       ${patched ? patched.Cables() : ''} ${menu.Menu()}
     </div>

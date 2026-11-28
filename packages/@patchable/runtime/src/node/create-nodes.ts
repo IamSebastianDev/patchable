@@ -11,4 +11,4 @@ type Options = {
 
 /** One running node per spec node, keyed by node id. */
 export const createNodes = ({ spec: { nodes }, context }: Options) =>
-  new Map(nodes.map(({ id, type, params }) => [id, registry[type]!(context, params)]));
+  new Map(nodes.map(({ id, type, params, code }) => [id, registry[type]!(context, params, code)]));

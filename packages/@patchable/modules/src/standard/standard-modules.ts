@@ -12,6 +12,7 @@ import { out1u } from '../utility/out-1u.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkAtt } from './mk-att.js';
 import { mkClk } from './mk-clk.js';
+import { mkCode } from './mk-code.js';
 import { mkDelay } from './mk-delay.js';
 import { mkDrum } from './mk-drum.js';
 import { mkFltr } from './mk-fltr.js';
@@ -35,6 +36,7 @@ import { mkVlt } from './mk-vlt.js';
 export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
   mkMacro,
+  mkCode,
   mkSeq,
   sequencer,
   sequoiaMini,

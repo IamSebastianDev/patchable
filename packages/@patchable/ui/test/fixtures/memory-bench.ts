@@ -1,5 +1,5 @@
 import { derived, grain } from '@grainular/grains';
-import type { Cable, ModuleSpec } from '@patchable/spec';
+import type { Cable, Fault, ModuleSpec } from '@patchable/spec';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import type { Bench } from '../../src/workshop/bench/bench.js';
 
@@ -37,6 +37,7 @@ export const memoryBench = () => {
   const module = grain<RackModule | undefined>(undefined);
   const cables = grain<readonly Cable[]>([]);
   const asked: string[] = [];
+  const faults = grain<Readonly<Record<string, Fault>>>({});
 
   const bench: Bench = {
     rail: standing('bench', railSpec),
@@ -54,8 +55,10 @@ export const memoryBench = () => {
       if (module()) asked.push('stop');
       module.set(undefined);
     },
+    rewrite: () => asked.push('rewrite'),
+    faults,
     draw: () => 42,
   };
 
-  return { bench, cables, asked };
+  return { bench, cables, asked, faults };
 };

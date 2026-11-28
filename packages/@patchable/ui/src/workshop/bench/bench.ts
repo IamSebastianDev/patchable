@@ -1,5 +1,5 @@
 import type { Grain } from '@grainular/grains';
-import type { Cable, ModuleSpec, Plug } from '@patchable/spec';
+import type { Cable, Fault, ModuleSpec, Plug } from '@patchable/spec';
 import type { RackModule } from '../../panel/rack-module.js';
 
 /** What a module being designed is tried against. Making it sound is the app's business. */
@@ -16,6 +16,10 @@ export type Bench = {
   readonly clear: () => void;
   readonly start: (spec: ModuleSpec) => void;
   readonly stop: () => void;
+  /** Gives the running module its code anew, which does not stop it. */
+  readonly rewrite: (spec: ModuleSpec) => void;
+  /** What is wrong with the code of the running module's nodes, by id. */
+  readonly faults: Grain<Readonly<Record<string, Fault>>>;
   /** How many mA a module would draw in a rack. */
   readonly draw: (spec: ModuleSpec) => number;
 };

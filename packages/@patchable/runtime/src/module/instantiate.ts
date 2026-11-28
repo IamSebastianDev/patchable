@@ -99,6 +99,19 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return () => pitches.forEach((pitch) => source.disconnect(pitch));
   };
 
+  /** Gives a node that runs code other code, without taking anything down. */
+  const rewrite = (node: string, code: string | undefined) => nodes.get(node)?.rewrite?.(code);
+
+  /** What is wrong with the code of the nodes that have something wrong, by id. */
+  const faults = () =>
+    Object.fromEntries(
+      [...nodes].flatMap(([id, node]) => {
+        const fault = node.fault?.();
+
+        return fault ? [[id, fault] as const] : [];
+      }),
+    );
+
   /** Stops and disconnects everything the module created. */
   const dispose = () => {
     disposed = true;
@@ -111,7 +124,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     });
   };
 
-  return { set, connect, inlet, level, view, drift, ready, dispose };
+  return { set, connect, inlet, level, view, rewrite, faults, drift, ready, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

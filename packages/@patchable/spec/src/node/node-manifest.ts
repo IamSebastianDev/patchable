@@ -6,6 +6,8 @@ export type NodeManifest = {
   readonly type: string;
   /** How many mA a module draws for having one of these. */
   readonly draw?: number;
+  /** For a node that runs code of its own: what it runs until given another. */
+  readonly code?: { readonly default: string };
   readonly inputs: Readonly<Record<string, InputPort>>;
   readonly outputs: Readonly<Record<string, OutputPort>>;
 };

@@ -5,6 +5,7 @@ import { createDelay } from './delay/delay.factory.js';
 import { createDestination } from './destination/destination.factory.js';
 import { createDrum } from './drum/drum.factory.js';
 import { createEnvelope } from './envelope/envelope.factory.js';
+import { createFirmware } from './firmware/firmware.factory.js';
 import { createGain } from './gain/gain.factory.js';
 import type { NodeFactory } from './instance/node-instance.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
@@ -53,4 +54,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   scope: createScope,
   drum: createDrum,
   macro: createMacro,
+  firmware: createFirmware,
 };

@@ -1,4 +1,4 @@
-import type { View } from '@patchable/spec';
+import type { Fault, View } from '@patchable/spec';
 import type { Grain, WritableGrain } from '@grainular/grains';
 import { instantiate, type ModuleInstance } from '@patchable/runtime';
 import type { Cable } from '@patchable/spec';
@@ -12,6 +12,10 @@ type EngineModule = {
   readonly values: Readonly<Record<string, WritableGrain<number>>>;
   readonly levels: Readonly<Record<string, WritableGrain<number>>>;
   readonly views?: Readonly<Record<string, WritableGrain<View | undefined>>>;
+  /** Code by node id, for a module whose code may change while it runs. */
+  readonly code?: Grain<Readonly<Record<string, string | undefined>>>;
+  /** Where to say what is wrong with that code. */
+  readonly faults?: WritableGrain<Readonly<Record<string, Fault>>>;
 };
 
 type Options = {
@@ -25,7 +29,7 @@ type Options = {
 
 /** A running module, and the way to take it down again. */
 const build = (module: EngineModule, context: BaseAudioContext) => {
-  const { spec, values, levels, views = {} } = module;
+  const { spec, values, levels, views = {}, code, faults } = module;
   const instance = instantiate(spec, context);
   // Each its own, as modules may be fed by different supplies.
   const brownout = createBrownout(context);
@@ -37,7 +41,13 @@ const build = (module: EngineModule, context: BaseAudioContext) => {
     return value.subscribe((next) => instance.set(control, next));
   });
 
+  const unwrite = code?.subscribe((all) =>
+    Object.entries(all).forEach(([node, text]) => instance.rewrite(node, text)),
+  );
+
   const dispose = () => {
+    unwrite?.();
+    faults?.set({});
     subscriptions.forEach((unsubscribe) => unsubscribe());
     steady();
     brownout.dispose();

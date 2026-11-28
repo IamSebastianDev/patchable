@@ -1,0 +1,7 @@
+/* The code field: too much to repeat inline once it is highlighted or numbered. */
+@reference '../../theme/theme.css';
+
+.firmware-code {
+  @apply border-line bg-rack text-panel-ink focus:border-accent w-full resize-y rounded-md border p-2 font-mono text-xs whitespace-pre outline-none;
+  tab-size: 2;
+}

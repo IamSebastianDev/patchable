@@ -3,6 +3,7 @@ import type { NodeModel } from '@patchable/editor';
 import {
   clockDivider,
   drum,
+  firmware,
   macro,
   type NodeType,
   pan,
@@ -56,4 +57,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   scope: settingsForm(scope),
   drum: settingsForm(drum),
   macro: settingsForm(macro),
+  firmware: settingsForm(firmware),
 };
