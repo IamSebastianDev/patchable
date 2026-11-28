@@ -1,7 +1,7 @@
 import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { $each, html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
-import { decalPaths } from '../decal/decal-paths.js';
+import { decalPath } from '../decal/decal-path.js';
 import { decalStyle } from '../decal/decal-style.js';
 import { Decal } from '../decal/decal.component.js';
 import { Picture } from '../decal/picture.component.js';
@@ -75,10 +75,14 @@ const led = ({ control, at, host }: ViewProps<'led'>) =>
   });
 
 const decal = ({ control, at }: ViewProps<'decal'>) => {
-  const { shape, size, height, turn, blend, color } = control;
+  const { shape, size, height, rounding, turn, blend, color } = control;
 
   return Decal({
-    path: derived(shape, (name) => decalPaths[name]),
+    path: derived(combined([shape, size, height, rounding]), ([name, side, tall, round]) => {
+      const width = side || controlSizes.decal;
+
+      return decalPath({ shape: name, width, height: tall || width, rounding: round });
+    }),
     style: derived(combined([at, size, height, turn, blend]), ([point, side, tall, angle, mix]) =>
       decalStyle({ ...point, size: side, height: tall, turn: angle, blend: mix }),
     ),

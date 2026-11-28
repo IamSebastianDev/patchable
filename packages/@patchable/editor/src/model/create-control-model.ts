@@ -99,6 +99,7 @@ const builders: {
     shape: create(spec.shape),
     size: create(spec.size),
     height: create(spec.height),
+    rounding: create<number | undefined>(spec.rounding ?? 0),
     turn: create(spec.turn),
     color: create(spec.color),
     blend: create(spec.blend),

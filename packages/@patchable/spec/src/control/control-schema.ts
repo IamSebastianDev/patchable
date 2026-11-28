@@ -137,6 +137,9 @@ export const ControlSchema = v.variant('kind', [
     shape: v.picklist(decalShapes),
     // How tall, where not as tall as its size is wide: a square then is a rectangle.
     height: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    // For the rectangles (square, frame, bar): sharp at 0, which it is unless it
+    // says, to as round as its shorter side allows at 100.
+    rounding: v.optional(v.pipe(NumberSchema, v.minValue(0), v.maxValue(100))),
     // Left out, it takes the second ink of the module's colour.
     color: v.optional(v.picklist(colors)),
   }),

@@ -53,6 +53,7 @@ export const everything: ModuleSpec = {
       x: 10,
       y: 20,
       size: 30,
+      rounding: 25,
       turn: 15,
       color: 'rust',
       blend: 'screen',

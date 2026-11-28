@@ -106,6 +106,8 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...present({
       size: model.size(),
       height: model.height(),
+      // Sharp is what a decal is anyway.
+      rounding: model.rounding() || undefined,
       turn: model.turn(),
       color: model.color(),
       blend: model.blend(),

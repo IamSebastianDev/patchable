@@ -4,6 +4,7 @@ import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
 const fill = () => getComputedStyle(decal()).fill;
 const decal = () => document.querySelector<SVGElement>('[data-part="decal"]')!;
+const outline = () => decal().querySelector('path')!.getAttribute('d');
 
 test('puts a decal of the picked shape on the panel, which undo takes off', async () => {
   const { editor, all, part } = mountWorkshop();
@@ -22,7 +23,6 @@ test('changes shape, size and turn from its properties', async () => {
   const { part, input, change, find } = mountWorkshop();
   part('add-decal-bar').click();
   await expect.poll(() => input('size')).toBeTruthy();
-  const outline = () => decal().querySelector('path')!.getAttribute('d');
   const before = outline();
 
   change(input('size'), '30');
@@ -74,4 +74,21 @@ test('fills a decal with a colour of its own, or the module ink', async () => {
   expect(editor.spec().controls.at(-1)).toMatchObject({ color: 'signal' });
   find('[data-swatch="unset"]').click();
   expect(fill()).toBe(ink);
+});
+
+test('rounds the corners of the rectangles, which stay circular when stretched', async () => {
+  const { editor, part, input, change, find } = mountWorkshop();
+  part('add-decal-square').click();
+  await expect.poll(() => input('rounding')?.value).toBe('0');
+
+  change(input('size'), '100');
+  change(input('height'), '50');
+  change(input('rounding'), '100');
+
+  // A radius of 25 pixels, in a box twice as wide as it is tall.
+  expect(outline()).toContain('A25 50 ');
+  expect(editor.spec().controls.at(-1)).toMatchObject({ rounding: 100 });
+  const shape = find('[data-field="shape"]');
+  if (shape instanceof HTMLSelectElement) change(shape, 'star');
+  await expect.poll(() => input('rounding').closest('[hidden]')).toBeTruthy();
 });
