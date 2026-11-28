@@ -46,12 +46,19 @@
 /* Thumb screws: a ridged rim around a smooth top. */
 [data-screws='knurled'] [data-part='hole'] {
   scale: 1.2;
-  background: repeating-conic-gradient(var(--color-jack-shade) 0 15deg, var(--color-jack) 0 30deg);
+  /* A thin rim of light, so that a dark head still shows on something dark. */
+  box-shadow:
+    0 0 0 0.5px color-mix(in srgb, var(--color-light) 35%, transparent),
+    1px 1px 2px color-mix(in srgb, var(--color-shade) 55%, transparent);
+  background: repeating-conic-gradient(
+    var(--color-jack-ring) 0 15deg,
+    color-mix(in srgb, var(--color-jack-shade) 55%, var(--color-jack-ring)) 0 30deg
+  );
 
   &::after {
     content: '';
     inset: 22%;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--color-light), var(--color-jack-shade));
+    background: linear-gradient(135deg, var(--color-jack-shade), var(--color-jack-ring) 70%);
   }
 }
