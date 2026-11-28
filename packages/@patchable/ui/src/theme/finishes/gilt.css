@@ -34,8 +34,11 @@ section[data-finish='gilt'] {
     letter-spacing: 0.02em;
   }
 
-  /* A mounting hole with its gilt ring. */
-  & [data-part='hole'] {
+  /*
+   * A mounting hole with its gilt ring, while nothing is in it: screws are the
+   * rack's, and look the same on every panel.
+   */
+  & [data-part='hole']:not([data-screws] *) {
     background: var(--color-shade);
     box-shadow: 0 0 0 1.5px var(--gold-shade);
   }
