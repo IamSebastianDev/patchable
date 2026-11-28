@@ -177,3 +177,13 @@ test('sounds flat while browning out', async () => {
 
   expect((await listen()).hertz).toBeLessThan(440);
 });
+
+test('switches every supply on with one switch, and then all off', () => {
+  const { rack } = offlineRack();
+
+  rack.toggleAll();
+  expect(rack.powered()).toBe(true);
+  rack.toggleAll();
+
+  expect(rack.powered()).toBe(false);
+});

@@ -5,17 +5,25 @@ const DC_CUTOFF = 10;
 /** The resonance of a highpass is in decibels: this much less gives none. */
 const FLAT = -3;
 
-const buses = new WeakMap<BaseAudioContext, AudioNode>();
+type Bus = {
+  /** Where outputs go in. */
+  readonly input: AudioNode;
+  /** How loud it all is, after the ceiling, so that turning it down shapes nothing. */
+  readonly level: GainNode;
+};
 
-const createBus = (context: BaseAudioContext) => {
-  const sum = new GainNode(context);
+const buses = new WeakMap<BaseAudioContext, Bus>();
+
+const createBus = (context: BaseAudioContext): Bus => {
+  const input = new GainNode(context);
   const dc = new BiquadFilterNode(context, { type: 'highpass', frequency: DC_CUTOFF, Q: FLAT });
   // A wave shaper reads from -1 to 1, so the signal is brought within it.
   const within = new GainNode(context, { gain: 1 / REACH });
   const ceiling = new WaveShaperNode(context, { curve: ceilingCurve() });
-  sum.connect(dc).connect(within).connect(ceiling).connect(context.destination);
+  const level = new GainNode(context);
+  input.connect(dc).connect(within).connect(ceiling).connect(level).connect(context.destination);
 
-  return sum;
+  return { input, level };
 };
 
 /**

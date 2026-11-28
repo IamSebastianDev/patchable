@@ -1,17 +1,44 @@
+import { combined, derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { $outlet, active } from '@grainular/router';
+import { TopBar } from '@patchable/ui';
 import { router } from './router.js';
+import { patchFiles } from './state/patch-files.js';
+import { prefer, preferences } from './state/preferences.js';
+import { rack } from './state/rack.js';
+import { resetData } from './state/reset-data.js';
 
 const views = [
   ['/', 'Rack'],
   ['/workshop', 'Workshop'],
 ] as const;
 
-/** The frame around every view: a way to switch between them. */
+/** The frame around every view: a way to switch between them, and what holds in each. */
 export const App = () => html`
   <div class="flex h-screen flex-col">
-    <nav class="font-rack text-panel-ink flex gap-4 px-6 py-3 text-xs tracking-widest uppercase">
+    <nav
+      class="font-rack text-panel-ink border-line flex items-center gap-4 border-b px-6 py-1.5 text-xs tracking-widest uppercase"
+    >
       ${views.map(([href, name]) => html`<a href="${href}" ${active('text-accent')}>${name}</a>`)}
+      ${TopBar({
+        title: patchFiles.title,
+        unsaved: patchFiles.unsaved,
+        powered: rack.powered,
+        hasSupply: rack.hasSupply,
+        onPower: rack.toggleAll,
+        volume: rack.volume,
+        onVolume: (volume) => {
+          rack.setVolume(volume);
+          prefer({ volume });
+        },
+        hint: derived(
+          combined([preferences, rack.powered]),
+          ([{ heard }, powered]) => !heard && !powered,
+        ),
+        theme: derived(preferences, ({ theme }) => theme ?? 'dark'),
+        onTheme: (theme) => prefer({ theme }),
+        onReset: () => void resetData(),
+      })}
     </nav>
     <div class="min-h-0 flex-1 overflow-auto">${$outlet({ for: router })}</div>
   </div>

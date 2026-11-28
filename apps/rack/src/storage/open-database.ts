@@ -11,6 +11,12 @@ const settled = <T>(request: IDBRequest<T>) =>
     request.addEventListener('error', () => reject(request.error));
   });
 
+const committed = (transaction: IDBTransaction) =>
+  new Promise<void>((resolve, reject) => {
+    transaction.addEventListener('complete', () => resolve());
+    transaction.addEventListener('abort', () => reject(transaction.error));
+  });
+
 /**
  * The browser's database, as much of it as is needed. It is IndexedDB rather
  * than local storage because modules carry pictures.
@@ -30,6 +36,13 @@ export const openDatabase = () => {
     (await database).transaction(name, mode).objectStore(name);
 
   return {
+    /** Empties everything that is kept, all of it or none, and settles once that holds. */
+    clear: async () => {
+      const transaction = (await database).transaction(STORES, 'readwrite');
+      STORES.forEach((name) => transaction.objectStore(name).clear());
+      // A request that has succeeded is lost all the same if the page goes first.
+      await committed(transaction);
+    },
     all: async (name: Store): Promise<unknown[]> =>
       settled((await store(name, 'readonly')).getAll()),
     get: async (name: Store, id: string): Promise<unknown> =>

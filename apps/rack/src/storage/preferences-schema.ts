@@ -1,9 +1,16 @@
 import * as v from 'valibot';
 
-/** What is remembered about how the app was left. */
+/** What is remembered about how the app was left, and how it is liked. */
 export const PreferencesSchema = v.object({
   id: v.literal('preferences'),
   version: v.literal(1),
   /** The library module open in the workshop. */
   editing: v.optional(v.string()),
+  theme: v.optional(v.picklist(['dark', 'light'])),
+  /** How loud the rack is, from 0 to 1. */
+  volume: v.optional(v.number()),
+  /** Whether the rack has ever been switched on here. */
+  heard: v.optional(v.boolean()),
 });
+
+export type Preferences = v.InferOutput<typeof PreferencesSchema>;

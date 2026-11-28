@@ -48,8 +48,8 @@ const contents = (id: string | undefined) => {
 /** Swaps the rack for another. A built-in is only ever copied, so saving asks a name. */
 const onOpen: PatchFiles['onOpen'] = (id) => {
   rack.replace(contents(id));
-  const patch = builtIn(id) ? undefined : id;
-  session.set({ patch, saved: JSON.stringify(toKept(rack.patch())) });
+  const own = builtIn(id) ? { from: id } : { patch: id };
+  session.set({ ...own, saved: JSON.stringify(toKept(rack.patch())) });
 };
 
 /** The rack as a file, under the name of its patch. */
@@ -100,7 +100,15 @@ const onDelete: PatchFiles['onDelete'] = async (id) => {
   if (session().patch === id) session.set({ patch: undefined, saved: '' });
 };
 
+/** What the patch is called: as it was saved, or the built-in it was opened from. */
+const title = derived(
+  combined([saved.patches, session]),
+  ([all, { patch, from }]) =>
+    all.find(({ id }) => id === patch)?.name ?? builtIn(from)?.name ?? 'Unnamed patch',
+);
+
 export const patchFiles: PatchFiles = {
+  title,
   onRename,
   onDelete,
   patches: derived(saved.patches, (all) => [

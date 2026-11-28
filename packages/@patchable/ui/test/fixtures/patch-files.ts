@@ -1,4 +1,4 @@
-import { grain } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import type { PatchFiles, SavedPatch } from '../../src/rack/patch-files.js';
 
 /** Patches kept in memory, remembering what was asked to be opened. */
@@ -9,7 +9,13 @@ export const memoryPatches = () => {
   const opened: (string | undefined)[] = [];
   const imported: string[] = [];
 
+  const title = derived(
+    combined([patches, current]),
+    ([all, id]) => all.find((patch) => patch.id === id)?.name ?? 'Unnamed patch',
+  );
+
   const files: PatchFiles = {
+    title,
     patches,
     current,
     unsaved,

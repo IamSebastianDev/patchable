@@ -8,8 +8,13 @@
     @apply outline-accent outline-2;
   }
 
-  &[data-powered='true'] {
+  &[data-powered='true'],
+  &[data-chosen='true'] {
     @apply border-accent text-accent;
+  }
+
+  &[data-danger='true'] {
+    @apply text-danger;
   }
 }
 

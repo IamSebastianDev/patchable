@@ -7,7 +7,7 @@ import { outputBus } from './output-bus.js';
  * Whatever feeds it disconnects itself.
  */
 export const createDestination: NodeFactory = (context) => ({
-  inputs: { in: signalInput(outputBus(context)) },
+  inputs: { in: signalInput(outputBus(context).input) },
   outputs: {},
   dispose: () => undefined,
 });

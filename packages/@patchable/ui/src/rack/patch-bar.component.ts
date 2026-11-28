@@ -10,7 +10,7 @@ type PatchBarProps = PatchFiles & Pick<PatchActions, 'mayReplace'>;
 
 /** The patch in the rack: its name, and taking it to and from a file. */
 export const PatchBar = (props: PatchBarProps) => {
-  const { patches, current, unsaved, text, onExport, onImport, mayReplace } = props;
+  const { unsaved, text, onExport, onImport, mayReplace } = props;
   /** Why the last file was not taken. */
   const refused = grain('');
 
@@ -26,10 +26,9 @@ export const PatchBar = (props: PatchBarProps) => {
     if (await mayReplace()) refused.set((await onImport(content)) ?? '');
   };
 
-  const title = derived(combined([patches, current, unsaved]), ([all, id, changed]) => {
-    const name = all.find((patch) => patch.id === id)?.name ?? 'Unnamed patch';
-    return changed ? `${name} •` : name;
-  });
+  const title = derived(combined([props.title, unsaved]), ([name, changed]) =>
+    changed ? `${name} •` : name,
+  );
 
   return html`
     <div class="grid min-w-0 gap-2">

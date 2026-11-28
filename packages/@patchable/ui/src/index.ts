@@ -1,5 +1,7 @@
 export type { RackModule } from './panel/rack-module.js';
 export { Rack } from './rack/rack.component.js';
+export { TopBar } from './top-bar/top-bar.component.js';
+export type { Theme } from './top-bar/settings.dialog.js';
 export { Workshop } from './workshop/workshop.component.js';
 export { mayLeave } from './workshop/may-leave.js';
 export type { SavedModule } from './workshop/saved-module.js';

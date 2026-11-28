@@ -1,6 +1,7 @@
 import { combined } from '@grainular/grains';
 import { database } from './database.js';
 import { rack } from './rack.js';
+import { resetting } from './reset-data.js';
 import { session } from './session.js';
 import { changedAt } from './spec-of.js';
 import { toKept } from './to-kept.js';
@@ -9,8 +10,11 @@ import { toKept } from './to-kept.js';
 const PAUSE = 250;
 
 const write = () => {
+  // Nothing is to be written back into what has just been cleared.
+  if (resetting()) return;
+
   const kept = toKept(rack.patch());
-  const { patch, saved } = session();
+  const { patch, from, saved } = session();
   const seen = Object.fromEntries(kept.modules.map(({ source }) => [source, changedAt(source)]));
 
   void database.put('state', {
@@ -20,6 +24,7 @@ const write = () => {
     saved,
     seen,
     ...(patch !== undefined && { patch }),
+    ...(from !== undefined && { from }),
   } as { id: string });
 };
 

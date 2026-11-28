@@ -11,6 +11,8 @@ export type SavedPatch = {
 /** The saved patches, and what can be done with them. Keeping them is the app's. */
 export type PatchFiles = {
   readonly patches: Grain<readonly SavedPatch[]>;
+  /** What the patch in the rack is called. */
+  readonly title: Grain<string>;
   /** The patch the rack was opened from or saved as, if any. */
   readonly current: Grain<string | undefined>;
   readonly unsaved: Grain<boolean>;

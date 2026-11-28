@@ -15,6 +15,7 @@ import {
 } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { createRackHistory } from '../history/create-rack-history.js';
+import { setOutputLevel } from '@patchable/nodes/factories';
 import { startEngine } from '../engine/start-engine.js';
 import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
@@ -72,6 +73,8 @@ export const createRack = (options: Options) => {
   const cableColor = grain<Color>(start.cableColor);
   const wired = grain<Wiring>(start.wired);
   const autowire = grain(start.autowire);
+  /** How loud the whole rack is, as a knob stands, from 0 to 1. */
+  const volume = grain(1);
   /** The supplies that are switched on, and those that have cut out. */
   const switched = grain<readonly string[]>([]);
   const tripped = grain<readonly string[]>([]);
@@ -340,6 +343,10 @@ export const createRack = (options: Options) => {
   const startAudio = () => {
     const { context, close } = openAudio();
     const stop = startEngine({ modules: live, cables, strain, context, repeat });
+    // Squared, so that a turn is heard as evenly as it is made.
+    const apply = (turned: number) => setOutputLevel(context, turned * turned);
+    apply(volume());
+    const follow = volume.subscribe(apply);
     // What is plugged in later can be too much as well.
     const watch = power.subscribe(() =>
       switched().forEach((id) => {
@@ -350,6 +357,7 @@ export const createRack = (options: Options) => {
 
     return () => {
       watch();
+      follow();
       stop();
       close();
     };
@@ -367,7 +375,18 @@ export const createRack = (options: Options) => {
     shutDown ??= startAudio();
   };
 
+  /** One switch for all: everything off if anything is on, or else all of it on. */
+  const toggleAll = () => {
+    const on = switched();
+    (on.length > 0 ? on : units().map(({ id }) => id)).forEach(togglePower);
+  };
+
   return {
+    volume: readonly(volume),
+    setVolume: (turned: number) => volume.set(Math.min(1, Math.max(0, turned))),
+    toggleAll,
+    /** Whether there is a supply to switch. */
+    hasSupply: derived(modules, () => units().length > 0),
     modules: readonly(modules),
     cables: readonly(cables),
     /** Whether anything is switched on. */

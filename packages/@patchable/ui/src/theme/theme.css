@@ -87,6 +87,37 @@
   --color-cable: #f0884a;
 }
 
+/*
+ * A light room around the same hardware: only what is not on a panel changes,
+ * as every panel sets its own colours again.
+ */
+:root[data-theme='light'] {
+  --color-rack: #e9e6df;
+  --color-surface: #f6f4ef;
+  --color-line: #d6d1c6;
+  --color-muted: #625e54;
+  --color-panel-ink: #1d1c19;
+  --color-canvas: #dedad1;
+  --color-canvas-dot: #bfbab0;
+  --color-button: #ffffff;
+  --color-button-edge: #c8c2b6;
+  --color-accent: #b4500f;
+  --color-danger: #b3261e;
+  color-scheme: light;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* A circuit board is hardware: its lettering stays as it is, whatever the room. */
+[data-board] {
+  --color-panel-ink: #ece7db;
+  --color-muted: #a6a297;
+  /* For what only inherits its colour. */
+  color: var(--color-panel-ink);
+}
+
 /* Tailwind has no utility for the ends of a stroke. */
 @utility stroke-round {
   stroke-linecap: round;

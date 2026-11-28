@@ -1,0 +1,75 @@
+import { grain } from '@grainular/grains';
+import { mount } from '@grainular/nord';
+import { expect, test, vi } from 'vitest';
+import '../../src/theme/theme.css';
+import type { Theme } from '../../src/top-bar/settings.dialog.js';
+import { TopBar } from '../../src/top-bar/top-bar.component.js';
+
+const part = (name: string) => document.querySelector<HTMLElement>(`[data-part="${name}"]`)!;
+
+/** Mounts a top bar and notes what is asked of it. */
+const bar = () => {
+  const volume = grain(0.8);
+  const theme = grain<Theme>('dark');
+  const unsaved = grain(false);
+  const asked: string[] = [];
+  const host = document.createElement('div');
+  document.body.replaceChildren(host);
+  mount(
+    () =>
+      TopBar({
+        title: grain('Drone'),
+        unsaved,
+        powered: grain(false),
+        hasSupply: grain(true),
+        onPower: () => void asked.push('power'),
+        volume,
+        onVolume: (level) => volume.set(level),
+        hint: grain(true),
+        theme,
+        onTheme: (next) => theme.set(next),
+        onReset: () => void asked.push('reset'),
+      }),
+    { to: host },
+  );
+  return { volume, theme, unsaved, asked };
+};
+
+test('names the patch, and marks it while it is not saved', async () => {
+  const { unsaved } = bar();
+  await expect.poll(() => part('bar-title')?.textContent).toContain('Drone');
+  expect(part('bar-unsaved').hidden).toBe(true);
+
+  unsaved.set(true);
+
+  expect(part('bar-unsaved').hidden).toBe(false);
+});
+
+test('switches the power, and mutes and unmutes at the volume it had', async () => {
+  const { volume, asked } = bar();
+  await expect.poll(() => part('master-power')).toBeTruthy();
+
+  part('master-power').click();
+  part('mute').click();
+  expect(volume()).toBe(0);
+  part('mute').click();
+
+  expect([asked, volume()]).toEqual([['power'], 0.8]);
+});
+
+test('changes the theme, and resets only once confirmed', async () => {
+  const { theme, asked } = bar();
+  await expect.poll(() => part('settings')).toBeTruthy();
+
+  part('settings').click();
+  await vi.waitUntil(() => document.querySelector('[data-theme-choice="light"]'));
+  document.querySelector<HTMLElement>('[data-theme-choice="light"]')!.click();
+  part('reset-data').click();
+  expect(asked).toEqual([]);
+  await vi.waitUntil(() => document.querySelector('[data-answer="confirm"]'));
+  document.querySelector<HTMLElement>('[data-answer="confirm"]')!.click();
+
+  await expect.poll(() => asked).toEqual(['reset']);
+  expect(theme()).toBe('light');
+  document.querySelector('dialog')?.close();
+});
