@@ -31,7 +31,8 @@ clicks were if there is room. A right click offers what can be done with the mod
 cable or jack there, or with the rack as a whole.
 
 A display shows what is wired to it: the option a switch stands on, or what a node
-has to show, such as a `scope` node's two traces. It is an outlet for views, each
+has to show, such as a `scope` node's two traces. Its `style` is lit `glass`, an
+`lcd` panel, or 14-`segment` letters (text only; traces stay on glass). It is an outlet for views, each
 a kind with a drawing of its own (`display/view-drawings.ts`).
 
 A knob, slider, switch, button or jack can have a `name` and a `description`, both

@@ -1,3 +1,4 @@
+import type { DisplayStyle } from '@patchable/spec';
 import { derived, grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { createModel, type ControlModel, type Editor } from '@patchable/editor';
@@ -64,6 +65,7 @@ export const BenchRail = ({ editor, bench, patching }: BenchRailProps) => {
             view: derived(drawn, (text) => ({ kind: 'text' as const, text })),
             size: grain(40),
             height: grain<number | undefined>(undefined),
+            look: grain<DisplayStyle | undefined>(undefined),
             style: grain('left: 22px; top: 12px'),
           })}
         </div>

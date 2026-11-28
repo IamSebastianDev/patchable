@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { blends } from '../look/blends.js';
 import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
+import { displayStyles } from '../look/display-styles.js';
 import { knobStyles } from '../look/knob-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
@@ -143,6 +144,7 @@ export const ControlSchema = v.variant('kind', [
     // Width and height in panel pixels; without a height it is a line of text high.
     size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
     height: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    style: v.optional(v.picklist(displayStyles)),
     color: light,
   }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.

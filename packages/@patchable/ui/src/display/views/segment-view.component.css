@@ -1,0 +1,25 @@
+/* Cells of segments, side by side. The unlit ones show faintly, as real ones do. */
+.segments {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  overflow: hidden;
+
+  & svg {
+    flex: none;
+    height: 100%;
+  }
+
+  & path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    opacity: 0.12;
+
+    &[data-lit='true'] {
+      opacity: 1;
+    }
+  }
+}

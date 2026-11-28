@@ -103,6 +103,7 @@ const builders: {
     ...base(spec, create),
     size: create(spec.size),
     height: create(spec.height),
+    style: create(spec.style),
     color: create(spec.color),
   }),
   decal: (spec, create) => ({

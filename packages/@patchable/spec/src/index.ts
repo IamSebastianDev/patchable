@@ -9,6 +9,7 @@ export { type LedBehaviour, ledBehaviours } from './look/led-behaviours.js';
 export { type KnobStyle, knobStyles } from './look/knob-styles.js';
 export { type MeterStyle, meterStyles } from './look/meter-styles.js';
 export { type ValueFormat, valueFormats } from './look/value-formats.js';
+export { type DisplayStyle, displayStyles } from './look/display-styles.js';
 export { type Finish, finishes } from './look/finishes.js';
 export { type ModuleSpec, ModuleSpecSchema } from './module/module-schema.js';
 export { needsPower } from './module/needs-power.js';

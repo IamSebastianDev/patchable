@@ -98,7 +98,12 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   display: (model) => ({
     kind: 'display',
     ...base(model),
-    ...present({ size: model.size(), height: model.height(), color: model.color() }),
+    ...present({
+      size: model.size(),
+      height: model.height(),
+      style: model.style() || undefined,
+      color: model.color(),
+    }),
   }),
   decal: (model) => ({
     kind: 'decal',

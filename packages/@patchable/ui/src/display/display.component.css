@@ -16,3 +16,24 @@
   color: var(--color-panel);
   box-shadow: 3px 3px 0 var(--color-art);
 }
+
+/*
+ * A liquid crystal panel takes no light of the module's: dark ink on its own
+ * ground, in every finish.
+ */
+.display[data-style='lcd'] {
+  @apply bg-lcd text-lcd-ink;
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--color-shade) 55%, transparent);
+
+  & .traces-a {
+    stroke: var(--color-lcd-ink);
+  }
+
+  & .traces-b {
+    stroke: color-mix(in srgb, var(--color-lcd-ink) 55%, transparent);
+  }
+
+  & .traces-grid {
+    stroke: color-mix(in srgb, var(--color-lcd-ink) 18%, transparent);
+  }
+}

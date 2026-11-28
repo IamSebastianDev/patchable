@@ -132,6 +132,7 @@ const display = ({ control, at, host }: ViewProps<'display'>) =>
     view: host.view(control),
     size: control.size,
     height: control.height,
+    look: control.style,
     style: positionStyle(at),
   });
 

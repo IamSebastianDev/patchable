@@ -90,6 +90,10 @@
   --color-screen-grid: #ffffff1f;
   --color-screen-b: #62b8ea;
 
+  /* A liquid crystal panel, and the ink on it. */
+  --color-lcd: #a9b89b;
+  --color-lcd-ink: #1e261c;
+
   --color-button: #1a1b1f;
   --color-button-edge: #3a3c41;
 

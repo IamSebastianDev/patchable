@@ -43,7 +43,7 @@ export const everything: ModuleSpec = {
       size: 14,
       rounding: 30,
     },
-    { id: 'says', kind: 'display', size: 60, height: 40, color: 'teal' },
+    { id: 'says', kind: 'display', size: 60, height: 40, style: 'lcd', color: 'teal' },
     { id: 'vu', kind: 'meter', x: 40, y: 200, style: 'circular', color: 'teal' },
     {
       id: 'dot',
