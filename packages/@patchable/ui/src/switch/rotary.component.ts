@@ -1,8 +1,10 @@
-import { combined, derived, type Grain } from '@grainular/grains';
+import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { createDirective, html } from '@grainular/nord';
 import { onPress } from '../shared/on-press.js';
 import { controlSizes } from '../layout/control-sizes.js';
 import '../knob/knob.component.css';
+import '../knob/knob-styles.css';
+import type { KnobStyle } from '@patchable/spec';
 import { KnobRing } from '../knob/knob-ring.component.js';
 import '../shared/readout.css';
 
@@ -12,10 +14,14 @@ type Props = {
   readonly labels: Grain<string[] | undefined>;
   readonly select: (index: number) => void;
   readonly style: Grain<string>;
+  /** The shape of the dial. */
+  readonly look?: Grain<KnobStyle | undefined> | undefined;
 };
 
+const plain = grain<KnobStyle | undefined>(undefined);
+
 /** A switch with a detent for each option, turned by dragging or arrow keys. */
-export const Rotary = ({ throwAt, options, labels, select, style }: Props) => {
+export const Rotary = ({ throwAt, options, labels, select, style, look = plain }: Props) => {
   const index = () => Math.round(throwAt() * Math.max(0, options().length - 1));
   const choose = (position: number) =>
     select(Math.round(Math.max(0, Math.min(1, position)) * (options().length - 1)));
@@ -54,6 +60,7 @@ export const Rotary = ({ throwAt, options, labels, select, style }: Props) => {
   return html`
     <div
       class="knob absolute grid justify-items-center gap-0.5"
+      data-style="${derived(look, (chosen) => chosen || 'standard')}"
       style="${derived(style, (at) => `${at}; --knob: ${controlSizes.knob}px`)}"
     >
       <button
@@ -64,6 +71,7 @@ export const Rotary = ({ throwAt, options, labels, select, style }: Props) => {
         ${turn}
       >
         ${KnobRing()}
+        <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
       <output class="readout text-label" data-readout="hover" data-part="rotary-value"

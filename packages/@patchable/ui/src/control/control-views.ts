@@ -51,6 +51,8 @@ const range =
       size,
       shown: readout,
       format: control.format,
+      // A slider has no dial, and takes no notice.
+      look: 'style' in control ? control.style : undefined,
     });
   };
 
@@ -109,7 +111,7 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   // What each appearance is drawn as; a toggle is what a switch is anyway.
   const drawn = {
     toggle: () => Switch({ ...handling, style }),
-    rotary: () => Rotary(named),
+    rotary: () => Rotary({ ...named, look: control.style }),
     leds: () => LedGroup(named),
   };
 

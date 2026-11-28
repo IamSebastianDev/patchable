@@ -41,7 +41,11 @@ const range = ({
 
 /** How the spec of each kind of control is read back from its model. */
 const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
-  knob: (model) => ({ kind: 'knob', ...range(model) }),
+  knob: (model) => ({
+    kind: 'knob',
+    ...range(model),
+    ...present({ style: model.style() || undefined }),
+  }),
   slider: (model) => ({ kind: 'slider', ...range(model) }),
   switch: (model) => ({
     kind: 'switch',
@@ -49,6 +53,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     options: model.options(),
     ...present({
       appearance: model.appearance() || undefined,
+      style: model.style() || undefined,
       color: model.color(),
       cap: model.cap(),
       labels: model.labels(),

@@ -1,3 +1,4 @@
+import { DialRow } from '../rows/dial-row.component.js';
 import { CapRow } from '../rows/cap-row.component.js';
 import { LightRow } from '../rows/light-row.component.js';
 import { html } from '@grainular/nord';
@@ -12,6 +13,7 @@ export const RangeForm = ({ model, control }: ControlFormProps<'knob' | 'slider'
   ${NumberRow({ name: 'max', value: control.max })}
   ${NumberRow({ name: 'default', value: control.default })}
   ${NumberRow({ name: 'size', value: control.size, placeholder: control.kind === 'slider' ? controlSizes.slider : controlSizes.knob })}
+  ${'style' in control ? DialRow({ value: control.style }) : ''}
   ${PickRow({
     name: 'readout',
     value: control.readout,

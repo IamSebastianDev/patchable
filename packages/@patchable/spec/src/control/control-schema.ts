@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { blends } from '../look/blends.js';
 import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
+import { knobStyles } from '../look/knob-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
 import { readouts } from '../look/readouts.js';
@@ -20,6 +21,9 @@ const light = v.optional(v.picklist(colors));
 
 /** What a part's cap is moulded in; left out, as its module's colour and finish have it. */
 const cap = v.optional(v.picklist(colors));
+
+/** The shape of a dial, which each finish draws in its own way. */
+const dial = v.optional(v.picklist(knobStyles));
 
 /** Knobs and sliders differ only in looks. All their numbers are real units. */
 const range = {
@@ -63,13 +67,15 @@ const picture = v.pipe(
  * an agent should fail loudly instead of being dropped.
  */
 export const ControlSchema = v.variant('kind', [
-  v.strictObject({ kind: v.literal('knob'), ...range }),
+  v.strictObject({ kind: v.literal('knob'), ...range, style: dial }),
   v.strictObject({ kind: v.literal('slider'), ...range }),
   v.strictObject({
     kind: v.literal('switch'),
     ...base,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
     appearance: v.optional(v.picklist(['toggle', 'rotary', 'leds'])),
+    // The shape of its dial, while it is a rotary one.
+    style: dial,
     color: light,
     cap,
     // Panel text per option, for when it differs from the value.

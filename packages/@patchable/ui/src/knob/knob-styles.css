@@ -1,0 +1,251 @@
+/*
+ * The shapes a dial comes in. `standard` is whatever its finish makes of a dial;
+ * the others are the same few parts cut differently: the dial, a base under it,
+ * a body that turns, and the pointer. Clipped, never filtered, which stays fast.
+ * The selectors outweigh those of the finishes.
+ */
+@reference '../theme/theme.css';
+
+.knob-body {
+  display: none;
+  position: absolute;
+  border-radius: 50%;
+  rotate: var(--turn);
+  pointer-events: none;
+}
+
+.knob:is([data-style='skirted'], [data-style='pointer'], [data-style='cap']) .knob-body {
+  display: block;
+}
+
+/* A wide flat skirt, and on it a fluted grip. */
+.knob[data-style='skirted'] {
+  & .knob-dial {
+    border: 1px solid var(--color-knob-edge);
+    background: radial-gradient(circle at 40% 30%, var(--color-knob), var(--color-knob-edge));
+
+    &::before {
+      content: none;
+    }
+  }
+
+  & .knob-body {
+    inset: 11%;
+    border-radius: 0;
+    clip-path: polygon(
+      50% 0%,
+      56.3% 2.2%,
+      61.6% 6.8%,
+      66.5% 10.3%,
+      72.4% 11.2%,
+      79.4% 11.7%,
+      85.4% 14.6%,
+      88.3% 20.6%,
+      88.8% 27.6%,
+      89.7% 33.5%,
+      93.2% 38.4%,
+      97.8% 43.7%,
+      100% 50%,
+      97.8% 56.3%,
+      93.2% 61.6%,
+      89.7% 66.5%,
+      88.8% 72.4%,
+      88.3% 79.4%,
+      85.4% 85.4%,
+      79.4% 88.3%,
+      72.4% 88.8%,
+      66.5% 89.7%,
+      61.6% 93.2%,
+      56.3% 97.8%,
+      50% 100%,
+      43.7% 97.8%,
+      38.4% 93.2%,
+      33.5% 89.7%,
+      27.6% 88.8%,
+      20.6% 88.3%,
+      14.6% 85.4%,
+      11.7% 79.4%,
+      11.2% 72.4%,
+      10.3% 66.5%,
+      6.8% 61.6%,
+      2.2% 56.3%,
+      0% 50%,
+      2.2% 43.7%,
+      6.8% 38.4%,
+      10.3% 33.5%,
+      11.2% 27.6%,
+      11.7% 20.6%,
+      14.6% 14.6%,
+      20.6% 11.7%,
+      27.6% 11.2%,
+      33.5% 10.3%,
+      38.4% 6.8%,
+      43.7% 2.2%
+    );
+    background: radial-gradient(
+      closest-side,
+      var(--color-knob) 55%,
+      var(--color-knob-highlight) 62%,
+      var(--color-knob) 100%
+    );
+  }
+
+  & .knob-pointer {
+    z-index: 1;
+    inset: 4%;
+
+    &::after {
+      height: 30%;
+    }
+  }
+}
+
+/* A chicken head: a beak that points, on a small round base. */
+.knob[data-style='pointer'] {
+  & .knob-dial {
+    border: 0;
+    background: none;
+    box-shadow: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 17%;
+      border-radius: 50%;
+      background: var(--color-knob-edge);
+      box-shadow: 0 calc(var(--knob) * 0.08) calc(var(--knob) * 0.14)
+        color-mix(in srgb, var(--color-shade) 50%, transparent);
+    }
+  }
+
+  & .knob-body {
+    inset: -4%;
+    border-radius: 0;
+    clip-path: polygon(
+      50% -2%,
+      57% 9%,
+      61% 22%,
+      71% 34%,
+      80% 52%,
+      79% 71%,
+      67% 84%,
+      50% 89%,
+      33% 84%,
+      21% 71%,
+      20% 52%,
+      29% 34%,
+      39% 22%,
+      43% 9%
+    );
+    /* Two faces that meet in a ridge along the beak. */
+    background: linear-gradient(
+      90deg,
+      var(--color-knob) 30%,
+      var(--color-knob-highlight) 49%,
+      var(--color-knob-edge) 51%,
+      var(--color-knob) 75%
+    );
+  }
+
+  & .knob-pointer {
+    z-index: 1;
+    inset: 0;
+
+    &::after {
+      height: 34%;
+    }
+  }
+}
+
+/* A smooth cap with an insert let into the top. */
+.knob[data-style='cap'] {
+  & .knob-dial {
+    border: 1px solid var(--color-knob-edge);
+    background: radial-gradient(
+      circle at 40% 30%,
+      var(--color-knob-highlight),
+      var(--color-knob) 70%
+    );
+
+    &::before {
+      content: none;
+    }
+  }
+
+  & .knob-body {
+    inset: 24%;
+    background: var(--color-jack);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-shade) 35%, transparent);
+  }
+
+  & .knob-pointer {
+    inset: 3%;
+
+    &::after {
+      height: 22%;
+    }
+  }
+}
+
+/* The insert: brushed metal when machined, the second ink in print, a lamp when lit. */
+[data-finish='machined'] .knob[data-style='cap'] .knob-body {
+  background: linear-gradient(
+    135deg,
+    var(--color-light),
+    var(--color-jack) 45%,
+    var(--color-jack-shade)
+  );
+}
+
+[data-finish='print'] .knob[data-style='cap'] {
+  & .knob-dial {
+    border: 0;
+    background: var(--color-knob);
+  }
+
+  & .knob-body {
+    background: var(--color-art);
+    box-shadow: none;
+  }
+}
+
+[data-finish='lit'] .knob[data-style='cap'] .knob-body {
+  background: var(--color-glow);
+}
+
+/* Print is flat ink, off its second colour. */
+[data-finish='print'] .knob[data-style='skirted'] {
+  & .knob-dial {
+    border: calc(var(--knob) * 0.06) solid var(--color-knob);
+    background: var(--color-panel);
+  }
+
+  & .knob-body {
+    inset: 11%;
+    background: var(--color-knob);
+  }
+
+  & .knob-pointer {
+    inset: 11%;
+
+    &::after {
+      height: 44%;
+    }
+  }
+}
+
+[data-finish='print'] .knob[data-style='pointer'] {
+  & .knob-dial {
+    box-shadow: none;
+
+    &::before {
+      background: var(--color-art);
+      box-shadow: none;
+      translate: calc(var(--knob) * 0.09) calc(var(--knob) * 0.09);
+    }
+  }
+
+  & .knob-body {
+    background: var(--color-knob);
+  }
+}

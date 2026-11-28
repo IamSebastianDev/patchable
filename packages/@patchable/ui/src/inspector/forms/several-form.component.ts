@@ -1,3 +1,4 @@
+import { DialRow } from '../rows/dial-row.component.js';
 import { CapRow } from '../rows/cap-row.component.js';
 import { grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
@@ -26,6 +27,10 @@ export const SeveralForm = ({ model, items }: SeveralFormProps) => {
 
   const colors = all.flatMap((control) => ('color' in control ? [control.color] : []));
   const caps = all.flatMap((control) => ('cap' in control ? [control.cap] : []));
+  // Only dials share shapes; a meter's styles are others.
+  const dials = all.flatMap((control) =>
+    control.kind === 'knob' || control.kind === 'switch' ? [control.style] : [],
+  );
   const sizes = all.flatMap((control) => ('size' in control ? [control.size] : []));
 
   const light = every(({ kind }) => lights.has(kind))
@@ -37,9 +42,10 @@ export const SeveralForm = ({ model, items }: SeveralFormProps) => {
   const cap = every((control) => 'cap' in control)
     ? CapRow({ value: sharedGrain(caps), of: model.color })
     : '';
+  const dial = every(({ kind }) => kind === 'knob') ? DialRow({ value: sharedGrain(dials) }) : '';
   const size = every((control) => 'size' in control)
     ? NumberRow({ name: 'size', value: sharedGrain(sizes), placeholder: grain('') })
     : '';
 
-  return html`${size} ${light} ${cap} ${ink}`;
+  return html`${size} ${dial} ${light} ${cap} ${ink}`;
 };

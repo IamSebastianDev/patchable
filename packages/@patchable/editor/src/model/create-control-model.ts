@@ -38,13 +38,17 @@ const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) =
 const builders: {
   readonly [K in Control['kind']]: (spec: SpecOf[K], create: CreateGrain) => ControlModel;
 } = {
-  knob: (spec, create) => range({ kind: 'knob', spec, create }),
+  knob: (spec, create) => ({
+    ...range({ kind: 'knob', spec, create }),
+    style: create(spec.kind === 'knob' ? spec.style : undefined),
+  }),
   slider: (spec, create) => range({ kind: 'slider', spec, create }),
   switch: (spec, create) => ({
     kind: 'switch',
     ...base(spec, create),
     options: create(spec.options),
     appearance: create(spec.appearance),
+    style: create(spec.style),
     color: create(spec.color),
     cap: create(spec.cap),
     labels: create(spec.labels),
