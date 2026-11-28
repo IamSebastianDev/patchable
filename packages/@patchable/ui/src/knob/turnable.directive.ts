@@ -32,7 +32,9 @@ export const turnable = (
   return createDirective<HTMLElement>((knob) => {
     const drag = (start: PointerEvent) => {
       start.preventDefault();
-      knob.focus({ preventScroll: true });
+      // Focused for the arrow keys that may follow, but a pointer needs no ring:
+      // Chrome draws one for a focus it did not see the mouse make.
+      knob.focus({ preventScroll: true, focusVisible: false });
 
       let last = start.clientY;
       const whole = travel(knob);

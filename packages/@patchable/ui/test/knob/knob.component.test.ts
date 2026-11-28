@@ -19,6 +19,16 @@ test('turns up when dragged up, until the pointer is released', () => {
   expect(tune()).toBe(dragged);
 });
 
+test('takes the focus on a drag, for the arrow keys, without showing a ring', () => {
+  const { dial } = mountRack();
+
+  dial().dispatchEvent(pointer('pointerdown', 200));
+  window.dispatchEvent(pointer('pointerup', 200));
+
+  expect(document.activeElement).toBe(dial());
+  expect(dial().matches(':focus-visible')).toBe(false);
+});
+
 test('stops at the ends of its range', () => {
   const { tune, dial } = mountRack();
 
