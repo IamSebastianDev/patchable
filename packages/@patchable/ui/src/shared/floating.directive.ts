@@ -32,9 +32,28 @@ const inline = (anchor: DOMRect, box: HTMLElement): Placed => {
 };
 
 /**
+ * Left of the palette the control is in, level with the control and kept on the
+ * screen; below or above where there is no room.
+ */
+const aside = (anchor: DOMRect, box: HTMLElement): Placed => {
+  const edge = box.closest('[data-part="palette"]')?.getBoundingClientRect().left ?? anchor.left;
+  const x = edge - GAP * 3 - box.offsetWidth;
+  if (x < 0) return block(anchor, box);
+
+  const level = anchor.top + anchor.height / 2 - box.offsetHeight / 2;
+  const y = Math.max(GAP, Math.min(level, window.innerHeight - box.offsetHeight - GAP));
+
+  return { side: 'left', x, y };
+};
+
+/** Where each says it goes; below unless it says. */
+const placings: Readonly<Record<string, typeof block>> = { inline, aside };
+
+/**
  * Opens a popover by its parent while that is pointed at or holds the focus,
  * which takes in whatever in the popover is being used. It goes below, or beside
- * the parent where it says `data-axis="inline"`.
+ * the parent where it says `data-axis="inline"`, or beside the whole palette
+ * where it says `aside`.
  */
 export const floating = createDirective<HTMLElement>((box) => {
   const lifetime = new AbortController();
@@ -48,7 +67,7 @@ export const floating = createDirective<HTMLElement>((box) => {
     const anchor = box.parentElement!;
     if (!anchor.checkVisibility()) return box.hidePopover();
 
-    const place = box.dataset['axis'] === 'inline' ? inline : block;
+    const place = placings[box.dataset['axis'] ?? ''] ?? block;
     const { side, x, y } = place(anchor.getBoundingClientRect(), box);
     // Which side of its control it is on, for whatever points back at it.
     box.dataset['side'] = side;

@@ -90,6 +90,11 @@ freely.
 Modules are imported and exported as JSON files, under Source. A file that is not
 a valid module is refused with the reasons, and what is open stays.
 
+On the back, the parts are listed by group and can be searched by name or by
+what they do. Pointing at one floats a card beside the list, saying what it is
+for and showing its ports; a click adds it. A new node type needs an entry in
+`nodes/src/node-guide.ts`, as its type asks.
+
 The plus on the rail starts a new module, blank or from an existing one. Dialogs
 are native `<dialog>` elements enhanced by a directive: `createDialog(content)`,
 then `openDialog(dialog, { caption, props })`, which resolves with the answer.

@@ -1,0 +1,70 @@
+/* A card about a node, with a small drawing of it as it is on the board. */
+@reference '../theme/theme.css';
+
+.node-card:popover-open {
+  @apply border-button-edge bg-surface text-panel-ink pointer-events-none m-0 grid w-56 gap-2 rounded-md border p-3 text-left text-xs shadow-lg;
+  position: fixed;
+  inset: auto;
+  opacity: 1;
+  /* Only for a pointer that stays, so that one passing over opens nothing. */
+  transition: opacity 120ms ease-in 250ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.node-card-about {
+  @apply text-muted leading-relaxed;
+}
+
+/* A circuit board is hardware: its lettering stays as it is, whatever the room. */
+.node-card-chip {
+  @apply bg-chip text-label flex justify-between gap-2 rounded-sm px-2 py-1.5 font-bold;
+  color: #a6a297;
+}
+
+.node-card-ports {
+  @apply m-0 grid list-none content-start gap-1 p-0;
+
+  &:last-child {
+    @apply text-right;
+  }
+
+  & li::before {
+    @apply me-1 inline-block size-1.5 rounded-full align-middle;
+    content: '';
+    background: var(--color-trace-value);
+  }
+
+  & li[data-type='sig']::before {
+    background: var(--color-trace-sig);
+  }
+
+  & li[data-type='enum']::before {
+    background: var(--color-trace-enum);
+  }
+
+  & li[data-type='view']::before {
+    background: var(--color-trace-view);
+  }
+
+  /* On the right the dot follows the name. */
+  &:last-child li::before {
+    content: none;
+  }
+
+  &:last-child li::after {
+    @apply ms-1 inline-block size-1.5 rounded-full align-middle;
+    content: '';
+    background: var(--color-trace-value);
+  }
+
+  &:last-child li[data-type='sig']::after {
+    background: var(--color-trace-sig);
+  }
+
+  &:last-child li[data-type='view']::after {
+    background: var(--color-trace-view);
+  }
+}

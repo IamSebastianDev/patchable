@@ -1,0 +1,166 @@
+import type { NodeType } from './registry.manifest.js';
+
+/** The groups nodes are offered in, in the order they are listed. */
+export const nodeGroups = [
+  'Sources',
+  'Play',
+  'Filters and shaping',
+  'Levels and routing',
+  'Modulation',
+  'Sequencing',
+  'Effects',
+  'Output and utility',
+  'Code',
+] as const;
+
+type Guide = {
+  /** What it is called, for whoever picks it. */
+  readonly title: string;
+  readonly group: (typeof nodeGroups)[number];
+  /** What it is for, in a sentence or two. */
+  readonly description: string;
+};
+
+/** Each node type as it is introduced to someone. The type asks for every one. */
+export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
+  oscillator: {
+    title: 'Oscillator',
+    group: 'Sources',
+    description: 'A steady tone: sine, square, sawtooth or triangle.',
+  },
+  noise: {
+    title: 'Noise',
+    group: 'Sources',
+    description: 'White noise, for wind, percussion and chance.',
+  },
+  macro: {
+    title: 'Macro oscillator',
+    group: 'Sources',
+    description: 'One voice of eight kinds, from analog and FM to strings, shaped by three knobs.',
+  },
+  drum: {
+    title: 'Drum',
+    group: 'Sources',
+    description: 'One drum of eight, from kick to bell, struck by a gate.',
+  },
+  constantSource: {
+    title: 'Constant',
+    group: 'Sources',
+    description: 'A steady voltage, to offset a signal or set a value.',
+  },
+  midi: {
+    title: 'MIDI in',
+    group: 'Play',
+    description: 'Notes from a MIDI device or the computer’s keys, as pitch, gate and more.',
+  },
+  keys: {
+    title: 'Keys',
+    group: 'Play',
+    description: 'Turns an octave of buttons into pitch, gate and trigger.',
+  },
+  biquadFilter: {
+    title: 'Filter',
+    group: 'Filters and shaping',
+    description: 'Cuts or lifts frequencies: low pass, high pass, band pass, shelves and notch.',
+  },
+  shaper: {
+    title: 'Shaper',
+    group: 'Filters and shaping',
+    description: 'Bends a signal: clip, soften, fold, rectify or compare.',
+  },
+  limiter: {
+    title: 'Limiter',
+    group: 'Filters and shaping',
+    description: 'Holds back whatever is louder than its threshold.',
+  },
+  gain: {
+    title: 'Gain',
+    group: 'Levels and routing',
+    description: 'Makes a signal louder or softer, as an amplifier or attenuator.',
+  },
+  pan: {
+    title: 'Pan',
+    group: 'Levels and routing',
+    description: 'Places a signal between left and right.',
+  },
+  channelMerger: {
+    title: 'Stereo merge',
+    group: 'Levels and routing',
+    description: 'Joins two mono signals into a stereo one.',
+  },
+  selector: {
+    title: 'Selector',
+    group: 'Levels and routing',
+    description: 'Lets one of eight signals through, chosen or stepped on by a gate.',
+  },
+  envelope: {
+    title: 'Envelope',
+    group: 'Modulation',
+    description: 'Shapes a gate into attack, decay, sustain and release.',
+  },
+  slew: {
+    title: 'Slew',
+    group: 'Modulation',
+    description: 'Smooths sudden changes, for glides between notes.',
+  },
+  sampleHold: {
+    title: 'Sample and hold',
+    group: 'Modulation',
+    description: 'Takes the value of a signal at each trigger, and holds it.',
+  },
+  random: {
+    title: 'Random',
+    group: 'Modulation',
+    description: 'Four chance values per step, the same again under the same seed.',
+  },
+  sequencer: {
+    title: 'Sequencer',
+    group: 'Sequencing',
+    description: 'Counts steps at its own tempo or an outside clock. Wire it to Steps.',
+  },
+  steps: {
+    title: 'Steps',
+    group: 'Sequencing',
+    description: 'Holds the pitch and gate of four steps of a sequence.',
+  },
+  clockDivider: {
+    title: 'Clock divider',
+    group: 'Sequencing',
+    description: 'Slower clocks from a clock: every second, third, fourth and eighth pulse.',
+  },
+  quantiser: {
+    title: 'Quantiser',
+    group: 'Sequencing',
+    description: 'Snaps pitch to the nearest note of a scale.',
+  },
+  delay: {
+    title: 'Delay',
+    group: 'Effects',
+    description: 'Plays a signal back later. Feed it to itself for echoes.',
+  },
+  reverb: {
+    title: 'Reverb',
+    group: 'Effects',
+    description: 'Puts a signal in a room, with a tail that dies away.',
+  },
+  destination: {
+    title: 'Speakers',
+    group: 'Output and utility',
+    description: 'The way out to be heard.',
+  },
+  supply: {
+    title: 'Power supply',
+    group: 'Output and utility',
+    description: 'Powers a rack, which makes its module a supply.',
+  },
+  scope: {
+    title: 'Scope',
+    group: 'Output and utility',
+    description: 'Watches two signals, for a display to draw.',
+  },
+  firmware: {
+    title: 'Firmware',
+    group: 'Code',
+    description: 'Runs code of your own, once per sample.',
+  },
+};

@@ -1,10 +1,10 @@
 import { derived } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { Editor, Part } from '@patchable/editor';
-import { manifests } from '@patchable/nodes';
 import '../workshop/workshop.component.css';
 import { DecalPalette } from './decal-palette.component.js';
 import { ImageButton } from './image-button.component.js';
+import { NodePalette } from './node-palette.component.js';
 
 const parts: readonly (readonly [Part, string])[] = [
   ['knob', '+ Knob'],
@@ -31,7 +31,7 @@ const tool = ({ part, text, onClick }: ToolProps) => html`
 
 /** What can be added: the front takes panel parts, the back takes nodes. */
 export const Palette = ({ editor }: { readonly editor: Editor }) => {
-  const { side, add, insert } = editor;
+  const { side, add } = editor;
 
   // Both are there, and the side that shows says which is seen.
   const facing = (face: 'front' | 'back') => derived(side, (current) => current !== face);
@@ -44,11 +44,7 @@ export const Palette = ({ editor }: { readonly editor: Editor }) => {
         )}
         ${DecalPalette({ editor })} ${ImageButton({ editor })}
       </div>
-      <div class="grid grid-cols-2 gap-2" hidden="${facing('back')}">
-        ${Object.keys(manifests).map((type) =>
-          tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
-        )}
-      </div>
+      <div hidden="${facing('back')}">${NodePalette({ editor })}</div>
     </div>
   `;
 };

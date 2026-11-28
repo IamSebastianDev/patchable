@@ -31,3 +31,4 @@ export { pan } from './pan/pan.manifest.js';
 export { reverb } from './reverb/reverb.manifest.js';
 export { scope } from './scope/scope.manifest.js';
 export { manifests, type NodeType } from './registry.manifest.js';
+export { nodeGroups, nodeGuide } from './node-guide.js';
