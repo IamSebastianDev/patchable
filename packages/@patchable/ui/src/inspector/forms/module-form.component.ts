@@ -1,3 +1,4 @@
+import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
 import { DEFAULT_COLOR } from '../../panel/default-color.js';
@@ -16,6 +17,10 @@ export const ModuleForm = (model: ModuleModel) => {
     ${PickRow({ name: 'height', value: height, options: ['', '1u'], empty: 'full' })}
     ${TextRow({ name: 'category', value: category })}
     ${TextRow({ name: 'description', value: description })}
-    ${ColorRow({ value: color, fallback: DEFAULT_COLOR })} ${FinishRow({ value: finish })}
+    <!-- Gilt is black and gold, so it has no colour to pick; what was picked is kept. -->
+    <div hidden="${derived(finish, (chosen) => chosen === 'gilt')}">
+      ${ColorRow({ value: color, fallback: DEFAULT_COLOR })}
+    </div>
+    ${FinishRow({ value: finish })}
   `;
 };

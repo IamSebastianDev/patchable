@@ -1,7 +1,8 @@
 /*
  * Gilt: a matte black panel printed in gold, with gold hardware and white-topped
  * black knobs. Its linework is whatever lines and decals a module is given. The
- * panel stays black whatever the module's colour.
+ * module's colour plays no part: the panel stays black, and lamps that would take
+ * it glow amber unless given a colour of their own.
  */
 
 section[data-finish='gilt'] {
@@ -17,6 +18,7 @@ section[data-finish='gilt'] {
   --color-knob-highlight: #34343a;
   --color-knob-edge: #000000;
   --color-knob-pointer: #17171a;
+  --color-glow: #ffb12b;
 
   background-color: var(--color-panel);
   background-image: linear-gradient(
