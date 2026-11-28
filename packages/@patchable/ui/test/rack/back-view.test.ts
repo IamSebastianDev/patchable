@@ -9,7 +9,7 @@ const behind = async () => {
   await page.viewport(1280, 900);
   const rack = mountRack();
   rack.find('main').style.height = '880px';
-  rack.find('[data-part="turn-over"]').click();
+  rack.find('[data-part="flip"]').click();
   // Nothing is where it will be until the case has finished turning.
   await expect.poll(() => rack.all('[data-board]').length).toBeGreaterThan(0);
   await Promise.all(document.getAnimations().map((animation) => animation.finished));

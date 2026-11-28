@@ -13,6 +13,7 @@ import { menuFor } from './menu/menu-for.js';
 import type { RackMenu } from './menu/rack-menu.js';
 import { placeAtPoint } from './place-at-point.js';
 import { ShortcutLegend } from '../shared/shortcut-legend.component.js';
+import { FlipButton } from '../shared/flip-button.component.js';
 import { rackShortcutList } from './rack-shortcut-list.js';
 import { isLit, type Spot } from './spotlight.js';
 import { BackView } from '../back/back-view.component.js';
@@ -177,12 +178,13 @@ export const Rack = (props: RackProps) => {
     const frame = stage?.querySelector<HTMLElement>('[data-rail]');
     if (!stage || !frame) return;
 
-    // The case is anchored a little in from the corner, and wants as much beyond.
-    const margin = 48;
+    // The case is anchored a little in from the corner, further from the left for
+    // the flip button, and wants a little room beyond.
+    const margin = { across: 88, down: 48 };
     const { width, height } = stage.getBoundingClientRect();
     camera.fit({
       content: { width: frame.offsetWidth, height: frame.offsetHeight },
-      room: { width: width - margin, height: height - margin },
+      room: { width: width - margin.across, height: height - margin.down },
       ...(most !== undefined && { most }),
     });
   };
@@ -322,7 +324,8 @@ export const Rack = (props: RackProps) => {
             if (input) shown.set('setup');
           })}
         >
-          <div class="absolute top-6 left-6 origin-top-left" style="${world}" data-world>
+          <div class="absolute top-6 left-16 origin-top-left" style="${world}" data-world>
+            ${FlipButton({ onFlip: turnOver })}
             <div
               class="case"
               style="${dimensions}"
@@ -349,9 +352,6 @@ export const Rack = (props: RackProps) => {
         </div>
         ${ShortcutLegend({ shortcuts: rackShortcutList })}
         <div class="absolute right-3 bottom-3 flex gap-2">
-          <button type="button" class="tool" data-part="turn-over" ${on('click', turnOver)}>
-            ${derived(side, (current) => (current === 'back' ? 'Look at front' : 'Look behind'))}
-          </button>
           <button
             type="button"
             class="tool"

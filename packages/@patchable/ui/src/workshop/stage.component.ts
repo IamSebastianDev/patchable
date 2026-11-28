@@ -1,6 +1,7 @@
 import { derived, grain } from '@grainular/grains';
 import { $each, createDirective, html, on } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
+import { FlipButton } from '../shared/flip-button.component.js';
 import { Panel } from '../panel/panel.component.js';
 import { benchPatching } from './bench/bench-patching.js';
 import { BenchRail } from './bench/bench-rail.component.js';
@@ -16,7 +17,6 @@ import { deselects } from './deselects.directive.js';
 import { droppable } from './droppable.directive.js';
 import { ShortcutLegend } from '../shared/shortcut-legend.component.js';
 import { workshopShortcutList } from './workshop-shortcut-list.js';
-import { FlipButton } from './flip-button.component.js';
 import { GridTools } from './grid/grid-tools.component.js';
 import { Front } from './front/front.component.js';
 import { nudge } from './nudge.js';
@@ -77,7 +77,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
 
     return html`
       <div class="relative w-max" style="${anchor}">
-        ${FlipButton({ editor })}
+        ${FlipButton({ onFlip: editor.flip })}
         <div class="absolute top-11 right-full mr-3 grid w-9 justify-items-center gap-2">
           ${GridTools(editor)} ${bench ? RunButton({ editor, bench }) : ''}
         </div>
