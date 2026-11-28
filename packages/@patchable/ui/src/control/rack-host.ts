@@ -2,7 +2,7 @@ import { combined, derived, grain } from '@grainular/grains';
 import { isSamePlug, supplyIn } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { distinct } from '../shared/distinct.js';
-import { jackTitle } from '../jack/jack-title.js';
+import { jackTooltip } from '../jack/jack-tooltip.js';
 import { cableState } from '../jack/cable-state.js';
 import { patchable } from '../jack/patchable.directive.js';
 import { brightness } from '../led/brightness.js';
@@ -95,6 +95,8 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         : signalMeter(module.levels[id()]!),
     jack: (control) => {
       const plug = { module: module.id, jack: control.id() };
+      // Its texts are in the module as written, which the one drawn is built from.
+      const spoken = module.spec.controls.find(({ id }) => id === plug.jack);
 
       return {
         state: cableState({ patching, plug }),
@@ -102,7 +104,7 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
           all.some(({ from, to }) => isSamePlug(from, plug) || isSamePlug(to, plug)),
         ),
         behaviour: patchable({ patching, plug }),
-        title: jackTitle(module.spec, control.id(), control.dir()),
+        title: spoken?.kind === 'jack' ? jackTooltip(module.spec, spoken) : '',
       };
     },
   };

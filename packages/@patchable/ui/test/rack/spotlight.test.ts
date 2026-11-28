@@ -1,4 +1,6 @@
+import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
+import { jackTooltip } from '../../src/jack/jack-tooltip.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
 const over = (element: Element, type: string) =>
@@ -39,5 +41,21 @@ test('says what a jack takes or gives', async () => {
   const { jack } = mountRack();
   await expect.poll(() => jack('out', 'l')).toBeTruthy();
 
-  expect([jack('out', 'l').title, jack('vco', 'out').title]).toEqual(['Signal in', 'Signal out']);
+  expect([jack('out', 'l').title, jack('vco', 'out').title]).toEqual([
+    'Left · Signal in\nAudio for the left side. Heard on both while Right is unpatched.',
+    'Out · Signal out\nA sine wave.',
+  ]);
+});
+
+test('names and describes a jack that has both', () => {
+  const jack = {
+    id: 'out',
+    kind: 'jack',
+    dir: 'out',
+    name: 'Sine',
+    description: 'Smooth.',
+  } as const;
+  const spec: ModuleSpec = { name: 'Tone', controls: [jack], nodes: [], wires: [] };
+
+  expect(jackTooltip(spec, jack)).toBe('Sine · Signal out\nSmooth.');
 });
