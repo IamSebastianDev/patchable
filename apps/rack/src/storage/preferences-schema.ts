@@ -13,6 +13,8 @@ export const PreferencesSchema = v.object({
   legend: v.optional(v.boolean()),
   /** Whether the rack has ever been switched on here. */
   heard: v.optional(v.boolean()),
+  /** Whether the notice that Chrome is recommended has been closed. */
+  warned: v.optional(v.boolean()),
 });
 
 export type Preferences = v.InferOutput<typeof PreferencesSchema>;

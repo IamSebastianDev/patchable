@@ -1,6 +1,7 @@
 # Patchable
 
-A Eurorack-inspired Web Audio framework. The app supports Chrome only.
+A Eurorack-inspired Web Audio framework. The app supports Chrome only, and says so in any other
+browser.
 
 The record button in the top bar takes down what the rack plays while it is
 switched on, and downloads it as a WAV file.
