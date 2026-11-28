@@ -24,6 +24,7 @@ export { mkClk } from './standard/mk-clk.js';
 export { mkQnt } from './standard/mk-qnt.js';
 export { mkSlew } from './standard/mk-slew.js';
 export { mkSwitch } from './standard/mk-switch.js';
+export { mkScope } from './standard/mk-scope.js';
 export { mkSeq } from './standard/mk-seq.js';
 export { mult1u } from './utility/mult-1u.js';
 export { att1u } from './utility/att-1u.js';

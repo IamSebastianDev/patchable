@@ -20,6 +20,7 @@ import { mkNoise } from './mk-noise.js';
 import { mkPwr } from './mk-pwr.js';
 import { mkQnt } from './mk-qnt.js';
 import { mkRnd } from './mk-rnd.js';
+import { mkScope } from './mk-scope.js';
 import { mkSeq } from './mk-seq.js';
 import { mkSlew } from './mk-slew.js';
 import { mkSnd } from './mk-snd.js';
@@ -48,6 +49,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkDelay,
   mkVerb,
   limiter,
+  mkScope,
   mkLoud,
   mult1u,
   att1u,
