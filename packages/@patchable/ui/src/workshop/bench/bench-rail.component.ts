@@ -11,7 +11,7 @@ import { idlePower } from './idle-power.js';
 import './bench-rail.css';
 
 /** The room each kind of control takes in the rail. */
-const heights: Partial<Record<ControlModel['kind'], number>> = { jack: 36, meter: 88 };
+const heights: Partial<Record<ControlModel['kind'], number>> = { jack: 36, meter: 82 };
 const HEIGHT = 36;
 /** Half the width of a column. */
 const MIDDLE = 22;

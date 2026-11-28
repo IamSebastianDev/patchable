@@ -5,7 +5,7 @@
 @reference '../../theme/theme.css';
 
 .bench-rail {
-  @apply bg-surface border-line shrink-0 overflow-y-auto border-r py-2;
+  @apply bg-surface border-line shrink-0 overflow-y-auto overscroll-none border-r py-1.5;
   width: --spacing(13);
   columns: 1;
   column-gap: 0;
@@ -19,11 +19,12 @@
 }
 
 .bench-group {
-  @apply grid justify-items-center pb-2.5;
+  @apply grid justify-items-center pb-1;
   break-inside: avoid;
 }
 
-@media (max-height: 820px) {
+/* One column is 672 px of rail under a top bar of 45: split only below that. */
+@media (max-height: 716px) {
   .bench-rail {
     width: --spacing(26);
     columns: 2;
