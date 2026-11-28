@@ -34,8 +34,9 @@ export const connectWires = ({ spec: { wires }, nodes, jacks, buttons, lamps }: 
   );
   const sinks = new Map<string, InputBinding['connect']>([...nodeSinks, ...plainSinks]);
 
+  // What ends on a screen or a display is no signal, and has nothing to connect to.
   wires.forEach(([from, to]) => {
     const source = sources.get(from);
-    if (source) sinks.get(to)!(source);
+    if (source) sinks.get(to)?.(source);
   });
 };

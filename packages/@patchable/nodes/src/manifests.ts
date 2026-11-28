@@ -23,4 +23,6 @@ export { quantiser } from './quantiser/quantiser.manifest.js';
 export { selector } from './selector/selector.manifest.js';
 export { pan } from './pan/pan.manifest.js';
 export { reverb } from './reverb/reverb.manifest.js';
+export { scope } from './scope/scope.manifest.js';
+export type { ScopeFrame } from './scope/scope-frame.js';
 export { manifests, type NodeType } from './registry.manifest.js';

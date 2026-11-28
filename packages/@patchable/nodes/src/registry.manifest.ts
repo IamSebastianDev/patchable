@@ -9,6 +9,7 @@ import { gain } from './gain/gain.manifest.js';
 import { limiter } from './limiter/limiter.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
+import { scope } from './scope/scope.manifest.js';
 import { sequencer } from './sequencer/sequencer.manifest.js';
 import { supply } from './supply/supply.manifest.js';
 
@@ -56,6 +57,7 @@ export const manifests = {
   reverb,
   steps,
   random,
+  scope,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

@@ -34,6 +34,9 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
     const settings = new Map<string, number>();
     let node: AudioWorkletNode | undefined;
     let disposed = false;
+    // The latest the processor has said, for those that say anything.
+    let latest: unknown;
+    const hear = ({ data }: MessageEvent<unknown>) => (latest = data);
 
     const apply = (port: string, value: number) => {
       settings.set(port, value);
@@ -74,6 +77,9 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
         numberOfOutputs: ends.length,
         outputChannelCount: ends.map(() => 1),
       });
+      node.port.addEventListener('message', hear);
+      // A port listened to this way holds its messages back until it is started.
+      node.port.start();
       settings.forEach((value, port) => (node!.parameters.get(port)!.value = value));
       signals.forEach((port, index) => {
         if (wired.has(port)) gates.get(port)!.connect(node!, 0, index);
@@ -92,6 +98,6 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
       );
     };
 
-    return { inputs, outputs: Object.fromEntries(ends), ready, dispose };
+    return { inputs, outputs: Object.fromEntries(ends), ready, frame: () => latest, dispose };
   };
 };

@@ -8,6 +8,7 @@ import {
   random,
   reverb,
   sampleHold,
+  scope,
   selector,
   sequencer,
   steps,
@@ -50,4 +51,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   reverb: settingsForm(reverb),
   steps: settingsForm(steps),
   random: settingsForm(random),
+  scope: settingsForm(scope),
 };

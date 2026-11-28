@@ -20,10 +20,10 @@ export type InputPort =
     }
   | { readonly type: 'enum'; readonly options: readonly string[]; readonly default?: string };
 
-export type OutputPort = {
-  readonly type: 'sig';
-  readonly gate?: boolean;
-};
+export type OutputPort =
+  | { readonly type: 'sig'; readonly gate?: boolean }
+  // Looked into by a screen, and no signal.
+  | { readonly type: 'trace' };
 
 /** Node manifests keyed by node type. */
 export type ManifestRegistry = Readonly<Record<string, NodeManifest>>;

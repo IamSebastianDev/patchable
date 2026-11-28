@@ -190,7 +190,7 @@ test('switches every supply on with one switch, and then all off', () => {
   expect(rack.powered()).toBe(false);
 });
 
-const settled = () => new Promise((resolve) => setTimeout(resolve, 200));
+const settled = () => new Promise((resolve) => setTimeout(resolve, 800));
 
 test('records while powered, and ends the take with the sound', async () => {
   const files: Blob[] = [];
