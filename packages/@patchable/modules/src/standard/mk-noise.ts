@@ -1,7 +1,14 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  knoblfofreq: ['LFO rate', 'How fast the slow sine goes, in Hz.'],
+  outnoise: ['Noise', 'White noise, for percussion, wind and random voltages.'],
+  outlfo: ['LFO', 'A slow sine around zero, to modulate with.'],
+};
 
 /** White noise, and a slow sine to modulate with. */
-export const mkNoise: ModuleSpec = {
+export const mkNoise: ModuleSpec = withParts(parts)({
   name: 'MK NOISE',
   description: 'White noise and a slow sine for modulation.',
   category: 'Sources',
@@ -96,4 +103,4 @@ export const mkNoise: ModuleSpec = {
     ['oscillator1.out', 'outlfo'],
     ['oscillator1.out', 'led1'],
   ],
-};
+});

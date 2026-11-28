@@ -1,7 +1,14 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  threshold: ['Threshold', 'The level, in decibels, above which it holds back.'],
+  in: ['In', 'The signal to keep in check.'],
+  out: ['Out', 'The limited signal.'],
+};
 
 /** Keeps a loud patch in check: wire it in before the output. */
-export const limiter: ModuleSpec = {
+export const limiter: ModuleSpec = withParts(parts)({
   name: 'Limiter',
   description: 'Limits loud signals before the output.',
   label: 'LIM',
@@ -21,4 +28,4 @@ export const limiter: ModuleSpec = {
     ['threshold', 'limit.threshold'],
     ['limit.out', 'out'],
   ],
-};
+});

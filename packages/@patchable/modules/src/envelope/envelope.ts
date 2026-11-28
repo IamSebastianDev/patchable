@@ -1,10 +1,21 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  play: ['Play', 'Plays the envelope while held.'],
+  attack: ['Attack', 'Seconds to rise to the top.'],
+  decay: ['Decay', 'Seconds to fall to the sustain level.'],
+  sustain: ['Sustain', 'The level held while the gate stays on.'],
+  release: ['Release', 'Seconds to die away after the gate ends.'],
+  gate: ['Gate', 'Plays the envelope while on.'],
+  out: ['Out', 'The envelope, to patch into a VCA or filter.'],
+};
 
 /**
  * A button to play, and the shape a note takes. A gate patched in plays it too.
  * Patch `out` into a VCA to hear it.
  */
-export const envelope: ModuleSpec = {
+export const envelope: ModuleSpec = withParts(parts)({
   name: 'Envelope',
   description: 'Envelope generator for shaping a signal over time.',
   label: 'ENV',
@@ -68,4 +79,4 @@ export const envelope: ModuleSpec = {
     ['env.out', 'out'],
     ['env.out', 'lamp'],
   ],
-};
+});

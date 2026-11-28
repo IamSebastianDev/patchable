@@ -1,4 +1,11 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  volume: ['Volume', 'How loud it reaches the speakers.'],
+  l: ['Left', 'Audio for the left side. Heard on both while Right is unpatched.'],
+  r: ['Right', 'Audio for the right side.'],
+};
 
 /**
  * The way to the speakers. `r` is normalled to `l`: patch only `l` and it plays
@@ -6,7 +13,7 @@ import type { ModuleSpec } from '@patchable/spec';
  *
  * The volume starts low, because an oscillator arrives at full scale.
  */
-export const output: ModuleSpec = {
+export const output: ModuleSpec = withParts(parts)({
   name: 'Output',
   label: 'OUT',
   category: 'Utility',
@@ -31,4 +38,4 @@ export const output: ModuleSpec = {
     ['volume', 'amp.gain'],
     ['amp.out', 'speakers.in'],
   ],
-};
+});

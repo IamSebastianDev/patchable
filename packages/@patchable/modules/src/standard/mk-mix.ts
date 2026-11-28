@@ -1,7 +1,21 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  in1: ['In 1', 'Signal of channel 1.'],
+  level1: ['Level 1', 'How much of channel 1 is in the mix.'],
+  in2: ['In 2', 'Signal of channel 2.'],
+  level2: ['Level 2', 'How much of channel 2 is in the mix.'],
+  in3: ['In 3', 'Signal of channel 3.'],
+  level3: ['Level 3', 'How much of channel 3 is in the mix.'],
+  in4: ['In 4', 'Signal of channel 4.'],
+  level4: ['Level 4', 'How much of channel 4 is in the mix.'],
+  main: ['Main', 'The level of the whole mix.'],
+  out: ['Out', 'All four channels added together.'],
+};
 
 /** Four signals into one, each at its own level. */
-export const mkMix: ModuleSpec = {
+export const mkMix: ModuleSpec = withParts(parts)({
   name: 'MK MIX',
   description: 'Mixes four signals, each with its own level.',
   label: 'MK MIX',
@@ -100,4 +114,4 @@ export const mkMix: ModuleSpec = {
     ['main', 'sum.gain'],
     ['sum.out', 'out'],
   ],
-};
+});

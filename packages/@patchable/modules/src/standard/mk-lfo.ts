@@ -1,10 +1,20 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  shape: ['Shape', 'The form of the slow wave.'],
+  rate: ['Rate', 'How fast it goes, in Hz.'],
+  level: ['Level', 'How far it swings.'],
+  rate_cv: ['Rate CV', 'Each 1 doubles the rate.'],
+  bi: ['Bipolar', 'The wave, both ways around zero.'],
+  uni: ['Unipolar', 'The wave from zero upward.'],
+};
 
 /**
  * A slow wave in four shapes, both ways around zero and from zero up. Each volt
  * at Rate CV doubles its rate.
  */
-export const mkLfo: ModuleSpec = {
+export const mkLfo: ModuleSpec = withParts(parts)({
   name: 'MK LFO',
   description: 'Low-frequency oscillator with four shapes and bipolar and unipolar outputs.',
   label: 'MK LFO',
@@ -70,4 +80,4 @@ export const mkLfo: ModuleSpec = {
     ['lift.out', 'uni'],
     ['lift.out', 'lamp'],
   ],
-};
+});

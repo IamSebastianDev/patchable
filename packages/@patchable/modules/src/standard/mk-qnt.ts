@@ -1,10 +1,18 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  scale: ['Scale', 'The notes a voltage can land on.'],
+  shift: ['Semitones', 'Moves the voltage before it is snapped.'],
+  in: ['In', 'A pitch voltage, 1 per octave.'],
+  out: ['Out', 'The nearest note of the scale, 1 per octave.'],
+};
 
 /**
  * Snaps a voltage, 1 per octave, to the notes of a scale. Semitones moves it
  * before it is snapped.
  */
-export const mkQnt: ModuleSpec = {
+export const mkQnt: ModuleSpec = withParts(parts)({
   name: 'MK QNT',
   description: 'Quantizes pitch voltages to a musical scale.',
   label: 'MK QNT',
@@ -44,4 +52,4 @@ export const mkQnt: ModuleSpec = {
     ['scale', 'screen'],
     ['snap.out', 'out'],
   ],
-};
+});

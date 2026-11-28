@@ -21,7 +21,15 @@ export const supplyOf = ({ name, capacity, headers, hp }: Rating): ModuleSpec =>
     hp,
     controls: [
       { id: 'load', kind: 'meter', x, y: 130 },
-      { id: 'power', kind: 'switch', options: ['off', 'on'], x, y: 232 },
+      {
+        id: 'power',
+        kind: 'switch',
+        name: 'Power',
+        description: 'Switches on the modules this supply feeds.',
+        options: ['off', 'on'],
+        x,
+        y: 232,
+      },
       { id: 'caption', kind: 'label', text: 'Power', x, y: 268 },
       { id: 'rating', kind: 'label', text: `${capacity} mA`, x, y: 312, plate: true },
     ],

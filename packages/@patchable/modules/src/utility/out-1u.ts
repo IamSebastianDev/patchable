@@ -1,7 +1,14 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  volume: ['Level', 'How loud it reaches the speakers.'],
+  l: ['Left', 'Audio for the left side. Heard on both while Right is unpatched.'],
+  r: ['Right', 'Audio for the right side.'],
+};
 
 /** To the speakers, in stereo: a lone left input is heard on both sides. */
-export const out1u: ModuleSpec = {
+export const out1u: ModuleSpec = withParts(parts)({
   name: 'MK OUT 1U',
   description: 'Stereo output to the speakers.',
   label: 'OUT',
@@ -39,4 +46,4 @@ export const out1u: ModuleSpec = {
     ['volume', 'amp.gain'],
     ['amp.out', 'speakers.in'],
   ],
-};
+});

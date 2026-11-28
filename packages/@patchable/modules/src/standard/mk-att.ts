@@ -1,10 +1,22 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  a_amount: ['Amount A', 'Scales the signal. Below zero it is turned upside down.'],
+  a_offset: ['Offset A', 'A steady voltage added to the signal.'],
+  a_in: ['In A', 'The signal to scale. Unpatched, only the offset comes out.'],
+  a_out: ['Out A', 'The scaled and shifted signal.'],
+  b_amount: ['Amount B', 'Scales the signal. Below zero it is turned upside down.'],
+  b_offset: ['Offset B', 'A steady voltage added to the signal.'],
+  b_in: ['In B', 'The signal to scale. Unpatched, only the offset comes out.'],
+  b_out: ['Out B', 'The scaled and shifted signal.'],
+};
 
 /**
  * Twice over: a signal scaled or turned upside down, and moved up or down. With
  * nothing patched in, the offset is a steady voltage.
  */
-export const mkAtt: ModuleSpec = {
+export const mkAtt: ModuleSpec = withParts(parts)({
   name: 'MK ATT',
   description: 'Two attenuverters with voltage offsets.',
   label: 'MK ATT',
@@ -54,4 +66,4 @@ export const mkAtt: ModuleSpec = {
     ['b_scale.out', 'b_lamp'],
     ['b_shift.out', 'b_lamp'],
   ],
-};
+});

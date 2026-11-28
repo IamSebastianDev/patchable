@@ -1,7 +1,14 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  volume: ['Volume', 'How loud it reaches the speakers.'],
+  l: ['Left', 'Audio for the left side. Heard on both while Right is unpatched.'],
+  r: ['Right', 'Audio for the right side.'],
+};
 
 /** The way to the speakers, metered and limited. */
-export const mkLoud: ModuleSpec = {
+export const mkLoud: ModuleSpec = withParts(parts)({
   name: 'MK LOUD',
   description: 'Speaker output with metering and limiting.',
   label: 'MK LOUD',
@@ -104,4 +111,4 @@ export const mkLoud: ModuleSpec = {
     ['amp.out', 'limiter1.in'],
     ['limiter1.out', 'speakers.in'],
   ],
-};
+});

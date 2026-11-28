@@ -1,7 +1,15 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  in: ['In', 'The signal to copy.'],
+  one: ['Copy 1', 'A copy of the input.'],
+  two: ['Copy 2', 'A copy of the input.'],
+  three: ['Copy 3', 'A copy of the input.'],
+};
 
 /** One signal, three times over. Passive: it needs no power. */
-export const mult1u: ModuleSpec = {
+export const mult1u: ModuleSpec = withParts(parts)({
   name: 'MK MULT 1U',
   description: 'Splits one signal into three passive outputs.',
   label: 'MULT',
@@ -25,4 +33,4 @@ export const mult1u: ModuleSpec = {
     ['in', 'two'],
     ['in', 'three'],
   ],
-};
+});

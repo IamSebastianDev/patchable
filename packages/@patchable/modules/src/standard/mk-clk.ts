@@ -1,10 +1,25 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  tempo: ['Tempo', 'Beats per minute.'],
+  ticks: ['Per beat', 'Pulses to each beat.'],
+  run: ['Run', 'Stops the clock while off.'],
+  again: ['Reset', 'Starts the count again.'],
+  clock: ['Clock', 'An outside clock, passed on instead of its own.'],
+  reset: ['Reset in', 'Starts the count again at each pulse.'],
+  one: ['x1', 'Every pulse.'],
+  half: ['/2', 'Every second pulse.'],
+  third: ['/3', 'Every third pulse.'],
+  quarter: ['/4', 'Every fourth pulse.'],
+  eighth: ['/8', 'Every eighth pulse.'],
+};
 
 /**
  * A clock and its slower relations. It runs at its own tempo until one is
  * patched in, which it then passes on.
  */
-export const mkClk: ModuleSpec = {
+export const mkClk: ModuleSpec = withParts(parts)({
   name: 'MK CLK',
   description: 'Clock generator with divisions and reset.',
   label: 'MK CLK',
@@ -68,4 +83,4 @@ export const mkClk: ModuleSpec = {
     ['slower.div4', 'quarter'],
     ['slower.div8', 'eighth'],
   ],
-};
+});

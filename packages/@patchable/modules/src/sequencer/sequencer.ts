@@ -1,4 +1,5 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
 
 /** The eight steps, side by side. */
 const steps = [1, 2, 3, 4, 5, 6, 7, 8].map((step) => ({ step, x: 35 + (step - 1) * 50 }));
@@ -32,12 +33,40 @@ const jacks = [
   { id: 'gate', dir: 'out', text: 'Gate', x: 385 },
 ] as const;
 
+const parts: PartTexts = {
+  step1: ['Note 1', 'The pitch of step 1.'],
+  on1: ['Step 1 on', 'Step 1 rests while off.'],
+  step2: ['Note 2', 'The pitch of step 2.'],
+  on2: ['Step 2 on', 'Step 2 rests while off.'],
+  step3: ['Note 3', 'The pitch of step 3.'],
+  on3: ['Step 3 on', 'Step 3 rests while off.'],
+  step4: ['Note 4', 'The pitch of step 4.'],
+  on4: ['Step 4 on', 'Step 4 rests while off.'],
+  step5: ['Note 5', 'The pitch of step 5.'],
+  on5: ['Step 5 on', 'Step 5 rests while off.'],
+  step6: ['Note 6', 'The pitch of step 6.'],
+  on6: ['Step 6 on', 'Step 6 rests while off.'],
+  step7: ['Note 7', 'The pitch of step 7.'],
+  on7: ['Step 7 on', 'Step 7 rests while off.'],
+  step8: ['Note 8', 'The pitch of step 8.'],
+  on8: ['Step 8 on', 'Step 8 rests while off.'],
+  tempo: ['Tempo', 'Beats per minute, at four steps to a beat.'],
+  gate_length: ['Gate length', 'How much of each step the gate stays on.'],
+  run: ['Run', 'Stops the sequence while off.'],
+  reset: ['Reset', 'Goes back to the first step.'],
+  scale: ['Scale', 'The notes the steps are snapped to.'],
+  length: ['Steps', 'How many steps the loop has.'],
+  clock: ['Clock', 'An outside clock: each pulse is a step.'],
+  cv: ['Pitch', 'The pitch of the step, 1 per octave.'],
+  gate: ['Gate', 'On while a step sounds.'],
+};
+
 /**
  * Eight steps with a note, a light and a pad each. It keeps its own time until a
  * clock is patched in; `Pitch` goes to an oscillator that takes 1 per octave and
  * `Gate` to an envelope or a VCA.
  */
-export const sequencer: ModuleSpec = {
+export const sequencer: ModuleSpec = withParts(parts)({
   name: 'Sequencer',
   description: 'Eight-step sequencer for pitch and gate patterns.',
   label: 'SEQ·8',
@@ -132,4 +161,4 @@ export const sequencer: ModuleSpec = {
     ]),
     ['scale_to.out', 'cv'],
   ],
-};
+});

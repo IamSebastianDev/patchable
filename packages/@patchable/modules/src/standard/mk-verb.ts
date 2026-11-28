@@ -1,9 +1,17 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  decay: ['Decay', 'How long the room rings, in seconds.'],
+  mix: ['Mix', 'From only the dry signal to only the room.'],
+  in: ['In', 'The sound to place in a room.'],
+  out: ['Out', 'The sound in its room.'],
+};
 
 /**
  * A room around whatever comes in: how long it rings, and how much is heard.
  */
-export const mkVerb: ModuleSpec = {
+export const mkVerb: ModuleSpec = withParts(parts)({
   name: 'MK VERB',
   description: 'Reverb effect for adding space.',
   label: 'MK VERB',
@@ -48,4 +56,4 @@ export const mkVerb: ModuleSpec = {
     ['mix', 'room.mix'],
     ['room.out', 'out'],
   ],
-};
+});

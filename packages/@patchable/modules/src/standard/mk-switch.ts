@@ -1,10 +1,21 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  start: ['Input', 'The input that is passed on.'],
+  in1: ['In 1', 'Input 1. Unpatched, it is a rest.'],
+  in2: ['In 2', 'Input 2. Unpatched, it is a rest.'],
+  in3: ['In 3', 'Input 3. Unpatched, it is a rest.'],
+  in4: ['In 4', 'Input 4. Unpatched, it is a rest.'],
+  step: ['Step', 'Each pulse moves on to the next input.'],
+  out: ['Out', 'The input that is chosen.'],
+};
 
 /**
  * One of four inputs at a time: the one chosen, moved on by each pulse at Step.
  * It goes round all four, and one with nothing patched in is a rest.
  */
-export const mkSwitch: ModuleSpec = {
+export const mkSwitch: ModuleSpec = withParts(parts)({
   name: 'MK SWITCH',
   description: 'Steps through four inputs with each pulse.',
   label: 'MK SW',
@@ -48,4 +59,4 @@ export const mkSwitch: ModuleSpec = {
     ['step', 'pick.step'],
     ['pick.out', 'out'],
   ],
-};
+});

@@ -1,9 +1,17 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  rise: ['Rise', 'Seconds it takes to go up by 1.'],
+  fall: ['Fall', 'Seconds it takes to go down by 1.'],
+  in: ['In', 'The signal to work on.'],
+  out: ['Out', 'The signal with its changes slowed down.'],
+};
 
 /**
  * Slows a voltage down: the seconds it takes to rise, or to fall, by 1.
  */
-export const mkSlew: ModuleSpec = {
+export const mkSlew: ModuleSpec = withParts(parts)({
   name: 'MK SLEW',
   description: 'Smooths changes in voltage.',
   label: 'MK SLEW',
@@ -27,4 +35,4 @@ export const mkSlew: ModuleSpec = {
     ['fall', 'glide.fall'],
     ['glide.out', 'out'],
   ],
-};
+});

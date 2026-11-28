@@ -1,7 +1,13 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  tune: ['Tune', 'The pitch, in Hz.'],
+  out: ['Out', 'A sine wave.'],
+};
 
 /** One oscillator and a knob to tune it, in Hertz. */
-export const oscillator: ModuleSpec = {
+export const oscillator: ModuleSpec = withParts(parts)({
   name: 'Oscillator',
   label: 'VCO',
   category: 'Sources',
@@ -17,4 +23,4 @@ export const oscillator: ModuleSpec = {
     ['tune', 'osc.frequency'],
     ['osc.out', 'out'],
   ],
-};
+});

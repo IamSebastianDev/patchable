@@ -1,7 +1,17 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  frequency: ['Cutoff', 'What lies above this frequency, in Hz, is taken away.'],
+  knob2: ['Resonance', 'Emphasises the frequencies around the cutoff.'],
+  knob1: ['CV amount', 'How far CV moves the cutoff, in cents.'],
+  in1: ['In', 'The sound to filter.'],
+  in2: ['CV', 'A voltage that sweeps the cutoff, such as an envelope or LFO.'],
+  out1: ['Out', 'The filtered sound.'],
+};
 
 /** A resonant low-pass filter whose cutoff CV can sweep. */
-export const mkFltr: ModuleSpec = {
+export const mkFltr: ModuleSpec = withParts(parts)({
   name: 'MK FLTR',
   description: 'Resonant low-pass filter with cutoff modulation.',
   category: 'Filters',
@@ -146,4 +156,4 @@ export const mkFltr: ModuleSpec = {
     ['knob1', 'gain1.gain'],
     ['in2', 'gain1.in'],
   ],
-};
+});

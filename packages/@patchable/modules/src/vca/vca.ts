@@ -1,10 +1,18 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  level: ['Level', 'How much gets through with nothing at CV.'],
+  in: ['In', 'The signal whose loudness is set.'],
+  cv: ['CV', 'Added to Level: an envelope here shapes a note.'],
+  out: ['Out', 'The signal at its new level.'],
+};
 
 /**
  * A volume that voltage turns: what comes in goes out as loud as `cv` says, on
  * top of the knob.
  */
-export const vca: ModuleSpec = {
+export const vca: ModuleSpec = withParts(parts)({
   name: 'VCA',
   label: 'VCA',
   category: 'Utility',
@@ -26,4 +34,4 @@ export const vca: ModuleSpec = {
     ['cv', 'amp.gain'],
     ['amp.out', 'out'],
   ],
-};
+});

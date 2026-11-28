@@ -1,10 +1,21 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  time: ['Time', 'The time between echoes, in seconds.'],
+  feedback: ['Repeat', 'How much of each echo goes round again.'],
+  mix: ['Mix', 'From only the dry signal to only the echoes.'],
+  tone: ['Tone', 'Each repeat loses what lies above this frequency, in Hz.'],
+  time_cv: ['Time CV', 'Moves the delay time: 1 is a tenth of a second.'],
+  in: ['In', 'The sound to echo.'],
+  out: ['Out', 'The sound with its echoes.'],
+};
 
 /**
  * Echoes, each repeat a little duller than the last: what comes out of the delay
  * goes round again. A volt at Time CV is a tenth of a second.
  */
-export const mkDelay: ModuleSpec = {
+export const mkDelay: ModuleSpec = withParts(parts)({
   name: 'MK DELAY',
   description: 'Delay effect with time and feedback controls.',
   label: 'MK DELAY',
@@ -77,4 +88,4 @@ export const mkDelay: ModuleSpec = {
     ['amount.out', 'less.in'],
     ['less.out', 'dry.gain'],
   ],
-};
+});

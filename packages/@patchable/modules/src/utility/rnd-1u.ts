@@ -1,7 +1,14 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  noise: ['Noise', 'White noise.'],
+  trig: ['Trig', 'Takes a new random voltage at each pulse.'],
+  step: ['Step', 'The random voltage last taken.'],
+};
 
 /** Noise, and a random voltage taken from it at each trigger. */
-export const rnd1u: ModuleSpec = {
+export const rnd1u: ModuleSpec = withParts(parts)({
   name: 'MK RND 1U',
   description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',
@@ -29,4 +36,4 @@ export const rnd1u: ModuleSpec = {
     ['hold.out', 'step'],
     ['trig', 'lamp'],
   ],
-};
+});

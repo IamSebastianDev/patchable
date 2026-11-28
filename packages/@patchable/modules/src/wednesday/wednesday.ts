@@ -1,4 +1,5 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
 
 type Placed = { readonly id: string; readonly text: string; readonly x: number };
 
@@ -117,6 +118,30 @@ const constant = (id: string, offset: number) => ({
 });
 const shape = (id: string, curve: string) => ({ id, type: 'shaper', params: { curve } });
 
+const parts: PartTexts = {
+  x: ['X', 'Chooses and shapes the melody.'],
+  y: ['Y', 'Chooses and shapes the melody too.'],
+  density: ['Density', 'How many of the steps sound.'],
+  range: ['Range', 'How far the melody spreads in pitch.'],
+  slide: ['Slide', 'How slowly the sliding notes glide.'],
+  tempo: ['Tempo', 'Beats per minute.'],
+  ticks: ['Ticks', 'Steps to each beat.'],
+  loop: ['Loop', 'Steps before the melody comes round again.'],
+  algo: ['Way', 'How the melody is made.'],
+  scale: ['Scale', 'The notes the melody uses.'],
+  clock: ['Clock', 'An outside clock: each pulse is a step.'],
+  reset: ['Reset', 'Starts the loop again.'],
+  x_in: ['X CV', 'Added to X.'],
+  y_in: ['Y CV', 'Added to Y.'],
+  density_in: ['Density CV', 'Added to Density.'],
+  note: ['Note', 'The pitch, 1 per octave.'],
+  vel: ['Velocity', 'How hard each note is played, higher on accents.'],
+  gate: ['Gate', 'On while a step sounds.'],
+  acc: ['Accent', 'On for the accented steps.'],
+  beat: ['Beat', 'A pulse every fourth step.'],
+  start: ['Loop start', 'A pulse as the loop begins.'],
+};
+
 /**
  * A procedural sequencer: no notes are set, they follow from where the knobs
  * stand. The same settings always play the same loop. `X` and `Y` choose and
@@ -126,7 +151,7 @@ const shape = (id: string, curve: string) => ({ id, type: 'shaper', params: { cu
  * Everything in it is a general part: a counter, chance that repeats, and
  * arithmetic.
  */
-export const wednesday: ModuleSpec = {
+export const wednesday: ModuleSpec = withParts(parts)({
   name: 'Wednesday',
   description: 'Procedural sequencer for repeating melodies and gates.',
   label: 'WEDNESDAY',
@@ -364,4 +389,4 @@ export const wednesday: ModuleSpec = {
     ['seq.gate', 'beats.clock'],
     ['beats.div4', 'beat'],
   ],
-};
+});

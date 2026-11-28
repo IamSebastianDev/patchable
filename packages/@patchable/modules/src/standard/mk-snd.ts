@@ -1,7 +1,19 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  knobfreq: ['Frequency', 'The pitch of all four waves, in Hz.'],
+  knobtune: ['Tune', 'Fine tuning in cents, up to an octave either way.'],
+  knobcv: ['CV amount', 'How far CV moves the pitch, in cents. At 1200 it is 1 per octave.'],
+  incv: ['CV', 'A voltage that moves the pitch, for sequencers and modulation.'],
+  outsine: ['Sine', 'The smoothest wave, with no overtones.'],
+  outtri: ['Triangle', 'A soft wave with a few overtones.'],
+  outsaw: ['Saw', 'A bright wave, good for filtering.'],
+  outsq: ['Square', 'A hollow, buzzing wave.'],
+};
 
 /** An oscillator with an output per waveform, tuned together and by CV. */
-export const mkSnd: ModuleSpec = {
+export const mkSnd: ModuleSpec = withParts(parts)({
   name: 'MK SND',
   description: 'Oscillator with sine, triangle, saw and square outputs.',
   category: 'Sources',
@@ -201,4 +213,4 @@ export const mkSnd: ModuleSpec = {
     ['sq.out', 'outsq'],
     ['gain1.out', 'sq.detune'],
   ],
-};
+});

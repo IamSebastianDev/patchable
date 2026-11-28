@@ -20,6 +20,8 @@ export const mkPwr: ModuleSpec = {
     {
       kind: 'switch',
       id: 'power',
+      name: 'Power',
+      description: 'Switches on the modules this supply feeds.',
       x: 45,
       y: 296,
       options: ['off', 'on'],

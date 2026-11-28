@@ -1,10 +1,23 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  tempo: ['Tempo', 'Beats per minute of its own clock.'],
+  smooth: ['Smooth', 'Seconds Soft takes to move by 1.'],
+  clock: ['Clock', 'An outside clock, used instead of its own.'],
+  stepped: ['Step', 'A new random voltage on each beat.'],
+  smoothed: ['Soft', 'The same voltages, gliding from one to the next.'],
+  gate: ['Gate', 'A pulse on each beat.'],
+  hold_in: ['Sample in', 'The signal to take samples of.'],
+  hold_trig: ['Trig', 'Takes a sample at each pulse.'],
+  hold_out: ['Held', 'The last sample taken.'],
+};
 
 /**
  * A new random voltage at every beat, as steps and smoothed, with its own tempo
  * until a clock is patched in. Below, a sample and hold for any other signal.
  */
-export const mkRnd: ModuleSpec = {
+export const mkRnd: ModuleSpec = withParts(parts)({
   name: 'MK RND',
   description: 'Clocked random voltages and sample and hold.',
   label: 'MK RND',
@@ -77,4 +90,4 @@ export const mkRnd: ModuleSpec = {
     ['hold_trig', 'hold.trigger'],
     ['hold.out', 'hold_out'],
   ],
-};
+});

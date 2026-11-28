@@ -1,7 +1,14 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { type PartTexts, withParts } from '../parts/with-parts.js';
+
+const parts: PartTexts = {
+  amount: ['Amount', 'Scales the signal. Below zero it is turned upside down.'],
+  in: ['In', 'The signal to work on.'],
+  out: ['Out', 'The scaled signal.'],
+};
 
 /** A signal scaled down, or turned upside down. */
-export const att1u: ModuleSpec = {
+export const att1u: ModuleSpec = withParts(parts)({
   name: 'MK ATT 1U',
   description: 'Attenuates or inverts a signal.',
   label: 'ATT',
@@ -23,4 +30,4 @@ export const att1u: ModuleSpec = {
     ['amount', 'scale.gain'],
     ['scale.out', 'out'],
   ],
-};
+});
