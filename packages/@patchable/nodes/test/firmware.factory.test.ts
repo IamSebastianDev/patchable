@@ -64,8 +64,7 @@ test('says which line does not run, and goes silent', async () => {
 test('says what does not compile', async () => {
   const { fault } = await run('return +;');
 
-  expect(fault?.message).toMatch(/^SyntaxError/);
-  expect(fault?.line).toBeUndefined();
+  expect(fault).toEqual({ message: 'SyntaxError: Unexpected token', line: 1 });
 });
 
 test('keeps playing the old code when new code does not compile', async () => {
@@ -89,4 +88,38 @@ test('runs with no cable on any output, so that it can still show and say', asyn
   await arrive();
 
   expect(node.fault!()?.message).toMatch(/^ReferenceError/);
+});
+
+test.each([
+  ['while', 'while (true) {}'],
+  ['for', 'for (;;);'],
+  ['do', 'do state.n = 1; while (true);'],
+  ['nested, with the error caught', 'while (true) { try { while (true) {} } catch {} }'],
+])('stops a loop that does not end: %s', async (_name, code) => {
+  const { fault, samples } = await run(`\n${code}\nreturn 1;`);
+
+  expect(fault).toEqual({ message: 'RangeError: a loop ran too long', line: 2 });
+  expect(samples.at(-1)).toBe(0);
+});
+
+test('lets loops that end run as they are', async () => {
+  const code = `let sum = 0;
+outer: for (const a of [1, 2]) for (let i = 0; i < 9; i += 1) {
+  if (i > a) continue outer;
+  sum += 1;
+}
+return sum / 10;`;
+  const { fault, samples } = await run(code);
+
+  expect([fault, samples.at(-1)]).toEqual([undefined, 0.5]);
+});
+
+test('has room to fill a long memory at once', async () => {
+  const code = `state.tape ??= Array.from({ length: 96000 }, () => 0);
+if (!state.ready) for (let i = 0; i < 96000; i += 1) state.tape[i] = 0.5;
+state.ready = true;
+return state.tape[95999];`;
+  const { fault, samples } = await run(code);
+
+  expect([fault, samples.at(-1)]).toEqual([undefined, 0.5]);
 });

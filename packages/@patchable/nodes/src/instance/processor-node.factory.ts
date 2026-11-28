@@ -1,6 +1,7 @@
 import type { Fault, NodeManifest } from '@patchable/spec';
 import type { InputBinding } from './input-binding.factory.js';
 import type { NodeInstance, Params } from './node-instance.factory.js';
+import type { Prepared } from './prepared.js';
 import { processorLoader } from './processor-loader.factory.js';
 import { signalInput } from './signal-input.factory.js';
 
@@ -15,7 +16,11 @@ type Processor = {
   readonly name: string;
   readonly source: string;
   readonly manifest: NodeManifest;
+  /** For one with code: makes it ready, here, before the processor gets it. */
+  readonly prepare?: (code: string) => Prepared;
 };
+
+const asWritten = (code: string): Prepared => ({ code });
 
 /**
  * Binds a processor once, and returns the factory of its nodes. Its `sig` inputs
@@ -32,7 +37,7 @@ type Processor = {
  * there from the start. Only the inputs that are wired are joined to it, so that
  * it can tell which are not.
  */
-export const processorNode = ({ name, source, manifest }: Processor) => {
+export const processorNode = ({ name, source, manifest, prepare = asWritten }: Processor) => {
   const load = processorLoader(source);
   const ports = Object.entries(manifest.inputs);
   const signals = ports.flatMap(([port, { type }]) => (type === 'sig' ? [port] : []));
@@ -51,13 +56,18 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
     let disposed = false;
     // The latest the processor has said, for those that say anything.
     let latest: unknown;
-    let fault: Fault | undefined;
+    // What the processor says is wrong, and why code never reached it: apart, as
+    // what it says of older code may arrive after.
+    let thrown: Fault | undefined;
+    let unreadable: Fault | undefined;
     const hear = ({ data }: MessageEvent<unknown>) => {
-      if (isReport(data)) return ({ fault } = data);
+      if (isReport(data)) return ({ fault: thrown } = data);
 
       latest = data;
     };
-    let written = code ?? manifest.code?.default;
+    // The code as written, and the latest of it that could be made ready.
+    let written: string | undefined;
+    let compiled: string | undefined;
     // Only what is heard is run: this hears a node, and lets nothing through.
     const unheard = manifest.code && new GainNode(context, { gain: 0 });
     unheard?.connect(context.destination);
@@ -92,6 +102,23 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
       if (initial !== undefined) inputs[port]!.set?.(initial);
     });
 
+    // Code that cannot be made ready leaves what was running.
+    const rewrite = (next: string | undefined) => {
+      const text = next ?? manifest.code?.default;
+      if (text === undefined || text === written) return;
+
+      written = text;
+      const ready = prepare(text);
+      ({ fault: unreadable } = ready);
+      if (ready.code === undefined) return;
+
+      compiled = ready.code;
+      // A port to the audio thread has no origin to name.
+      // oxlint-disable-next-line unicorn/require-post-message-target-origin
+      node?.port.postMessage({ code: compiled });
+    };
+    rewrite(code);
+
     const insert = async () => {
       await load(context);
       if (disposed) return;
@@ -101,7 +128,7 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
         numberOfOutputs: sounded.length,
         outputChannelCount: sounded.map(() => 1),
         // Goes along, so that it is there from the first sample.
-        processorOptions: { code: written },
+        processorOptions: { code: compiled },
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
@@ -115,16 +142,6 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
     };
     const ready = insert();
 
-    const rewrite = (next: string | undefined) => {
-      const text = next ?? manifest.code?.default;
-      if (text === written) return;
-
-      written = text;
-      // A port to the audio thread has no origin to name.
-      // oxlint-disable-next-line unicorn/require-post-message-target-origin
-      node?.port.postMessage({ code: text });
-    };
-
     const dispose = () => {
       disposed = true;
       // A port to the audio thread has no origin to name.
@@ -135,7 +152,7 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
       );
     };
 
-    const coded = manifest.code && { rewrite, fault: () => fault };
+    const coded = manifest.code && { rewrite, fault: () => unreadable ?? thrown };
     const outputs = Object.fromEntries(ends);
 
     return { inputs, outputs, ready, view: () => latest, ...coded, dispose };

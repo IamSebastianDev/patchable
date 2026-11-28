@@ -23,7 +23,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@patchable/spec": "*"
+    "@patchable/spec": "*",
+    "acorn": "^8.19.0"
   },
   "devDependencies": {
     "@repository/configs": "*"

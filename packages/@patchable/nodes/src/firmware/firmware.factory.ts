@@ -1,15 +1,22 @@
 import { processorNode } from '../instance/processor-node.factory.js';
 import { processorSource } from '../instance/processor-source.js';
 import { firmware } from './firmware.manifest.js';
+import { guardLoops } from './guard-loops.js';
 
 const NAME = 'patchable-firmware';
 /** As far as a signal goes either way: well past audio, and any pitch. */
 const LIMIT = 10;
+/**
+ * As many rounds of its loops as the code gets for a block of 128 samples: more
+ * than there is time for in earnest, and enough to fill a long memory at once.
+ */
+const ROUNDS = 1_000_000;
 
 /*
  * The code is compiled here, on the audio thread, where there is no page to
  * reach. Code that does not compile leaves what was running; code that throws is
  * set aside, with whatever it kept, until other code arrives. Either is said.
+ * A loop that runs on is made to throw, as nothing outside could stop it.
  */
 const source = processorSource({
   name: NAME,
@@ -34,6 +41,11 @@ const source = processorSource({
       return this.high[slot] && !was;
     };
     this.show = (value) => { this.shown = value; };
+    this.rounds = 0;
+    this.loop = () => {
+      this.rounds += 1;
+      if (this.rounds > ${ROUNDS}) throw new RangeError('a loop ran too long');
+    };
 
     // Where a line of the code is, past the three lines written ahead of it.
     this.report = (error) => {
@@ -49,7 +61,7 @@ const source = processorSource({
     this.compile = (code) => {
       try {
         this.tick = new Function(
-          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show',
+          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop',
           '"use strict";\\n' + code,
         );
         this.report();
@@ -57,7 +69,9 @@ const source = processorSource({
         this.report(error);
       }
     };
-    this.compile(options.processorOptions.code);
+    // There is none where what was written could not be read.
+    const { code } = options.processorOptions;
+    if (code !== undefined) this.compile(code);
   `,
   hear: `this.compile(data.code);`,
   block: `
@@ -65,13 +79,16 @@ const source = processorSource({
 
     for (let port = 0; port < 8; port += 1) this.set[port] = parameters['p' + (port + 1)][0];
 
+    this.rounds = 0;
+
     try {
       for (let i = 0; i < 128; i += 1) {
         for (let port = 0; port < 8; port += 1) this.heard[port] = inputs[port][0]?.[i] ?? 0;
         this.out.fill(0);
 
         const result = this.tick(
-          this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show);
+          this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
+          this.loop);
         if (typeof result === 'number') this.out[0] = result;
 
         for (let port = 0; port < 4; port += 1) {
@@ -97,4 +114,9 @@ const source = processorSource({
   `,
 });
 
-export const createFirmware = processorNode({ name: NAME, source, manifest: firmware });
+export const createFirmware = processorNode({
+  name: NAME,
+  source,
+  manifest: firmware,
+  prepare: guardLoops,
+});

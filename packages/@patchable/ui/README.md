@@ -155,8 +155,9 @@ A node that runs code, `firmware`, has it under the stage, in a drawer that
 stays while the module runs. Apply, Cmd or Ctrl with Enter, or leaving the field
 takes it; a running module gets it without stopping, and what is wrong with it is
 said underneath. The code is saved with the module. It runs once per sample on
-the audio thread, with no page to reach. **A loop that never ends freezes the
-tab**, so save first.
+the audio thread, with no page to reach. Its loops share a million rounds for
+each block of 128 samples, past which it stops with an error. What takes long
+without a loop, such as deep recursion, can still freeze the tab.
 
 Given a `bench`, the workshop shows its rail of sources and listeners down the left, with what
 the module would draw, and a run button: running, the module is played and patched to the rail by hand; any change
