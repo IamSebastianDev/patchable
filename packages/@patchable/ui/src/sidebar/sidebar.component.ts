@@ -143,7 +143,7 @@ export const Sidebar = (props: WorkshopProps) => {
           class="rail-button"
           title="Delete the selection"
           data-part="remove"
-          disabled="${derived(editor.selection, (selected) => selected === undefined)}"
+          disabled="${derived(editor.chosen, (all) => all.length === 0)}"
           ${on('click', editor.removeSelected)}
         >
           ${Icon({ src: Trash2 })}

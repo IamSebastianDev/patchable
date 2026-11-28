@@ -13,7 +13,8 @@ export type Drag = {
 };
 
 type Options = {
-  readonly onGrab: () => void;
+  /** Answers `false` where the press is not the start of a drag. */
+  readonly onGrab: (down: PointerEvent) => boolean | void;
   readonly onDrag: (drag: Drag) => void;
   /** Let go. `undefined` for a mere click, or a gesture taken away. */
   readonly onDrop: (drag: Drag | undefined) => void;
@@ -27,7 +28,7 @@ export const movable = ({ onGrab, onDrag, onDrop }: Options) =>
   createDirective<HTMLElement>((element) => {
     const press = (down: PointerEvent) => {
       down.preventDefault();
-      onGrab();
+      if (onGrab(down) === false) return undefined;
 
       // The pointer moves on screen, the element in the zoomed canvas.
       const scale = scaleOf(element);

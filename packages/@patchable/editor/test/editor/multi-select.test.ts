@@ -1,0 +1,29 @@
+import { expect, test } from 'vitest';
+import { createEditor } from '../../src/editor/create-editor.js';
+
+test('chooses several, with no one selection while there are', () => {
+  const editor = createEditor();
+  const [first, second] = editor.model().controls();
+
+  editor.select(first);
+  editor.toggle(second!);
+  expect([editor.chosen(), editor.selection()]).toEqual([[first, second], undefined]);
+
+  editor.toggle(first!);
+  expect(editor.selection()).toBe(second);
+});
+
+test('keeps controls and nodes apart, and removes all that is chosen', () => {
+  const editor = createEditor();
+  const [first, second] = editor.model().controls();
+  editor.toggle(first!);
+  editor.toggle(editor.model().nodes()[0]!);
+  expect(editor.chosen()).toHaveLength(1);
+
+  editor.select(first);
+  editor.toggle(second!);
+  const count = editor.model().controls().length;
+  editor.removeSelected();
+
+  expect([editor.model().controls().length, editor.chosen()]).toEqual([count - 2, []]);
+});

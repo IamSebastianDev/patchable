@@ -47,7 +47,7 @@ type GroupProps = {
 
 /** Rows that can swap places, the one drawn on top first. */
 const Group = ({ editor, title, part, rows, hidden }: GroupProps) => {
-  const { selection, select, model, reorder } = editor;
+  const { chosen, select, toggle, model, reorder } = editor;
   const held: { item: Selection | undefined } = { item: undefined };
 
   const move = (item: Selection, target: Selection) => {
@@ -61,8 +61,10 @@ const Group = ({ editor, title, part, rows, hidden }: GroupProps) => {
       type="button"
       class="layer"
       data-layer="${item.id}"
-      data-selected="${derived(selection, (current) => current === item)}"
-      ${on('click', () => select(item))}
+      data-selected="${derived(chosen, (all) => all.includes(item))}"
+      ${on('click', ({ shiftKey, metaKey, ctrlKey }: MouseEvent) =>
+        (shiftKey || metaKey || ctrlKey ? toggle : select)(item),
+      )}
       ${sortable({ item, held, onMove: move })}
     >
       ${Icon({ src: icon, size: 16 })}

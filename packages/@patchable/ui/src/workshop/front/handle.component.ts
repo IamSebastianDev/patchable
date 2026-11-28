@@ -48,7 +48,7 @@ const clamp = (value: number, size: number) => Math.min(size, Math.max(0, value)
  * or patching.
  */
 export const Handle = ({ editor, model, layout, control, guides }: HandleProps) => {
-  const { selection, select } = editor;
+  const { chosen } = editor;
   const at = layout.controlAt(control);
 
   const lines = () =>
@@ -71,10 +71,10 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
     editor,
     item: control,
     at,
+    placeOf: (other) => ('ports' in other ? layout.nodeAt(other) : layout.controlAt(other))(),
     lines,
     within,
     guides,
-    onGrab: () => select(control),
   });
 
   // Handles whose box follows a size are styled; the rest have it as classes.
@@ -92,7 +92,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
       }"
       data-handle="${control.id}"
       data-look="${control.kind === 'meter' ? control.style : control.kind === 'switch' ? control.appearance : ''}"
-      data-selected="${derived(selection, (current) => current === control)}"
+      data-selected="${derived(chosen, (all) => all.includes(control))}"
       style="${style}"
       ${movable(dragging)}
     ></div>

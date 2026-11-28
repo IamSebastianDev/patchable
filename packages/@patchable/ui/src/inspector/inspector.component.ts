@@ -1,6 +1,6 @@
 import { combined, derived } from '@grainular/grains';
 import { $each, html, type ComponentFragment } from '@grainular/nord';
-import type { ControlModel, Editor, ModuleModel, NodeModel } from '@patchable/editor';
+import type { ControlModel, Editor, ModuleModel, NodeModel, Selection } from '@patchable/editor';
 import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import { BaseForm } from './forms/base-form.component.js';
 import type { ControlFormProps } from './forms/control-form-props.js';
@@ -8,6 +8,7 @@ import { kindForms } from './forms/kind-forms.js';
 import { ModuleForm } from './forms/module-form.component.js';
 import { NodeBaseForm } from './forms/node-base-form.component.js';
 import { nodeForms } from './forms/node-forms.js';
+import { SeveralForm } from './forms/several-form.component.js';
 
 // Node types are plain strings on the model, which was built from valid ones.
 const formsByType: Readonly<Record<string, (node: NodeModel) => ComponentFragment>> = nodeForms;
@@ -22,6 +23,9 @@ type Context = {
   readonly model: ModuleModel;
   readonly layout: ModelLayout;
 };
+
+const isSeveral = (item: Subject | readonly Selection[]): item is readonly Selection[] =>
+  Array.isArray(item);
 
 /** What kind of part something is, in words. */
 const partOf = (subject: Subject) => {
@@ -51,14 +55,29 @@ const formFor = (subject: Subject, { model, layout, quietly }: Context) => {
 
 /** The form of what is selected: a control, a node, or else the module. */
 export const Inspector = ({ editor }: { readonly editor: Editor }) => {
-  const { model, selection, quietly } = editor;
+  const { model, chosen, quietly } = editor;
 
-  // Keyed by the object itself: each thing gets its own form, bound to its grains.
-  const subject = derived(combined([selection, model]), ([selected, current]) => [
-    selected ?? current,
+  // Keyed by the object itself: each thing gets its own form, bound to its
+  // grains. Several together are keyed by the list of them.
+  const subject = derived(combined([chosen, model]), ([items, current]) => [
+    items.length > 1 ? items : (items[0] ?? current),
   ]);
 
-  const form = (item: Subject) => {
+  const several = (items: readonly Selection[]) => html`
+    <div class="grid gap-2">
+      <div class="grid grid-fields items-center gap-2">
+        <span class="text-muted text-xs">part</span>
+        <span class="text-accent text-xs font-bold" data-part="part-type">
+          ${items.length} parts
+        </span>
+      </div>
+      ${SeveralForm({ model: model(), items })}
+    </div>
+  `;
+
+  const form = (item: Subject | readonly Selection[]) => {
+    if (isSeveral(item)) return several(item);
+
     const current = model();
     return html`<div class="grid gap-2">
       ${partRow(item)} ${formFor(item, { model: current, layout: layoutModel(current), quietly })}

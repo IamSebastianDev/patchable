@@ -23,7 +23,7 @@ const within = ({ x, y }: Point) => ({ x: Math.max(0, x), y: Math.max(0, y) });
 
 /** A node on the board, dragged by any part of it, with its ports by name. */
 export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
-  const { selection, select } = editor;
+  const { chosen } = editor;
   const at = layout.nodeAt(node);
   const height = chipHeight(node);
 
@@ -31,10 +31,10 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
     editor,
     item: node,
     at,
+    placeOf: (other) => ('ports' in other ? layout.nodeAt(other) : layout.controlAt(other))(),
     lines: () => nodeLines({ node, model, layout }),
     within,
     guides,
-    onGrab: () => select(node),
   });
 
   const style = derived(
@@ -53,7 +53,7 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
     <div
       class="bg-chip data-[selected=true]:outline-accent absolute cursor-move touch-none rounded-sm data-[selected=true]:outline-2"
       data-chip="${node.id}"
-      data-selected="${derived(selection, (current) => current === node)}"
+      data-selected="${derived(chosen, (all) => all.includes(node))}"
       style="${style}"
       ${movable(dragging)}
     >

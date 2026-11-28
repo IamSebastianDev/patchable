@@ -54,7 +54,8 @@ on the back, with an inspector, the file actions and the spec as JSON beside it.
 
 A click on bare canvas or panel, or Escape, deselects.
 
-Dragging snaps controls and nodes into line, with guides; hold Alt to place
+Shift, Cmd or Ctrl with a click chooses several, which move, delete and take a
+colour or size together. Dragging snaps controls and nodes into line, with guides; hold Alt to place
 freely.
 
 Modules are imported and exported as JSON files, under Source. A file that is not

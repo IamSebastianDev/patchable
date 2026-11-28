@@ -9,11 +9,12 @@ type Options = {
   readonly by: Point;
 };
 
-/** Moves the selected control or node by a few pixels. */
-export const nudge = ({ editor: { selection }, layout, by }: Options) => {
-  const current = selection();
-  if (!current) return;
-
-  const { x, y } = 'ports' in current ? layout.nodeAt(current)() : layout.controlAt(current)();
-  moveTo(current, { x: x + by.x, y: y + by.y });
-};
+/** Moves whatever is chosen by a few pixels. */
+export const nudge = ({ editor: { chosen }, layout, by }: Options) =>
+  chosen()
+    // Where they all are, before any of them moves.
+    .map((item) => ({
+      item,
+      at: ('ports' in item ? layout.nodeAt(item) : layout.controlAt(item))(),
+    }))
+    .forEach(({ item, at }) => moveTo(item, { x: at.x + by.x, y: at.y + by.y }));

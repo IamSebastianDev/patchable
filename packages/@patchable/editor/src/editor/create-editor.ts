@@ -37,7 +37,10 @@ export const createEditor = () => {
 
   // Work starts on a copy of the oscillator; anything else comes from a file.
   const model = create(modelOf(structuredClone(oscillator)));
-  const selection = grain<Selection | undefined>(undefined);
+  /** Everything picked out, controls or nodes but not both. */
+  const chosen = grain<readonly Selection[]>([]);
+  /** The one thing selected, while it is just the one. */
+  const selection = derived(chosen, (all) => (all.length === 1 ? all[0] : undefined));
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
 
@@ -60,7 +63,16 @@ export const createEditor = () => {
   /** Says that a module, as it was written, is now kept under an id. */
   const markSaved = (state: SaveState) => history.quietly(() => saved.set(state));
 
-  const select = (next: Selection | undefined) => selection.set(next);
+  const select = (next: Selection | undefined) => chosen.set(next ? [next] : []);
+
+  /** Adds to what is chosen, or takes out of it. A node and a control start afresh. */
+  const toggle = (item: Selection) =>
+    chosen.update((all) => {
+      if (all.includes(item)) return all.filter((other) => other !== item);
+
+      const alike = all.every((other) => 'ports' in other === 'ports' in item);
+      return alike ? [...all, item] : [item];
+    });
 
   const load = (next: ReturnType<typeof modelOf>) => {
     select(undefined);
@@ -125,13 +137,14 @@ export const createEditor = () => {
   };
 
   const removeSelected = () => {
-    const current = selection();
-    if (!current) return;
-
+    const current = chosen();
     select(undefined);
-    if ('ports' in current) return removeNode(model(), current);
 
-    removeControl(model(), current);
+    current.forEach((item) => {
+      if ('ports' in item) return removeNode(model(), item);
+
+      removeControl(model(), item);
+    });
   };
 
   /** Undo can take away what is selected, which then no longer is. */
@@ -139,8 +152,8 @@ export const createEditor = () => {
     step();
 
     const { controls, nodes } = model();
-    const current = selection();
-    if (current && ![...controls(), ...nodes()].includes(current)) select(undefined);
+    const there = new Set<Selection>([...controls(), ...nodes()]);
+    chosen.update((all) => all.filter((item) => there.has(item)));
   };
 
   const { canUndo, canRedo, quietly } = history;
@@ -155,7 +168,9 @@ export const createEditor = () => {
     saved: readonly(saved),
     unsaved,
     markSaved,
-    selection: readonly(selection),
+    selection,
+    chosen: readonly(chosen),
+    toggle,
     side: readonly(side),
     spec,
     issues,

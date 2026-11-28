@@ -29,7 +29,7 @@ const takeFocus = ({ currentTarget }: Event) => {
  * module is drawn anew.
  */
 export const Stage = ({ editor }: { readonly editor: Editor }) => {
-  const { side, selection, removeSelected } = editor;
+  const { side, removeSelected } = editor;
   const camera = createCamera();
 
   // The layout in use, for the keyboard.
@@ -65,7 +65,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
     if (!by) return removeSelected();
 
     const step = event.shiftKey ? 10 : 1;
-    if (selection()) nudge({ editor, layout: layout!, by: { x: by.x * step, y: by.y * step } });
+    nudge({ editor, layout: layout!, by: { x: by.x * step, y: by.y * step } });
   };
 
   const world = derived(
