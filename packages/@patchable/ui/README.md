@@ -15,7 +15,8 @@ drawn. Only scopes are not yet.
 Switches can be drawn as a toggle or a rotary selector. In the workshop, enter
 their options and optional labels as comma-separated lists; the default is one of
 the option values. A rotary switch snaps to each option as it is turned. The option it
-stands on floats by it, where another can be picked.
+stands on floats by it, where another can be picked. Wired to a number, such as
+a `firmware` node's `p1`, a switch gives the position it stands on, from 0.
 
 Rack and workshop draw every control with the same views, from the same model. A
 `ControlHost` supplies what differs: in a rack, knobs turn the rack's values and

@@ -1,5 +1,6 @@
 import type { InputBinding, NodeInstance } from '@patchable/nodes/factories';
-import type { ModuleSpec } from '@patchable/spec';
+import { manifests } from '@patchable/nodes';
+import { createEndpointResolver, type ModuleSpec } from '@patchable/spec';
 
 type Options = {
   readonly spec: ModuleSpec;
@@ -12,12 +13,15 @@ type Options = {
  * One setter per knob, slider, switch and button. The first three drive every input
  * they are wired to; a button is a signal of its own, and takes 0 or 1.
  * Knobs and sliders take real units, kept within their range; a switch takes the
- * number of an option. Each starts at its default.
+ * number of an option, which it gives a `value` input as it is and an `enum` one
+ * as the option's name. Each starts at its default.
  *
  * While audio is running a turn glides, so it does not click. Before that there
  * is nothing to hear, and the value applies at once.
  */
-export const createSetters = ({ spec: { controls, wires }, nodes, buttons, context }: Options) => {
+export const createSetters = ({ spec, nodes, buttons, context }: Options) => {
+  const { controls, wires } = spec;
+  const resolve = createEndpointResolver({ spec, manifests });
   const inputs = new Map<string, InputBinding>(
     [...nodes].flatMap(([id, node]) =>
       Object.entries(node.inputs).map(([port, input]) => [`${id}.${port}`, input] as const),
@@ -36,7 +40,7 @@ export const createSetters = ({ spec: { controls, wires }, nodes, buttons, conte
     // A display is wired to as well, but there is nothing in audio to set on it.
     wires.flatMap(([from, to]) => {
       const input = from === id ? inputs.get(to) : undefined;
-      return input ? [input] : [];
+      return input ? [{ input, numbered: resolve(to)?.type === 'value' }] : [];
     });
 
   return new Map(
@@ -54,7 +58,10 @@ export const createSetters = ({ spec: { controls, wires }, nodes, buttons, conte
         const { id, options, default: initial = options[0]! } = control;
         const targets = wiredTo(id);
 
-        const set = (index: number) => targets.forEach(apply(options[index]!));
+        const set = (index: number) =>
+          targets.forEach(({ input, numbered }) =>
+            numbered ? input.set?.(index) : apply(options[index]!)(input),
+          );
         set(options.indexOf(initial));
 
         return [[id, set] as const];
@@ -67,7 +74,7 @@ export const createSetters = ({ spec: { controls, wires }, nodes, buttons, conte
 
       const set = (value: number) => {
         const clamped = Math.min(max, Math.max(min, value));
-        targets.forEach(apply(clamped));
+        targets.forEach(({ input }) => apply(clamped)(input));
       };
       set(initial);
 
