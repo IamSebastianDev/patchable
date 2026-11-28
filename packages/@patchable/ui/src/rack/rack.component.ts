@@ -9,7 +9,7 @@ import {
 } from '@patchable/spec';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { scaleOf } from '../shared/scale-of.js';
-import { RowButton } from './row-button.component.js';
+import { RowButtons } from './row-buttons.component.js';
 import { cableAt } from '../cable/cable-at.js';
 import { ContextMenu } from './menu/context-menu.component.js';
 import { menuFor } from './menu/menu-for.js';
@@ -376,16 +376,19 @@ export const Rack = (props: RackProps) => {
             data-world
           >
             <div class="case-side">
-              <div class="absolute top-0 left-0">${FlipButton({ onFlip: turnOver })}</div>
-              <div class="contents" hidden="${derived(side, (current) => current === 'back')}">
-                ${$each(
-                  derived(size, ({ rows }) => Array.from({ length: rows }, (_, row) => row)),
-                ).$as((row) =>
-                  RowButton({ row, size, pointed, onConvert: (at) => void convertRow(at) }),
-                )}
-              </div>
-              <!-- As wide as a button, while there are none to be. -->
-              <span class="w-9"></span>
+              ${$each(
+                derived(size, ({ rows }) => Array.from({ length: rows }, (_, row) => row)),
+              ).$as((row) =>
+                RowButtons({
+                  row,
+                  size,
+                  pointed,
+                  behind: derived(side, (current) => current === 'back'),
+                  onConvert: (at) => void convertRow(at),
+                  // The first row's stack happens to start with turning the case over.
+                  above: row === 0 ? FlipButton({ onFlip: turnOver }) : undefined,
+                }),
+              )}
             </div>
             <div
               class="case"
