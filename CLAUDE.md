@@ -49,4 +49,6 @@ These apply to all code in this repository, including tests and configuration.
 - Pick between components with a dictionary lookup rather than a `switch`.
 - Skip ARIA attributes.
 - Directives are the home for DOM behaviour such as turning and patching.
+- Enhance what HTML already does instead of rebuilding it: start from the native element, such as `dialog`, `details`, `input` or `button`, and add what is missing with a directive.
+- Express state and change with attributes and CSS rather than JavaScript control flow: set `hidden`, `disabled` or a `data-*` attribute and let a selector respond. Reach for `$if` or `$each` only when the elements themselves have to differ.
 
