@@ -4,8 +4,11 @@ import { limiter } from '../limiter/limiter.js';
 import { sequencer } from '../sequencer/sequencer.js';
 import { wednesday } from '../wednesday/wednesday.js';
 import { blank2hp } from './blank-2hp.js';
+import { mkAtt } from './mk-att.js';
 import { mkFltr } from './mk-fltr.js';
+import { mkLfo } from './mk-lfo.js';
 import { mkLoud } from './mk-loud.js';
+import { mkMix } from './mk-mix.js';
 import { mkNoise } from './mk-noise.js';
 import { mkPwr } from './mk-pwr.js';
 import { mkSnd } from './mk-snd.js';
@@ -16,10 +19,13 @@ export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
   sequencer,
   wednesday,
+  mkLfo,
   mkNoise,
   mkFltr,
   envelope,
   mkVlt,
+  mkMix,
+  mkAtt,
   limiter,
   mkLoud,
   mkPwr,
