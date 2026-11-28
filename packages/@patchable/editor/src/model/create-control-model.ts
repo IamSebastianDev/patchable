@@ -147,6 +147,7 @@ const builders: {
     ...base(spec, create),
     type: create(spec.type),
     turn: create(spec.turn),
+    color: create(spec.color),
   }),
   label: (spec, create) => ({
     kind: 'label',

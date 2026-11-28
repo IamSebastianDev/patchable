@@ -153,7 +153,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     kind: 'socket',
     ...base(model),
     type: model.type(),
-    ...present({ turn: model.turn() }),
+    ...present({ turn: model.turn(), color: model.color() }),
   }),
   label: (model) => ({
     kind: 'label',

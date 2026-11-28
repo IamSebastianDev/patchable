@@ -122,9 +122,10 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
 const line = ({ control: { d, width, dashed, filled, color }, at }: ViewProps<'line'>) =>
   Line({ d, width, dashed, filled, color, style: positionStyle(at) });
 
-const socket = ({ control: { type, turn }, at }: ViewProps<'socket'>) =>
+const socket = ({ control: { type, turn, color }, at }: ViewProps<'socket'>) =>
   Socket({
     type,
+    color,
     style: derived(
       combined([positionStyle(at), turn]),
       ([placed, angle]) => `${placed}; rotate: ${angle || 0}deg`,

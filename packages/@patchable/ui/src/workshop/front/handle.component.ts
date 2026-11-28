@@ -43,8 +43,20 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   // Where it starts from, which is what is moved.
   line: 'size-3 -translate-y-1/2',
   // As big as its type of socket, and turned with it.
-  socket:
-    '-translate-y-1/2 data-[look=audio]:size-12 data-[look=midi]:h-14 data-[look=midi]:w-19 data-[look=usb-c]:h-5 data-[look=usb-c]:w-9 data-[look=usb-b]:size-11',
+  socket: [
+    '-translate-y-1/2',
+    'data-[look=audio]:size-12',
+    'data-[look=phones]:size-8',
+    'data-[look=rca]:size-9',
+    'data-[look=xlr]:h-23 data-[look=xlr]:w-20',
+    'data-[look=combo]:h-23 data-[look=combo]:w-20',
+    'data-[look=midi]:h-14 data-[look=midi]:w-19',
+    'data-[look=usb-c]:h-5 data-[look=usb-c]:w-9',
+    'data-[look=usb-b]:size-11',
+    'data-[look=sd]:h-4 data-[look=sd]:w-22',
+    'data-[look=microsd]:h-4 data-[look=microsd]:w-12',
+    'data-[look=dc]:size-10',
+  ].join(' '),
 };
 
 /** What sets the size of a box that has no number for it. */

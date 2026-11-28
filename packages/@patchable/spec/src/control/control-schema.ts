@@ -202,6 +202,8 @@ export const ControlSchema = v.variant('kind', [
     type: v.picklist(socketTypes),
     // How far it is turned in degrees.
     turn: v.optional(NumberSchema),
+    // What the insulator of an RCA socket is moulded in; the others take no notice.
+    color: v.optional(v.picklist(colors)),
   }),
   // Lettering, wherever it is wanted. No control draws a name of its own.
   v.strictObject({

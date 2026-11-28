@@ -80,6 +80,30 @@ export const partGuide: Readonly<Record<Part, Guide>> = {
     description: 'A large audio socket. Only for the look of it: it takes no cable.',
     sample: { id: 'sample', kind: 'socket', type: 'audio' },
   },
+  phones_socket: {
+    title: 'Phones',
+    group: 'Sockets',
+    description: 'A small headphone socket with a round collar. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'phones' },
+  },
+  rca_socket: {
+    title: 'RCA',
+    group: 'Sockets',
+    description: 'A phono socket, with a ring in a colour of your choice. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'rca' },
+  },
+  xlr_socket: {
+    title: 'XLR',
+    group: 'Sockets',
+    description: 'A three pin microphone socket, at least 6 HP wide. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'xlr' },
+  },
+  combo_socket: {
+    title: 'Combo',
+    group: 'Sockets',
+    description: 'XLR and 6.35 mm in one, at least 6 HP wide. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'combo' },
+  },
   midi_socket: {
     title: 'MIDI DIN',
     group: 'Sockets',
@@ -98,6 +122,25 @@ export const partGuide: Readonly<Record<Part, Guide>> = {
     group: 'Sockets',
     description: 'The square USB port of an instrument. Only for the look of it.',
     sample: { id: 'sample', kind: 'socket', type: 'usb-b' },
+  },
+  sd_slot: {
+    title: 'SD card',
+    group: 'Sockets',
+    description:
+      'A slot for a memory card, at least 6 HP wide unless turned. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'sd' },
+  },
+  microsd_slot: {
+    title: 'microSD',
+    group: 'Sockets',
+    description: 'A slot for a tiny memory card. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'microsd' },
+  },
+  dc_socket: {
+    title: 'DC power',
+    group: 'Sockets',
+    description: 'A barrel power inlet. It powers nothing. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'dc' },
   },
   line: {
     title: 'Line',
