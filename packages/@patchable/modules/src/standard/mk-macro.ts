@@ -4,9 +4,18 @@ import { type PartTexts, withParts } from '../parts/with-parts.js';
 const parts: PartTexts = {
   model: ['Model', 'How the sound is made.'],
   tune: ['Tune', 'The note, in semitones from C3.'],
-  harmonics: ['Harmonics', 'Analog: detune. Fold: lopsidedness. FM: ratio. Chord: which chord.'],
-  timbre: ['Timbre', 'Analog: pulse width. Fold: how hard. FM: depth. Chord: inversion.'],
-  morph: ['Morph', 'Analog: saw to pulse. FM: feedback. Fold and chord: sine to saw.'],
+  harmonics: [
+    'Harmonics',
+    'Analog: detune. Fold: lopsidedness. FM: ratio. Chord: which one. Table: bank. Additive: fewer evens. String: ring. Noise: filter type.',
+  ],
+  timbre: [
+    'Timbre',
+    'Analog: pulse width. Fold: how hard. FM: depth. Chord: inversion. Table: wave. Additive: peak. String: brightness. Noise: rate.',
+  ],
+  morph: [
+    'Morph',
+    'Analog: saw to pulse. FM: feedback. Fold, chord: sine to saw. Table: steps. Additive: spread. String: soft pluck. Noise: resonance.',
+  ],
   decay: ['Decay', 'Seconds a struck note takes to die away.'],
   drone: ['Drone', 'On, it sounds without end; off, it waits to be struck.'],
   voct: ['V/Oct', 'The pitch, 1 per octave, added to Tune.'],
@@ -15,7 +24,7 @@ const parts: PartTexts = {
   timbre_cv: ['Timbre CV', 'Added to Timbre.'],
   morph_cv: ['Morph CV', 'Added to Morph.'],
   out: ['Out', 'The sound.'],
-  aux: ['Aux', 'A second take: a sub, another fold, the modulator or the chord’s root.'],
+  aux: ['Aux', 'A second take on the same sound, different for each model.'],
 };
 
 const macros = [
@@ -41,7 +50,7 @@ const jacks = [
  */
 export const mkMacro: ModuleSpec = withParts(parts)({
   name: 'MK MACRO',
-  description: 'Macro oscillator: virtual analogue, wavefolder, FM and chords.',
+  description: 'Macro oscillator with eight ways of making a sound.',
   label: 'MK MACRO',
   category: 'Sources',
   hp: 12,
@@ -54,8 +63,8 @@ export const mkMacro: ModuleSpec = withParts(parts)({
       kind: 'switch',
       appearance: 'rotary',
       style: 'pointer',
-      options: ['analog', 'fold', 'fm', 'chord'],
-      labels: ['Analog', 'Fold', 'FM', 'Chord'],
+      options: ['analog', 'fold', 'fm', 'chord', 'table', 'additive', 'string', 'noise'],
+      labels: ['Analog', 'Fold', 'FM', 'Chord', 'Table', 'Additive', 'String', 'Noise'],
       default: 'analog',
       x: 45,
       y: 98,

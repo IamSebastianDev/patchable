@@ -22,6 +22,7 @@ const source = processorSource({
   start: `
     ${macroModels}
     this.models = MODELS;
+    this.levels = LEVELS;
     this.high = false;
     this.level = 0;
     this.struck = false;
@@ -29,6 +30,17 @@ const source = processorSource({
     this.voice = {
       phases: new Float64Array(4),
       memory: 0,
+      // Whether a note begins with this sample, and whether it sounds without end.
+      strikes: false,
+      drones: false,
+      // What the string and the noise keep.
+      write: 0,
+      burst: 0,
+      soft: 0,
+      clock: 0,
+      held: 0,
+      low: 0,
+      band: 0,
       // Moves a phase on and says where it is.
       turn(index, step) {
         this.phases[index] = (this.phases[index] + step) % 1;
@@ -39,16 +51,20 @@ const source = processorSource({
   block: `
     const [[pitch], [trigger], [drone], [harmonicsCv], [timbreCv], [morphCv]] = inputs;
     const [[out], [aux]] = outputs;
-    const make = this.models[Math.round(parameters.model[0])] ?? this.models[0];
+    const model = Math.round(parameters.model[0]);
+    const make = this.models[model] ?? this.models[0];
+    const raise = this.levels[model] ?? 1;
     const within = (value, cv, i) =>
       Math.max(0, Math.min(1, value + (cv === undefined ? 0 : cv[i])));
     const fade = Math.exp(-1 / (parameters.decay[0] / 4 * sampleRate));
 
     for (let i = 0; i < out.length; i += 1) {
-      const strikes = trigger !== undefined && trigger[i] > 0.5;
-      if (strikes && !this.high) this.struck = true;
-      this.high = strikes;
+      const on = trigger !== undefined && trigger[i] > 0.5;
+      this.voice.strikes = on && !this.high;
+      if (this.voice.strikes) this.struck = true;
+      this.high = on;
       const drones = drone !== undefined && drone[i] > 0.5;
+      this.voice.drones = drones;
 
       // A struck note swells over a couple of milliseconds, not to click.
       if (this.struck) {
@@ -72,7 +88,8 @@ const source = processorSource({
       // A struck note loses its brightness as it dies away, as a plucked thing does.
       const open = drones ? 1 : Math.min(1, 0.03 + loud * loud);
       for (let side = 0; side < 2; side += 1) {
-        this.low[side] += open * (sounds[side] - this.low[side]);
+        const raised = Math.max(-1, Math.min(1, raise * sounds[side]));
+        this.low[side] += open * (raised - this.low[side]);
         (side === 0 ? out : aux)[i] = loud < 0.0005 ? 0 : 0.7 * loud * this.low[side];
       }
     }

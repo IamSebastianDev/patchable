@@ -1,7 +1,7 @@
 import type { NodeManifest } from '@patchable/spec';
 
 /** The ways it can make a sound, in the order a switch steps through them. */
-const models = ['analog', 'fold', 'fm', 'chord'] as const;
+const models = ['analog', 'fold', 'fm', 'chord', 'table', 'additive', 'string', 'noise'] as const;
 
 const macroKnob = { type: 'value', default: 0.5, min: 0, max: 1 } as const;
 

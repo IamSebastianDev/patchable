@@ -56,3 +56,11 @@ test('goes up an octave for each 1 at its pitch', async () => {
 
   expect(crossings(high) / crossings(low)).toBeCloseTo(2, 1);
 });
+
+test('plucks a string afresh at each strike, which rings on by itself', async () => {
+  const params = { model: 'string', harmonics: 1, decay: 4 };
+  const struck = await play({ params, held: { trigger: 1 } });
+
+  expect(loudest(struck, 0, 0.05)).toBeGreaterThan(0.1);
+  expect(loudest(struck, 0.3, 0.35)).toBeGreaterThan(0.02);
+});
