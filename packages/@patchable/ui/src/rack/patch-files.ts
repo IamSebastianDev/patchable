@@ -16,4 +16,8 @@ export type PatchFiles = {
   readonly onSave: (patch: { readonly id?: string; readonly name: string }) => Promise<void>;
   /** Puts a saved patch in the rack, or an empty one for none. */
   readonly onOpen: (id: string | undefined) => void;
+  /** The rack as a file to keep. */
+  readonly onExport: () => { readonly name: string; readonly text: string };
+  /** Puts the patch in a file into the rack; answers why not, if it cannot. */
+  readonly onImport: (text: string) => Promise<string | undefined>;
 };

@@ -34,6 +34,10 @@ The case can be turned over: behind each panel is its board, and a ribbon cable
 runs from each module to a header of the supply. Drag them about by hand; whether
 the rack also plugs modules in by itself is set beside it.
 
+Everything in the rack is also listed beside it, where a click brings a module
+into view. A patch can be exported to a file, which carries its modules, and
+imported again.
+
 ## Patching
 
 Drag from jack to jack, either way round. Grab a patched input to move its cable,

@@ -9,6 +9,7 @@ import { addModuleDialog } from './add-module.dialog.js';
 import { CableSettings } from './cable-settings.component.js';
 import { CaseSizeFields } from './case-size.component.js';
 import type { ModuleChoice } from './module-choice.js';
+import { ModuleList, type ModuleListProps } from './module-list.component.js';
 import { PatchBar } from './patch-bar.component.js';
 import { PowerSettings } from './power-settings.component.js';
 import type { PatchFiles } from './patch-files.js';
@@ -36,7 +37,7 @@ export type RackSidebarProps = {
 
 /** What is set up about a rack, and the rail with what is done to it. */
 export const RackSidebar = (
-  props: RackSidebarProps & { readonly picked: Grain<Cable | undefined> },
+  props: RackSidebarProps & ModuleListProps & { readonly picked: Grain<Cable | undefined> },
 ) => {
   const { screws, size, choices, files, onAdd, onScrews, onResize } = props;
 
@@ -55,6 +56,7 @@ export const RackSidebar = (
     >
       <div class="min-h-0 min-w-0 flex-1 overflow-y-auto">
         ${Collapsible({ title: 'Patch', children: PatchBar(files) })}
+        ${Collapsible({ title: 'Modules', children: ModuleList(props) })}
         ${Collapsible({
           title: 'Case',
           children: html`<div class="grid gap-3">

@@ -7,6 +7,7 @@ export const memoryPatches = () => {
   const current = grain<string | undefined>(undefined);
   const unsaved = grain(false);
   const opened: (string | undefined)[] = [];
+  const imported: string[] = [];
 
   const files: PatchFiles = {
     patches,
@@ -21,7 +22,12 @@ export const memoryPatches = () => {
       opened.push(id);
       current.set(id);
     },
+    onExport: () => ({ name: 'patch.patch.json', text: '{}' }),
+    onImport: async (text) => {
+      imported.push(text);
+      return text === 'nonsense' ? 'That file is not a patch.' : undefined;
+    },
   };
 
-  return { files, patches, current, unsaved, opened };
+  return { files, patches, current, unsaved, opened, imported };
 };

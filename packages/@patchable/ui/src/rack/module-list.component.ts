@@ -1,0 +1,81 @@
+import { combined, derived, flattened, type Grain } from '@grainular/grains';
+import { $each, html, on } from '@grainular/nord';
+import { needsPower, supplyIn } from '@patchable/spec';
+import { Box, Cable, X, Zap } from 'lucide';
+import type { RackModule } from '../panel/rack-module.js';
+import { Icon } from '../shared/icon.component.js';
+import '../layers/layer-list.component.css';
+
+export type ModuleListProps = {
+  readonly modules: Grain<readonly RackModule[]>;
+  /** What is in each header of the supply, a module's id or `''`. */
+  readonly wired: Grain<readonly string[]>;
+  /** The module picked out in the list. */
+  readonly focused: Grain<string | undefined>;
+  readonly onFocus: (id: string, from: HTMLElement) => void;
+  readonly onRemove: (id: string) => void;
+};
+
+/** A supply, something fed by one, or something that needs no feeding. */
+const iconOf = ({ spec }: RackModule) => {
+  if (supplyIn(spec)) return Zap;
+  return needsPower(spec) ? Box : Cable;
+};
+
+const unfed = ({ id, spec }: RackModule, wired: readonly string[]) =>
+  !supplyIn(spec) && needsPower(spec) && !wired.includes(id);
+
+/** In the order they sit in the case, row by row from the left. */
+const inPlace = (modules: readonly RackModule[]) =>
+  modules.toSorted((a, b) => a.at().row - b.at().row || a.at().x - b.at().x);
+
+/** Everything in the rack. A click picks a module out and brings it into view. */
+export const ModuleList = (props: ModuleListProps) => {
+  const { modules, wired, focused, onFocus, onRemove } = props;
+  // Follows where they are, so the order stays that of the case.
+  const placed = flattened(
+    derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
+  );
+  const rows = derived(combined([placed]), () => inPlace(modules()));
+
+  const row = (module: RackModule) => {
+    const { id, spec } = module;
+
+    return html`
+      <div class="flex items-center gap-1">
+        <button
+          type="button"
+          class="layer min-w-0 flex-1"
+          data-module-row="${id}"
+          data-selected="${derived(focused, (current) => current === id)}"
+          ${on('click', ({ currentTarget }) => {
+            if (currentTarget instanceof HTMLElement) onFocus(id, currentTarget);
+          })}
+        >
+          ${Icon({ src: iconOf(module), size: 16 })}
+          <span>${spec.name}</span>
+          <span class="text-muted ml-auto text-label">
+            ${derived(wired, (all) => (unfed(module, all) ? 'no power' : ''))}
+          </span>
+        </button>
+        <button
+          type="button"
+          class="tool px-1!"
+          title="Take ${spec.name} out"
+          data-remove="${id}"
+          ${on('click', () => onRemove(id))}
+        >
+          ${Icon({ src: X, size: 16 })}
+        </button>
+      </div>
+    `;
+  };
+
+  return html`
+    <div class="grid gap-1" data-part="module-list">
+      ${$each(rows)
+        .$as(row)
+        .$empty(() => html`<span class="text-muted text-xs opacity-60">Nothing here.</span>`)}
+    </div>
+  `;
+};

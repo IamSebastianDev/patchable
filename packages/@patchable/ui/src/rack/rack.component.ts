@@ -45,6 +45,23 @@ const nameOf = ({ module, jack }: Plug) => `${module}.${jack}`;
 export const Rack = (props: RackProps) => {
   const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
+  // The module picked out in the list.
+  const focused = grain<string | undefined>(undefined);
+
+  /** Picks a module out and brings the middle of it to the middle of the stage. */
+  const onFocus = (id: string, from: HTMLElement) => {
+    focused.set(id);
+    const view = from.closest('main')!;
+    const stage = view.querySelector('[data-part="stage"]')!.getBoundingClientRect();
+    const found = view.querySelector(`[data-slot="${id}"], [data-board="${id}"]`);
+    if (!found) return;
+
+    const { left, top, width, height } = found.getBoundingClientRect();
+    camera.pan({
+      x: stage.left + stage.width / 2 - (left + width / 2),
+      y: stage.top + stage.height / 2 - (top + height / 2),
+    });
+  };
   const { onConnectPower, onDisconnectPower } = props;
   // Which side of the case is looked at, which is nothing to keep. Neither until
   // it is first turned, so that it does not come on screen turning.
@@ -115,6 +132,7 @@ export const Rack = (props: RackProps) => {
         patching,
         plugged: derived(wired, (ids) => ids.includes(module.id)),
         power,
+        focused: derived(focused, (current) => current === module.id),
         onMove,
         onRemove,
       }),
@@ -173,7 +191,7 @@ export const Rack = (props: RackProps) => {
           </button>
         </div>
       </div>
-      ${RackSidebar({ ...props, picked })}
+      ${RackSidebar({ ...props, picked, focused, onFocus })}
     </main>
   `;
 };

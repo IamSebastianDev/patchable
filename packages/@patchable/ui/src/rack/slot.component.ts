@@ -17,13 +17,15 @@ type SlotProps = {
   /** Whether it has power. */
   readonly plugged: Grain<boolean>;
   readonly power: PowerState;
+  /** Whether it is the one picked out in the list. */
+  readonly focused: Grain<boolean>;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
 };
 
 /** A module in its place in the case, with the way to take it out. */
 export const Slot = (props: SlotProps) => {
-  const { module, patching, plugged, power, onMove, onRemove } = props;
+  const { module, patching, plugged, power, focused, onMove, onRemove } = props;
   const { id, spec, at } = module;
   const style = derived(at, ({ row, x }) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px`);
 
@@ -31,6 +33,7 @@ export const Slot = (props: SlotProps) => {
     <div
       class="group absolute cursor-grab touch-none active:cursor-grabbing"
       data-slot="${id}"
+      data-focused="${focused}"
       data-unplugged="${derived(plugged, (has) => !has && !supplyIn(spec) && needsPower(spec))}"
       style="${style}"
       ${carried({ at, onMove: (place) => onMove(id, place) })}

@@ -1,12 +1,16 @@
 import { derived } from '@grainular/grains';
 import { mkPwr } from '@patchable/modules';
+import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
 import { starter } from '../patch/starter.js';
 import { createPatches } from '../storage/create-patches.js';
+import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { database } from './database.js';
 import { fromKept } from './from-kept.js';
+import { library } from './library.js';
 import { rack } from './rack.js';
 import { session, unsaved } from './session.js';
+import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
 const saved = createPatches(database);
@@ -42,10 +46,49 @@ const onOpen: PatchFiles['onOpen'] = (id) => {
   session.set({ patch, saved: JSON.stringify(toKept(rack.patch())) });
 };
 
+/** The rack as a file, under the name of its patch. */
+const onExport: PatchFiles['onExport'] = () => {
+  const current = saved.patches().find((patch) => patch.id === session().patch);
+  const patch = rack.patch();
+  const modules = Object.fromEntries(patch.modules.map(({ source = '', spec }) => [source, spec]));
+
+  return patchFile({ name: current?.name ?? 'Patch', rack: toKept(patch), modules });
+};
+
+/**
+ * Where an imported module is to be had from here. One that is not known goes
+ * into the library, so that it is still there after a reload.
+ */
+const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
+  if (specOf(source)) return [source, source] as const;
+
+  const id = source.startsWith('builtin:') ? undefined : source;
+  return [source, await library.save({ id, spec })] as const;
+};
+
+/** Puts the patch in a file into the rack, or says why not. */
+const onImport: PatchFiles['onImport'] = async (text) => {
+  const read = readPatchFile(text);
+  if (!read) return 'That file is not a patch, or holds a module that is broken.';
+
+  const sources = new Map(await Promise.all([...read.modules].map(adopt)));
+  const modules = read.rack.modules.map((module) => ({
+    ...module,
+    source: sources.get(module.source) ?? module.source,
+  }));
+
+  rack.replace(fromKept({ ...read.rack, modules }));
+  // Not saved anywhere here yet, which it says.
+  session.set({ patch: undefined, saved: '' });
+  return undefined;
+};
+
 export const patchFiles: PatchFiles = {
   patches: derived(saved.patches, (all) => [INTRO, ...all]),
   current: derived(session, ({ patch }) => patch),
   unsaved,
   onSave,
   onOpen,
+  onExport,
+  onImport,
 };
