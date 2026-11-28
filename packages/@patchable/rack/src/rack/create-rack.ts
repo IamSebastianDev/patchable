@@ -226,9 +226,16 @@ export const createRack = (options: Options) => {
     size.set(sized({ hp: Math.max(least.hp, hp), rows: Math.max(least.rows, rows), utility }));
   };
 
-  /** Makes a row one for 1U modules, or for full ones. A row with modules stays. */
+  /**
+   * Makes a row one for 1U modules, or for full ones. What was in it no longer
+   * fits, and is taken out.
+   */
   const setRowUtility = (row: number, utility: boolean) => {
-    if (modules().some(({ at }) => at().row === row)) return;
+    if (Boolean(size().utility?.includes(row)) === utility) return;
+
+    modules()
+      .filter(({ at }) => at().row === row)
+      .forEach(({ id }) => remove(id));
 
     size.update((current) => {
       const others = (current.utility ?? []).filter((other) => other !== row);

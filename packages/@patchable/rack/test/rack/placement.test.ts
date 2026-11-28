@@ -101,12 +101,23 @@ test('keeps 1U modules to utility rows, and full ones out of them', () => {
   expect(rack.size().utility).toEqual([2]);
 });
 
-test('adds a utility row for a 1U module without one, and converts only empty rows', () => {
+test('adds a utility row for a 1U module without one', () => {
   const { rack } = offlineRack();
   const { rows } = rack.size();
 
   rack.add({ spec: tiny });
-  rack.setRowUtility(0, true);
 
   expect(rack.size()).toEqual({ hp: 84, rows: rows + 1, utility: [rows] });
+});
+
+test('takes out what is in a row that is converted, with its cables', () => {
+  const { rack } = offlineRack();
+  const inRow = () => rack.modules().filter(({ at }) => at().row === 0);
+  expect(inRow().length).toBeGreaterThan(0);
+
+  rack.setRowUtility(0, true);
+
+  expect(inRow()).toEqual([]);
+  expect(rack.cables()).toEqual([]);
+  expect(rack.size().utility).toEqual([0]);
 });

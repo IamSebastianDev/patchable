@@ -82,17 +82,31 @@ test('makes the case of what is picked', async () => {
   expect(getComputedStyle(find('[data-rail]')).borderTopWidth).toBe('1px');
 });
 
-test('turns an empty row into a 1U row, and leaves an occupied one', async () => {
+const dialog = () => document.querySelector('dialog[open]');
+
+test('turns an empty row into a 1U row at once, by the button beside it', async () => {
   const { find, size } = mountRack();
-  await expect.poll(() => find('[data-row-utility="1"]')).toBeTruthy();
-  const box = (row: number) => find(`[data-row-utility="${row}"]`);
-  expect(box(0).hasAttribute('disabled')).toBe(true);
+  await expect.poll(() => find('[data-row-button="1"]')).toBeTruthy();
   size.set({ hp: 30, rows: 3 });
-  await expect.poll(() => box(2)).toBeTruthy();
+  await expect.poll(() => find('[data-row-button="2"]')).toBeTruthy();
   const tall = find('[data-rail]').offsetHeight;
 
-  box(2).click();
+  find('[data-row-button="2"]').click();
 
-  expect(size().utility).toEqual([2]);
+  await expect.poll(() => size().utility).toEqual([2]);
+  expect(dialog()).toBeNull();
   await expect.poll(() => tall - find('[data-rail]').offsetHeight).toBe(380 - 117);
+});
+
+test('asks before converting a row with modules in it', async () => {
+  const { find, size } = mountRack();
+  await expect.poll(() => find('[data-row-button="0"]')).toBeTruthy();
+
+  find('[data-row-button="0"]').click();
+  await expect.poll(dialog).toBeTruthy();
+  expect(dialog()!.textContent).toContain('will be removed');
+  document.querySelector<HTMLElement>('[data-answer="cancel"]')!.click();
+
+  await expect.poll(dialog).toBeNull();
+  expect(size().utility).toBeUndefined();
 });

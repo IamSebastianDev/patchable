@@ -7,6 +7,9 @@ import {
   type SupplyPower,
   type Wiring,
 } from '@patchable/spec';
+import { confirmDialog } from '../dialog/confirm.dialog.js';
+import { scaleOf } from '../shared/scale-of.js';
+import { RowButton } from './row-button.component.js';
 import { cableAt } from '../cable/cable-at.js';
 import { ContextMenu } from './menu/context-menu.component.js';
 import { menuFor } from './menu/menu-for.js';
@@ -54,6 +57,8 @@ type RackProps = RackSidebarProps & {
   readonly onConnectPower: (module: string, supply: string, header: number) => void;
   readonly onDisconnectPower: (module: string) => void;
   readonly onPower: (supply: string) => void;
+  /** Makes a row one for 1U modules, or for full ones, taking out what is in it. */
+  readonly onRowKind: (row: number, utility: boolean) => void;
   /** Takes a module to the workshop. */
   readonly onEdit: (module: string) => void;
 };
@@ -181,7 +186,8 @@ export const Rack = (props: RackProps) => {
 
     // The case is anchored a little in from the corner, further from the left for
     // the flip button, and wants a little room beyond.
-    const margin = { across: 88, down: 48 };
+    // The flip button to the left of the case, and the row buttons to its right.
+    const margin = { across: 124, down: 48 };
     const { width, height } = stage.getBoundingClientRect();
     camera.fit({
       content: { width: frame.offsetWidth, height: frame.offsetHeight },
@@ -241,9 +247,43 @@ export const Rack = (props: RackProps) => {
     if (chosen) props.onAdd(at ? { ...chosen, at } : chosen);
   };
 
+  /** Turns a row into the other kind, asking first if that takes modules out. */
+  const convertRow = async (row: number) => {
+    const utility = !size().utility?.includes(row);
+    const lost = modules().filter(({ at }) => at().row === row).length;
+    const sure =
+      lost === 0 ||
+      (await openDialog(confirmDialog, {
+        caption: utility ? 'Make this a 1U row' : 'Make this a full row',
+        props: {
+          message: `The ${lost === 1 ? 'module' : `${lost} modules`} in row ${row + 1} will be removed, with their cables.`,
+          action: 'Remove and convert',
+        },
+      }));
+    if (sure) props.onRowKind(row, utility);
+  };
+
+  // Which row the pointer is level with, over the case or just beside it.
+  const pointed = grain<number | undefined>(undefined);
+  /** As far beside the case as its row buttons stand. */
+  const BESIDE = 70;
+  const level = ({ currentTarget, clientX, clientY }: PointerEvent) => {
+    if (!(currentTarget instanceof Element)) return;
+
+    const frame = currentTarget.querySelector<HTMLElement>('[data-rail]')!;
+    const { left, right, top, bottom } = frame.getBoundingClientRect();
+    const near =
+      clientX >= left && clientX <= right + BESIDE && clientY >= top && clientY <= bottom;
+    const down = (clientY - top) / scaleOf(frame) - frame.clientTop;
+    const row = caseGeometry(size()).rowAt(down);
+
+    pointed.set(near && row >= 0 && row < size().rows ? row : undefined);
+  };
+
   const menu = grain<RackMenu | undefined>(undefined);
   const openFor = menuFor({
     ...props,
+    onRowKind: (row) => void convertRow(row),
     behind: () => side() === 'back',
     addModule: (at) => void addModule(at),
     onShow: (id) => {
@@ -314,7 +354,9 @@ export const Rack = (props: RackProps) => {
           data-part="stage"
           ${fitsAtFirst}
           ${on('pointermove', point)}
+          ${on('pointermove', level)}
           ${on('pointerleave', () => spot.set(''))}
+          ${on('pointerleave', () => pointed.set(undefined))}
           ${on('contextmenu', askMenu)}
           ${on('dblclick', addWhere)}
           ${pannable(camera)}
@@ -340,6 +382,13 @@ export const Rack = (props: RackProps) => {
                 (top) =>
                   html`<div class="case-rail h-3" style="top: ${top}px" data-part="strip"></div>`,
               )}
+              <div class="contents" hidden="${derived(side, (current) => current === 'back')}">
+                ${$each(
+                  derived(size, ({ rows }) => Array.from({ length: rows }, (_, row) => row)),
+                ).$as((row) =>
+                  RowButton({ row, size, pointed, onConvert: (at) => void convertRow(at) }),
+                )}
+              </div>
               ${$if(derived(side, (current) => current !== 'back'))
                 .$then(front)
                 .$else(() =>

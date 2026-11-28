@@ -1,0 +1,15 @@
+/*
+ * Out past the cheek of the case, which is as wide as its style makes it. Unseen
+ * until its row, or itself, is pointed at.
+ */
+.row-button {
+  left: 100%;
+  margin-left: calc(var(--cheek) + 12px);
+  opacity: 0;
+
+  &[data-shown='true'],
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}

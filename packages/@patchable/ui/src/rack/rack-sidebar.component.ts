@@ -14,7 +14,6 @@ import { PatchBar } from './patch-bar.component.js';
 import { PowerSettings } from './power-settings.component.js';
 import type { PatchFiles } from './patch-files.js';
 import { CaseStylePicker } from './case-style-picker.component.js';
-import { RowKinds } from './row-kinds.component.js';
 import { ScrewPicker } from './screw-picker.component.js';
 import '../sidebar/sidebar.component.css';
 import './rack.component.css';
@@ -35,8 +34,6 @@ export type RackSidebarProps = {
   readonly onScrews: (head: ScrewHead) => void;
   readonly onCaseStyle: (style: CaseStyle) => void;
   readonly onResize: (size: CaseSize) => void;
-  /** Makes a row one for 1U modules, or for full ones. */
-  readonly onRowKind: (row: number, utility: boolean) => void;
   readonly cableColor: Grain<Color>;
   readonly onCableColor: (color: Color) => void;
   readonly onRecolor: (cable: Cable, color: Color) => void;
@@ -88,7 +85,7 @@ export const RackSidebar = (
           ${Collapsible({
             title: 'Case',
             children: html`<div class="grid gap-3">
-              ${CaseSizeFields({ size, onResize })} ${RowKinds(props)}
+              ${CaseSizeFields({ size, onResize })}
               ${CaseStylePicker({ value: caseStyle, onPick: onCaseStyle })}
               ${ScrewPicker({ value: screws, onPick: onScrews })}
             </div>`,

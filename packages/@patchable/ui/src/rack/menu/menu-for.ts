@@ -22,7 +22,8 @@ type Rack = {
   readonly power: Grain<Readonly<Record<string, SupplyPower>>>;
   readonly cableColor: Grain<Color>;
   readonly size: Grain<CaseSize>;
-  readonly onRowKind: (row: number, utility: boolean) => void;
+  /** Turns a row into the other kind. */
+  readonly onRowKind: (row: number) => void;
   readonly history: History;
   /** Whether the back of the case is looked at. */
   readonly behind: () => boolean;
@@ -108,8 +109,7 @@ export const menuFor = (rack: Rack) => {
     return [
       {
         label: utility ? 'Make this a full row' : 'Make this a 1U row',
-        disabled: rack.modules().some(({ at }) => at().row === row),
-        run: () => rack.onRowKind(row, !utility),
+        run: () => rack.onRowKind(row),
       },
     ];
   };
