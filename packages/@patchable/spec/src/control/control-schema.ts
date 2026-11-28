@@ -124,6 +124,8 @@ export const ControlSchema = v.variant('kind', [
     kind: v.literal('decal'),
     ...printed,
     shape: v.picklist(decalShapes),
+    // How tall, where not as tall as its size is wide: a square then is a rectangle.
+    height: v.optional(v.pipe(NumberSchema, v.minValue(1))),
     // Left out, it takes the second ink of the module's colour.
     color: v.optional(v.picklist(colors)),
   }),

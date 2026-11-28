@@ -42,6 +42,9 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   image: '-z-10 -translate-y-1/2',
 };
 
+/** The height of what cannot be stretched. */
+const unset = grain<number | undefined>(undefined);
+
 const clamp = (value: number, size: number) => Math.min(size, Math.max(0, value));
 
 /**
@@ -81,8 +84,10 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
   // Handles whose box follows a size are styled; the rest have it as classes.
   const text = control.kind === 'label' ? control.text : grain('');
   const style = isResizable(control)
-    ? derived(combined([at, control.size, text]), ([point, size, written]) =>
-        handleStyle({ control, point, size, letters: written.length }),
+    ? derived(
+        combined([at, control.size, 'height' in control ? control.height : unset, text]),
+        ([point, size, height, written]) =>
+          handleStyle({ control, point, size, height, letters: written.length }),
       )
     : positionStyle(at);
 

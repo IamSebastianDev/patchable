@@ -14,6 +14,8 @@ const ADVANCE = 0.7;
 type Boxed = {
   readonly point: Point;
   readonly side: number;
+  /** As the side, but for a decal that is stretched. */
+  readonly height: number;
   /** How many letters, for a label. */
   readonly letters: number;
 };
@@ -40,12 +42,15 @@ const aroundLabel = ({ point: { x, y }, side, letters }: Boxed) => {
   return `left: ${x}px; top: ${y}px; width: ${width}px; height: ${side + MARGIN}px`;
 };
 
+const aroundDecal = ({ point, side, height }: Boxed) =>
+  decalStyle({ ...point, size: side, height });
+
 const boxes = {
   knob: withReadout((side) => Math.max(NARROWEST, side + MARGIN * 2)),
   slider: withReadout(() => NARROWEST),
   led: around(MARGIN),
   label: aroundLabel,
-  decal: around(0),
+  decal: aroundDecal,
   image: around(0),
 };
 
@@ -53,8 +58,12 @@ type Options = {
   readonly control: Resizable;
   readonly point: Point;
   readonly size: number | undefined;
+  readonly height: number | undefined;
   readonly letters: number;
 };
 
-export const handleStyle = ({ control: { kind }, point, size, letters }: Options) =>
-  boxes[kind]({ point, side: size || sizeLimits[kind].fallback, letters });
+export const handleStyle = ({ control: { kind }, point, size, height, letters }: Options) => {
+  const side = size || sizeLimits[kind].fallback;
+
+  return boxes[kind]({ point, side, height: height || side, letters });
+};

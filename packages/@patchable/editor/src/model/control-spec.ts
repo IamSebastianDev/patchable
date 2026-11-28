@@ -97,6 +97,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     shape: model.shape(),
     ...present({
       size: model.size(),
+      height: model.height(),
       turn: model.turn(),
       color: model.color(),
       blend: model.blend(),

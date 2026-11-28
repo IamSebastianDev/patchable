@@ -92,6 +92,7 @@ const builders: {
     ...base(spec, create),
     shape: create(spec.shape),
     size: create(spec.size),
+    height: create(spec.height),
     turn: create(spec.turn),
     color: create(spec.color),
     blend: create(spec.blend),

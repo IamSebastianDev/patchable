@@ -18,6 +18,7 @@ export const Decal = ({ path, style, color }: DecalProps) => html`
   <svg
     class="fill-art data-[tinted=true]:fill-panel pointer-events-none absolute -z-10 -translate-x-1/2 -translate-y-1/2 overflow-visible"
     viewBox="-50 -50 100 100"
+    preserveAspectRatio="none"
     style="${style}"
     data-color="${derived(color, (chosen) => chosen || 'art')}"
     data-tinted="${derived(color, (chosen) => Boolean(chosen))}"

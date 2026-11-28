@@ -33,6 +33,16 @@ test('grows a decal by dragging its corner, as one step to undo', async () => {
   expect(editor.spec().controls.at(-1)).not.toHaveProperty('size');
 });
 
+test('stretches a decal into a rectangle', async () => {
+  const { editor } = await withDecal();
+
+  grip()!.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  window.dispatchEvent(new PointerEvent('pointerup', at(120, 100)));
+
+  expect(editor.spec().controls.at(-1)).toMatchObject({ size: 88, height: 48 });
+  expect([decal().style.width, decal().style.height]).toEqual(['88px', '48px']);
+});
+
 test('shows the grip only on the selected one', async () => {
   const { editor } = await withDecal();
 

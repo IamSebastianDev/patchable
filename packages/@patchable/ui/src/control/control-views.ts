@@ -72,14 +72,17 @@ const led = ({ control, at, host }: ViewProps<'led'>) =>
     rounding: control.rounding,
   });
 
-const decal = ({ control: { shape, size, turn, blend, color }, at }: ViewProps<'decal'>) =>
-  Decal({
+const decal = ({ control, at }: ViewProps<'decal'>) => {
+  const { shape, size, height, turn, blend, color } = control;
+
+  return Decal({
     path: derived(shape, (name) => decalPaths[name]),
-    style: derived(combined([at, size, turn, blend]), ([point, side, angle, mix]) =>
-      decalStyle({ ...point, size: side, turn: angle, blend: mix }),
+    style: derived(combined([at, size, height, turn, blend]), ([point, side, tall, angle, mix]) =>
+      decalStyle({ ...point, size: side, height: tall, turn: angle, blend: mix }),
     ),
     color,
   });
+};
 
 const image = ({ control: { source, size, turn, blend }, at }: ViewProps<'image'>) =>
   Picture({

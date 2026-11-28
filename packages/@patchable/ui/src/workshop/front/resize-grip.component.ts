@@ -1,4 +1,4 @@
-import { combined, derived } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
@@ -18,34 +18,58 @@ const INSET = 6;
 
 const within = (value: number, size: number) => Math.min(size - INSET, Math.max(INSET, value));
 
+/** The height of what cannot be stretched, which nothing ever sets. */
+const unstretched = grain<number | undefined>(undefined);
+
 /**
  * The corner of the selected knob, slider, decal or picture, dragged to make it larger or
- * smaller. As with moving, only letting go is a change to undo.
+ * smaller. A decal is dragged a side at a time. As with moving, only letting go is a
+ * change to undo.
  */
 export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
   const { selection, quietly } = editor;
   const { size, kind } = control;
   const { fallback, smallest, corner, growth } = sizeLimits[kind];
-  let from: number | undefined;
+  const height = 'height' in control ? control.height : undefined;
 
-  const sized = ({ by }: Drag) => Math.max(smallest, Math.round((from || fallback) + growth(by)));
+  const held = () => ({ side: size(), tall: height?.() });
+  let from = held();
+
+  const put = ({ side, tall }: ReturnType<typeof held>) => {
+    size.set(side);
+    height?.set(tall);
+  };
+
+  const length = (start: number | undefined, by: number) =>
+    Math.max(smallest, Math.round((start || fallback) + by));
+
+  const sized = ({ by }: Drag) => {
+    if (!height) return { side: length(from.side, growth(by)), tall: undefined };
+
+    // It grows from its middle, so twice as far as the corner is dragged.
+    const side = length(from.side, by.x * 2);
+    const tall = length(from.tall || from.side, by.y * 2);
+    // As tall as it is wide is a square again, which needs no height of its own.
+    return { side, tall: tall === side ? undefined : tall };
+  };
 
   const resizing = {
     onGrab: () => {
-      from = size();
+      from = held();
     },
-    onDrag: (drag: Drag) => quietly(() => size.set(sized(drag))),
+    onDrag: (drag: Drag) => quietly(() => put(sized(drag))),
     onDrop: (drag: Drag | undefined) => {
-      quietly(() => size.set(from));
-      if (drag) size.set(sized(drag));
+      quietly(() => put(from));
+      if (drag) put(sized(drag));
     },
   };
 
   // At the corner, or as near to it as the panel goes.
   const style = derived(
-    combined([layout.controlAt(control), size, layout.width]),
-    ([{ x, y }, side, width]) => {
-      const reach = corner(side || fallback);
+    combined([layout.controlAt(control), size, height ?? unstretched, layout.width]),
+    ([{ x, y }, side, tall, width]) => {
+      const across = side || fallback;
+      const reach = { x: corner(across).x, y: corner(tall || across).y };
 
       return `left: ${within(x + reach.x, width)}px; top: ${within(y + reach.y, PANEL_HEIGHT)}px`;
     },
