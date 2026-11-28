@@ -49,6 +49,8 @@ type RackProps = RackSidebarProps & {
   readonly onConnectPower: (module: string, supply: string, header: number) => void;
   readonly onDisconnectPower: (module: string) => void;
   readonly onPower: (supply: string) => void;
+  /** Takes a module to the workshop. */
+  readonly onEdit: (module: string) => void;
 };
 
 /** What a cable is known by: its input, which takes only the one. */
@@ -62,7 +64,7 @@ export const Rack = (props: RackProps) => {
   const { modules, cables, size, screws, cableColor, onPlug, onUnplug, onMove, onRemove } = props;
   const camera = createCamera();
   // What the sidebar shows.
-  const shown = grain<SidebarSection>('modules');
+  const shown = grain<SidebarSection>('setup');
   // The module picked out in the list.
   const focused = grain<string | undefined>(undefined);
 

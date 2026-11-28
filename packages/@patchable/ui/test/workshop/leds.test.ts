@@ -56,6 +56,7 @@ const mountLamp = (settings: Settings) => {
           redo: () => undefined,
         },
         onDuplicate: () => undefined,
+        onEdit: () => undefined,
         onReset: () => undefined,
         onUnpatch: () => undefined,
         onAutowire: () => undefined,

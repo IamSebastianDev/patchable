@@ -1,4 +1,5 @@
 import { announceChanged, Rack } from '@patchable/ui';
+import { editModule } from '../state/edit-module.js';
 import { changed } from '../state/changed.js';
 import { choices } from '../state/choices.js';
 import { patchFiles as files } from '../state/patch-files.js';
@@ -30,6 +31,7 @@ export const RackPage = () => {
     files,
     history: rack,
     onDuplicate: rack.duplicate,
+    onEdit: (id) => void editModule(id),
     onReset: rack.reset,
     onUnpatch: rack.unpatch,
     autowire,

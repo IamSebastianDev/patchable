@@ -39,6 +39,7 @@ test('offers what can be done with a module, and does what is chosen', async () 
     'Duplicate',
     'Reset knobs',
     'Show in list',
+    'Open in workshop',
     'Unplug power',
     'Pull its cables',
     'Remove',

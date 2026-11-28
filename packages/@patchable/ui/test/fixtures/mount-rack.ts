@@ -85,6 +85,7 @@ export const mountRack = () => {
         onPower: () => void presses.push(true),
         history,
         onDuplicate: (id) => void asked.push(`duplicate ${id}`),
+        onEdit: (id) => void asked.push(`edit ${id}`),
         onReset: (id) => void asked.push(`reset ${id ?? 'all'}`),
         onUnpatch: () => void asked.push('unpatch'),
         autowire,

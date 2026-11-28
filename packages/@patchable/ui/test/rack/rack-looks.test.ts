@@ -47,6 +47,7 @@ test('draws a module in a rack as it was designed', () => {
           redo: () => undefined,
         },
         onDuplicate: () => undefined,
+        onEdit: () => undefined,
         onReset: () => undefined,
         onUnpatch: () => undefined,
         onAutowire: () => undefined,

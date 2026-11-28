@@ -39,6 +39,11 @@ export const patchActions = (files: PatchFiles) => {
     return !unsaved();
   };
 
+  /** Starts over with an empty rack, as opening one does. */
+  const startNew = async () => {
+    if (await mayReplace()) onOpen(undefined);
+  };
+
   const open = async () => {
     const chosen = await openDialog(openPatchDialog, {
       caption: 'Patches',
@@ -47,5 +52,5 @@ export const patchActions = (files: PatchFiles) => {
     if (chosen && (await mayReplace())) onOpen(chosen.id);
   };
 
-  return { save, saveAs, open, mayReplace };
+  return { startNew, save, saveAs, open, mayReplace };
 };

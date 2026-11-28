@@ -1,7 +1,7 @@
 import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { Cable, CaseSize, Color, Place, Plug, ScrewHead } from '@patchable/spec';
-import { Braces, FolderOpen, Layers, PencilRuler, Save, SaveAll } from 'lucide';
+import { Braces, FolderOpen, Layers, PencilRuler, Plus, Save, SaveAll } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
 import { type History, HistoryButtons } from '../sidebar/history-buttons.component.js';
@@ -42,8 +42,8 @@ export type RackSidebarProps = {
 
 /** What the sidebar holds, in the order of its rail. */
 const sections = [
-  { name: 'modules', title: 'Modules', icon: Layers },
   { name: 'setup', title: 'Setup', icon: PencilRuler },
+  { name: 'modules', title: 'Modules', icon: Layers },
   { name: 'patch', title: 'Patch', icon: Braces },
 ] as const;
 
@@ -60,8 +60,9 @@ export const RackSidebar = (
 ) => {
   const { screws, size, files, history, onScrews, onResize, shown } = props;
   const unless = (name: SidebarSection) => derived(shown, (current) => current !== name);
-  const { save, saveAs, open, mayReplace } = patchActions(files);
+  const { startNew, save, saveAs, open, mayReplace } = patchActions(files);
   const actions = [
+    { part: 'new-patch', title: 'New patch', icon: Plus, run: startNew },
     { part: 'save-patch', title: 'Save patch', icon: Save, run: save },
     { part: 'save-patch-as', title: 'Save patch as', icon: SaveAll, run: saveAs },
     { part: 'open-patch', title: 'Open a patch', icon: FolderOpen, run: open },

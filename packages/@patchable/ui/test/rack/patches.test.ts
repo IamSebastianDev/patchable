@@ -53,3 +53,11 @@ test.each([
   await vi.waitUntil(() => !dialog());
   expect(memory.opened).toHaveLength(opened);
 });
+
+test('starts a new empty patch from the rail', async () => {
+  const { find, memory } = mountRack();
+
+  find('[data-part="new-patch"]').click();
+
+  await expect.poll(() => memory.opened).toEqual([undefined]);
+});

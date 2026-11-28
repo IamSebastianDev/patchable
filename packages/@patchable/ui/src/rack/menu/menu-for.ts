@@ -25,6 +25,7 @@ type Rack = {
   readonly behind: () => boolean;
   readonly addModule: (at?: Place) => void;
   readonly onDuplicate: (id: string) => void;
+  readonly onEdit: (id: string) => void;
   readonly onReset: (id?: string) => void;
   readonly onRemove: (id: string) => void;
   readonly onUnplug: (input: Plug) => void;
@@ -77,6 +78,7 @@ export const menuFor = (rack: Rack) => {
           { label: 'Duplicate', run: () => rack.onDuplicate(id) },
           { label: 'Reset knobs', run: () => rack.onReset(id) },
           { label: 'Show in list', run: () => rack.onShow(id) },
+          { label: 'Open in workshop', run: () => rack.onEdit(id) },
         ],
         [
           ...(supply
