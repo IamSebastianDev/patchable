@@ -12,9 +12,11 @@ import {
   type ScrewHead,
 } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
+import { createRackHistory } from '../history/create-rack-history.js';
 import { startEngine } from '../engine/start-engine.js';
 import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
+import { createValues } from './create-values.js';
 import { moduleDraw } from '../power/module-draw.js';
 import { plugHeader } from '../power/plug-header.js';
 import { plugIn } from '../power/plug-in.js';
@@ -28,6 +30,8 @@ type Options = {
   readonly openAudio: () => { readonly context: BaseAudioContext; readonly close: () => void };
   /** What drives the LEDs: every screen frame, unless a test says otherwise. */
   readonly repeat?: (tick: () => void) => () => void;
+  /** How long the rack is still before that makes a step to undo. */
+  readonly settle?: number;
 };
 
 /** Runs the way to power off, which leaves none. */
@@ -62,7 +66,8 @@ const written = ({ modules, ...rest }: State) => ({
  * The state of a rack. Values live here and survive power cycles; the audio is
  * something derived from them that comes and goes.
  */
-export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Options) => {
+export const createRack = (options: Options) => {
+  const { patch: initial, openAudio, repeat = eachFrame, settle = 300 } = options;
   const start = opened(initial);
   const modules = grain<readonly RackModule[]>(start.modules);
   const cables = grain<readonly Cable[]>(start.cables);
@@ -232,6 +237,63 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     replace({ ...before, modules: revised });
   };
 
+  /**
+   * Brings the rack back to how it was. Modules that are still the same stay as
+   * they are, and so keep sounding.
+   */
+  const restore = (next: RackPatch) => {
+    const state = opened(next);
+    const standing = new Map(modules().map((module) => [module.id, module]));
+    const restored = state.modules.map((fresh) => {
+      const old = standing.get(fresh.id);
+      if (!old || old.spec !== fresh.spec) return fresh;
+
+      old.at.set(fresh.at());
+      Object.entries(fresh.values).forEach(([name, value]) => old.values[name]?.set(value()));
+      return old;
+    });
+    const staying = restored.filter((module) => standing.get(module.id) === module);
+    const ids = new Set(staying.map(({ id }) => id));
+
+    // What goes is let go of first, its cables before it.
+    cables.set(cables().filter(({ from, to }) => ids.has(from.module) && ids.has(to.module)));
+    modules.set(staying);
+    size.set(state.size);
+    modules.set(restored);
+    wired.set(state.wired);
+    autowire.set(state.autowire);
+    cables.set(state.cables);
+    screws.set(state.screws);
+    cableColor.set(state.cableColor);
+  };
+
+  const history = createRackHistory({ patch, restore, delay: settle });
+
+  /** Another of a module, knobs and all. There is only ever one supply. */
+  const duplicate = (id: string) => {
+    const module = modules().find((other) => other.id === id);
+    if (!module || supplyIn(module.spec)) return undefined;
+
+    const { spec, source } = module;
+    const values = Object.fromEntries(
+      Object.entries(module.values).map(([name, value]) => [name, value()]),
+    );
+
+    return add({ spec, values, ...(source !== undefined && { source }) });
+  };
+
+  /** Puts the knobs of one module, or of all, back to their defaults. */
+  const reset = (id?: string) =>
+    modules()
+      .filter((module) => id === undefined || module.id === id)
+      .forEach(({ spec, values }) =>
+        Object.entries(createValues({ spec })).forEach(([name, value]) =>
+          values[name]?.set(value()),
+        ),
+      );
+
+  const unpatch = () => cables.set([]);
+
   /** Swaps everything for another rack. */
   const replace = (next: RackPatch) => {
     const state = opened(next);
@@ -244,6 +306,8 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     cables.set(state.cables);
     screws.set(state.screws);
     cableColor.set(state.cableColor);
+    // Another rack has no past of its own here.
+    history.clear();
   };
 
   // Holding the way to power off is what being powered means.
@@ -317,6 +381,13 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
     remove,
     revise,
     replace,
+    duplicate,
+    reset,
+    unpatch,
+    undo: history.undo,
+    redo: history.redo,
+    canUndo: history.canUndo,
+    canRedo: history.canRedo,
   };
 };
 

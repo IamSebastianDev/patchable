@@ -1,7 +1,7 @@
 import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
 import { needsPower, supplyIn } from '@patchable/spec';
-import { Box, Cable, X, Zap } from 'lucide';
+import { Box, Cable, Copy, RotateCcw, X, Zap } from 'lucide';
 import type { RackModule } from '../panel/rack-module.js';
 import { Icon } from '../shared/icon.component.js';
 import '../layers/layer-list.component.css';
@@ -14,6 +14,10 @@ export type ModuleListProps = {
   readonly focused: Grain<string | undefined>;
   readonly onFocus: (id: string, from: HTMLElement) => void;
   readonly onRemove: (id: string) => void;
+  readonly onDuplicate: (id: string) => void;
+  /** Puts the knobs of a module, or of all, back to their defaults. */
+  readonly onReset: (id?: string) => void;
+  readonly onUnpatch: () => void;
 };
 
 /** A supply, something fed by one, or something that needs no feeding. */
@@ -31,7 +35,7 @@ const inPlace = (modules: readonly RackModule[]) =>
 
 /** Everything in the rack. A click picks a module out and brings it into view. */
 export const ModuleList = (props: ModuleListProps) => {
-  const { modules, wired, focused, onFocus, onRemove } = props;
+  const { modules, wired, focused, onFocus, onRemove, onDuplicate, onReset, onUnpatch } = props;
   // Follows where they are, so the order stays that of the case.
   const placed = flattened(
     derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
@@ -61,6 +65,25 @@ export const ModuleList = (props: ModuleListProps) => {
         <button
           type="button"
           class="tool px-1!"
+          title="Duplicate ${spec.name}"
+          data-duplicate="${id}"
+          disabled="${Boolean(supplyIn(spec))}"
+          ${on('click', () => onDuplicate(id))}
+        >
+          ${Icon({ src: Copy, size: 16 })}
+        </button>
+        <button
+          type="button"
+          class="tool px-1!"
+          title="Reset the knobs of ${spec.name}"
+          data-reset="${id}"
+          ${on('click', () => onReset(id))}
+        >
+          ${Icon({ src: RotateCcw, size: 16 })}
+        </button>
+        <button
+          type="button"
+          class="tool px-1!"
           title="Take ${spec.name} out"
           data-remove="${id}"
           ${on('click', () => onRemove(id))}
@@ -73,6 +96,14 @@ export const ModuleList = (props: ModuleListProps) => {
 
   return html`
     <div class="grid gap-1" data-part="module-list">
+      <div class="mb-2 grid grid-cols-2 gap-2">
+        <button type="button" class="tool" data-part="reset-all" ${on('click', () => onReset())}>
+          Reset knobs
+        </button>
+        <button type="button" class="tool" data-part="unpatch" ${on('click', onUnpatch)}>
+          Pull cables
+        </button>
+      </div>
       ${$each(rows)
         .$as(row)
         .$empty(() => html`<span class="text-muted text-xs opacity-60">Nothing here.</span>`)}

@@ -12,6 +12,8 @@ import { locateJacks } from '../jack/locate-jacks.js';
 import { HP } from '../layout/panel-size.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { addModuleDialog } from './add-module.dialog.js';
+import { patchActions } from './patch-actions.js';
+import { rackShortcuts } from './rack-shortcuts.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import {
   RackSidebar,
@@ -133,6 +135,46 @@ export const Rack = (props: RackProps) => {
   );
   const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
 
+  const { history, files, onUnplug: pull } = props;
+
+  const fitView = () => {
+    const stage = document.querySelector('[data-part="stage"]');
+    const frame = stage?.querySelector<HTMLElement>('[data-rail]');
+    if (!stage || !frame) return;
+
+    // The case is anchored a little in from the corner, and wants as much beyond.
+    const margin = 48;
+    const { width, height } = stage.getBoundingClientRect();
+    camera.fit({
+      content: { width: frame.offsetWidth, height: frame.offsetHeight },
+      room: { width: width - margin, height: height - margin },
+    });
+  };
+
+  /** Takes out the module picked in the list, or else pulls the cable picked. */
+  const discard = () => {
+    const module = focused();
+    if (module) {
+      focused.set(undefined);
+      onRemove(module);
+      return;
+    }
+
+    const cable = picked();
+    if (!cable) return;
+
+    clicked.set(undefined);
+    pull(cable.to);
+  };
+
+  const keys = rackShortcuts({
+    onUndo: history.undo,
+    onRedo: history.redo,
+    onSave: () => void patchActions(files).save(),
+    onDelete: discard,
+    onFit: fitView,
+  });
+
   const addModule = async () => {
     const chosen = await openDialog(addModuleDialog, {
       caption: 'Add a module',
@@ -158,7 +200,7 @@ export const Rack = (props: RackProps) => {
   `;
 
   return html`
-    <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row">
+    <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row" ${keys}>
       <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
         <div
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
@@ -166,6 +208,8 @@ export const Rack = (props: RackProps) => {
           ${pannable(camera)}
           ${picksCables((input) => {
             clicked.set(input);
+            // One thing is picked out at a time.
+            focused.set(undefined);
             // A cable is given its colour among the settings, so those come up.
             if (input) shown.set('setup');
           })}

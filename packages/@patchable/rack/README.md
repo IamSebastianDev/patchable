@@ -30,6 +30,10 @@ what comes in, or is left waiting, is given a free header. `connectPower` and
 Between the capacity and the trip it browns out: `brownout` goes from 0 to 1, and
 every oscillator sags flat and wobbles on top of its tuning, knobs untouched.
 
+`undo` and `redo` go back and forth between the states the rack has been still in;
+modules that stay keep sounding, and `replace` starts afresh. `duplicate`,
+`reset` and `unpatch` copy a module, restore defaults and pull every cable.
+
 `revise({ source, spec })` gives the modules from one source a new spec, keeping
 knob positions and the cables that still have their jacks.
 

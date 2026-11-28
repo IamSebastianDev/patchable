@@ -20,6 +20,14 @@ export const mountRack = () => {
   const autowire = grain(true);
   /** What was asked of the power cables, in order. */
   const rewired: (readonly [string, number?])[] = [];
+  /** What else was asked of the rack, in order. */
+  const asked: string[] = [];
+  const history = {
+    canUndo: grain(true),
+    canRedo: grain(false),
+    undo: () => void asked.push('undo'),
+    redo: () => void asked.push('redo'),
+  };
   const wired = grain<readonly string[]>(['vco', 'out']);
   const screws = grain<ScrewHead>('slit');
   const size = grain({ hp: 30, rows: 2 });
@@ -74,6 +82,10 @@ export const mountRack = () => {
         onMove: (id, place) => built.find((module) => module.id === id)?.at.set(place),
         onScrews: (head) => screws.set(head),
         onPower: () => void presses.push(true),
+        history,
+        onDuplicate: (id) => void asked.push(`duplicate ${id}`),
+        onReset: (id) => void asked.push(`reset ${id ?? 'all'}`),
+        onUnpatch: () => void asked.push('unpatch'),
         autowire,
         onAutowire: (on) => autowire.set(on),
         onConnectPower: (module, header) => void rewired.push([module, header]),
@@ -104,6 +116,7 @@ export const mountRack = () => {
     brownout,
     autowire,
     rewired,
+    asked,
     wired,
     cableColor,
     memory,

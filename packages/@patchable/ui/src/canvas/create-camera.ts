@@ -4,6 +4,11 @@ import type { Point } from '../layout/point.js';
 const ZOOM = { min: 0.25, max: 3 };
 const HOME = { x: 0, y: 0, zoom: 1 };
 
+type Size = {
+  readonly width: number;
+  readonly height: number;
+};
+
 /** Where the canvas is looked at from: how far it is shifted, and how close. */
 export const createCamera = () => {
   const view = grain(HOME);
@@ -25,7 +30,13 @@ export const createCamera = () => {
 
   const reset = () => view.set(HOME);
 
-  return { view: readonly(view), pan, zoomAt, reset };
+  /** Zooms so that something of that size is all in view, from where it is anchored. */
+  const fit = ({ content, room }: { readonly content: Size; readonly room: Size }) => {
+    const closest = Math.min(room.width / content.width, room.height / content.height);
+    view.set({ ...HOME, zoom: Math.min(ZOOM.max, Math.max(ZOOM.min, closest)) });
+  };
+
+  return { view: readonly(view), pan, zoomAt, reset, fit };
 };
 
 export type Camera = ReturnType<typeof createCamera>;

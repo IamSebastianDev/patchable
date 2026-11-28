@@ -4,6 +4,7 @@ import type { Cable, CaseSize, Color, Plug, ScrewHead } from '@patchable/spec';
 import { Braces, FolderOpen, Layers, PencilRuler, Save, SaveAll } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
+import { type History, HistoryButtons } from '../sidebar/history-buttons.component.js';
 import { CableSettings } from './cable-settings.component.js';
 import { CaseSizeFields } from './case-size.component.js';
 import type { ModuleChoice } from './module-choice.js';
@@ -22,6 +23,10 @@ export type RackSidebarProps = {
   /** What can be added to the rack. */
   readonly choices: Grain<readonly ModuleChoice[]>;
   readonly files: PatchFiles;
+  readonly history: History;
+  readonly onDuplicate: ModuleListProps['onDuplicate'];
+  readonly onReset: ModuleListProps['onReset'];
+  readonly onUnpatch: ModuleListProps['onUnpatch'];
   readonly onAdd: (choice: ModuleChoice) => void;
   readonly onScrews: (head: ScrewHead) => void;
   readonly onResize: (size: CaseSize) => void;
@@ -52,7 +57,7 @@ export const RackSidebar = (
       readonly shown: WritableGrain<SidebarSection>;
     },
 ) => {
-  const { screws, size, files, onScrews, onResize, shown } = props;
+  const { screws, size, files, history, onScrews, onResize, shown } = props;
   const unless = (name: SidebarSection) => derived(shown, (current) => current !== name);
   const { save, saveAs, open, mayReplace } = patchActions(files);
   const actions = [
@@ -100,6 +105,7 @@ export const RackSidebar = (
             </button>
           `,
         )}
+        ${HistoryButtons({ editor: history })}
         <hr class="border-line m-0 mb-1 border-0 border-t" />
         ${sections.map(
           ({ name, title, icon }) => html`

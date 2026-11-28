@@ -10,6 +10,7 @@ export const offlineRack = () => {
 
   const rack = createRack({
     patch: starter,
+    settle: 0,
     openAudio: () => ({ context, close: () => void closed.push(true) }),
   });
 
