@@ -304,8 +304,8 @@ export const Rack = (props: RackProps) => {
 
     const jack = target.closest<HTMLElement>('[data-jack]');
     const slot = target.closest<HTMLElement>('[data-slot], [data-board]');
-    menu.set(
-      openFor({
+    menu.set({
+      ...openFor({
         x: clientX,
         y: clientY,
         module: jack?.dataset['module'] ?? slot?.dataset['slot'] ?? slot?.dataset['board'],
@@ -313,7 +313,8 @@ export const Rack = (props: RackProps) => {
         cable: jack ? undefined : cableAt(currentTarget, event),
         place: placeAtPoint({ stage: currentTarget, event, size: size() }),
       }),
-    );
+      pointerId: event instanceof PointerEvent && event.buttons ? event.pointerId : undefined,
+    });
   };
 
   // Two clicks on bare case, or beside it, are a wish for another module there.

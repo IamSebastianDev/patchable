@@ -5,7 +5,7 @@ import { createDirective } from '@grainular/nord';
  * by a press elsewhere or Escape, which a popover sees to itself, or because what
  * is under it was scrolled or zoomed away.
  */
-export const opensAsPopover = (closed: () => void) =>
+export const opensAsPopover = (closed: () => void, pointerId?: number) =>
   createDirective<HTMLElement>((box) => {
     const lifetime = new AbortController();
     const { signal } = lifetime;
@@ -14,7 +14,9 @@ export const opensAsPopover = (closed: () => void) =>
     };
 
     queueMicrotask(() => {
-      if (box.isConnected) box.showPopover();
+      if (!box.isConnected) return;
+      box.showPopover();
+      if (pointerId !== undefined) box.setPointerCapture(pointerId);
     });
     box.addEventListener(
       'toggle',

@@ -9,7 +9,7 @@ type ContextMenuProps = RackMenu & { readonly close: () => void };
 
 /** What can be done with whatever was right-clicked. Any choice closes it. */
 export const ContextMenu = (props: ContextMenuProps) => {
-  const { x, y, title, groups, swatches, close } = props;
+  const { x, y, title, groups, swatches, close, pointerId } = props;
 
   const item = ({ label, run, keys, danger, disabled }: MenuItem) => html`
     <button
@@ -30,7 +30,7 @@ export const ContextMenu = (props: ContextMenuProps) => {
 
   return html`
     <span class="menu-anchor" style="left: ${x}px; top: ${y}px"></span>
-    <div class="context-menu" popover data-part="context-menu" ${opensAsPopover(close)}>
+    <div class="context-menu" popover data-part="context-menu" ${opensAsPopover(close, pointerId)}>
       <span class="text-muted px-2 py-1 text-label tracking-widest uppercase">${title}</span>
       ${swatches ? html`<div class="w-56 px-2 py-1">${CableColorPicker(swatches)}</div>` : ''}
       ${groups

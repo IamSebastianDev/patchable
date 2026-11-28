@@ -15,6 +15,7 @@ export type MenuItem = {
 export type RackMenu = {
   readonly x: number;
   readonly y: number;
+  readonly pointerId?: number | undefined;
   readonly title: string;
   readonly groups: readonly (readonly MenuItem[])[];
   /** Offered for a cable. */
