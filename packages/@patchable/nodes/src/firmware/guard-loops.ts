@@ -13,6 +13,15 @@ const LOOPS = new Set([
 const isNode = (value: unknown): value is Node =>
   typeof value === 'object' && value !== null && 'type' in value;
 
+const FUNCTIONS = new Set(['ArrowFunctionExpression', 'FunctionExpression']);
+
+/** Whether the code returns a function of its own, rather than a sample. */
+const returnsFunction = (node: Node) =>
+  node.type === 'ReturnStatement' &&
+  'argument' in node &&
+  isNode(node.argument) &&
+  FUNCTIONS.has(node.argument.type);
+
 /** The body of every loop in a tree, however deep. */
 const bodies = (node: Node): readonly Node[] => {
   const within = Object.values(node).flat().filter(isNode).flatMap(bodies);
@@ -35,7 +44,8 @@ const faultOf = (error: unknown): Fault => {
 /**
  * Has every round of every loop call `__loop()` first, which is where one that
  * does not end is stopped. Nothing goes on a line of its own, so that lines keep
- * their numbers. Only code that parses is let through.
+ * their numbers. Only code that parses is let through, and said to be `staged`
+ * where it ends by returning the function to run.
  */
 export const guardLoops = (code: string): Prepared => {
   try {
@@ -51,6 +61,7 @@ export const guardLoops = (code: string): Prepared => {
       .toSorted((a, b) => b.at - a.at);
 
     return {
+      staged: tree.body.some(returnsFunction),
       code: marks.reduce(
         (text, mark) => text.slice(0, mark.at) + mark.text + text.slice(mark.at),
         code,

@@ -67,7 +67,7 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
     };
     // The code as written, and the latest of it that could be made ready.
     let written: string | undefined;
-    let compiled: string | undefined;
+    let compiled: Prepared = {};
     // Only what is heard is run: this hears a node, and lets nothing through.
     const unheard = manifest.code && new GainNode(context, { gain: 0 });
     unheard?.connect(context.destination);
@@ -112,10 +112,10 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
       ({ fault: unreadable } = ready);
       if (ready.code === undefined) return;
 
-      compiled = ready.code;
+      compiled = ready;
       // A port to the audio thread has no origin to name.
       // oxlint-disable-next-line unicorn/require-post-message-target-origin
-      node?.port.postMessage({ code: compiled });
+      node?.port.postMessage(compiled);
     };
     rewrite(code);
 
@@ -128,7 +128,7 @@ export const processorNode = ({ name, source, manifest, prepare = asWritten }: P
         numberOfOutputs: sounded.length,
         outputChannelCount: sounded.map(() => 1),
         // Goes along, so that it is there from the first sample.
-        processorOptions: { code: compiled },
+        processorOptions: compiled,
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.

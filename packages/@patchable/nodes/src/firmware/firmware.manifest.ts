@@ -4,13 +4,20 @@ const signal = { type: 'sig' } as const;
 const setting = { type: 'value', default: 0 } as const;
 
 /** A tone on `p1` hertz above A3, to start from. */
-const starter = `// Runs once per sample. Return a number for out1.
-state.phase = ((state.phase ?? 0) + (220 + p[0]) / sampleRate) % 1;
-return Math.sin(2 * Math.PI * state.phase) * 0.5;
+const starter = `// Runs once, to set up. The function returned runs once per sample.
+const wave = (phase) => Math.sin(2 * Math.PI * phase);
+
+return () => {
+  // \`state\` is kept when the code changes. A number returned is out1.
+  state.phase = ((state.phase ?? 0) + (220 + p[0]) / sampleRate) % 1;
+  return wave(state.phase) * 0.5;
+};
 `;
 
 /**
- * Runs code of your own, once per sample, as the body of a function given:
+ * Runs code of your own. Code that ends in `return () => { ... }` runs once, and
+ * what it returns runs once per sample; other code is itself run per sample.
+ * Either is the body of a function given:
  * `inputs`, the eight signals; `p`, the eight values; `out`, four to write,
  * zero until written; `state`, which is kept; `sampleRate`; `rising(slot,
  * value)`, true as a value goes above 0.5, told apart by slot; and `show(text)`,

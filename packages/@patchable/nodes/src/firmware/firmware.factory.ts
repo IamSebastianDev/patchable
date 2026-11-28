@@ -16,6 +16,7 @@ const ROUNDS = 1_000_000;
  * The code is compiled here, on the audio thread, where there is no page to
  * reach. Code that does not compile leaves what was running; code that throws is
  * set aside, with whatever it kept, until other code arrives. Either is said.
+ * Staged code is run once, here, for the function that is then run per sample.
  * A loop that runs on is made to throw, as nothing outside could stop it.
  */
 const source = processorSource({
@@ -58,22 +59,27 @@ const source = processorSource({
       });
     };
 
-    this.compile = (code) => {
+    this.compile = ({ code, staged }) => {
       try {
-        this.tick = new Function(
+        const made = new Function(
           'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop',
           '"use strict";\\n' + code,
         );
+        this.rounds = 0;
+        this.tick = staged
+          ? made(
+              this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
+              this.loop)
+          : made;
         this.report();
       } catch (error) {
         this.report(error);
       }
     };
     // There is none where what was written could not be read.
-    const { code } = options.processorOptions;
-    if (code !== undefined) this.compile(code);
+    if (options.processorOptions.code !== undefined) this.compile(options.processorOptions);
   `,
-  hear: `this.compile(data.code);`,
+  hear: `this.compile(data);`,
   block: `
     if (!this.tick) return !this.done;
 

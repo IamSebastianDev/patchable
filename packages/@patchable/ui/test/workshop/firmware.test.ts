@@ -24,7 +24,7 @@ const mounted = async () => {
 
 test('shows the code of a node that runs some, and keeps what is written', async () => {
   const { field, write, kept, editor } = await mounted();
-  expect(field().value).toContain('state.phase');
+  expect(field().value).toContain('return () =>');
   expect(kept()).toBeUndefined();
 
   write('return 1;');
@@ -32,7 +32,7 @@ test('shows the code of a node that runs some, and keeps what is written', async
   expect(editor.issues()).toEqual([]);
 
   editor.undo();
-  await expect.poll(() => field().value).toContain('state.phase');
+  await expect.poll(() => field().value).toContain('return () =>');
 });
 
 test('takes the code on Apply, or Cmd with Enter', async () => {

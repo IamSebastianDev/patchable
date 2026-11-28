@@ -123,3 +123,30 @@ return state.tape[95999];`;
 
   expect([fault, samples.at(-1)]).toEqual([undefined, 0.5]);
 });
+
+test('sets up once, and then runs what it returns for every sample', async () => {
+  const code = `state.setups = (state.setups ?? 0) + 1;
+let samples = 0;
+const half = (value) => value / 2;
+
+return () => {
+  samples += 1;
+  out[1] = samples;
+  return half(state.setups);
+};`;
+  const { samples, fault } = await run(code);
+
+  expect([fault, samples[0], samples.at(-1)]).toEqual([undefined, 0.5, 0.5]);
+});
+
+test('says which line of the setting up went wrong', async () => {
+  const { fault } = await run('const table = missing;\nreturn () => table;');
+
+  expect(fault).toEqual({ message: 'ReferenceError: missing is not defined', line: 1 });
+});
+
+test('guards the loops of what is returned', async () => {
+  const { fault } = await run('return () => {\n  while (true) {}\n};');
+
+  expect(fault).toEqual({ message: 'RangeError: a loop ran too long', line: 2 });
+});
