@@ -16,7 +16,10 @@ export const offlineRack = () => {
 
   const listen = async () => {
     const samples = (await context.startRendering()).getChannelData(0);
-    const peak = samples.reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
+    // Not the first tenth, while the output's DC blocker finds its level.
+    const peak = samples
+      .subarray(samples.length / 10)
+      .reduce((max, sample) => Math.max(max, Math.abs(sample)), 0);
     const crossings = samples.filter(
       (sample, index) => index > 0 && samples[index - 1]! < 0 && sample >= 0,
     ).length;
