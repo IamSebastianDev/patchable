@@ -2,6 +2,7 @@ import { html, type ComponentFragment } from '@grainular/nord';
 import type { NodeModel } from '@patchable/editor';
 import {
   clockDivider,
+  drum,
   type NodeType,
   pan,
   quantiser,
@@ -52,4 +53,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   steps: settingsForm(steps),
   random: settingsForm(random),
   scope: settingsForm(scope),
+  drum: settingsForm(drum),
 };

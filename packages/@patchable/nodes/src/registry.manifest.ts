@@ -4,6 +4,7 @@ import { channelMerger } from './channel-merger/channel-merger.manifest.js';
 import { constantSource } from './constant-source/constant-source.manifest.js';
 import { delay } from './delay/delay.manifest.js';
 import { destination } from './destination/destination.manifest.js';
+import { drum } from './drum/drum.manifest.js';
 import { envelope } from './envelope/envelope.manifest.js';
 import { gain } from './gain/gain.manifest.js';
 import { limiter } from './limiter/limiter.manifest.js';
@@ -58,6 +59,7 @@ export const manifests = {
   steps,
   random,
   scope,
+  drum,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

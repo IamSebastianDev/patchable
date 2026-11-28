@@ -3,6 +3,7 @@ import { createChannelMerger } from './channel-merger/channel-merger.factory.js'
 import { createConstantSource } from './constant-source/constant-source.factory.js';
 import { createDelay } from './delay/delay.factory.js';
 import { createDestination } from './destination/destination.factory.js';
+import { createDrum } from './drum/drum.factory.js';
 import { createEnvelope } from './envelope/envelope.factory.js';
 import { createGain } from './gain/gain.factory.js';
 import type { NodeFactory } from './instance/node-instance.factory.js';
@@ -49,4 +50,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   steps: createSteps,
   random: createRandom,
   scope: createScope,
+  drum: createDrum,
 };

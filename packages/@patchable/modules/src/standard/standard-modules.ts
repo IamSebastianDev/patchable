@@ -12,6 +12,7 @@ import { blank2hp } from './blank-2hp.js';
 import { mkAtt } from './mk-att.js';
 import { mkClk } from './mk-clk.js';
 import { mkDelay } from './mk-delay.js';
+import { mkDrum } from './mk-drum.js';
 import { mkFltr } from './mk-fltr.js';
 import { mkLfo } from './mk-lfo.js';
 import { mkLoud } from './mk-loud.js';
@@ -38,6 +39,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkLfo,
   mkRnd,
   mkNoise,
+  mkDrum,
   mkFltr,
   envelope,
   mkVlt,

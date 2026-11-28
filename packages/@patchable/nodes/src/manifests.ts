@@ -9,6 +9,7 @@ export { SCALES } from './scale/scales.manifest.js';
 export { sequencer } from './sequencer/sequencer.manifest.js';
 export { MAX_DELAY_SECONDS } from './delay/max-delay-seconds.manifest.js';
 export { destination } from './destination/destination.manifest.js';
+export { drum } from './drum/drum.manifest.js';
 export { envelope } from './envelope/envelope.manifest.js';
 export { gain } from './gain/gain.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';
