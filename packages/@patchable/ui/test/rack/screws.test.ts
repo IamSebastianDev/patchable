@@ -12,7 +12,7 @@ test('fills the holes of every panel with the screws of the rack', () => {
   expect(all('[data-module="vco"] [data-part="hole"]')).toHaveLength(4);
   const slit = head(hole);
 
-  find('button[data-screws="phillips"]').click();
+  find('label[data-screws="phillips"]').click();
 
   expect(screws()).toBe('phillips');
   expect(find('[data-rail]').dataset['screws']).toBe('phillips');

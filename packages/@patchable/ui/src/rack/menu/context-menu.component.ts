@@ -2,7 +2,8 @@ import { grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { CableColorPicker } from '../../cable/cable-color-picker.component.js';
 import type { MenuItem, RackMenu } from './rack-menu.js';
-import { staysInside } from './stays-inside.directive.js';
+import { opensAsPopover } from './opens-as-popover.directive.js';
+import './context-menu.css';
 
 type ContextMenuProps = RackMenu & { readonly close: () => void };
 
@@ -28,12 +29,8 @@ export const ContextMenu = (props: ContextMenuProps) => {
   `;
 
   return html`
-    <div
-      class="bg-surface border-line fixed z-50 grid min-w-48 rounded-md border p-1 shadow-xl"
-      data-part="context-menu"
-      style="left: ${x}px; top: ${y}px"
-      ${staysInside(close)}
-    >
+    <span class="menu-anchor" style="left: ${x}px; top: ${y}px"></span>
+    <div class="context-menu" popover data-part="context-menu" ${opensAsPopover(close)}>
       <span class="text-muted px-2 py-1 text-label tracking-widest uppercase">${title}</span>
       ${swatches ? html`<div class="w-56 px-2 py-1">${CableColorPicker(swatches)}</div>` : ''}
       ${groups

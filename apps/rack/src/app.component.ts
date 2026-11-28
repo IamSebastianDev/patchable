@@ -32,7 +32,7 @@ const unsaved = derived(
 export const App = () => html`
   <div class="flex h-screen flex-col">
     <nav
-      class="font-rack text-panel-ink border-line flex items-center gap-4 border-b px-6 py-1.5 text-xs tracking-widest uppercase"
+      class="font-rack text-panel-ink border-line flex items-center gap-4 border-b py-1.5 pr-1.5 pl-6 text-xs tracking-widest uppercase"
     >
       ${views.map(([href, name]) => html`<a href="${href}" ${active('text-accent')}>${name}</a>`)}
       ${TopBar({

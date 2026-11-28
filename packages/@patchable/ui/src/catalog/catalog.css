@@ -9,11 +9,15 @@ dialog[ui-dialog]:has(.catalog) {
 .catalog-switch {
   @apply border-line bg-rack flex w-fit gap-1 rounded-md border p-1;
 
-  & button {
-    @apply text-muted cursor-pointer rounded-sm border-0 bg-transparent px-3 py-1 text-xs;
+  & label {
+    @apply text-muted cursor-pointer rounded-sm px-3 py-1 text-xs;
 
-    &[data-selected='true'] {
+    &:has(:checked) {
       @apply bg-button text-panel-ink;
+    }
+
+    &:has(:focus-visible) {
+      @apply outline-accent outline-2;
     }
   }
 }

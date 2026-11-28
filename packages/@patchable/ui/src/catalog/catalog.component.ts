@@ -2,6 +2,7 @@ import { derived, grain, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
 import type { ModuleSpec } from '@patchable/spec';
 import { Trash2 } from 'lucide';
+import { checkedWhen } from '../shared/checked-when.directive.js';
 import { Icon } from '../shared/icon.component.js';
 import { ModulePreview } from './module-preview.component.js';
 import './catalog.css';
@@ -36,6 +37,7 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
   const { builtin, custom, onPick, onRemove } = props;
   const shelf = grain<'builtin' | 'custom'>(custom().length > 0 ? 'custom' : 'builtin');
   const items = { builtin, custom };
+  const group = crypto.randomUUID();
 
   // The button lies over the preview, which has buttons of its own.
   const remover = (item: T) =>
@@ -81,14 +83,17 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
       <div class="catalog-switch">
         ${shelves.map(
           ([name, title]) => html`
-            <button
-              type="button"
-              data-switch="${name}"
-              data-selected="${derived(shelf, (current) => current === name)}"
-              ${on('click', () => shelf.set(name))}
-            >
+            <label>
+              <input
+                class="sr-only"
+                type="radio"
+                name="${group}"
+                data-switch="${name}"
+                ${checkedWhen(derived(shelf, (current) => current === name))}
+                ${on('click', () => shelf.set(name))}
+              />
               ${title}
-            </button>
+            </label>
           `,
         )}
       </div>

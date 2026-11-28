@@ -1,5 +1,6 @@
 import { combined, derived, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
+import { checkedWhen } from '../shared/checked-when.directive.js';
 import '../led/led.component.css';
 import './led-group.component.css';
 
@@ -20,17 +21,20 @@ export const LedGroup = ({ throwAt, options, labels, select, style }: Props) => 
     all.map((option, index) => ({ index, text: names?.[index] ?? option })),
   );
 
+  const group = crypto.randomUUID();
+
   const row = ({ index, text }: { readonly index: number; readonly text: string }) => html`
-    <button
-      type="button"
-      class="led-choice text-label"
-      data-choice="${index}"
-      data-chosen="${derived(chosen, (current) => current === index)}"
-      ${on('click', () => select(index))}
-    >
+    <label class="led-choice text-label" data-choice="${index}">
+      <input
+        class="sr-only"
+        type="radio"
+        name="${group}"
+        ${checkedWhen(derived(chosen, (current) => current === index))}
+        ${on('click', () => select(index))}
+      />
       <span class="led-lamp" data-color="theme" data-tinted="true"></span>
       <span>${text}</span>
-    </button>
+    </label>
   `;
 
   return html`

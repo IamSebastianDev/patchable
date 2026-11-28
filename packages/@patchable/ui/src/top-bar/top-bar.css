@@ -1,0 +1,15 @@
+/* The volume slider, hung under its button and kept inside the window. */
+@reference '../theme/theme.css';
+
+.volume-button {
+  anchor-name: --volume;
+}
+
+.volume-popover {
+  @apply bg-surface border-line m-0 mt-1 rounded-md border px-3 py-2 shadow-xl;
+  position: fixed;
+  inset: auto;
+  position-anchor: --volume;
+  position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-inline;
+}

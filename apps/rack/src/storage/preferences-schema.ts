@@ -9,6 +9,8 @@ export const PreferencesSchema = v.object({
   theme: v.optional(v.picklist(['dark', 'light'])),
   /** How loud the rack is, from 0 to 1. */
   volume: v.optional(v.number()),
+  /** Whether the shortcut legend is open. */
+  legend: v.optional(v.boolean()),
   /** Whether the rack has ever been switched on here. */
   heard: v.optional(v.boolean()),
 });

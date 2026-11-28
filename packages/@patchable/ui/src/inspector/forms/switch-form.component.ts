@@ -2,7 +2,7 @@ import { DialRow } from '../rows/dial-row.component.js';
 import { CapRow } from '../rows/cap-row.component.js';
 import { LightRow } from '../rows/light-row.component.js';
 import { derived } from '@grainular/grains';
-import { $each, html, on } from '@grainular/nord';
+import { html, on } from '@grainular/nord';
 import { PickRow } from '../rows/pick-row.component.js';
 import { Row } from '../rows/row.component.js';
 import { TextRow } from '../rows/text-row.component.js';
@@ -22,7 +22,9 @@ export const SwitchForm = ({
   const names = derived(labels, (all) => all?.join(', ') ?? '');
   return html`
     ${PickRow({ name: 'appearance', value: appearance, options: ['', 'rotary', 'leds'], empty: 'toggle' })}
-    ${$each(derived(appearance, (chosen) => (chosen === 'rotary' ? ['dial'] : []))).$as(() => DialRow({ value: style }))}
+    <div hidden="${derived(appearance, (chosen) => chosen !== 'rotary')}">
+      ${DialRow({ value: style })}
+    </div>
     ${Row({ name: 'options', input: html`<input class="input" data-field="options" value="${values}" ${on('change', (event: Event) => options.set(list(event)))} />` })}
     ${Row({
       name: 'labels',

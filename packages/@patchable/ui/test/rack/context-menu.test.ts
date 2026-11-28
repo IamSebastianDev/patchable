@@ -60,12 +60,13 @@ test('offers the cable of a jack, to pull', async () => {
   expect(cables()).toEqual([]);
 });
 
-test('offers what can be done with the rack beside the modules, and closes on Escape', async () => {
+test('offers what can be done with the rack beside the modules, and goes once its popover closes', async () => {
   const { find } = await rack();
 
   at(find('[data-part="stage"]'), 'contextmenu');
   await expect.poll(items).toContain('Pull all cables');
-  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  // What a press elsewhere or Escape does, which no made-up event can stand in for.
+  menu()!.hidePopover();
 
   await expect.poll(menu).toBeNull();
 });

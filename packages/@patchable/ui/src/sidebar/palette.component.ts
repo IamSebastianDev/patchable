@@ -1,5 +1,5 @@
 import { derived } from '@grainular/grains';
-import { $if, html, on } from '@grainular/nord';
+import { html, on } from '@grainular/nord';
 import type { Editor, Part } from '@patchable/editor';
 import { manifests } from '@patchable/nodes';
 import '../workshop/workshop.component.css';
@@ -33,22 +33,22 @@ const tool = ({ part, text, onClick }: ToolProps) => html`
 export const Palette = ({ editor }: { readonly editor: Editor }) => {
   const { side, add, insert } = editor;
 
+  // Both are there, and the side that shows says which is seen.
+  const facing = (face: 'front' | 'back') => derived(side, (current) => current !== face);
+
   return html`
-    <div class="grid grid-cols-2 gap-2" data-part="palette">
-      ${$if(derived(side, (current) => current === 'front'))
-        .$then(
-          () =>
-            html`${parts.map(([part, text]) =>
-              tool({ part: `add-${part}`, text, onClick: () => add(part) }),
-            )}
-            ${DecalPalette({ editor })} ${ImageButton({ editor })}`,
-        )
-        .$else(
-          () =>
-            html`${Object.keys(manifests).map((type) =>
-              tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
-            )}`,
+    <div data-part="palette">
+      <div class="grid grid-cols-2 gap-2" hidden="${facing('front')}">
+        ${parts.map(([part, text]) =>
+          tool({ part: `add-${part}`, text, onClick: () => add(part) }),
         )}
+        ${DecalPalette({ editor })} ${ImageButton({ editor })}
+      </div>
+      <div class="grid grid-cols-2 gap-2" hidden="${facing('back')}">
+        ${Object.keys(manifests).map((type) =>
+          tool({ part: `insert-${type}`, text: `+ ${type}`, onClick: () => insert(type) }),
+        )}
+      </div>
     </div>
   `;
 };

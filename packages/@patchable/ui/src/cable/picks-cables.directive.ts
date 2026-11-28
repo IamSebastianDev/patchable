@@ -13,7 +13,7 @@ export const picksCables = (onPick: (input: string | undefined) => void) =>
   createDirective<HTMLElement>((canvas) => {
     const press = (down: PointerEvent) => {
       const { target, clientX, clientY } = down;
-      if (target instanceof Element && target.closest('button')) return undefined;
+      if (target instanceof Element && target.closest('button, label, input')) return undefined;
 
       const end = (up: PointerEvent) => {
         if (Math.hypot(up.clientX - clientX, up.clientY - clientY) < SLACK) {

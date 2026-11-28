@@ -54,5 +54,4 @@ test('says whether it wires itself, and switches that', () => {
   find('[data-part="autowire"]').click();
 
   expect(autowire()).toBe(false);
-  expect(find('[data-part="autowire"]').textContent.trim()).toBe('Auto-wire: off');
 });

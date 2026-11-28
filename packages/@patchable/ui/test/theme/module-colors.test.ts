@@ -17,8 +17,7 @@ test('colours the panel from a swatch, which undo takes back', async () => {
   const { editor, find } = mountWorkshop();
   await expect.poll(() => find('[data-swatch="signal"]')).toBeTruthy();
   const panel = () => getComputedStyle(find('[data-module="draft"]')).backgroundColor;
-  const selected = () =>
-    find('[data-colors="color"] [data-swatch][data-selected="true"]').dataset['swatch'];
+  const selected = () => find('[data-colors="color"] [data-swatch]:checked').dataset['swatch'];
   expect([panel(), selected()]).toEqual(['rgb(31, 33, 36)', 'graphite']);
 
   find('[data-swatch="signal"]').click();

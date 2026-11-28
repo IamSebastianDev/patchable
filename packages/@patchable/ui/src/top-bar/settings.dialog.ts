@@ -3,6 +3,7 @@ import { html, on } from '@grainular/nord';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { createDialog } from '../dialog/create-dialog.js';
 import { openDialog } from '../dialog/open-dialog.js';
+import { checkedWhen } from '../shared/checked-when.directive.js';
 import '../workshop/workshop.component.css';
 
 export type Theme = 'dark' | 'light';
@@ -17,15 +18,17 @@ export type Settings = {
 /** How the app looks, and what it keeps. */
 export const settingsDialog = createDialog<Settings, true>(({ theme, onTheme, onReset }) => {
   const choice = (name: Theme) => html`
-    <button
-      type="button"
-      class="tool capitalize"
-      data-theme-choice="${name}"
-      data-chosen="${derived(theme, (current) => current === name)}"
-      ${on('click', () => onTheme(name))}
-    >
+    <label class="tool choice flex items-center justify-center capitalize">
+      <input
+        class="sr-only"
+        type="radio"
+        name="theme"
+        data-theme-choice="${name}"
+        ${checkedWhen(derived(theme, (current) => current === name))}
+        ${on('click', () => onTheme(name))}
+      />
       ${name}
-    </button>
+    </label>
   `;
   const reset = async () => {
     const sure = await openDialog(confirmDialog, {

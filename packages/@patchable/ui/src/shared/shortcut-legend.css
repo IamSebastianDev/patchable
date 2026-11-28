@@ -1,0 +1,19 @@
+/* The summary is the button; what it opens lies above it. */
+@reference '../theme/theme.css';
+
+.legend {
+  @apply pointer-events-none absolute bottom-3 left-3;
+
+  & summary {
+    @apply pointer-events-auto grid w-8 list-none place-items-center;
+
+    &::-webkit-details-marker {
+      @apply hidden;
+    }
+  }
+
+  & dl {
+    @apply bg-surface/85 border-line text-label absolute bottom-full left-0 mb-2 grid w-max gap-x-3 gap-y-1 rounded-md border px-3 py-2;
+    grid-template-columns: auto auto;
+  }
+}

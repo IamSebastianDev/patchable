@@ -118,7 +118,7 @@ export const Rack = (props: RackProps) => {
 
     const jack = target.closest<HTMLElement>('[data-jack]');
     // A cable in the hand has the jacks to show, and a control is itself.
-    const busy = patching.drag() || (!jack && target.closest('button'));
+    const busy = patching.drag() || (!jack && target.closest('button, label'));
     const input = busy || jack ? undefined : cableAt(currentTarget, event);
     const found: Spot = jack
       ? `jack:${jack.dataset['module']}.${jack.dataset['jack']}`
@@ -365,7 +365,13 @@ export const Rack = (props: RackProps) => {
       </div>
       ${RackSidebar({ ...props, files: loading, picked, focused, onFocus, onHover, shown })}
       ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
-        ContextMenu({ ...open, close: () => menu.set(undefined) }),
+        // Only its own closing counts: another may have been asked for meanwhile.
+        ContextMenu({
+          ...open,
+          close: () => {
+            if (menu() === open) menu.set(undefined);
+          },
+        }),
       )}
     </main>
   `;

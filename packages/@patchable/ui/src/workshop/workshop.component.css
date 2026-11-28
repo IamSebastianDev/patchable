@@ -9,8 +9,12 @@
   }
 
   &[data-powered='true'],
-  &[data-chosen='true'] {
+  &.choice:has(:checked) {
     @apply border-accent text-accent;
+  }
+
+  &.choice:has(:focus-visible) {
+    @apply outline-accent outline-2;
   }
 
   &[data-danger='true'] {

@@ -73,3 +73,15 @@ test('changes the theme, and resets only once confirmed', async () => {
   expect(theme()).toBe('light');
   document.querySelector('dialog')?.close();
 });
+
+test('opens the volume in a popover of its own, apart from mute', async () => {
+  const { volume } = bar();
+  await expect.poll(() => part('volume-open')).toBeTruthy();
+  const popover = () => part('volume').closest<HTMLElement>('[popover]')!;
+  expect(popover().matches(':popover-open')).toBe(false);
+
+  part('volume-open').click();
+
+  expect(popover().matches(':popover-open')).toBe(true);
+  expect(volume()).toBe(0.8);
+});

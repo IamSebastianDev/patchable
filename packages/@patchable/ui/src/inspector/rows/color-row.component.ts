@@ -1,6 +1,7 @@
 import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { colors, type Color } from '@patchable/spec';
+import { checkedWhen } from '../../shared/checked-when.directive.js';
 import { DEFAULT_COLOR } from '../../panel/default-color.js';
 
 type ColorRowProps = {
@@ -22,7 +23,7 @@ type ColorRowProps = {
 };
 
 const swatch =
-  'border-button-edge data-[selected=true]:outline-accent aspect-square cursor-pointer rounded-sm border p-0 data-[selected=true]:outline-2 data-[selected=true]:outline-offset-1';
+  'border-button-edge checked:outline-accent m-0 aspect-square w-full cursor-pointer appearance-none rounded-sm border p-0 checked:outline-2 checked:outline-offset-1';
 
 /**
  * A swatch per colour, each wearing its own. Not a `Row`, whose label would pass
@@ -30,17 +31,20 @@ const swatch =
  */
 export const ColorRow = (props: ColorRowProps) => {
   const { value, name = 'color', fallback, tone = 'bg-panel', unset } = props;
+  // One set of radios to a row, however many rows there are.
+  const group = crypto.randomUUID();
   const none =
     unset &&
-    html`<button
-      type="button"
+    html`<input
+      type="radio"
+      name="${group}"
       class="${unset.fill} ${swatch}"
       title="${unset.title}"
       data-color="${derived(unset.of, (chosen) => chosen ?? DEFAULT_COLOR)}"
       data-swatch="unset"
-      data-selected="${derived(value, (chosen) => !chosen)}"
+      ${checkedWhen(derived(value, (chosen) => !chosen))}
       ${on('click', () => value.set(undefined))}
-    ></button>`;
+    />`;
 
   return html`
     <div class="grid grid-fields items-start gap-2" data-colors="${name}">
@@ -49,15 +53,16 @@ export const ColorRow = (props: ColorRowProps) => {
         ${none ?? ''}
         ${colors.map(
           (color) => html`
-            <button
-              type="button"
+            <input
+              type="radio"
+              name="${group}"
               class="${tone} ${swatch}"
               title="${color}"
               data-color="${color}"
               data-swatch="${color}"
-              data-selected="${derived(value, (chosen) => (chosen ?? fallback) === color)}"
+              ${checkedWhen(derived(value, (chosen) => (chosen ?? fallback) === color))}
               ${on('click', () => value.set(color))}
-            ></button>
+            />
           `,
         )}
       </div>
