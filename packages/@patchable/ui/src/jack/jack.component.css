@@ -41,7 +41,27 @@
   @apply border-button-edge bg-readout text-readout-ink pointer-events-none m-0 w-max max-w-56 rounded-md border px-2 py-1.5 text-left text-xs font-normal tracking-normal whitespace-pre-line normal-case shadow-lg;
   position: fixed;
   inset: auto;
-  translate: -50% 0;
+  /* A little further off than a bare box, to leave the lip room. */
+  translate: -50% --spacing(0.75);
+  overflow: visible;
+
+  /* A lip toward the jack: a square on its corner, edged where it shows. */
+  &::before {
+    @apply border-button-edge bg-readout absolute left-1/2 size-2 -translate-x-1/2 rotate-45;
+    content: '';
+  }
+
+  &[data-side='below']::before {
+    @apply -top-1.25 border-t border-l;
+  }
+
+  &[data-side='above'] {
+    translate: -50% --spacing(-0.75);
+
+    &::before {
+      @apply -bottom-1.25 border-r border-b;
+    }
+  }
 
   /* Only for a pointer that stays: one on its way across the jacks sees none. */
   &:popover-open {

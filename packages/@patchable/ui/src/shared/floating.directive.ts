@@ -24,6 +24,8 @@ export const floating = createDirective<HTMLElement>((box) => {
     const { left, width, top, bottom } = anchor.getBoundingClientRect();
     const below = bottom + GAP;
     const fits = below + box.offsetHeight <= window.innerHeight;
+    // Which side of its control it is on, for whatever points back at it.
+    box.dataset['side'] = fits ? 'below' : 'above';
     box.style.left = `${left + width / 2}px`;
     box.style.top = `${fits ? below : top - GAP - box.offsetHeight}px`;
     frame = requestAnimationFrame(follow);
