@@ -1,6 +1,6 @@
 import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import { needsPower, supplyIn } from '@patchable/spec';
+import { needsPower, supplyIn, type Wiring } from '@patchable/spec';
 import { Box, Cable, Copy, RotateCcw, X, Zap } from 'lucide';
 import type { RackModule } from '../panel/rack-module.js';
 import { Icon } from '../shared/icon.component.js';
@@ -8,8 +8,8 @@ import '../layers/layer-list.component.css';
 
 export type ModuleListProps = {
   readonly modules: Grain<readonly RackModule[]>;
-  /** What is in each header of the supply, a module's id or `''`. */
-  readonly wired: Grain<readonly string[]>;
+  /** What is in each header of each supply. */
+  readonly wired: Grain<Wiring>;
   /** The module picked out in the list. */
   readonly focused: Grain<string | undefined>;
   readonly onFocus: (id: string, from: HTMLElement) => void;
@@ -26,8 +26,8 @@ const iconOf = ({ spec }: RackModule) => {
   return needsPower(spec) ? Box : Cable;
 };
 
-const unfed = ({ id, spec }: RackModule, wired: readonly string[]) =>
-  !supplyIn(spec) && needsPower(spec) && !wired.includes(id);
+const unfed = ({ id, spec }: RackModule, wired: Wiring) =>
+  !supplyIn(spec) && needsPower(spec) && !Object.values(wired).some((all) => all.includes(id));
 
 /** In the order they sit in the case, row by row from the left. */
 const inPlace = (modules: readonly RackModule[]) =>
@@ -67,7 +67,6 @@ export const ModuleList = (props: ModuleListProps) => {
           class="tool px-1!"
           title="Duplicate ${spec.name}"
           data-duplicate="${id}"
-          disabled="${Boolean(supplyIn(spec))}"
           ${on('click', () => onDuplicate(id))}
         >
           ${Icon({ src: Copy, size: 16 })}

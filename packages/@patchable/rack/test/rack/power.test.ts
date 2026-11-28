@@ -1,13 +1,15 @@
 import { oscillator, supplies } from '@patchable/modules';
-import { supplyIn } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { offlineRack } from '../fixtures/offline-rack.js';
 import { strainOf } from '../../src/power/strain-of.js';
+import { offlineRack } from '../fixtures/offline-rack.js';
 
 const [small, medium] = supplies;
 type Rack = ReturnType<typeof offlineRack>['rack'];
 
-const plugged = (rack: Rack) => rack.wired().filter(Boolean).length;
+const unit = (rack: Rack, supply = 'psu') => rack.power()[supply]!;
+const headers = (rack: Rack, supply = 'psu') => rack.wired()[supply] ?? [];
+const plugged = (rack: Rack, supply = 'psu') => headers(rack, supply).filter(Boolean).length;
+
 /** Three oscillators to a module, one of them heard: 30 mA each. */
 const heavy = {
   ...oscillator,
@@ -24,16 +26,16 @@ test('draws what its modules do, all plugged in to begin with', () => {
   const { rack } = offlineRack();
 
   // An oscillator; and a merger, a gain and the way out. The supply takes none.
-  expect([rack.load(), plugged(rack)]).toEqual([40, 2]);
+  expect([unit(rack).load, plugged(rack)]).toEqual([40, 2]);
 });
 
 test('is silent without a supply, and cannot be switched on', async () => {
   const { rack, listen } = offlineRack();
   rack.remove('psu');
 
-  rack.togglePower();
+  rack.togglePower('psu');
 
-  expect([rack.powered(), rack.load()]).toEqual([false, 0]);
+  expect([rack.powered(), rack.power()]).toEqual([false, {}]);
   expect((await listen()).peak).toBe(0);
 });
 
@@ -41,30 +43,57 @@ test('is powered again by a supply added later', () => {
   const { rack } = offlineRack();
   rack.remove('psu');
 
-  rack.add({ spec: small });
+  const added = rack.add({ spec: small });
 
-  expect([rack.load(), plugged(rack)]).toEqual([40, 2]);
+  expect([unit(rack, added).load, plugged(rack, added)]).toEqual([40, 2]);
 });
 
-test('has one supply, which another takes the place of', () => {
+test('feeds new modules from the supply with the most to spare', () => {
   const { rack } = offlineRack();
+  const big = rack.add({ spec: medium });
 
-  rack.add({ spec: medium });
+  const added = rack.add({ spec: oscillator });
 
-  const units = rack.modules().filter(({ spec }) => supplyIn(spec));
-  expect(units.map(({ spec, at }) => [spec.name, at()])).toEqual([['Supply M', { row: 1, x: 0 }]]);
+  expect(headers(rack, big)).toContain(added);
+  expect([plugged(rack), plugged(rack, big)]).toEqual([2, 1]);
 });
 
-test('plugs a new module in, and trips when that is too much', () => {
+test('switches each supply for itself, and is on while any is', () => {
   const { rack, closed } = offlineRack();
-  rack.togglePower();
-  // 40 mA and seven heavy modules come to 250, within the 260 a small one bears.
-  addHeavy(rack, 7);
-  expect([rack.load(), rack.powered(), plugged(rack)]).toEqual([250, true, 9]);
+  const other = rack.add({ spec: small });
 
-  addHeavy(rack, 1);
+  rack.togglePower('psu');
+  rack.togglePower(other);
+  rack.togglePower('psu');
+  expect([unit(rack).powered, unit(rack, other).powered, closed.length]).toEqual([false, true, 0]);
 
-  expect([rack.powered(), rack.tripped(), closed.length]).toEqual([false, true, 1]);
+  rack.togglePower(other);
+  expect([rack.powered(), closed.length]).toEqual([false, 1]);
+});
+
+test('trips the one that is asked for too much, and no other', () => {
+  const { rack } = offlineRack();
+  const other = rack.add({ spec: small });
+  rack.setAutowire(false);
+  rack.togglePower('psu');
+  rack.togglePower(other);
+
+  addHeavy(rack, 8).forEach((id, header) => rack.connectPower(id, 'psu', header + 2));
+
+  expect([unit(rack).tripped, unit(rack).powered]).toEqual([true, false]);
+  expect([unit(rack, other).powered, rack.powered()]).toEqual([true, true]);
+});
+
+test('stays tripped until there is less to feed', () => {
+  const { rack } = offlineRack();
+  const added = addHeavy(rack, 8);
+
+  rack.togglePower('psu');
+  expect([unit(rack).powered, unit(rack).tripped]).toEqual([false, true]);
+
+  rack.remove(added[0]!);
+  rack.togglePower('psu');
+  expect([unit(rack).powered, unit(rack).tripped]).toEqual([true, false]);
 });
 
 test('leaves a module unplugged when the headers are full', () => {
@@ -75,35 +104,50 @@ test('leaves a module unplugged when the headers are full', () => {
   expect([rack.modules().length, plugged(rack)]).toEqual([14, 12]);
 });
 
-test('stays tripped until there is less to feed', () => {
+test('asks no header for a module with nothing to feed', () => {
   const { rack } = offlineRack();
-  const added = addHeavy(rack, 8);
 
-  rack.togglePower();
-  expect([rack.powered(), rack.tripped()]).toEqual([false, true]);
+  const added = rack.add({ spec: { ...oscillator, nodes: [], wires: [] } });
+  rack.connectPower(added, 'psu', 5);
 
-  rack.remove(added[0]!);
-  rack.togglePower();
-  expect([rack.powered(), rack.tripped()]).toEqual([true, false]);
-});
-
-test('bears more on a bigger supply', () => {
-  const { rack } = offlineRack();
-  rack.add({ spec: medium });
-  rack.togglePower();
-
-  addHeavy(rack, 15);
-
-  expect([rack.load(), rack.powered()]).toEqual([490, true]);
+  expect([headers(rack).includes(added), plugged(rack)]).toEqual([false, 2]);
 });
 
 test('switches off when its supply is taken out', () => {
   const { rack, closed } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
 
   rack.remove('psu');
 
   expect([rack.powered(), closed.length]).toEqual([false, 1]);
+});
+
+test('keeps a module in the header its cable was put in', () => {
+  const { rack } = offlineRack();
+
+  rack.connectPower('vco', 'psu', 5);
+
+  expect([headers(rack).indexOf('vco'), headers(rack).length]).toEqual([5, 12]);
+});
+
+test('reads wiring written when there was one supply', () => {
+  const { rack } = offlineRack();
+
+  rack.replace({ ...rack.patch(), wired: ['', 'out'] });
+
+  expect(headers(rack).slice(0, 2)).toEqual(['', 'out']);
+});
+
+test('leaves cables to you while it does not wire itself', () => {
+  const { rack } = offlineRack();
+  rack.setAutowire(false);
+  rack.disconnectPower('vco');
+
+  const added = rack.add({ spec: oscillator });
+  expect([headers(rack).includes('vco'), headers(rack).includes(added)]).toEqual([false, false]);
+
+  rack.setAutowire(true);
+  expect([headers(rack).includes('vco'), headers(rack).includes(added)]).toEqual([true, true]);
 });
 
 test('strains from over capacity up to where it trips', () => {
@@ -116,60 +160,20 @@ test('browns out only while powered and over capacity', () => {
   const { rack } = offlineRack();
   // 250 mA on a supply of 200.
   addHeavy(rack, 7);
-  expect(rack.brownout()).toBe(0);
+  expect(unit(rack).brownout).toBe(0);
 
-  rack.togglePower();
-  expect(rack.brownout()).toBeCloseTo(5 / 6);
+  rack.togglePower('psu');
+  expect(unit(rack).brownout).toBeCloseTo(5 / 6);
 
   rack.remove(rack.modules().at(-1)!.id);
-  expect(rack.brownout()).toBeCloseTo(1 / 3);
+  expect(unit(rack).brownout).toBeCloseTo(1 / 3);
 });
 
 test('sounds flat while browning out', async () => {
   const { rack, listen } = offlineRack();
   addHeavy(rack, 7);
 
-  rack.togglePower();
+  rack.togglePower('psu');
 
   expect((await listen()).hertz).toBeLessThan(440);
-});
-
-test('keeps a module in the header its cable was put in', () => {
-  const { rack } = offlineRack();
-
-  rack.connectPower('vco', 5);
-
-  expect([rack.wired().indexOf('vco'), rack.wired().length]).toEqual([5, 12]);
-  expect(rack.patch().wired?.[5]).toBe('vco');
-});
-
-test('pulls whatever was in a header that is taken', () => {
-  const { rack } = offlineRack();
-  const header = rack.wired().indexOf('out');
-
-  rack.connectPower('vco', header);
-
-  expect([rack.wired().indexOf('vco'), rack.wired().includes('out')]).toEqual([header, false]);
-  expect(rack.load()).toBe(10);
-});
-
-test('leaves cables to you while it does not wire itself', () => {
-  const { rack } = offlineRack();
-  rack.setAutowire(false);
-  rack.disconnectPower('vco');
-
-  const added = rack.add({ spec: oscillator });
-  expect([rack.wired().includes('vco'), rack.wired().includes(added)]).toEqual([false, false]);
-
-  rack.setAutowire(true);
-  expect([rack.wired().includes('vco'), rack.wired().includes(added)]).toEqual([true, true]);
-});
-
-test('asks no header for a module with nothing to feed', () => {
-  const { rack } = offlineRack();
-
-  const added = rack.add({ spec: { ...oscillator, nodes: [], wires: [] } });
-  rack.connectPower(added, 5);
-
-  expect([rack.wired().includes(added), plugged(rack)]).toEqual([false, 2]);
 });

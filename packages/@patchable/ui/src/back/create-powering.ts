@@ -1,11 +1,12 @@
 import { grain, type Grain } from '@grainular/grains';
+import type { Wiring } from '@patchable/spec';
 import type { Point } from '../layout/point.js';
 import type { PowerEnd } from './power-end.js';
 
 type Options = {
-  /** What is in each header, a module's id or `''`. */
-  readonly wired: Grain<readonly string[]>;
-  readonly onConnect: (module: string, header: number) => void;
+  /** What is in each header of each supply. */
+  readonly wired: Grain<Wiring>;
+  readonly onConnect: (module: string, supply: string, header: number) => void;
   readonly onDisconnect: (module: string) => void;
 };
 
@@ -24,7 +25,7 @@ export const createPowering = ({ wired, onConnect, onDisconnect }: Options) => {
   const drag = grain<Drag | undefined>(undefined);
 
   const grab = (end: PowerEnd, pointer: Point) => {
-    const module = 'header' in end ? wired()[end.header] : undefined;
+    const module = 'header' in end ? wired()[end.supply]?.[end.header] : undefined;
     drag.set({ from: module ? { module } : end, pointer });
   };
 
@@ -40,11 +41,11 @@ export const createPowering = ({ wired, onConnect, onDisconnect }: Options) => {
     if (!from) return;
 
     if ('header' in from) {
-      if (over && 'module' in over) onConnect(over.module, from.header);
+      if (over && 'module' in over) onConnect(over.module, from.supply, from.header);
       return;
     }
 
-    if (over && 'header' in over) return onConnect(from.module, over.header);
+    if (over && 'header' in over) return onConnect(from.module, over.supply, over.header);
     // Let go where it was picked up, it has not been taken anywhere.
     if (!over || over.module !== from.module) onDisconnect(from.module);
   };

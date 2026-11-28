@@ -14,23 +14,18 @@ const announce = () => {
 };
 
 export const RackPage = () => {
-  const { modules, cables, powered, screws, size, cableColor, wired, load, brownout, tripped } =
-    rack;
-  const { autowire } = rack;
+  const { modules, cables, power, screws, size, cableColor, wired, autowire } = rack;
 
   queueMicrotask(announce);
 
   return Rack({
     modules,
     cables,
-    powered,
+    power,
     screws,
     size,
     cableColor,
     wired,
-    load,
-    brownout,
-    tripped,
     choices,
     files,
     history: rack,

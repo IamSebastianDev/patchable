@@ -15,6 +15,15 @@ const keptCable = ({ from, to, color }: Cable) => ({
   ...(color && { color }),
 });
 
+/** A copy that can be written to, in either of the shapes wiring has had. */
+const keptWiring = (wired: NonNullable<RackPatch['wired']>): NonNullable<KeptRack['wired']> =>
+  isList(wired)
+    ? [...wired]
+    : Object.fromEntries(Object.entries(wired).map(([supply, headers]) => [supply, [...headers]]));
+
+const isList = (wired: NonNullable<RackPatch['wired']>): wired is readonly string[] =>
+  Array.isArray(wired);
+
 /** A rack as it is kept: modules by source, without their specs. */
 export const toKept = (patch: RackPatch): KeptRack => {
   const { modules, cables, screws = screwHeads[0], size, cableColor, wired, autowire } = patch;
@@ -23,7 +32,7 @@ export const toKept = (patch: RackPatch): KeptRack => {
     screws,
     ...(size && { size: { ...size } }),
     ...(cableColor && { cableColor }),
-    ...(wired && { wired: [...wired] }),
+    ...(wired && { wired: keptWiring(wired) }),
     ...(autowire !== undefined && { autowire }),
     modules: modules.map(keptModule),
     cables: cables.map(keptCable),

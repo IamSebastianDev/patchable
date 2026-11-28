@@ -44,7 +44,7 @@ test('is taken out like any module', () => {
 
 test('lets every LED know when the supply browns out', () => {
   const { find, brownout } = mountRack();
-  const frame = find('[data-rail]');
+  const frame = find('[data-slot="vco"]');
   expect(frame.dataset['brownout']).toBe('false');
 
   brownout.set(0.5);

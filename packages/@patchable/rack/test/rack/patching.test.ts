@@ -23,7 +23,7 @@ test('lets one output feed several inputs', () => {
 
 test('is silent after unplugging while powered', async () => {
   const { rack, listen } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
 
   rack.unplug(left);
 
@@ -33,7 +33,7 @@ test('is silent after unplugging while powered', async () => {
 test('patches while powered', async () => {
   const { rack, listen } = offlineRack();
   rack.unplug(left);
-  rack.togglePower();
+  rack.togglePower('psu');
 
   rack.plug({ from: out, to: left });
 
@@ -42,7 +42,7 @@ test('patches while powered', async () => {
 
 test('moves a cable between inputs while powered', async () => {
   const { rack, listen } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
 
   rack.unplug(left);
   rack.plug({ from: out, to: right });
@@ -56,7 +56,7 @@ test('starts with the cables patched while it was off', async () => {
   const { rack, listen } = offlineRack();
   rack.unplug(left);
 
-  rack.togglePower();
+  rack.togglePower('psu');
 
   expect(await listen()).toMatchObject({ peak: 0 });
 });

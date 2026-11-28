@@ -13,7 +13,7 @@ test('holds the defaults of every knob before any audio exists', () => {
 
 test('plays its patch once powered', async () => {
   const { rack, listen } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
 
   expect(rack.powered()).toBe(true);
   expect(await listen()).toEqual({ peak: 0.2, hertz: 440 });
@@ -24,7 +24,7 @@ test('starts the audio from values turned while off, and follows later turns', a
   const [vco, out] = rack.modules();
 
   vco?.values['tune']?.set(220);
-  rack.togglePower();
+  rack.togglePower('psu');
   out?.values['volume']?.set(0.5);
 
   expect(await listen()).toEqual({ peak: 0.5, hertz: 220 });
@@ -32,9 +32,9 @@ test('starts the audio from values turned while off, and follows later turns', a
 
 test('closes the audio at power off and keeps its values', async () => {
   const { rack, closed, listen } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
   rack.modules()[0]?.values['tune']?.set(100);
-  rack.togglePower();
+  rack.togglePower('psu');
 
   expect(rack.powered()).toBe(false);
   expect(closed).toHaveLength(1);

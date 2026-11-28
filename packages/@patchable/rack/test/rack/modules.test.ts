@@ -6,7 +6,7 @@ const ids = (rack: ReturnType<typeof offlineRack>['rack']) => rack.modules().map
 
 test('plays a module added while powered, once it is patched', async () => {
   const { rack, listen } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
   const id = rack.add({ spec: oscillator, values: { tune: 880 } });
 
   rack.plug({ from: { module: id, jack: 'out' }, to: { module: 'out', jack: 'l' } });
@@ -16,7 +16,7 @@ test('plays a module added while powered, once it is patched', async () => {
 
 test('takes a module out with its cables, and falls silent', async () => {
   const { rack, listen } = offlineRack();
-  rack.togglePower();
+  rack.togglePower('psu');
 
   rack.remove('vco');
 

@@ -17,9 +17,9 @@ const withLamp: ModuleSpec = {
 test('lights an LED on a supply load while there is power', async () => {
   const { find, modules, cables, powered } = mountRack();
   cables.set([]);
-  modules.set([{ id: 'lit', spec: withLamp, at: grain({ row: 0, x: 0 }), values: {}, levels: {} }]);
-  await expect.poll(() => find('[data-slot="lit"] [data-part="led"]')).toBeTruthy();
-  const glow = () => find('[data-slot="lit"] .led .led-lamp').style.getPropertyValue('--glow');
+  modules.set([{ id: 'psu', spec: withLamp, at: grain({ row: 0, x: 0 }), values: {}, levels: {} }]);
+  await expect.poll(() => find('[data-slot="psu"] [data-part="led"]')).toBeTruthy();
+  const glow = () => find('[data-slot="psu"] .led .led-lamp').style.getPropertyValue('--glow');
   expect(glow()).toBe('0');
 
   powered.set(true);

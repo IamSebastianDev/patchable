@@ -1,6 +1,6 @@
 import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
-import { supplyIn } from '@patchable/spec';
+import { supplyIn, type Wiring } from '@patchable/spec';
 import { HP, panelWidth } from '../layout/panel-size.js';
 import type { Point } from '../layout/point.js';
 import type { RackModule } from '../panel/rack-module.js';
@@ -14,9 +14,9 @@ import { SupplyBoard } from './supply-board.component.js';
 
 type BackViewProps = {
   readonly modules: Grain<readonly RackModule[]>;
-  /** What is in each header of the supply, a module's id or `''`. */
-  readonly wired: Grain<readonly string[]>;
-  readonly onConnect: (module: string, header: number) => void;
+  /** What is in each header of each supply. */
+  readonly wired: Grain<Wiring>;
+  readonly onConnect: (module: string, supply: string, header: number) => void;
   readonly onDisconnect: (module: string) => void;
 };
 
@@ -29,12 +29,17 @@ const inCase = ({ at }: RackModule, { x, y }: Point) => {
 
 /**
  * The case from behind: every module's board where its panel is, and the ribbon
- * cables from the supply to what it feeds. Modules are not mirrored, so each stays
+ * cables from the supplies to what they feed. Modules are not mirrored, so each stays
  * where it is known to be.
  */
 export const BackView = ({ modules, wired, onConnect, onDisconnect }: BackViewProps) => {
   const powering = createPowering({ wired, onConnect, onDisconnect });
-  const supply = () => modules().find(({ spec }) => supplyIn(spec));
+  /** The header a module's cable is in, if it is in one. */
+  const headerOf = (module: string) =>
+    Object.entries(wired()).flatMap(([supply, headers]) => {
+      const header = headers.indexOf(module);
+      return header < 0 ? [] : [{ supply, header }];
+    })[0];
 
   /** Where an end of a cable is, unless there is no longer such a thing. */
   const locate = (end: PowerEnd) => {
@@ -43,7 +48,7 @@ export const BackView = ({ modules, wired, onConnect, onDisconnect }: BackViewPr
       return module && inCase(module, inletPlace(panelWidth(module.spec.hp)));
     }
 
-    const unit = supply();
+    const unit = modules().find(({ id }) => id === end.supply);
     if (!unit) return undefined;
 
     const width = panelWidth(unit.spec.hp);
@@ -64,8 +69,8 @@ export const BackView = ({ modules, wired, onConnect, onDisconnect }: BackViewPr
         const from = powering.drag()?.from;
         if (from && 'module' in from && from.module === module) return undefined;
 
-        const header = wired().indexOf(module);
-        const a = header < 0 ? undefined : locate({ header });
+        const header = headerOf(module);
+        const a = header && locate(header);
         const b = locate({ module });
 
         return a && b ? { a, b } : undefined;
@@ -84,11 +89,12 @@ export const BackView = ({ modules, wired, onConnect, onDisconnect }: BackViewPr
       : ModuleBoard({
           module,
           powering,
-          plugged: derived(wired, (all) => all.includes(module.id)),
+          plugged: derived(wired, () => headerOf(module.id) !== undefined),
         });
 
   return html`
     ${$each(derived(modules, (all) => [...all])).$as(board)}
-    ${$each(derived(wired, (all) => all.filter(Boolean))).$as(ribbon)} ${Ribbon({ ends: held })}
+    ${$each(derived(wired, (all) => Object.values(all).flat().filter(Boolean))).$as(ribbon)}
+    ${Ribbon({ ends: held })}
   `;
 };

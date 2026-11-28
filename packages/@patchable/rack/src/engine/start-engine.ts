@@ -15,16 +15,18 @@ type EngineModule = {
 type Options = {
   readonly modules: Grain<readonly EngineModule[]>;
   readonly cables: Grain<readonly Cable[]>;
-  /** How badly the supply is browning out, from 0 to 1. */
-  readonly strain: Grain<number>;
+  /** How badly what feeds each module browns out, from 0 to 1, by module id. */
+  readonly strain: Grain<Readonly<Record<string, number>>>;
   readonly context: BaseAudioContext;
   readonly repeat: (tick: () => void) => () => void;
 };
 
 /** A running module, and the way to take it down again. */
-const build = ({ spec, values, levels }: EngineModule, brownout: AudioNode) => {
-  const instance = instantiate(spec, brownout.context);
-  const steady = instance.drift(brownout);
+const build = ({ spec, values, levels }: EngineModule, context: BaseAudioContext) => {
+  const instance = instantiate(spec, context);
+  // Each its own, as modules may be fed by different supplies.
+  const brownout = createBrownout(context);
+  const steady = instance.drift(brownout.output);
 
   const subscriptions = Object.entries(values).map(([control, value]) => {
     instance.set(control, value());
@@ -35,22 +37,21 @@ const build = ({ spec, values, levels }: EngineModule, brownout: AudioNode) => {
   const dispose = () => {
     subscriptions.forEach((unsubscribe) => unsubscribe());
     steady();
+    brownout.dispose();
     instance.dispose();
     // Without power nothing is lit.
     Object.values(levels).forEach((level) => level.set(0));
   };
 
-  return { instance, dispose };
+  return { instance, strain: brownout.strain, dispose };
 };
 
 /**
  * Builds the audio for a rack and keeps it following the rack's modules, values,
- * cables and the strain on its supply. The engine only listens: changing the rack is nothing but setting
- * its grains. Returns the way to take it all down again.
+ * cables and the strain on its supplies. The engine only listens: changing the
+ * rack is nothing but setting its grains. Returns the way to take it all down again.
  */
 export const startEngine = ({ modules, cables, strain, context, repeat }: Options) => {
-  const brownout = createBrownout(context);
-  brownout.strain(strain());
   const running = new Map<string, ReturnType<typeof build>>();
   const instances = new Map<string, ModuleInstance>();
 
@@ -69,7 +70,8 @@ export const startEngine = ({ modules, cables, strain, context, repeat }: Option
     list
       .filter(({ id }) => !running.has(id))
       .forEach((module) => {
-        const built = build(module, brownout.output);
+        const built = build(module, context);
+        built.strain(strain()[module.id] ?? 0);
         running.set(module.id, built);
         instances.set(module.id, built.instance);
       });
@@ -88,7 +90,7 @@ export const startEngine = ({ modules, cables, strain, context, repeat }: Option
   const subscriptions = [
     modules.subscribe(sync),
     cables.subscribe(sync),
-    strain.subscribe(brownout.strain),
+    strain.subscribe((all) => running.forEach((built, id) => built.strain(all[id] ?? 0))),
   ];
   const unfollow = followLeds({ modules, instances, repeat });
 
@@ -96,6 +98,5 @@ export const startEngine = ({ modules, cables, strain, context, repeat }: Option
     unfollow();
     subscriptions.forEach((unsubscribe) => unsubscribe());
     running.forEach(({ dispose }) => dispose());
-    brownout.dispose();
   };
 };

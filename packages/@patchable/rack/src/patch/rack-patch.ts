@@ -1,4 +1,4 @@
-import type { Cable, CaseSize, Color, ModuleSpec, Place, ScrewHead } from '@patchable/spec';
+import type { Cable, CaseSize, Color, ModuleSpec, Place, ScrewHead, Wiring } from '@patchable/spec';
 
 /** One module in a rack, as plain data. */
 export type PatchModule = {
@@ -25,10 +25,10 @@ export type RackPatch = {
   /** The colour of a cable that does not name one. */
   readonly cableColor?: Color | undefined;
   /**
-   * What is in each header of the supply, a module's id or `''`; left out, as many
-   * as there are headers for.
+   * What is in each header of each supply; left out, as many as there are headers
+   * for. A plain list is that of the first supply.
    */
-  readonly wired?: readonly string[] | undefined;
+  readonly wired?: Wiring | readonly string[] | undefined;
   /** Whether a module is plugged in as it comes, which it is unless it says. */
   readonly autowire?: boolean | undefined;
 };

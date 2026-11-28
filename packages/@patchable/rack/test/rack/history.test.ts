@@ -40,7 +40,7 @@ test('duplicates with knobs, resets them, and pulls every cable', () => {
 
   const copy = rack.duplicate('vco');
   const values = () => rack.modules().find(({ id }) => id === copy)!.values['tune']!();
-  expect([values(), rack.duplicate('psu')]).toEqual([330, undefined]);
+  expect(values()).toBe(330);
 
   rack.reset(copy);
   expect([values(), rack.modules()[0]!.values['tune']!()]).toEqual([440, 330]);

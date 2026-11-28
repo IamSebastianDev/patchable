@@ -12,11 +12,13 @@ type Options = {
 /** The end of a power cable under a point on screen, if there is one. */
 const endAt = ({ clientX, clientY }: PointerEvent): PowerEnd | undefined => {
   const found = document.elementFromPoint(clientX, clientY);
-  const { powerModule, powerHeader } =
+  const { powerModule, powerSupply, powerHeader } =
     found?.closest<HTMLElement>('[data-power-end]')?.dataset ?? {};
   if (powerModule) return { module: powerModule };
 
-  return powerHeader ? { header: Number(powerHeader) } : undefined;
+  return powerSupply && powerHeader
+    ? { supply: powerSupply, header: Number(powerHeader) }
+    : undefined;
 };
 
 /** Makes a header something a power cable can be dragged from. */

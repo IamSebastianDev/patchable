@@ -1,6 +1,12 @@
 import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
 import { $each, $if, html, on } from '@grainular/nord';
-import { type Cable as CablePatch, type Place, type Plug } from '@patchable/spec';
+import {
+  type Cable as CablePatch,
+  type Place,
+  type Plug,
+  type SupplyPower,
+  type Wiring,
+} from '@patchable/spec';
 import { BackView } from '../back/back-view.component.js';
 import { Cable } from '../cable/cable.component.js';
 import { openDialog } from '../dialog/open-dialog.js';
@@ -31,16 +37,13 @@ type RackProps = RackSidebarProps & {
   readonly onPlug: (cable: CablePatch) => void;
   readonly onMove: (id: string, place: Place) => void;
   readonly onRemove: (id: string) => void;
-  readonly powered: Grain<boolean>;
-  readonly tripped: Grain<boolean>;
-  /** What is in each header of the supply, a module's id or `''`. */
-  readonly wired: Grain<readonly string[]>;
-  readonly onConnectPower: (module: string, header: number) => void;
+  /** How each supply stands, by its id. */
+  readonly power: Grain<Readonly<Record<string, SupplyPower>>>;
+  /** What is in each header of each supply. */
+  readonly wired: Grain<Wiring>;
+  readonly onConnectPower: (module: string, supply: string, header: number) => void;
   readonly onDisconnectPower: (module: string) => void;
-  readonly load: Grain<number>;
-  /** How badly the supply is browning out, from 0 to 1. */
-  readonly brownout: Grain<number>;
-  readonly onPower: () => void;
+  readonly onPower: (supply: string) => void;
 };
 
 /** What a cable is known by: its input, which takes only the one. */
@@ -77,8 +80,7 @@ export const Rack = (props: RackProps) => {
   // it is first turned, so that it does not come on screen turning.
   const side = grain<'front' | 'back' | ''>('');
   const turnOver = () => side.update((current) => (current === 'back' ? 'front' : 'back'));
-  const { powered, tripped, wired, load, brownout, onPower } = props;
-  const power = { powered, tripped, load, onPower };
+  const { power, wired, onPower } = props;
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
   const jacks = derived(modules, locateJacks);
@@ -125,9 +127,8 @@ export const Rack = (props: RackProps) => {
     ({ x, y, zoom }) => `transform: translate(${x}px, ${y}px) scale(${zoom})`,
   );
   const dimensions = derived(
-    combined([size, brownout]),
-    ([{ hp, rows }, strain]) =>
-      `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px; --strain: ${strain}`,
+    size,
+    ({ hp, rows }) => `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px`,
   );
   // Two rails to a row, which the panels are screwed onto.
   const strips = derived(size, ({ rows }) =>
@@ -188,8 +189,9 @@ export const Rack = (props: RackProps) => {
       Slot({
         module,
         patching,
-        plugged: derived(wired, (ids) => ids.includes(module.id)),
         power,
+        wired,
+        onPower,
         focused: derived(focused, (current) => current === module.id),
         onMove,
         onRemove,
@@ -221,7 +223,6 @@ export const Rack = (props: RackProps) => {
               data-rail
               data-side="${side}"
               data-screws="${screws}"
-              data-brownout="${derived(brownout, (strain) => strain > 0)}"
             >
               ${$each(strips).$as(
                 (top) =>

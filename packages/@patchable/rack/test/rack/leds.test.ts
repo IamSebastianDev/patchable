@@ -39,11 +39,11 @@ test('lights an LED from its signal while powered, and puts it out after', async
   const { rack, context, lamp, frame, running } = blinking();
   expect(lamp()).toBe(0);
 
-  rack.togglePower();
+  rack.togglePower('psu');
   await context.startRendering();
   frame();
   expect(lamp()).toBeGreaterThan(0.9);
 
-  rack.togglePower();
+  rack.togglePower('psu');
   expect([lamp(), running()]).toEqual([0, false]);
 });

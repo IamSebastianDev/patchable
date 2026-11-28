@@ -1,4 +1,4 @@
-import { grain } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
 import type { Cable, Color, ScrewHead } from '@patchable/spec';
@@ -20,6 +20,10 @@ export const mountRack = () => {
   const autowire = grain(true);
   /** What was asked of the power cables, in order. */
   const rewired: (readonly [string, number?])[] = [];
+  // The one supply there is, as the rack tells it.
+  const power = derived(combined([powered, tripped, load, brownout]), ([on, cut, mA, sag]) => ({
+    psu: { powered: on, tripped: cut, load: mA, brownout: sag },
+  }));
   /** What else was asked of the rack, in order. */
   const asked: string[] = [];
   const history = {
@@ -65,11 +69,8 @@ export const mountRack = () => {
           modules.update((all) => all.filter((module) => module.id !== id));
         },
         cables,
-        powered,
-        tripped,
-        load,
-        brownout,
-        wired,
+        power,
+        wired: derived(wired, (ids) => ({ psu: ids })),
         screws,
         size,
         cableColor,
@@ -88,7 +89,7 @@ export const mountRack = () => {
         onUnpatch: () => void asked.push('unpatch'),
         autowire,
         onAutowire: (on) => autowire.set(on),
-        onConnectPower: (module, header) => void rewired.push([module, header]),
+        onConnectPower: (module, _supply, header) => void rewired.push([module, header]),
         onDisconnectPower: (module) => void rewired.push([module]),
         onPlug: (cable) =>
           cables.update((current) => [

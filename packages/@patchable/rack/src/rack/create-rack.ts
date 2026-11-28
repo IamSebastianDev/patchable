@@ -10,6 +10,8 @@ import {
   type Place,
   type Plug,
   type ScrewHead,
+  type SupplyPower,
+  type Wiring,
 } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { createRackHistory } from '../history/create-rack-history.js';
@@ -34,19 +36,13 @@ type Options = {
   readonly settle?: number;
 };
 
-/** Runs the way to power off, which leaves none. */
-const powerOff = (stop: () => void) => {
-  stop();
-  return undefined;
-};
-
 type State = {
   readonly modules: readonly RackModule[];
   readonly cables: readonly Cable[];
   readonly screws: ScrewHead;
   readonly size: CaseSize;
   readonly cableColor: Color;
-  readonly wired: readonly string[];
+  readonly wired: Wiring;
   readonly autowire: boolean;
 };
 
@@ -74,40 +70,57 @@ export const createRack = (options: Options) => {
   const screws = grain<ScrewHead>(start.screws);
   const size = grain<CaseSize>(start.size);
   const cableColor = grain<Color>(start.cableColor);
-  const wired = grain<readonly string[]>(start.wired);
+  const wired = grain<Wiring>(start.wired);
   const autowire = grain(start.autowire);
-  const powered = grain(false);
-  const tripped = grain(false);
+  /** The supplies that are switched on, and those that have cut out. */
+  const switched = grain<readonly string[]>([]);
+  const tripped = grain<readonly string[]>([]);
 
-  /** The module that powers the rack, if there is one. */
-  const supply = derived(modules, (all) => all.find(({ spec }) => supplyIn(spec)));
-  /** What the supply gives, if there is one. */
-  const rating = () => {
-    const unit = supply();
-    return unit && supplyIn(unit.spec);
+  /** What each supply there is gives. */
+  const units = () =>
+    modules().flatMap(({ id, spec }) => {
+      const supply = supplyIn(spec);
+      return supply ? [{ id, capacity: supply.capacity, headers: supply.headers }] : [];
+    });
+  const draw = (id: string) => {
+    const module = modules().find((other) => other.id === id);
+    return module ? moduleDraw(module.spec) : 0;
   };
-  /** The modules that have power, which are the ones that sound: the supply too. */
-  const live = derived(combined([modules, wired]), ([all, plugged]) => {
-    const unit = supply();
-    const fed = ({ id, spec }: RackModule) =>
-      id === unit?.id || !needsPower(spec) || plugged.includes(id);
+  /** A supply and what its headers feed. */
+  const fedBy = (supply: string) => [supply, ...(wired()[supply] ?? []).filter(Boolean)];
 
-    return unit ? all.filter(fed) : [];
+  /** How each supply stands, by its id. */
+  const power = derived(combined([modules, wired, switched, tripped]), () =>
+    Object.fromEntries(
+      units().map(({ id, capacity }): [string, SupplyPower] => {
+        const load = fedBy(id).reduce((sum, fed) => sum + draw(fed), 0);
+        const powered = switched().includes(id);
+        const brownout = powered ? strainOf({ load, capacity }) : 0;
+
+        return [id, { powered, tripped: tripped().includes(id), load, brownout }];
+      }),
+    ),
+  );
+  /** The modules that have power, which are the ones that sound. */
+  const live = derived(combined([modules, wired, switched]), () => {
+    const fed = new Set(switched().flatMap(fedBy));
+
+    return switched().length === 0
+      ? []
+      : modules().filter(({ id, spec }) => fed.has(id) || !needsPower(spec));
   });
-  /** What they draw between them, in mA. */
-  const load = derived(live, (all) => all.reduce((sum, { spec }) => sum + moduleDraw(spec), 0));
-  const overloaded = () => {
-    const unit = rating();
-    return unit !== undefined && load() > unit.capacity * TRIP_AT;
+  /** How badly each module's supply browns out. */
+  const strain = derived(power, (all) =>
+    Object.fromEntries(
+      Object.entries(all).flatMap(([supply, { brownout }]) =>
+        fedBy(supply).map((id) => [id, brownout] as const),
+      ),
+    ),
+  );
+  const overloaded = (supply: string) => {
+    const unit = units().find(({ id }) => id === supply);
+    return unit !== undefined && power()[supply]!.load > unit.capacity * TRIP_AT;
   };
-
-  /** How badly the supply would brown out under that load. */
-  const strain = derived(load, (drawn) => {
-    const unit = rating();
-    return unit ? strainOf({ load: drawn, capacity: unit.capacity }) : 0;
-  });
-  /** How badly it does: nothing browns out without power. */
-  const brownout = derived(combined([strain, powered]), ([amount, on]) => (on ? amount : 0));
 
   // Follows every knob and place of every module there is, whichever those are.
   const states = flattened(
@@ -133,25 +146,25 @@ export const createRack = (options: Options) => {
   /** What takes up room, as it is now. */
   const occupants = () => modules().map(({ id, spec, at }) => ({ id, spec, at: at() }));
 
+  /** The modules a supply can feed. */
+  const consumers = () => modules().filter(({ spec }) => !supplyIn(spec) && needsPower(spec));
+
   /**
-   * Brings the headers in line with the modules and the supply there are, plugging
+   * Brings the headers in line with the modules and supplies there are, plugging
    * in what is not yet if the rack wires itself.
    */
   const rewire = () => {
-    const unit = supply();
-    const ids = modules()
-      .filter(({ id, spec }) => id !== unit?.id && needsPower(spec))
-      .map(({ id }) => id);
-    const headers = rating()?.headers ?? 0;
-    wired.update((plugged) => plugIn({ ids, wired: plugged, headers, auto: autowire() }));
+    const ids = consumers().map(({ id }) => id);
+    wired.update((plugged) =>
+      plugIn({ units: units(), ids, draw, wired: plugged, auto: autowire() }),
+    );
   };
 
-  /** Plugs a module's power cable into a header of the supply. */
-  const connectPower = (id: string, header: number) => {
-    const known =
-      id !== supply()?.id &&
-      modules().some((module) => module.id === id && needsPower(module.spec));
-    if (known) wired.update((plugged) => plugHeader({ wired: plugged, id, header }));
+  /** Plugs a module's power cable into a header of a supply. */
+  const connectPower = (id: string, supply: string, header: number) => {
+    if (!consumers().some((module) => module.id === id)) return;
+
+    wired.update((plugged) => plugHeader({ wired: plugged, id, to: { supply, header } }));
   };
 
   const disconnectPower = (id: string) =>
@@ -170,21 +183,13 @@ export const createRack = (options: Options) => {
   const plug = (cable: Cable) =>
     cables.update((current) => [...current.filter(({ to }) => !isSamePlug(to, cable.to)), cable]);
 
-  /**
-   * Puts a module in the first room there is, adding a row to a full case. A
-   * rack has one supply, so another takes the place of the one there is.
-   */
+  /** Puts a module in the first room there is, adding a row to a full case. */
   const add = (module: Omit<PatchModule, 'id' | 'at'>) => {
-    const old = supplyIn(module.spec) && supply();
-    const others = occupants().filter(({ id }) => id !== old?.id);
-    const stays =
-      old &&
-      fits({ occupant: { id: old.id, spec: module.spec, at: old.at() }, others, size: size() });
-    const at = stays ? old.at() : freePlace({ spec: module.spec, others, size: size() });
+    const at = freePlace({ spec: module.spec, others: occupants(), size: size() });
     const added = createRackModule({ ...module, id: crypto.randomUUID(), at });
 
     size.update(({ hp, rows }) => ({ hp, rows: Math.max(rows, at.row + 1) }));
-    modules.update((all) => [...all.filter(({ id }) => id !== old?.id), added]);
+    modules.update((all) => [...all, added]);
     rewire();
 
     return added.id;
@@ -211,16 +216,28 @@ export const createRack = (options: Options) => {
   const recolor = (cable: Cable, color: Color) =>
     cables.update((all) => all.map((other) => (other === cable ? { ...cable, color } : other)));
 
+  // Holding the way to stop the audio is what there being any means.
+  let shutDown: (() => void) | undefined;
+
+  const switchOff = (supply: string) => {
+    switched.update((all) => all.filter((id) => id !== supply));
+    if (switched().length > 0 || !shutDown) return;
+
+    const stop = shutDown;
+    shutDown = undefined;
+    stop();
+  };
+
   /** Takes a module out, its cables first, so none is left without an end. */
   const remove = (id: string) => {
     cables.update((all) => all.filter(({ from, to }) => from.module !== id && to.module !== id));
-    const wasSupply = supply()?.id === id;
     disconnectPower(id);
+    // The sound stops with the last supply that was on.
+    switchOff(id);
+    tripped.update((all) => all.filter((other) => other !== id));
     modules.update((all) => all.filter((module) => module.id !== id));
-    // Without its supply nothing is plugged into anything; otherwise a header may
-    // have come free for what was waiting.
+    // What a supply fed is waiting now, and a header may have come free.
     rewire();
-    if (wasSupply) tripped.set(false);
   };
 
   /**
@@ -269,10 +286,10 @@ export const createRack = (options: Options) => {
 
   const history = createRackHistory({ patch, restore, delay: settle });
 
-  /** Another of a module, knobs and all. There is only ever one supply. */
+  /** Another of a module, knobs and all. */
   const duplicate = (id: string) => {
     const module = modules().find((other) => other.id === id);
-    if (!module || supplyIn(module.spec)) return undefined;
+    if (!module) return undefined;
 
     const { spec, source } = module;
     const values = Object.fromEntries(
@@ -310,28 +327,22 @@ export const createRack = (options: Options) => {
     history.clear();
   };
 
-  // Holding the way to power off is what being powered means.
-  let shutDown: (() => void) | undefined;
-
-  const switchOff = () => {
-    shutDown = shutDown && powerOff(shutDown);
-    powered.set(false);
-  };
-
   /** Cuts out, as a supply asked for too much does. */
-  const trip = () => {
-    switchOff();
-    tripped.set(true);
+  const trip = (supply: string) => {
+    switchOff(supply);
+    tripped.update((all) => [...all.filter((id) => id !== supply), supply]);
   };
 
-  const powerOn = () => {
+  const startAudio = () => {
     const { context, close } = openAudio();
     const stop = startEngine({ modules: live, cables, strain, context, repeat });
     // What is plugged in later can be too much as well.
-    const watch = load.subscribe(() => {
-      if (overloaded()) trip();
-      if (!supply()) switchOff();
-    });
+    const watch = power.subscribe(() =>
+      switched().forEach((id) => {
+        if (!units().some((unit) => unit.id === id)) switchOff(id);
+        else if (overloaded(id)) trip(id);
+      }),
+    );
 
     return () => {
       watch();
@@ -340,34 +351,33 @@ export const createRack = (options: Options) => {
     };
   };
 
-  /** The switch of the supply. Switching on again resets a trip. */
-  const togglePower = () => {
-    if (shutDown) return switchOff();
-    if (!supply()) return;
+  /** The switch of a supply. Switching on again resets a trip. */
+  const togglePower = (supply: string) => {
+    if (switched().includes(supply)) return switchOff(supply);
+    if (!units().some(({ id }) => id === supply)) return;
 
-    tripped.set(false);
-    if (overloaded()) return trip();
+    tripped.update((all) => all.filter((id) => id !== supply));
+    if (overloaded(supply)) return trip(supply);
 
-    shutDown = powerOn();
-    powered.set(true);
+    switched.update((all) => [...all, supply]);
+    shutDown ??= startAudio();
   };
 
   return {
     modules: readonly(modules),
     cables: readonly(cables),
-    powered: readonly(powered),
+    /** Whether anything is switched on. */
+    powered: derived(switched, (all) => all.length > 0),
+    /** How each supply stands, by its id. */
+    power,
     screws: readonly(screws),
     size: readonly(size),
     cableColor: readonly(cableColor),
-    supply,
     wired: readonly(wired),
     autowire: readonly(autowire),
     connectPower,
     disconnectPower,
     setAutowire,
-    load,
-    brownout,
-    tripped: readonly(tripped),
     patch,
     setScrews: (head: ScrewHead) => screws.set(head),
     setCableColor: (color: Color) => cableColor.set(color),

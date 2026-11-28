@@ -25,6 +25,7 @@ panel to any free place; power and adding are on the rail beside it, with the
 patch, the case size and the screws. Cables are plain lines in any of the sixteen
 colours: the rack has a usual one, and a clicked cable can be given its own.
 
+A rack can hold several supplies, each with its own switch, headers and load.
 A power supply is a module like any other: a switch and a meter wired to a
 `supply` node. Three are built in and you can design your own. A module
 without a header, or in a rack without a supply, shows that it has no power. A

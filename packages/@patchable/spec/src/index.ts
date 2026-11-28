@@ -25,6 +25,8 @@ export { type CaseSize, DEFAULT_CASE, DEFAULT_HP, type Place } from './patch/cas
 export { isSamePlug } from './patch/is-same-plug.js';
 export { type ScrewHead, screwHeads } from './patch/screw-heads.js';
 export { TRIP_AT } from './patch/trip-at.js';
+export type { SupplyPower } from './patch/supply-power.js';
+export type { Wiring } from './patch/wiring.js';
 export { SUPPLY_DEFAULTS } from './supply/supply-defaults.js';
 export { supplyIn } from './supply/supply-in.js';
 export { ID_PATTERN, IdSchema } from './shared/id-schema.js';
