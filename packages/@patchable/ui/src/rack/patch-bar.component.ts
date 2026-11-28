@@ -8,8 +8,7 @@ import type { PatchFiles } from './patch-files.js';
 import '../workshop/workshop.component.css';
 
 /** The patch in the rack: its name, saving it, and opening another. */
-export const PatchBar = (files: PatchFiles) => {
-  const { patches, current, unsaved, onSave, onOpen, onIntro } = files;
+export const PatchBar = ({ patches, current, unsaved, onSave, onOpen }: PatchFiles) => {
   const named = () => patches().find(({ id }) => id === current());
 
   const saveAs = async () => {
@@ -45,10 +44,6 @@ export const PatchBar = (files: PatchFiles) => {
     if (chosen && (await mayReplace())) onOpen(chosen.id);
   };
 
-  const intro = async () => {
-    if (await mayReplace()) onIntro();
-  };
-
   const title = derived(combined([patches, current, unsaved]), ([all, id, changed]) => {
     const name = all.find((patch) => patch.id === id)?.name ?? 'Unnamed patch';
     return changed ? `${name} •` : name;
@@ -70,9 +65,6 @@ export const PatchBar = (files: PatchFiles) => {
       </button>
       <button type="button" class="tool" data-part="open-patch" ${on('click', () => void open())}>
         Open…
-      </button>
-      <button type="button" class="tool" data-part="intro-patch" ${on('click', () => void intro())}>
-        Intro patch
       </button>
     </div>
   `;

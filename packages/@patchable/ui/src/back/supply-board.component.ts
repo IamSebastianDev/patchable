@@ -28,7 +28,7 @@ export const SupplyBoard = ({ module, powering, wired }: SupplyBoardProps) => {
 
   return html`
     <section class="board" style="${style}" data-board="${id}">
-      <span class="board-name">${spec.title ?? spec.name}</span>
+      <span class="board-name">${spec.label ?? ''}</span>
       ${places.map(
         ({ x, y }, header) => html`
           <div

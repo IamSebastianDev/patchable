@@ -19,7 +19,7 @@ export type WireModel = {
  */
 export type ModuleModel = {
   readonly name: WritableGrain<string>;
-  readonly title: WritableGrain<string | undefined>;
+  readonly label: WritableGrain<string | undefined>;
   readonly description: WritableGrain<string | undefined>;
   readonly category: WritableGrain<string | undefined>;
   readonly hp: WritableGrain<number | undefined>;

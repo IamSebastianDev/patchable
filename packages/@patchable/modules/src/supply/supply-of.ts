@@ -16,7 +16,7 @@ export const supplyOf = ({ name, capacity, headers, hp }: Rating): ModuleSpec =>
 
   return {
     name,
-    title: 'PSU',
+    label: 'PSU',
     category: 'Power',
     hp,
     controls: [

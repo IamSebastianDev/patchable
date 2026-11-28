@@ -94,9 +94,9 @@ test('edits the module itself when nothing is selected', () => {
   const { input, change, editor } = mountWorkshop();
 
   change(input('category'), 'Mine');
-  change(input('title'), 'LEAD');
+  change(input('label'), 'LEAD');
 
-  expect(editor.spec()).toMatchObject({ category: 'Mine', title: 'LEAD' });
+  expect(editor.spec()).toMatchObject({ category: 'Mine', label: 'LEAD' });
   expect(front().textContent).toContain('LEAD');
 });
 

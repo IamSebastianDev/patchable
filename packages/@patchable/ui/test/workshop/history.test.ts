@@ -29,23 +29,23 @@ test('undoes and redoes from the rail, which is idle with nothing to do', async 
 
 test('shows an undone value in its field again', async () => {
   const { editor, input, change, part } = mountWorkshop();
-  await expect.poll(() => input('title')?.value).toBe('VCO');
+  await expect.poll(() => input('label')?.value).toBe('VCO');
 
-  change(input('title'), 'LFO');
+  change(input('label'), 'LFO');
   await expect.poll(editor.canUndo).toBe(true);
   part('undo').click();
 
-  expect(input('title').value).toBe('VCO');
+  expect(input('label').value).toBe('VCO');
 });
 
 test('undoes with the keyboard, but leaves typing to the browser', async () => {
   const { editor, input } = mountWorkshop();
-  await expect.poll(() => input('title')?.value).toBe('VCO');
+  await expect.poll(() => input('label')?.value).toBe('VCO');
   editor.add('input');
   editor.select(undefined);
-  await expect.poll(() => input('title')).toBeTruthy();
+  await expect.poll(() => input('label')).toBeTruthy();
 
-  shortcut(input('title'));
+  shortcut(input('label'));
   expect(editor.spec().controls).toHaveLength(5);
 
   shortcut(document.body);

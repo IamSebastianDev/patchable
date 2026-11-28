@@ -1,8 +1,8 @@
-import { combined, derived } from '@grainular/grains';
-import { html, type ComponentFragment } from '@grainular/nord';
+import { derived } from '@grainular/grains';
+import { $each, html, type ComponentFragment } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
 import type { ModelLayout } from '../layout/layout-model.js';
-import { PANEL_HEIGHT } from '../layout/panel-size.js';
+import { HP, PANEL_HEIGHT } from '../layout/panel-size.js';
 import { DEFAULT_COLOR } from './default-color.js';
 import { DEFAULT_FINISH } from './default-finish.js';
 
@@ -16,13 +16,16 @@ type ModulePanelProps = {
 
 /** A mounting hole in each corner. What goes in them is up to the rack. */
 const corners = ['top-1 left-1', 'top-1 right-1', 'bottom-1 left-1', 'bottom-1 right-1'];
+/** A panel of 4 HP or less has room for one above and one below. */
+const middles = ['top-1 left-1/2 -translate-x-1/2', 'bottom-1 left-1/2 -translate-x-1/2'];
+const NARROW = 4 * HP;
 
 /**
  * The faceplate of a module, shared by the rack and the workshop. Nothing is
  * printed past its edges.
  */
 export const ModulePanel = ({ module, model, layout, children }: ModulePanelProps) => {
-  const title = derived(combined([model.title, model.name]), ([text, name]) => text || name);
+  const title = derived(model.label, (text) => text ?? '');
   const color = derived(model.color, (chosen) => chosen ?? DEFAULT_COLOR);
   const finish = derived(model.finish, (chosen) => chosen ?? DEFAULT_FINISH);
   const style = derived(layout.width, (width) => `width: ${width}px; height: ${PANEL_HEIGHT}px`);
@@ -41,9 +44,9 @@ export const ModulePanel = ({ module, model, layout, children }: ModulePanelProp
       >
         ${title}
       </h2>
-      ${corners.map(
-        (corner) =>
-          html`<span class="absolute h-2 w-3 rounded-full ${corner}" data-part="hole"></span>`,
+      ${$each(derived(layout.width, (width) => [...(width > NARROW ? corners : middles)])).$as(
+        (place) =>
+          html`<span class="absolute h-2 w-3 rounded-full ${place}" data-part="hole"></span>`,
       )}
       ${children}
     </section>

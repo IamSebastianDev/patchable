@@ -3,7 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** One of every kind of control, with every optional field somewhere. */
 export const everything: ModuleSpec = {
   name: 'Everything',
-  title: 'ALL',
+  label: 'ALL',
   description: 'For round trips.',
   category: 'Test',
   hp: 12,

@@ -8,7 +8,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const output: ModuleSpec = {
   name: 'Output',
-  title: 'OUT',
+  label: 'OUT',
   category: 'Utility',
   hp: 6,
   controls: [

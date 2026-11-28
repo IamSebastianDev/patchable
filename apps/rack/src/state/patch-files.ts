@@ -11,6 +11,9 @@ import { toKept } from './to-kept.js';
 
 const saved = createPatches(database);
 
+/** The patch that is always there: the one a new rack starts with. */
+const INTRO = { id: 'intro', name: 'INTRO' };
+
 /** Writes the rack as a patch, over one or as a new one. */
 const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
   const kept = toKept(rack.patch());
@@ -18,29 +21,31 @@ const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
   session.set({ patch, saved: JSON.stringify(kept) });
 };
 
-/** Swaps the rack for a saved patch, or for an empty one. */
-const onOpen: PatchFiles['onOpen'] = (id) => {
+/** What the rack holds when a patch is opened: INTRO, a saved one, or an empty one. */
+const contents = (id: string | undefined) => {
+  if (id === INTRO.id) return { ...starter, screws: rack.screws() };
+
   const found = saved.patches().find((patch) => patch.id === id);
+  if (found) return fromKept(found.rack);
+
   // A new rack comes with the small supply.
   const source = `builtin:${mkPwr.name}`;
   const unit = { id: 'psu', spec: mkPwr, source, at: { row: 0, x: 0 } };
-  const empty = { modules: [unit], cables: [], screws: rack.screws() };
 
-  rack.replace(found ? fromKept(found.rack) : empty);
-  session.set({ patch: found?.id, saved: JSON.stringify(toKept(rack.patch())) });
+  return { modules: [unit], cables: [], screws: rack.screws() };
 };
 
-/** Puts the intro patch in the rack, as a patch not yet saved under a name. */
-const onIntro = () => {
-  rack.replace({ ...starter, screws: rack.screws() });
-  session.set({ patch: undefined, saved: JSON.stringify(toKept(rack.patch())) });
+/** Swaps the rack for another. INTRO is only ever copied, so saving asks a name. */
+const onOpen: PatchFiles['onOpen'] = (id) => {
+  rack.replace(contents(id));
+  const patch = id === INTRO.id ? undefined : id;
+  session.set({ patch, saved: JSON.stringify(toKept(rack.patch())) });
 };
 
 export const patchFiles: PatchFiles = {
-  patches: saved.patches,
+  patches: derived(saved.patches, (all) => [INTRO, ...all]),
   current: derived(session, ({ patch }) => patch),
   unsaved,
   onSave,
   onOpen,
-  onIntro,
 };

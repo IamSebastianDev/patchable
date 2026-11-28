@@ -1,5 +1,5 @@
 import { manifests } from '@patchable/nodes';
-import { createValidator, type ModuleSpec } from '@patchable/spec';
+import { createValidator, type ModuleSpec, upgradeSpec } from '@patchable/spec';
 
 /** A module as the library keeps it. */
 export type StoredModule = {
@@ -20,7 +20,7 @@ export const readStored = (record: unknown): StoredModule[] => {
   if (typeof record !== 'object' || !record || !('id' in record) || !('spec' in record)) return [];
 
   const { id, spec } = record;
-  const result = validate(spec);
+  const result = validate(upgradeSpec(spec));
   if (typeof id !== 'string' || !result.ok) return [];
 
   const updatedAt = 'updatedAt' in record ? Number(record.updatedAt) : 0;

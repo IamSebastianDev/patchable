@@ -7,10 +7,10 @@ import { NumberRow } from '../rows/number-row.component.js';
 import { TextRow } from '../rows/text-row.component.js';
 
 export const ModuleForm = (model: ModuleModel) => {
-  const { name, title, hp, category, description, color, finish } = model;
+  const { name, label, hp, category, description, color, finish } = model;
 
   return html`
-    ${TextRow({ name: 'name', value: name })} ${TextRow({ name: 'title', value: title })}
+    ${TextRow({ name: 'name', value: name })} ${TextRow({ name: 'label', value: label })}
     ${NumberRow({ name: 'hp', value: hp })} ${TextRow({ name: 'category', value: category })}
     ${TextRow({ name: 'description', value: description })}
     ${ColorRow({ value: color, fallback: DEFAULT_COLOR })} ${FinishRow({ value: finish })}

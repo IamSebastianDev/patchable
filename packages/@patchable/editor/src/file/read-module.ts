@@ -1,5 +1,5 @@
 import { manifests } from '@patchable/nodes';
-import { createValidator, type Issue } from '@patchable/spec';
+import { createValidator, type Issue, upgradeSpec } from '@patchable/spec';
 
 const validate = createValidator(manifests);
 
@@ -16,7 +16,7 @@ const unreadable = (message: string): Issue => ({
  */
 export const readModule = (text: string) => {
   try {
-    const result = validate(JSON.parse(text));
+    const result = validate(upgradeSpec(JSON.parse(text)));
 
     return result.ok
       ? { spec: result.spec, issues: result.issues }

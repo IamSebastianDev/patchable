@@ -7,7 +7,6 @@ export const memoryPatches = () => {
   const current = grain<string | undefined>(undefined);
   const unsaved = grain(false);
   const opened: (string | undefined)[] = [];
-  const intros: true[] = [];
 
   const files: PatchFiles = {
     patches,
@@ -22,8 +21,7 @@ export const memoryPatches = () => {
       opened.push(id);
       current.set(id);
     },
-    onIntro: () => void intros.push(true),
   };
 
-  return { files, patches, current, unsaved, opened, intros };
+  return { files, patches, current, unsaved, opened };
 };

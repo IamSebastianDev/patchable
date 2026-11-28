@@ -6,7 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const vca: ModuleSpec = {
   name: 'VCA',
-  title: 'VCA',
+  label: 'VCA',
   category: 'Utility',
   hp: 6,
   controls: [

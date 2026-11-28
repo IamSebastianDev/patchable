@@ -70,7 +70,7 @@ test('plugs a new module in, and trips when that is too much', () => {
 test('leaves a module unplugged when the headers are full', () => {
   const { rack } = offlineRack();
 
-  Array.from({ length: 11 }, () => rack.add({ spec: { ...oscillator, nodes: [], wires: [] } }));
+  Array.from({ length: 11 }, () => rack.add({ spec: oscillator }));
 
   expect([rack.modules().length, plugged(rack)]).toEqual([14, 12]);
 });
@@ -163,4 +163,13 @@ test('leaves cables to you while it does not wire itself', () => {
 
   rack.setAutowire(true);
   expect([rack.wired().includes('vco'), rack.wired().includes(added)]).toEqual([true, true]);
+});
+
+test('asks no header for a module with nothing to feed', () => {
+  const { rack } = offlineRack();
+
+  const added = rack.add({ spec: { ...oscillator, nodes: [], wires: [] } });
+  rack.connectPower(added, 5);
+
+  expect([rack.wired().includes(added), plugged(rack)]).toEqual([false, 2]);
 });

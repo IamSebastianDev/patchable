@@ -10,6 +10,8 @@ export { type MeterStyle, meterStyles } from './look/meter-styles.js';
 export { type Readout, readouts } from './look/readouts.js';
 export { type Finish, finishes } from './look/finishes.js';
 export { type ModuleSpec, ModuleSpecSchema } from './module/module-schema.js';
+export { needsPower } from './module/needs-power.js';
+export { upgradeSpec } from './module/upgrade-spec.js';
 export type {
   InputPort,
   ManifestRegistry,

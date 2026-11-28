@@ -3,7 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** White noise, and a slow sine to modulate with. */
 export const mkNoise: ModuleSpec = {
   name: 'MK NOISE',
-  title: 'MK NOISE',
+  label: 'MK NOISE',
   hp: 6,
   controls: [
     {

@@ -9,12 +9,12 @@ const endName = (end: EndModel) => ('node' in end ? `${end.node.id()}.${end.name
 
 /** The module as plain data, as it is at this moment. */
 export const toSpec = (model: ModuleModel): ModuleSpec => {
-  const { name, title, description, category, hp, color, finish, controls, nodes, wires } = model;
+  const { name, label, description, category, hp, color, finish, controls, nodes, wires } = model;
 
   return {
     name: name(),
     ...present({
-      title: title(),
+      label: label(),
       description: description(),
       category: category(),
       hp: hp(),

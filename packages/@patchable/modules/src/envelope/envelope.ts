@@ -6,7 +6,7 @@ import type { ModuleSpec } from '@patchable/spec';
  */
 export const envelope: ModuleSpec = {
   name: 'Envelope',
-  title: 'ENV',
+  label: 'ENV',
   category: 'Modulation',
   hp: 8,
   controls: [

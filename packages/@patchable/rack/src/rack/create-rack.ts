@@ -1,6 +1,7 @@
 import { combined, derived, flattened, grain, readonly } from '@grainular/grains';
 import {
   isSamePlug,
+  needsPower,
   supplyIn,
   TRIP_AT,
   type Cable,
@@ -83,7 +84,10 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   /** The modules that have power, which are the ones that sound: the supply too. */
   const live = derived(combined([modules, wired]), ([all, plugged]) => {
     const unit = supply();
-    return unit ? all.filter(({ id }) => id === unit.id || plugged.includes(id)) : [];
+    const fed = ({ id, spec }: RackModule) =>
+      id === unit?.id || !needsPower(spec) || plugged.includes(id);
+
+    return unit ? all.filter(fed) : [];
   });
   /** What they draw between them, in mA. */
   const load = derived(live, (all) => all.reduce((sum, { spec }) => sum + moduleDraw(spec), 0));
@@ -131,15 +135,17 @@ export const createRack = ({ patch: initial, openAudio, repeat = eachFrame }: Op
   const rewire = () => {
     const unit = supply();
     const ids = modules()
-      .map(({ id }) => id)
-      .filter((id) => id !== unit?.id);
+      .filter(({ id, spec }) => id !== unit?.id && needsPower(spec))
+      .map(({ id }) => id);
     const headers = rating()?.headers ?? 0;
     wired.update((plugged) => plugIn({ ids, wired: plugged, headers, auto: autowire() }));
   };
 
   /** Plugs a module's power cable into a header of the supply. */
   const connectPower = (id: string, header: number) => {
-    const known = id !== supply()?.id && modules().some((module) => module.id === id);
+    const known =
+      id !== supply()?.id &&
+      modules().some((module) => module.id === id && needsPower(module.spec));
     if (known) wired.update((plugged) => plugHeader({ wired: plugged, id, header }));
   };
 

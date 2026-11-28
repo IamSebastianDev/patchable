@@ -1,6 +1,6 @@
 import { derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { type Place, supplyIn } from '@patchable/spec';
+import { type Place, needsPower, supplyIn } from '@patchable/spec';
 import { X } from 'lucide';
 import type { Patching } from '../cable/create-patching.js';
 import { HP } from '../layout/panel-size.js';
@@ -31,7 +31,7 @@ export const Slot = (props: SlotProps) => {
     <div
       class="group absolute cursor-grab touch-none active:cursor-grabbing"
       data-slot="${id}"
-      data-unplugged="${derived(plugged, (has) => !has && !supplyIn(spec))}"
+      data-unplugged="${derived(plugged, (has) => !has && !supplyIn(spec) && needsPower(spec))}"
       style="${style}"
       ${carried({ at, onMove: (place) => onMove(id, place) })}
     >

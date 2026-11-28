@@ -44,7 +44,7 @@ test('exports the module as a file named after it', async () => {
 
 test('imports a module file and draws it', async () => {
   const { part, editor, all } = mountWorkshop();
-  const imported = { ...editor.spec(), name: 'Imported', title: 'IN' };
+  const imported = { ...editor.spec(), name: 'Imported', label: 'IN' };
 
   choose(part('import'), JSON.stringify(imported));
 

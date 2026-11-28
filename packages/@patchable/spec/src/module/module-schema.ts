@@ -8,7 +8,7 @@ import { WireSchema } from '../wire/wire-schema.js';
 
 export const ModuleSpecSchema = v.strictObject({
   name: v.pipe(v.string(), v.minLength(1)),
-  title: v.optional(v.string()),
+  label: v.optional(v.string()),
   description: v.optional(v.string()),
   category: v.optional(v.string()),
   // Panel width in horizontal pitch units.

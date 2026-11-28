@@ -3,7 +3,7 @@ import type { ModuleSpec } from '@patchable/spec';
 /** One oscillator and a knob to tune it, in Hertz. */
 export const oscillator: ModuleSpec = {
   name: 'Oscillator',
-  title: 'VCO',
+  label: 'VCO',
   category: 'Sources',
   hp: 6,
   controls: [

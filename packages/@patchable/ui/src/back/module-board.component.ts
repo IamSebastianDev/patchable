@@ -1,4 +1,5 @@
 import { derived, type Grain } from '@grainular/grains';
+import { needsPower } from '@patchable/spec';
 import { html } from '@grainular/nord';
 import { HP, panelWidth } from '../layout/panel-size.js';
 import type { RackModule } from '../panel/rack-module.js';
@@ -25,21 +26,25 @@ export const ModuleBoard = ({ module, powering, plugged }: ModuleBoardProps) => 
     ({ row, x }) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px; width: ${width}px`,
   );
 
+  const inletParts = () => html`
+    <div
+      class="power-header"
+      style="left: ${inlet.x}px; top: ${inlet.y}px"
+      data-power-end
+      data-power-module="${id}"
+      data-used="${plugged}"
+      ${powerable({ powering, end: { module: id } })}
+    ></div>
+    <span class="board-caption board-inlet">power</span>
+  `;
+
   return html`
     <section class="board" style="${style}" data-board="${id}">
-      <span class="board-name">${spec.title ?? spec.name}</span>
+      <span class="board-name">${spec.label ?? ''}</span>
       <div class="board-chips">
         ${spec.nodes.map(({ type }) => html`<span class="board-chip">${type}</span>`)}
       </div>
-      <div
-        class="power-header"
-        style="left: ${inlet.x}px; top: ${inlet.y}px"
-        data-power-end
-        data-power-module="${id}"
-        data-used="${plugged}"
-        ${powerable({ powering, end: { module: id } })}
-      ></div>
-      <span class="board-caption board-inlet">power</span>
+      ${needsPower(spec) ? inletParts() : ''}
     </section>
   `;
 };
