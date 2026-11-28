@@ -1,0 +1,32 @@
+/* Traces on the glass of a display. */
+@reference '../../theme/theme.css';
+
+.traces {
+  @apply block size-full;
+
+  & path {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    /* As thin as it is meant, however the drawing is stretched. */
+    vector-effect: non-scaling-stroke;
+  }
+
+  & .traces-grid {
+    @apply stroke-screen-grid;
+    stroke-width: 1;
+  }
+
+  & .traces-a {
+    stroke: var(--color-glow);
+  }
+
+  & .traces-b {
+    @apply stroke-screen-b;
+  }
+}
+
+/* Print has no light: its glass is a block of ink. */
+[data-finish='print'] .traces .traces-a {
+  stroke: var(--color-panel);
+}

@@ -36,7 +36,7 @@ const source = processorSource({
     const hand = (filled) => {
       const [a, b] = this.columns.map((column, channel) =>
         this.patched[channel] ? column.slice(0, points * 2) : undefined);
-      this.port.postMessage({ points, filled, a, b });
+      this.port.postMessage({ kind: 'traces', points, filled, a, b });
       this.since = 0;
     };
 

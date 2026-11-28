@@ -1,8 +1,8 @@
-/* Glass with lit letters on it, in the light of the module or its own. */
+/* Glass with what is lit on it, in the light of the module or its own. */
 @reference '../theme/theme.css';
 
 .display {
-  @apply absolute -translate-x-1/2 -translate-y-1/2 truncate rounded-xs px-1 py-1 text-center font-bold tracking-widest uppercase;
+  @apply pointer-events-none absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center overflow-hidden rounded-xs;
   background: var(--color-jack-hole);
   color: var(--color-glow);
   box-shadow:

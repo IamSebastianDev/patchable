@@ -9,7 +9,6 @@ import { LabelForm } from './label-form.component.js';
 import { JackForm } from './jack-form.component.js';
 import { LedForm } from './led-form.component.js';
 import { MeterForm } from './meter-form.component.js';
-import { ScreenForm } from './screen-form.component.js';
 import { RangeForm } from './range-form.component.js';
 import { SwitchForm } from './switch-form.component.js';
 
@@ -29,7 +28,6 @@ export const kindForms: {
   button: ButtonForm,
   led: LedForm,
   meter: MeterForm,
-  screen: ScreenForm,
   display: DisplayForm,
   decal: DecalForm,
   image: ImageForm,

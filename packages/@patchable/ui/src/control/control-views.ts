@@ -17,7 +17,6 @@ import { labelStyle } from '../label/label-style.js';
 import { Meter } from '../meter/meter.component.js';
 import { Label } from '../label/label.component.js';
 import { LedGroup } from '../switch/led-group.component.js';
-import { Screen } from '../screen/screen.component.js';
 import { Slider } from '../slider/slider.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
@@ -129,15 +128,11 @@ const button = ({ control, at, host }: ViewProps<'button'>) =>
   Button({ ...host.push(control), shape: control.shape, style: positionStyle(at) });
 
 const display = ({ control, at, host }: ViewProps<'display'>) =>
-  Display({ text: host.screen(control), size: control.size, style: positionStyle(at) });
-
-const screen = ({ control, at, host }: ViewProps<'screen'>) =>
-  Screen({
-    frame: host.trace(control),
-    style: positionStyle(at),
+  Display({
+    view: host.view(control),
     size: control.size,
     height: control.height,
-    color: control.color,
+    style: positionStyle(at),
   });
 
 const meter = ({ control, at, host }: ViewProps<'meter'>) =>
@@ -153,7 +148,7 @@ const capless = grain<undefined>(undefined);
 
 /** Binds how a part is drawn, and draws it in its own colours. */
 const inItsColors =
-  <K extends 'knob' | 'slider' | 'jack' | 'switch' | 'button' | 'display' | 'screen'>(
+  <K extends 'knob' | 'slider' | 'jack' | 'switch' | 'button' | 'display'>(
     draw: (props: ViewProps<K>) => ComponentFragment,
   ) =>
   (props: ViewProps<K>) =>
@@ -173,7 +168,6 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   jack: inItsColors(jack),
   switch: inItsColors(toggle),
   meter,
-  screen: inItsColors(screen),
   button: inItsColors(button),
   led,
   display: inItsColors(display),

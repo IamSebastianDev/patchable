@@ -16,8 +16,6 @@ const templates = {
   button: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'button' }, create),
   display: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'display' }, create),
   meter: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'meter' }, create),
-  screen: (id: string, create: CreateGrain) =>
-    createControlModel({ id, kind: 'screen', size: 80, height: 60 }, create),
   label: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'label', text: 'Label' }, create),
   input: (id: string, create: CreateGrain) =>
@@ -34,7 +32,6 @@ const prefixes = {
   button: 'button',
   display: 'display',
   meter: 'meter',
-  screen: 'screen',
   label: 'label',
   input: 'in',
   output: 'out',

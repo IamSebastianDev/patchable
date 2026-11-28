@@ -14,7 +14,7 @@ type Options = {
  * One line through the lows and highs of every column, in turn: thin where a
  * wave is slow, and a band where it is faster than the columns.
  */
-export const screenPath = ({ samples, points, filled }: Options) => {
+export const traceLines = ({ samples, points, filled }: Options) => {
   const across = SCREEN.width / points;
   const down = (level: number) =>
     (SCREEN.height / 2 - Math.max(-1, Math.min(1, level)) * REACH).toFixed(1);

@@ -5,8 +5,8 @@ const spec = {
   name: 'Watcher',
   controls: [
     { id: 'in', kind: 'jack', dir: 'in' },
-    { id: 'view', kind: 'screen' },
-    { id: 'blank', kind: 'screen' },
+    { id: 'view', kind: 'display' },
+    { id: 'blank', kind: 'display' },
   ],
   nodes: [{ id: 'watch', type: 'scope' }],
   wires: [
@@ -15,7 +15,7 @@ const spec = {
   ],
 };
 
-test('gives a screen what the node wired to it has seen', async () => {
+test('gives a display what the node wired to it has seen', async () => {
   const context = new OfflineAudioContext(1, 4800, 48_000);
   const module = instantiate(spec, context);
   const tone = new OscillatorNode(context, { frequency: 200 });
@@ -23,11 +23,11 @@ test('gives a screen what the node wired to it has seen', async () => {
   tone.start();
   await module.ready;
 
-  expect(module.trace('view')).toBeUndefined();
+  expect(module.view('view')).toBeUndefined();
   await context.startRendering();
   await new Promise((resolve) => setTimeout(resolve, 200));
 
-  expect(module.trace('view')).toMatchObject({ points: 256 });
-  expect(module.trace('blank')).toBeUndefined();
+  expect(module.view('view')).toMatchObject({ kind: 'traces', points: 256 });
+  expect(module.view('blank')).toBeUndefined();
   module.dispose();
 });

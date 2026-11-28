@@ -50,7 +50,7 @@ const boxes = {
   led: around(MARGIN),
   label: aroundLabel,
   decal: aroundDecal,
-  screen: aroundDecal,
+  display: aroundDecal,
   image: around(0),
 };
 
@@ -63,7 +63,9 @@ type Options = {
 };
 
 export const handleStyle = ({ control: { kind }, point, size, height, letters }: Options) => {
-  const side = size || sizeLimits[kind].fallback;
+  const limits = sizeLimits[kind];
+  const side = size || limits.fallback;
+  const flat = 'tall' in limits ? limits.tall : side;
 
-  return boxes[kind]({ point, side, height: height || side, letters });
+  return boxes[kind]({ point, side, height: height || flat, letters });
 };

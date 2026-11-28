@@ -22,8 +22,8 @@ export type InputPort =
 
 export type OutputPort =
   | { readonly type: 'sig'; readonly gate?: boolean }
-  // Looked into by a screen, and no signal.
-  | { readonly type: 'trace' };
+  // Shown by a display, and no signal.
+  | { readonly type: 'view' };
 
 /** Node manifests keyed by node type. */
 export type ManifestRegistry = Readonly<Record<string, NodeManifest>>;

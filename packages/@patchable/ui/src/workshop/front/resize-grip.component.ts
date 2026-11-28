@@ -28,7 +28,10 @@ const unstretched = grain<number | undefined>(undefined);
 export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
   const { selection, quietly } = editor;
   const { size, kind } = control;
-  const { fallback, smallest, corner, growth } = sizeLimits[kind];
+  const limits = sizeLimits[kind];
+  const { fallback, smallest, corner, growth } = limits;
+  /** How tall it is where it does not say; left out, as tall as it is wide. */
+  const flat = 'tall' in limits ? limits.tall : undefined;
   const height = 'height' in control ? control.height : undefined;
 
   const held = () => ({ side: size(), tall: height?.() });
@@ -47,9 +50,9 @@ export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
 
     // It grows from its middle, so twice as far as the corner is dragged.
     const side = length(from.side, by.x * 2);
-    const tall = length(from.tall || from.side, by.y * 2);
-    // As tall as it is wide is a square again, which needs no height of its own.
-    return { side, tall: tall === side ? undefined : tall };
+    const tall = length(from.tall || flat || from.side, by.y * 2);
+    // The height it would have anyway needs not be said.
+    return { side, tall: tall === (flat ?? side) ? undefined : tall };
   };
 
   const resizing = {
@@ -68,7 +71,7 @@ export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
     combined([layout.controlAt(control), size, height ?? unstretched, layout.width, layout.height]),
     ([{ x, y }, side, tall, width, panel]) => {
       const across = side || fallback;
-      const reach = { x: corner(across).x, y: corner(tall || across).y };
+      const reach = { x: corner(across).x, y: corner(tall || flat || across).y };
 
       return `left: ${within(x + reach.x, width)}px; top: ${within(y + reach.y, panel)}px`;
     },

@@ -1,5 +1,5 @@
+import type { View } from '@patchable/spec';
 import type { Grain, WritableGrain } from '@grainular/grains';
-import type { ScopeFrame } from '@patchable/nodes';
 import type { ModuleInstance } from '@patchable/runtime';
 import { fade } from './fade.js';
 
@@ -8,7 +8,7 @@ type Options = {
     readonly {
       readonly id: string;
       readonly levels: Readonly<Record<string, WritableGrain<number>>>;
-      readonly traces?: Readonly<Record<string, WritableGrain<ScopeFrame | undefined>>>;
+      readonly views?: Readonly<Record<string, WritableGrain<View | undefined>>>;
     }[]
   >;
   readonly instances: ReadonlyMap<string, ModuleInstance>;
@@ -17,7 +17,7 @@ type Options = {
 };
 
 /**
- * Reads every LED's signal, and what every screen is to draw, into its grain, over
+ * Reads every LED's signal, and what every display is given, into its grain, over
  * and over, whichever modules there are at the time. Returns the way to stop,
  * which puts them all out.
  */
@@ -27,9 +27,9 @@ export const followLeds = ({ modules, instances, repeat }: Options) => {
       Object.entries(levels).map(([led, level]) => ({ id, led, level })),
     );
 
-  const screens = () =>
-    modules().flatMap(({ id, traces = {} }) =>
-      Object.entries(traces).map(([screen, frame]) => ({ id, screen, frame })),
+  const displays = () =>
+    modules().flatMap(({ id, views = {} }) =>
+      Object.entries(views).map(([display, view]) => ({ id, display, view })),
     );
 
   const stop = repeat(() => {
@@ -38,16 +38,15 @@ export const followLeds = ({ modules, instances, repeat }: Options) => {
       if (module) level.set(fade(level(), module.level(led)));
     });
     // The same look again changes nothing.
-    screens().forEach(({ id, screen, frame }) => {
-      const seen = instances.get(id)?.trace(screen);
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      if (seen) frame.set(seen as ScopeFrame);
+    displays().forEach(({ id, display, view }) => {
+      const given = instances.get(id)?.view(display);
+      if (given) view.set(given);
     });
   });
 
   return () => {
     stop();
     lamps().forEach(({ level }) => level.set(0));
-    screens().forEach(({ frame }) => frame.set(undefined));
+    displays().forEach(({ view }) => view.set(undefined));
   };
 };

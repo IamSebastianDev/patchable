@@ -14,8 +14,8 @@ type Processor = {
 /**
  * Binds a processor once, and returns the factory of its nodes. Its `sig` inputs
  * are the processor's inputs, in order; its other inputs are parameters, an
- * `enum` as the number of its option; its outputs are one channel each. A `trace`
- * output is none of the processor's: what it has seen, it says. A processor with
+ * `enum` as the number of its option; its outputs are one channel each. A `view`
+ * output is none of the processor's: what it has to show, it says. A processor with
  * no output of its own is run without one being listened to.
  *
  * A processor takes a moment to load and nodes are made at once, so both ends are
@@ -103,6 +103,6 @@ export const processorNode = ({ name, source, manifest }: Processor) => {
       );
     };
 
-    return { inputs, outputs: Object.fromEntries(ends), ready, frame: () => latest, dispose };
+    return { inputs, outputs: Object.fromEntries(ends), ready, view: () => latest, dispose };
   };
 };

@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest';
-import type { ScopeFrame } from '../src/scope/scope-frame.js';
+import type { TracesView } from '@patchable/spec';
 import { factories } from '../src/registry.factory.js';
 import { offline } from './fixtures/offline.js';
 
-const isFrame = (told: unknown): told is ScopeFrame =>
+const isFrame = (told: unknown): told is TracesView =>
   typeof told === 'object' && told !== null && 'points' in told;
 
 /** Runs a scope on a sine of 100 Hz for a tenth of a second, and looks at what it saw. */
@@ -19,7 +19,7 @@ const watch = async (params: Readonly<Record<string, number>>) => {
   // A look is still on its way from the audio thread.
   await new Promise((resolve) => setTimeout(resolve, 200));
 
-  const frame = node.frame!();
+  const frame = node.view!();
   if (!isFrame(frame)) throw new Error('The scope told nothing.');
 
   return frame;

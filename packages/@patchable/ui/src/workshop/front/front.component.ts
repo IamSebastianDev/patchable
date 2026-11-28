@@ -1,8 +1,10 @@
-import { grain } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
 import { controlView } from '../../control/control-view.js';
+import type { ControlHost } from '../../control/control-host.js';
 import { designHost } from '../../control/design-host.js';
+import { sampleView } from '../../display/sample-view.js';
 import type { ModelLayout } from '../../layout/layout-model.js';
 import { ModulePanel } from '../../panel/module-panel.component.js';
 import { Guides } from '../../snap/guides.component.js';
@@ -22,8 +24,19 @@ type FrontProps = {
 export const Front = ({ editor, model, layout }: FrontProps) => {
   const guides = grain<Lines>({});
 
+  // What is wired to a display says what it will show.
+  const host: ControlHost = {
+    ...designHost,
+    view: (display) =>
+      derived(combined([model.wires]), ([wires]) => {
+        const from = wires.find(({ to }) => to === display)?.from;
+
+        return sampleView(from && ('node' in from ? 'node' : 'switch'));
+      }),
+  };
+
   const control = (item: ControlModel) => html`
-    ${controlView(item.kind, { control: item, at: layout.controlAt(item), host: designHost })}
+    ${controlView(item.kind, { control: item, at: layout.controlAt(item), host })}
     ${Handle({ editor, model, layout, control: item, guides })}
     ${isResizable(item) ? ResizeGrip({ editor, layout, control: item }) : ''}
   `;

@@ -9,7 +9,7 @@ const strokes: Readonly<Record<PortType, string>> = {
   param: 'stroke-trace-sig',
   value: 'stroke-trace-value',
   enum: 'stroke-trace-enum',
-  trace: 'stroke-trace-trace',
+  view: 'stroke-trace-view',
 };
 
 type WireProps = {

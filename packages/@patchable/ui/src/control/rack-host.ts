@@ -67,14 +67,18 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         select: (index) => value.set(index),
       };
     },
-    // The label of the option that the switch wired to it stands on.
-    screen: ({ id }) => {
+    // From a switch, the label of the option it stands on, power or none; from a
+    // node, what that last gave.
+    view: ({ id }) => {
       const [source] = module.spec.wires.find(([, to]) => to === id()) ?? [];
       const wired = module.spec.controls.find((control) => control.id === source);
-      if (wired?.kind !== 'switch') return grain('');
+      if (wired?.kind !== 'switch') return module.views?.[id()] ?? grain(undefined);
 
       const { options, labels = options } = wired;
-      return derived(module.values[wired.id]!, (index) => labels[index] ?? '');
+      return derived(module.values[wired.id]!, (index) => ({
+        kind: 'text' as const,
+        text: labels[index] ?? '',
+      }));
     },
     // A toggle changes over with each push; any other is down while it is held.
     push: ({ id, mode }) => {
@@ -89,7 +93,6 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         },
       };
     },
-    trace: ({ id }) => module.traces?.[id()] ?? grain(undefined),
     meter: ({ id }) =>
       supply?.readouts.includes(id())
         ? loadMeter({ ...power, capacity: supply.capacity })

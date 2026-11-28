@@ -3,7 +3,7 @@ import { createSetters } from '../control/create-setters.js';
 import { createJacks } from '../jack/create-jacks.js';
 import { createLeds } from '../led/create-leds.js';
 import { createNodes } from '../node/create-nodes.js';
-import { createScreens } from '../screen/create-screens.js';
+import { createViews } from '../view/create-views.js';
 import { connectWires } from '../wire/connect-wires.js';
 import { parseSpec } from './parse-spec.js';
 
@@ -20,7 +20,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
   const leds = createLeds({ spec, context });
   const lamps = new Map([...leds].map(([id, { node }]) => [id, node]));
   const buttons = createButtons({ spec, context });
-  const screens = createScreens({ spec, nodes });
+  const views = createViews({ spec, nodes });
   connectWires({ spec, nodes, jacks: jacks.nodes, buttons, lamps });
   const setters = createSetters({ spec, nodes, buttons, context });
   /** Settles when every node is complete: nothing needs waiting for but a processor. */
@@ -78,10 +78,10 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return found.level();
   };
 
-  /** What a screen is to draw right now, as its node tells it. */
-  const trace = (screen: string) => {
-    const found = screens.get(screen);
-    if (!found) throw new Error(`No screen "${screen}".`);
+  /** What a node gives a display to show right now. */
+  const view = (display: string) => {
+    const found = views.get(display);
+    if (!found) throw new Error(`No display "${display}".`);
 
     return found();
   };
@@ -111,7 +111,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     });
   };
 
-  return { set, connect, inlet, level, trace, drift, ready, dispose };
+  return { set, connect, inlet, level, view, drift, ready, dispose };
 };
 
 export type ModuleInstance = ReturnType<typeof instantiate>;

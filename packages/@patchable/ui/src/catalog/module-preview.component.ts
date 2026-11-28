@@ -1,3 +1,4 @@
+import { grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { createModel } from '@patchable/editor';
 import { manifests } from '@patchable/nodes';
@@ -5,6 +6,8 @@ import type { ModuleSpec } from '@patchable/spec';
 import { controlView } from '../control/control-view.js';
 import { layoutModel } from '../layout/layout-model.js';
 import { ModulePanel } from '../panel/module-panel.component.js';
+import type { ControlHost } from '../control/control-host.js';
+import { sampleView } from '../display/sample-view.js';
 import { previewHost } from './preview-host.js';
 
 type ModulePreviewProps = {
@@ -22,6 +25,17 @@ export const ModulePreview = ({ spec, most = 0.36, within = 106 }: ModulePreview
   // Wide panels keep their proportions inside the preview well.
   const zoom = Math.min(most, within / layout.width());
 
+  // What is wired to a display says what it shows: a node's end has a port in it.
+  const host: ControlHost = {
+    ...previewHost,
+    view: ({ id }) => {
+      const [from] = spec.wires.find(([, to]) => to === id()) ?? [];
+      const source = from?.includes('.') ? 'node' : 'switch';
+
+      return grain(sampleView(from === undefined ? undefined : source));
+    },
+  };
+
   // `inert`: it holds knobs and jacks, none of which is there to be used.
   return html`
     <div class="catalog-preview" style="zoom: ${zoom}" inert>
@@ -33,7 +47,7 @@ export const ModulePreview = ({ spec, most = 0.36, within = 106 }: ModulePreview
           controlView(control.kind, {
             control,
             at: layout.controlAt(control),
-            host: previewHost,
+            host,
           }),
         )}`,
       })}

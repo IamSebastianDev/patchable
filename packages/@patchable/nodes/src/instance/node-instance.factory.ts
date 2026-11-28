@@ -4,8 +4,8 @@ import type { InputBinding } from './input-binding.factory.js';
 export type NodeInstance = {
   readonly inputs: Readonly<Record<string, InputBinding>>;
   readonly outputs: Readonly<Record<string, AudioNode>>;
-  /** For a node that is looked into: the latest it has told, if anything yet. */
-  readonly frame?: () => unknown;
+  /** For a node with something to show: the latest it has, if anything yet. */
+  readonly view?: () => unknown;
   /** For a node that is not at once complete: settles when it is. */
   readonly ready?: Promise<void>;
   /** Pitch in cents, for what has one: a failing supply pulls it out of tune. */

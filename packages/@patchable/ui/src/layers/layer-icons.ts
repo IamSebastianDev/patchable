@@ -1,6 +1,5 @@
 import type { ControlModel } from '@patchable/editor';
 import {
-  Activity,
   CircleDot,
   CircleGauge,
   Gauge,
@@ -23,7 +22,6 @@ export const layerIcons: Readonly<Record<ControlModel['kind'], IconNode>> = {
   led: Lightbulb,
   switch: ToggleLeft,
   meter: Gauge,
-  screen: Activity,
   button: Square,
   display: Monitor,
   label: Type,

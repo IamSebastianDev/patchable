@@ -60,7 +60,12 @@ export const BenchRail = ({ editor, bench, patching }: BenchRailProps) => {
       <div class="bench-group" title="What the module would draw in a rack">
         <span class="text-muted text-label">mA</span>
         <div class="relative h-6 w-11" data-part="draw">
-          ${Display({ text: drawn, size: grain(40), style: grain('left: 22px; top: 12px') })}
+          ${Display({
+            view: derived(drawn, (text) => ({ kind: 'text' as const, text })),
+            size: grain(40),
+            height: grain<number | undefined>(undefined),
+            style: grain('left: 22px; top: 12px'),
+          })}
         </div>
       </div>
     </div>

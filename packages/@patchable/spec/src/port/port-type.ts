@@ -3,6 +3,6 @@
  * - `param`: an automatable number. Only ever a target.
  * - `value`: a plain number set from JavaScript.
  * - `enum`: one of a fixed set of strings.
- * - `trace`: what a node has seen, for a screen to draw. It is no signal.
+ * - `view`: something to show, which a display draws. It is no signal.
  */
-export type PortType = 'sig' | 'param' | 'value' | 'enum' | 'trace';
+export type PortType = 'sig' | 'param' | 'value' | 'enum' | 'view';

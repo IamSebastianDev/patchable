@@ -19,13 +19,11 @@ export const controlEndpoint = (control: Facing) => {
     case 'switch':
       return { role: 'source', type: 'enum' } satisfies Endpoint;
     case 'display':
-      return { role: 'target', type: 'enum' } satisfies Endpoint;
+      return { role: 'target', type: 'view' } satisfies Endpoint;
     case 'button':
       return { role: 'source', type: 'sig' } satisfies Endpoint;
     case 'jack':
       return { role: control.dir === 'in' ? 'source' : 'target', type: 'sig' } satisfies Endpoint;
-    case 'screen':
-      return { role: 'target', type: 'trace' } satisfies Endpoint;
     case 'led':
     case 'meter':
       return { role: 'target', type: 'sig' } satisfies Endpoint;

@@ -1,6 +1,5 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
-import type { ScopeFrame } from '@patchable/nodes';
-import type { ModuleSpec, Place } from '@patchable/spec';
+import type { ModuleSpec, Place, View } from '@patchable/spec';
 
 /** What the UI needs to know about a module in a rack. */
 export type RackModule = {
@@ -11,6 +10,6 @@ export type RackModule = {
   readonly values: Readonly<Record<string, WritableGrain<number>>>;
   /** How lit each LED is, from 0 to 1. */
   readonly levels: Readonly<Record<string, Grain<number>>>;
-  /** What each screen has to draw. */
-  readonly traces?: Readonly<Record<string, Grain<ScopeFrame | undefined>>>;
+  /** What each display is given by a node. */
+  readonly views?: Readonly<Record<string, Grain<View | undefined>>>;
 };

@@ -1,10 +1,10 @@
 import type { NodeManifest } from '@patchable/spec';
 
 /**
- * Watches two signals, for a screen to draw. A sweep takes `time` seconds, and
+ * Watches two signals, for a display to draw. A sweep takes `time` seconds, and
  * starts as `a` rises through `trigger`, so that a repeating wave stands still;
  * where it never does, sweeps start by themselves. `b` is taken along with `a`.
- * `trace` carries no sound: wire it to a screen.
+ * `trace` carries no sound: wire it to a display.
  */
 export const scope = {
   type: 'scope',
@@ -15,5 +15,5 @@ export const scope = {
     time: { type: 'value', default: 0.02, min: 0.001, max: 10 },
     trigger: { type: 'value', default: 0, min: -1, max: 1 },
   },
-  outputs: { trace: { type: 'trace' } },
+  outputs: { trace: { type: 'view' } },
 } as const satisfies NodeManifest;
