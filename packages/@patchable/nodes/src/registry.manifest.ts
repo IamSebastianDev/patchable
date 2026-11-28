@@ -12,6 +12,22 @@ import { oscillator } from './oscillator/oscillator.manifest.js';
 import { sequencer } from './sequencer/sequencer.manifest.js';
 import { supply } from './supply/supply.manifest.js';
 
+import { shaper } from './shaper/shaper.manifest.js';
+
+import { sampleHold } from './sample-hold/sample-hold.manifest.js';
+
+import { slew } from './slew/slew.manifest.js';
+
+import { clockDivider } from './clock-divider/clock-divider.manifest.js';
+
+import { quantiser } from './quantiser/quantiser.manifest.js';
+
+import { selector } from './selector/selector.manifest.js';
+
+import { pan } from './pan/pan.manifest.js';
+
+import { reverb } from './reverb/reverb.manifest.js';
+
 /** Every node type this package implements, keyed by type. */
 export const manifests = {
   oscillator,
@@ -26,6 +42,14 @@ export const manifests = {
   channelMerger,
   destination,
   supply,
+  shaper,
+  sampleHold,
+  slew,
+  clockDivider,
+  quantiser,
+  selector,
+  pan,
+  reverb,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

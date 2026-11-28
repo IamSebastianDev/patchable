@@ -1,10 +1,8 @@
 import type { NodeManifest } from '@patchable/spec';
+import { SCALES } from '../scale/scales.manifest.js';
 
 const step = { type: 'value', default: 0, min: 0, max: 48 } as const;
 const gate = { type: 'sig', gate: true } as const;
-
-/** The scales a step can be snapped to. */
-export const SCALES = ['chr', 'maj', 'min', 'pen'] as const;
 
 /**
  * Up to eight pitches, one after another, at its own `tempo` in beats a minute (a

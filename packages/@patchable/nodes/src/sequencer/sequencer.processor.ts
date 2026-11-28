@@ -1,3 +1,5 @@
+import { SCALE_INTERVALS } from '../scale/scale-intervals.js';
+
 /** The name the processor goes by on the audio thread. */
 export const SEQUENCER_PROCESSOR = 'patchable-sequencer';
 
@@ -11,12 +13,7 @@ export const SEQUENCER_PROCESSOR = 'patchable-sequencer';
  * that one has been quiet for a few seconds.
  */
 export const sequencerSource = `
-const SCALES = [
-  [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-  [0, 2, 4, 5, 7, 9, 11],
-  [0, 2, 3, 5, 7, 8, 10],
-  [0, 3, 5, 7, 10],
-];
+const SCALES = ${JSON.stringify(SCALE_INTERVALS)};
 const STEPS = ['step1', 'step2', 'step3', 'step4', 'step5', 'step6', 'step7', 'step8'];
 const WAIT = 0.02;
 const QUIET = 4;

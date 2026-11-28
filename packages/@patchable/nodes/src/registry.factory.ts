@@ -9,6 +9,14 @@ import type { NodeFactory } from './instance/node-instance.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
+import { createShaper } from './shaper/shaper.factory.js';
+import { createSampleHold } from './sample-hold/sample-hold.factory.js';
+import { createSlew } from './slew/slew.factory.js';
+import { createClockDivider } from './clock-divider/clock-divider.factory.js';
+import { createQuantiser } from './quantiser/quantiser.factory.js';
+import { createSelector } from './selector/selector.factory.js';
+import { createPan } from './pan/pan.factory.js';
+import { createReverb } from './reverb/reverb.factory.js';
 import type { NodeType } from './registry.manifest.js';
 import { createSequencer } from './sequencer/sequencer.factory.js';
 import { createSupply } from './supply/supply.factory.js';
@@ -27,4 +35,12 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   channelMerger: createChannelMerger,
   destination: createDestination,
   supply: createSupply,
+  shaper: createShaper,
+  sampleHold: createSampleHold,
+  slew: createSlew,
+  clockDivider: createClockDivider,
+  quantiser: createQuantiser,
+  selector: createSelector,
+  pan: createPan,
+  reverb: createReverb,
 };

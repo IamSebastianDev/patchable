@@ -2,7 +2,8 @@ import { enumInput } from '../instance/enum-input.factory.js';
 import type { NodeFactory } from '../instance/node-instance.factory.js';
 import { processorLoader } from '../instance/processor-loader.factory.js';
 import { signalInput } from '../instance/signal-input.factory.js';
-import { SCALES, sequencer } from './sequencer.manifest.js';
+import { SCALES } from '../scale/scales.manifest.js';
+import { sequencer } from './sequencer.manifest.js';
 import { SEQUENCER_PROCESSOR, sequencerSource } from './sequencer.processor.js';
 
 const loadSequencer = processorLoader(sequencerSource);

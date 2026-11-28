@@ -1,6 +1,16 @@
 import { html, type ComponentFragment } from '@grainular/nord';
 import type { NodeModel } from '@patchable/editor';
-import type { NodeType } from '@patchable/nodes';
+import {
+  clockDivider,
+  type NodeType,
+  pan,
+  quantiser,
+  reverb,
+  sampleHold,
+  selector,
+  shaper,
+  slew,
+} from '@patchable/nodes';
 import { BiquadFilterForm } from './biquad-filter-form.component.js';
 import { ConstantSourceForm } from './constant-source-form.component.js';
 import { DelayForm } from './delay-form.component.js';
@@ -9,6 +19,7 @@ import { GainForm } from './gain-form.component.js';
 import { LimiterForm } from './limiter-form.component.js';
 import { OscillatorForm } from './oscillator-form.component.js';
 import { SequencerForm } from './sequencer-form.component.js';
+import { settingsForm } from './settings-form.component.js';
 import { SupplyForm } from './supply-form.component.js';
 
 const nothingMore = () => html``;
@@ -27,4 +38,12 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   channelMerger: nothingMore,
   destination: nothingMore,
   supply: SupplyForm,
+  shaper: settingsForm(shaper),
+  sampleHold: settingsForm(sampleHold),
+  slew: settingsForm(slew),
+  clockDivider: settingsForm(clockDivider),
+  quantiser: settingsForm(quantiser),
+  selector: settingsForm(selector),
+  pan: settingsForm(pan),
+  reverb: settingsForm(reverb),
 };
