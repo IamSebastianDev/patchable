@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(30);
+  expect(panels).toHaveLength(31);
   const oscillator = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="MK SND"]'),
   )!;
@@ -70,12 +70,12 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   await asked(workshop);
 
   search('oscillator');
-  await expect.poll(() => names()).toEqual(['Mine', 'MK LFO', 'MK SND']);
+  await expect.poll(() => names()).toEqual(['Mine', 'MK LFO', 'MK MACRO', 'MK SND']);
   view('category');
-  await expect.poll(() => inCategory('Sources')).toEqual(['Mine', 'MK SND']);
+  await expect.poll(() => inCategory('Sources')).toEqual(['Mine', 'MK MACRO', 'MK SND']);
   expect(inCategory('Modulation')).toEqual(['MK LFO']);
   chip('category', 'Sources').click();
-  await expect.poll(() => names()).toEqual(['Mine', 'MK SND']);
+  await expect.poll(() => names()).toEqual(['Mine', 'MK MACRO', 'MK SND']);
   view('custom');
   await expect.poll(() => names()).toEqual(['Mine']);
   view('name');

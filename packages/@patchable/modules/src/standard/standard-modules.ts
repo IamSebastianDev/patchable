@@ -17,6 +17,7 @@ import { mkDrum } from './mk-drum.js';
 import { mkFltr } from './mk-fltr.js';
 import { mkLfo } from './mk-lfo.js';
 import { mkLoud } from './mk-loud.js';
+import { mkMacro } from './mk-macro.js';
 import { mkMix } from './mk-mix.js';
 import { mkNoise } from './mk-noise.js';
 import { mkPwr } from './mk-pwr.js';
@@ -33,6 +34,7 @@ import { mkVlt } from './mk-vlt.js';
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
+  mkMacro,
   mkSeq,
   sequencer,
   sequoiaMini,

@@ -8,6 +8,7 @@ import { createEnvelope } from './envelope/envelope.factory.js';
 import { createGain } from './gain/gain.factory.js';
 import type { NodeFactory } from './instance/node-instance.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
+import { createMacro } from './macro/macro.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
 import { createShaper } from './shaper/shaper.factory.js';
@@ -51,4 +52,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   random: createRandom,
   scope: createScope,
   drum: createDrum,
+  macro: createMacro,
 };

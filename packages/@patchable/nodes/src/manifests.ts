@@ -13,6 +13,7 @@ export { drum } from './drum/drum.manifest.js';
 export { envelope } from './envelope/envelope.manifest.js';
 export { gain } from './gain/gain.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';
+export { macro } from './macro/macro.manifest.js';
 export { noise } from './noise/noise.manifest.js';
 export { oscillator } from './oscillator/oscillator.manifest.js';
 export { supply } from './supply/supply.manifest.js';

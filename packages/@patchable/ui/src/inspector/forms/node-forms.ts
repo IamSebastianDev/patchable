@@ -3,6 +3,7 @@ import type { NodeModel } from '@patchable/editor';
 import {
   clockDivider,
   drum,
+  macro,
   type NodeType,
   pan,
   quantiser,
@@ -54,4 +55,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   random: settingsForm(random),
   scope: settingsForm(scope),
   drum: settingsForm(drum),
+  macro: settingsForm(macro),
 };
