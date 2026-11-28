@@ -108,7 +108,7 @@ section[data-finish='print'] {
   height: 18px;
   top: calc(50% - 9px + (0.5 - var(--throw)) * 24px);
   border-radius: 0;
-  background: var(--color-panel-ink);
+  background: var(--color-knob);
   box-shadow: 3px 3px 0 var(--color-art);
 }
 
@@ -124,7 +124,7 @@ section[data-finish='print'] {
 }
 
 [data-finish='print'] .push-cap {
-  background: var(--color-panel-ink);
+  background: var(--color-knob);
   box-shadow: 2px 2px 0 var(--color-art);
 }
 

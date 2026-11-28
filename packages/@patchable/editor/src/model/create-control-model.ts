@@ -30,6 +30,7 @@ const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) =
   size: create(spec.size),
   readout: create(spec.readout),
   color: create(spec.color),
+  cap: create(spec.cap),
   format: create(spec.format),
 });
 
@@ -45,6 +46,7 @@ const builders: {
     options: create(spec.options),
     appearance: create(spec.appearance),
     color: create(spec.color),
+    cap: create(spec.cap),
     labels: create(spec.labels),
     default: create(spec.default),
   }),
@@ -54,6 +56,7 @@ const builders: {
     mode: create(spec.mode),
     shape: create(spec.shape),
     color: create(spec.color),
+    cap: create(spec.cap),
     default: create(spec.default),
   }),
   jack: (spec, create) => ({

@@ -1,3 +1,4 @@
+import { CapRow } from '../rows/cap-row.component.js';
 import { grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ControlModel, ModuleModel, Selection } from '@patchable/editor';
@@ -24,6 +25,7 @@ export const SeveralForm = ({ model, items }: SeveralFormProps) => {
     all.length === items.length && all.every(has);
 
   const colors = all.flatMap((control) => ('color' in control ? [control.color] : []));
+  const caps = all.flatMap((control) => ('cap' in control ? [control.cap] : []));
   const sizes = all.flatMap((control) => ('size' in control ? [control.size] : []));
 
   const light = every(({ kind }) => lights.has(kind))
@@ -32,9 +34,12 @@ export const SeveralForm = ({ model, items }: SeveralFormProps) => {
   const ink = every((control) => 'color' in control && !lights.has(control.kind))
     ? ColorRow({ value: sharedGrain(colors), tone: 'bg-glow' })
     : '';
+  const cap = every((control) => 'cap' in control)
+    ? CapRow({ value: sharedGrain(caps), of: model.color })
+    : '';
   const size = every((control) => 'size' in control)
     ? NumberRow({ name: 'size', value: sharedGrain(sizes), placeholder: grain('') })
     : '';
 
-  return html`${size} ${light} ${ink}`;
+  return html`${size} ${light} ${cap} ${ink}`;
 };

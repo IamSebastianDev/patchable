@@ -1,4 +1,4 @@
-import { combined, derived, type Grain } from '@grainular/grains';
+import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { $each, html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import { decalPaths } from '../decal/decal-paths.js';
@@ -21,7 +21,7 @@ import { Slider } from '../slider/slider.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
-import { litBy } from './lit-by.js';
+import { coloredBy } from './colored-by.js';
 
 type Kind = ControlModel['kind'];
 
@@ -135,28 +135,35 @@ const meter = ({ control, at, host }: ViewProps<'meter'>) =>
 /** Kinds there is no drawing for yet are left blank. */
 const blank = () => html``;
 
-/**
- * How each kind of control is drawn, wherever its panel is. The type asks for
- * every kind, so a new one cannot be forgotten.
- */
-/** Binds how a part that lights is drawn, and draws it in its own light. */
-const inItsLight =
+/** The cap of what has none. */
+const capless = grain<undefined>(undefined);
+
+/** Binds how a part is drawn, and draws it in its own colours. */
+const inItsColors =
   <K extends 'knob' | 'slider' | 'jack' | 'switch' | 'button' | 'display'>(
     draw: (props: ViewProps<K>) => ComponentFragment,
   ) =>
   (props: ViewProps<K>) =>
-    litBy({ color: props.control.color, view: draw(props) });
+    coloredBy({
+      color: props.control.color,
+      cap: 'cap' in props.control ? props.control.cap : capless,
+      view: draw(props),
+    });
 
+/**
+ * How each kind of control is drawn, wherever its panel is. The type asks for
+ * every kind, so a new one cannot be forgotten.
+ */
 export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => ComponentFragment } = {
-  knob: inItsLight(range(Knob)),
-  slider: inItsLight(range(Slider)),
-  jack: inItsLight(jack),
-  switch: inItsLight(toggle),
+  knob: inItsColors(range(Knob)),
+  slider: inItsColors(range(Slider)),
+  jack: inItsColors(jack),
+  switch: inItsColors(toggle),
   meter,
-  button: inItsLight(button),
+  button: inItsColors(button),
   led,
   scope: blank,
-  display: inItsLight(display),
+  display: inItsColors(display),
   decal,
   image,
   label,

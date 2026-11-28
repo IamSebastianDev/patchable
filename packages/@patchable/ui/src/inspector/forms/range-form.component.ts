@@ -1,3 +1,4 @@
+import { CapRow } from '../rows/cap-row.component.js';
 import { LightRow } from '../rows/light-row.component.js';
 import { html } from '@grainular/nord';
 import { NumberRow } from '../rows/number-row.component.js';
@@ -25,4 +26,5 @@ export const RangeForm = ({ model, control }: ControlFormProps<'knob' | 'slider'
     empty: 'linear',
   })}
   ${LightRow({ value: control.color, of: model.color })}
+  ${CapRow({ value: control.cap, of: model.color })}
 `;

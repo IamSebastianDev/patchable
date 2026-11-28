@@ -22,6 +22,7 @@ const range = ({
   readout,
   format,
   color,
+  cap,
   ...rest
 }: Ranged) => ({
   ...base(rest),
@@ -34,6 +35,7 @@ const range = ({
     readout: readout(),
     format: format() || undefined,
     color: color(),
+    cap: cap(),
   }),
 });
 
@@ -48,6 +50,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...present({
       appearance: model.appearance() || undefined,
       color: model.color(),
+      cap: model.cap(),
       labels: model.labels(),
       default: model.default() || undefined,
     }),
@@ -59,6 +62,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       mode: model.mode(),
       shape: model.shape() || undefined,
       color: model.color(),
+      cap: model.cap(),
       default: model.default(),
     }),
   }),

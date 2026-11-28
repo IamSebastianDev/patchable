@@ -18,6 +18,9 @@ const base = {
 /** What a part that lights shines in; left out, in the light of its module. */
 const light = v.optional(v.picklist(colors));
 
+/** What a part's cap is moulded in; left out, as its module's colour and finish have it. */
+const cap = v.optional(v.picklist(colors));
+
 /** Knobs and sliders differ only in looks. All their numbers are real units. */
 const range = {
   ...base,
@@ -29,6 +32,7 @@ const range = {
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   readout: v.optional(v.picklist(readouts)),
   color: light,
+  cap,
   // Reads the value as semitones and prints the name of the note, from C1 at 0.
   format: v.optional(v.picklist(['note'])),
 };
@@ -67,6 +71,7 @@ export const ControlSchema = v.variant('kind', [
     options: v.pipe(v.array(v.string()), v.minLength(2)),
     appearance: v.optional(v.picklist(['toggle', 'rotary', 'leds'])),
     color: light,
+    cap,
     // Panel text per option, for when it differs from the value.
     labels: v.optional(v.array(v.string())),
     default: v.optional(v.string()),
@@ -78,6 +83,7 @@ export const ControlSchema = v.variant('kind', [
     // A square one is a pad, which lights up while it is down.
     shape: v.optional(v.picklist(['round', 'square'])),
     color: light,
+    cap,
     default: v.optional(v.boolean()),
   }),
   v.strictObject({

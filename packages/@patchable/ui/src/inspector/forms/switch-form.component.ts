@@ -1,3 +1,4 @@
+import { CapRow } from '../rows/cap-row.component.js';
 import { LightRow } from '../rows/light-row.component.js';
 import { derived } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
@@ -14,7 +15,7 @@ const list = (event: Event) => {
 /** Comma-separated values keep the enum and its optional panel labels editable. */
 export const SwitchForm = ({
   model,
-  control: { appearance, options, labels, default: initial, color },
+  control: { appearance, options, labels, default: initial, color, cap },
 }: ControlFormProps<'switch'>) => {
   const values = derived(options, (all) => all.join(', '));
   const names = derived(labels, (all) => all?.join(', ') ?? '');
@@ -34,5 +35,6 @@ export const SwitchForm = ({
       />`,
     })}
     ${TextRow({ name: 'default', value: initial })} ${LightRow({ value: color, of: model.color })}
+    ${CapRow({ value: cap, of: model.color })}
   `;
 };

@@ -1,0 +1,100 @@
+/*
+ * A cap colour picked for a part, over whatever its module and finish make of
+ * it: one tone, from which its highlight and edge are mixed, set on what holds
+ * the part.
+ */
+[data-cap]:not([data-cap='']) {
+  --color-knob: var(--cap);
+  --color-knob-highlight: color-mix(in srgb, var(--cap) 70%, var(--color-light));
+  --color-knob-edge: color-mix(in srgb, var(--cap) 60%, var(--color-shade));
+  /* Pale lettering, which the pale caps swap for dark. */
+  --color-knob-pointer: #f4f0e6;
+}
+
+[data-cap='chalk'] {
+  --cap: #efede8;
+}
+
+[data-cap='bone'] {
+  --cap: #ded5bf;
+}
+
+[data-cap='linen'] {
+  --cap: #c4b99f;
+}
+
+[data-cap='aluminium'] {
+  --cap: #b9bcbf;
+}
+
+[data-cap='pewter'] {
+  --cap: #8d9096;
+}
+
+[data-cap='slate'] {
+  --cap: #4d5258;
+}
+
+[data-cap='graphite'] {
+  --cap: #2b2d31;
+}
+
+[data-cap='coal'] {
+  --cap: #141415;
+}
+
+[data-cap='signal'] {
+  --cap: #b93a2f;
+}
+
+[data-cap='rust'] {
+  --cap: #a55a2c;
+}
+
+[data-cap='mustard'] {
+  --cap: #d2a62c;
+}
+
+[data-cap='moss'] {
+  --cap: #5d6b3a;
+}
+
+[data-cap='teal'] {
+  --cap: #1f6f6c;
+}
+
+[data-cap='cobalt'] {
+  --cap: #28509c;
+}
+
+[data-cap='plum'] {
+  --cap: #5f3566;
+}
+
+[data-cap='rose'] {
+  --cap: #d59a9a;
+}
+
+[data-cap]:is(
+  [data-cap='chalk'],
+  [data-cap='bone'],
+  [data-cap='linen'],
+  [data-cap='aluminium'],
+  [data-cap='pewter'],
+  [data-cap='mustard'],
+  [data-cap='rose']
+) {
+  --color-knob-pointer: #1c1b18;
+}
+
+/*
+ * A switch's lever is bare metal or ink in some finishes, so a picked colour has
+ * to be put on its tip. Lit still shines when it is on.
+ */
+[data-finish] [data-cap]:not([data-cap='']) .switch .switch-tip {
+  background: radial-gradient(circle at 35% 30%, var(--color-knob-highlight), var(--color-knob));
+}
+
+[data-finish='lit'] [data-cap]:not([data-cap='']) .switch[data-on='true'] .switch-tip {
+  background: var(--color-glow);
+}

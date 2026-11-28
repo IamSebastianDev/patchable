@@ -12,6 +12,7 @@
 @import './finishes/print.css';
 @import './finishes/lit.css';
 @import './lights.css';
+@import './caps.css';
 
 /* Look for class names in the components next to this folder. */
 @source '..';
