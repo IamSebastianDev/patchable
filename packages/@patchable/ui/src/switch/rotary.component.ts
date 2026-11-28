@@ -3,6 +3,7 @@ import { createDirective, html } from '@grainular/nord';
 import { onPress } from '../shared/on-press.js';
 import { controlSizes } from '../layout/control-sizes.js';
 import '../knob/knob.component.css';
+import { KnobRing } from '../knob/knob-ring.component.js';
 import '../shared/readout.css';
 
 type Props = {
@@ -44,7 +45,7 @@ export const Rotary = ({ throwAt, options, labels, select, style }: Props) => {
       },
     }),
   );
-  const rotation = derived(throwAt, (at) => `--turn: ${at * 270 - 135}deg`);
+  const rotation = derived(throwAt, (at) => `--turn: ${at * 270 - 135}deg; --at: ${at}`);
   const text = derived(combined([throwAt, options, labels]), ([at, choices, names]) => {
     const selected = Math.round(at * (choices.length - 1));
     return names?.[selected] ?? choices[selected] ?? '';
@@ -62,10 +63,7 @@ export const Rotary = ({ throwAt, options, labels, select, style }: Props) => {
         style="${rotation}"
         ${turn}
       >
-        <span class="knob-ring"
-          ><span class="knob-ring-track"></span
-          ><span class="knob-ring-light"><span class="knob-ring-fill"></span></span
-        ></span>
+        ${KnobRing()}
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
       <output class="readout text-label" data-readout="hover" data-part="rotary-value"

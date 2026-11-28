@@ -26,10 +26,5 @@
     background: var(--led);
     box-shadow: 0 0 var(--lamp) calc(var(--lamp) * 0.2) var(--led);
     opacity: var(--glow);
-    /*
-     * Lamps change many times a second. On a layer of their own, the panel under
-     * them, with its textures and filters, is not painted again each time.
-     */
-    will-change: opacity;
   }
 }

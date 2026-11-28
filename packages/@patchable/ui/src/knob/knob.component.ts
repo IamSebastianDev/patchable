@@ -7,6 +7,7 @@ import '../shared/readout.css';
 import { createTurning, type Range } from './create-turning.js';
 import { turnable } from './turnable.directive.js';
 import './knob.component.css';
+import { KnobRing } from './knob-ring.component.js';
 import { controlSizes } from '../layout/control-sizes.js';
 
 type KnobProps = {
@@ -31,10 +32,11 @@ export const Knob = (props: KnobProps) => {
   const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
-  const rotation = derived(
-    combined([value, range]),
-    ([current]) => `--turn: ${turning.positionOf(current) * SWEEP - SWEEP / 2}deg`,
-  );
+  const rotation = derived(combined([value, range]), ([current]) => {
+    const at = turning.positionOf(current);
+
+    return `--turn: ${at * SWEEP - SWEEP / 2}deg; --at: ${at}`;
+  });
   const text = readout({ value, format });
 
   const placed = sizedStyle({ style, size, property: '--knob', fallback: controlSizes.knob });
@@ -50,10 +52,7 @@ export const Knob = (props: KnobProps) => {
         ${turnable(turning)}
         ${on('dblclick', () => value.set(initial()))}
       >
-        <span class="knob-ring">
-          <span class="knob-ring-track"></span>
-          <span class="knob-ring-light"><span class="knob-ring-fill"></span></span>
-        </span>
+        ${KnobRing()}
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
       <output

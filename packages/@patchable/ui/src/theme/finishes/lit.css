@@ -83,44 +83,30 @@ section[data-finish='lit']:is([data-color='signal'], [data-color='rust']) {
     color-mix(in srgb, var(--color-shade) 55%, transparent);
 }
 
-[data-finish='lit'] .knob-ring,
-[data-finish='lit'] .knob-ring > span,
-[data-finish='lit'] .knob-ring-fill {
+[data-finish='lit'] .knob-ring {
   display: block;
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-[data-finish='lit'] .knob-ring {
   inset: calc(var(--knob) * -0.17);
-}
-
-[data-finish='lit'] .knob-ring-track,
-[data-finish='lit'] .knob-ring-fill {
-  border-radius: 50%;
-  mask-image: radial-gradient(
-    closest-side,
-    transparent calc(100% - 4px),
-    black calc(100% - 3.5px) calc(100% - 0.5px),
-    transparent
-  );
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
 }
 
 [data-finish='lit'] .knob-ring-track {
-  background: conic-gradient(from 225deg, var(--color-slot) 270deg, transparent 0);
+  stroke: var(--color-slot);
+  stroke-width: 6;
 }
 
-[data-finish='lit'] .knob-ring-light {
-  filter: drop-shadow(0 0 1px var(--color-glow)) drop-shadow(0 0 3px var(--color-glow));
+[data-finish='lit'] :is(.knob-ring-glow, .knob-ring-fill) {
+  stroke: var(--color-glow);
+  stroke-width: 6;
+  stroke-dasharray: calc(var(--at) * 270) 400;
 }
 
-[data-finish='lit'] .knob-ring-fill {
-  background: conic-gradient(
-    from 225deg,
-    var(--color-glow) calc(var(--turn) + 135deg),
-    transparent 0
-  );
+/* The bloom is the same arc again, wider and faint. */
+[data-finish='lit'] .knob-ring-glow {
+  stroke-width: 13;
+  opacity: 0.25;
 }
 
 /* A slot that fills with light up to a small dark cap. */
