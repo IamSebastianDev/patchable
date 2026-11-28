@@ -28,6 +28,8 @@ import { pan } from './pan/pan.manifest.js';
 
 import { reverb } from './reverb/reverb.manifest.js';
 
+import { steps } from './steps/steps.manifest.js';
+
 /** Every node type this package implements, keyed by type. */
 export const manifests = {
   oscillator,
@@ -50,6 +52,7 @@ export const manifests = {
   selector,
   pan,
   reverb,
+  steps,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

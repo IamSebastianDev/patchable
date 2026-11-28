@@ -23,6 +23,22 @@ type Context = {
   readonly layout: ModelLayout;
 };
 
+/** What kind of part something is, in words. */
+const partOf = (subject: Subject) => {
+  if ('wires' in subject) return 'module';
+  if ('ports' in subject) return subject.type;
+
+  return subject.kind === 'jack' ? derived(subject.dir, (dir) => `${dir}put jack`) : subject.kind;
+};
+
+/** Says what is selected, before anything about it: it cannot be changed. */
+const partRow = (subject: Subject) => html`
+  <div class="grid grid-fields items-center gap-2">
+    <span class="text-muted text-xs">part</span>
+    <span class="text-accent text-xs font-bold" data-part="part-type">${partOf(subject)}</span>
+  </div>
+`;
+
 const formFor = (subject: Subject, { model, layout, quietly }: Context) => {
   if ('wires' in subject) return ModuleForm(subject);
   if ('ports' in subject) {
@@ -45,7 +61,7 @@ export const Inspector = ({ editor }: { readonly editor: Editor }) => {
   const form = (item: Subject) => {
     const current = model();
     return html`<div class="grid gap-2">
-      ${formFor(item, { model: current, layout: layoutModel(current), quietly })}
+      ${partRow(item)} ${formFor(item, { model: current, layout: layoutModel(current), quietly })}
     </div>`;
   };
 

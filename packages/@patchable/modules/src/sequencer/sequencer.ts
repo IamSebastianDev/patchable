@@ -7,6 +7,19 @@ const steps = [1, 2, 3, 4, 5, 6, 7, 8].map((step) => ({ step, x: 35 + (step - 1)
 const tune = [0, 12, 7, 10, 0, 15, 12, 5];
 const resting = new Set([3, 6]);
 
+/** The blocks of four, and the step each starts at. */
+const blocks = [
+  { id: 'low', from: 1 },
+  { id: 'high', from: 5 },
+];
+
+/** Which block holds each step, and as which of its four. */
+const held = steps.map(({ step }, index) => ({
+  id: blocks[Math.floor(index / 4)]!.id,
+  own: (index % 4) + 1,
+  step,
+}));
+
 const jacks = [
   { id: 'clock', dir: 'in', text: 'Clock', x: 265 },
   { id: 'cv', dir: 'out', text: 'Pitch', x: 325 },
@@ -87,19 +100,31 @@ export const sequencer: ModuleSpec = {
       y: 313,
     })),
   ],
-  nodes: [{ id: 'seq', type: 'sequencer' }],
+  // A core that counts, two blocks of four steps and a quantiser for the scale.
+  nodes: [
+    { id: 'seq', type: 'sequencer' },
+    ...blocks.map(({ id, from }) => ({ id, type: 'steps', params: { from } })),
+    { id: 'scale_to', type: 'quantiser' },
+  ],
   wires: [
     ['clock', 'seq.clock'],
     ['reset', 'seq.reset'],
     ['run', 'seq.run'],
     ['tempo', 'seq.tempo'],
     ['gate_length', 'seq.gateLength'],
-    ['scale', 'seq.scale'],
     ['length', 'seq.length'],
-    ...steps.map(({ step }): [string, string] => [`step${step}`, `seq.step${step}`]),
-    ...steps.map(({ step }): [string, string] => [`on${step}`, `seq.on${step}`]),
-    ...steps.map(({ step }): [string, string] => [`seq.lamp${step}`, `lamp${step}`]),
-    ['seq.cv', 'cv'],
-    ['seq.gate', 'gate'],
+    ['scale', 'scale_to.scale'],
+    ...blocks.flatMap(({ id }): [string, string][] => [
+      ['seq.position', `${id}.position`],
+      ['seq.gate', `${id}.pulse`],
+      [`${id}.cv`, 'scale_to.in'],
+      [`${id}.gate`, 'gate'],
+    ]),
+    ...held.flatMap(({ id, own, step }): [string, string][] => [
+      [`step${step}`, `${id}.step${own}`],
+      [`on${step}`, `${id}.on${own}`],
+      [`${id}.lamp${own}`, `lamp${step}`],
+    ]),
+    ['scale_to.out', 'cv'],
   ],
 };

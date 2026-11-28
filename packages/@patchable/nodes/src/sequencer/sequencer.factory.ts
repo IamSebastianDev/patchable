@@ -1,93 +1,69 @@
-import { enumInput } from '../instance/enum-input.factory.js';
-import type { NodeFactory } from '../instance/node-instance.factory.js';
-import { processorLoader } from '../instance/processor-loader.factory.js';
-import { signalInput } from '../instance/signal-input.factory.js';
-import { SCALES } from '../scale/scales.manifest.js';
+import { processorNode } from '../instance/processor-node.factory.js';
+import { processorSource } from '../instance/processor-source.js';
 import { sequencer } from './sequencer.manifest.js';
-import { SEQUENCER_PROCESSOR, sequencerSource } from './sequencer.processor.js';
 
-const loadSequencer = processorLoader(sequencerSource);
+const NAME = 'patchable-sequencer';
+/** How long its own clock waits for an outside one at the start, in seconds. */
+const WAIT = 0.02;
+/** How long an outside clock may be quiet before its own takes over again. */
+const QUIET = 4;
 
-/**
- * As with the envelope, inputs and outputs are there at once, and the processor
- * is put between them when it has loaded. Only the inputs that are wired are
- * joined to it, so that it can tell which are not.
- */
-export const createSequencer: NodeFactory = (context, params = {}) => {
-  const ports = Object.entries(sequencer.inputs);
-  const signals = ports.flatMap(([name, port]) => (port.type === 'sig' ? [name] : []));
-  const gates = new Map(signals.map((name) => [name, new GainNode(context)]));
-  const wired = new Set<string>();
-  const outputs = Object.fromEntries(
-    Object.keys(sequencer.outputs).map((name) => [name, new GainNode(context)]),
-  );
+const { length, tempo, gateLength } = sequencer.inputs;
 
-  const settings = new Map<string, number>();
-  let node: AudioWorkletNode | undefined;
-  let disposed = false;
-
-  const apply = (name: string, value: number) => {
-    settings.set(name, value);
-    const param = node?.parameters.get(name);
-    if (param) param.value = value;
-  };
-  const setting = (name: string) => ({
-    set: (value: number | string) => apply(name, Number(value)),
-    // A wire from a knob carries no signal, as its setter does the work.
-    connect: () => undefined,
-  });
-  const scale = enumInput({
-    options: SCALES,
-    assign: (chosen) => apply('scale', SCALES.indexOf(chosen)),
-  });
-
-  const gate = (name: string) => {
-    const { connect } = signalInput(gates.get(name)!);
-
-    return {
-      connect: (source: AudioNode) => {
-        wired.add(name);
-        connect(source);
-      },
+const source = processorSource({
+  name: NAME,
+  parameters: { length: length.default, tempo: tempo.default, gateLength: gateLength.default },
+  start: `
+    this.step = 0;
+    this.started = false;
+    this.high = false;
+    this.reset = false;
+    this.phase = 0;
+    this.since = ${QUIET - WAIT};
+  `,
+  block: `
+    const [[clock], [reset], [run]] = inputs;
+    const [[position], [gate]] = outputs;
+    const count = Math.max(1, Math.round(parameters.length[0]));
+    const period = 15 / parameters.tempo[0];
+    const advance = () => {
+      this.step = this.started ? (this.step + 1) % count : 0;
+      this.started = true;
     };
-  };
 
-  const inputs = Object.fromEntries(
-    ports.map(([name, port]) => {
-      if (port.type === 'sig') return [name, gate(name)];
+    for (let i = 0; i < position.length; i += 1) {
+      const running = run === undefined || run[i] > 0.5;
+      const ticking = clock !== undefined && clock[i] > 0.5;
+      const resetting = reset !== undefined && reset[i] > 0.5;
 
-      return [name, port.type === 'enum' ? scale : setting(name)];
-    }),
-  );
-  Object.entries(params).forEach(([name, value]) => inputs[name]?.set?.(value));
+      if (resetting && !this.reset) {
+        this.step = 0;
+        this.started = false;
+        this.phase = 0;
+      }
+      this.reset = resetting;
 
-  const insert = async () => {
-    await loadSequencer(context);
-    if (disposed) return;
+      this.since += 1 / sampleRate;
+      if (ticking && !this.high) {
+        this.since = 0;
+        if (running) advance();
+      }
+      this.high = ticking;
 
-    const ends = Object.values(outputs);
-    node = new AudioWorkletNode(context, SEQUENCER_PROCESSOR, {
-      numberOfInputs: signals.length,
-      numberOfOutputs: ends.length,
-      outputChannelCount: ends.map(() => 1),
-    });
-    settings.forEach((value, name) => (node!.parameters.get(name)!.value = value));
-    signals.forEach((name, index) => {
-      if (wired.has(name)) gates.get(name)!.connect(node!, 0, index);
-    });
-    ends.forEach((end, index) => node!.connect(end, index));
-  };
-  const ready = insert();
+      const own = this.since >= ${QUIET};
+      if (own && running) {
+        if (!this.started || this.phase >= period) {
+          this.phase = this.started ? this.phase - period : 0;
+          advance();
+        }
+        this.phase += 1 / sampleRate;
+      }
 
-  const dispose = () => {
-    disposed = true;
-    // A port to the audio thread has no origin to name.
-    // oxlint-disable-next-line unicorn/require-post-message-target-origin
-    node?.port.postMessage('stop');
-    [...gates.values(), ...Object.values(outputs), ...(node ? [node] : [])].forEach((part) =>
-      part.disconnect(),
-    );
-  };
+      const open = own ? this.phase <= period * parameters.gateLength[0] : ticking;
+      position[i] = this.started ? this.step : -1;
+      gate[i] = running && this.started && open ? 1 : 0;
+    }
+  `,
+});
 
-  return { inputs, outputs, ready, dispose };
-};
+export const createSequencer = processorNode({ name: NAME, source, manifest: sequencer });
