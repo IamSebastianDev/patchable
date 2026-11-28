@@ -18,6 +18,8 @@ export const controlEndpoint = (control: Facing) => {
       return { role: 'source', type: 'value' } satisfies Endpoint;
     case 'switch':
       return { role: 'source', type: 'enum' } satisfies Endpoint;
+    case 'display':
+      return { role: 'target', type: 'enum' } satisfies Endpoint;
     case 'button':
       return { role: 'source', type: 'sig' } satisfies Endpoint;
     case 'jack':

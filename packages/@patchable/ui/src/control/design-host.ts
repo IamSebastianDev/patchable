@@ -27,6 +27,8 @@ export const designHost: ControlHost = {
     onDown: () => undefined,
     onUp: () => undefined,
   }),
+  // Nothing is chosen on a panel being drawn, so it stands blank.
+  screen: () => grain('····'),
   meter: () => ({ level: grain(0.6), text: grain(''), state: grain('ok') }),
   jack: () => ({ state: grain('idle'), patched: grain(false), behaviour: inert }),
 };

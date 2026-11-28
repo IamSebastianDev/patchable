@@ -2,6 +2,7 @@ import { html, type ComponentFragment } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import type { ControlFormProps } from './control-form-props.js';
 import { ButtonForm } from './button-form.component.js';
+import { DisplayForm } from './display-form.component.js';
 import { DecalForm } from './decal-form.component.js';
 import { ImageForm } from './image-form.component.js';
 import { LabelForm } from './label-form.component.js';
@@ -30,6 +31,7 @@ export const kindForms: {
   led: LedForm,
   meter: MeterForm,
   scope: nothingMore,
+  display: DisplayForm,
   decal: DecalForm,
   image: ImageForm,
   label: LabelForm,

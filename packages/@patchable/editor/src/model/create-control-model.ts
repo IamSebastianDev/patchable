@@ -80,6 +80,12 @@ const builders: {
     style: create(spec.style),
     color: create(spec.color),
   }),
+  display: (spec, create) => ({
+    kind: 'display',
+    ...base(spec, create),
+    size: create(spec.size),
+    color: create(spec.color),
+  }),
   scope: (spec, create) => ({ kind: 'scope', ...base(spec, create) }),
   decal: (spec, create) => ({
     kind: 'decal',

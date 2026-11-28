@@ -33,7 +33,11 @@ export const createSetters = ({ spec: { controls, wires }, nodes, buttons, conte
   };
 
   const wiredTo = (id: string) =>
-    wires.filter(([from]) => from === id).map(([, to]) => inputs.get(to)!);
+    // A display is wired to as well, but there is nothing in audio to set on it.
+    wires.flatMap(([from, to]) => {
+      const input = from === id ? inputs.get(to) : undefined;
+      return input ? [input] : [];
+    });
 
   return new Map(
     controls.flatMap((control) => {

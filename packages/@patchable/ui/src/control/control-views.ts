@@ -5,6 +5,7 @@ import { decalPaths } from '../decal/decal-paths.js';
 import { decalStyle } from '../decal/decal-style.js';
 import { Decal } from '../decal/decal.component.js';
 import { Picture } from '../decal/picture.component.js';
+import { Display } from '../display/display.component.js';
 import { Button } from '../button/button.component.js';
 import { Jack } from '../jack/jack.component.js';
 import { Knob } from '../knob/knob.component.js';
@@ -117,6 +118,9 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
 const button = ({ control, at, host }: ViewProps<'button'>) =>
   Button({ ...host.push(control), shape: control.shape, style: positionStyle(at) });
 
+const display = ({ control, at, host }: ViewProps<'display'>) =>
+  Display({ text: host.screen(control), size: control.size, style: positionStyle(at) });
+
 const meter = ({ control, at, host }: ViewProps<'meter'>) =>
   Meter({
     ...host.meter(control),
@@ -134,7 +138,7 @@ const blank = () => html``;
  */
 /** Binds how a part that lights is drawn, and draws it in its own light. */
 const inItsLight =
-  <K extends 'knob' | 'slider' | 'jack' | 'switch' | 'button'>(
+  <K extends 'knob' | 'slider' | 'jack' | 'switch' | 'button' | 'display'>(
     draw: (props: ViewProps<K>) => ComponentFragment,
   ) =>
   (props: ViewProps<K>) =>
@@ -149,6 +153,7 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   button: inItsLight(button),
   led,
   scope: blank,
+  display: inItsLight(display),
   decal,
   image,
   label,

@@ -110,6 +110,14 @@ export const ControlSchema = v.variant('kind', [
     // Left out, its LEDs take the lamp colour of the module.
     color: v.optional(v.picklist(colors)),
   }),
+  // A small screen that says which option the switch wired to it stands on.
+  v.strictObject({
+    kind: v.literal('display'),
+    ...base,
+    // Its width in panel pixels.
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
+    color: light,
+  }),
   v.strictObject({ kind: v.literal('scope'), ...base }),
   // Printed on the panel and nothing else: no value, and nothing to wire to.
   v.strictObject({

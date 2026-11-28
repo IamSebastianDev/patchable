@@ -28,6 +28,8 @@ export type ControlHost = {
   };
   /** Whether a button is down, and what pushing and letting go do. */
   readonly push: (control: ModelBy['button']) => ButtonHandling;
+  /** What a display reads. */
+  readonly screen: (control: ModelBy['display']) => Grain<string>;
   /** What a meter shows. */
   readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */

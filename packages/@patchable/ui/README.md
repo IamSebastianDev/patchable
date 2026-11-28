@@ -9,7 +9,7 @@ mount(() => Rack({ modules, cables, powered, screws, onPower, onPlug, onUnplug, 
 });
 ```
 
-Knobs, sliders, switches, buttons, meters, jacks, LEDs, decals and pictures are
+Knobs, sliders, switches, buttons, meters, displays, jacks, LEDs, decals and pictures are
 drawn. Only scopes are not yet.
 
 Switches can be drawn as a toggle or a rotary selector. In the workshop, enter

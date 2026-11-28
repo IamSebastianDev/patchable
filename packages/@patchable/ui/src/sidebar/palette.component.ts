@@ -13,6 +13,7 @@ const parts: readonly (readonly [Part, string])[] = [
   ['switch', '+ Switch'],
   ['button', '+ Button'],
   ['meter', '+ Meter'],
+  ['display', '+ Display'],
   ['label', '+ Label'],
   ['input', '+ Input'],
   ['output', '+ Output'],

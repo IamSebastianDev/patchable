@@ -17,6 +17,7 @@ test.each([
   'slider',
   'switch',
   'button',
+  'display',
   'meter',
   'led',
   'label',

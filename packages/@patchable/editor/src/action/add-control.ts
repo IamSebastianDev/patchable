@@ -14,6 +14,7 @@ const templates = {
   switch: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'switch', options: ['off', 'on'] }, create),
   button: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'button' }, create),
+  display: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'display' }, create),
   meter: (id: string, create: CreateGrain) => createControlModel({ id, kind: 'meter' }, create),
   label: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'label', text: 'Label' }, create),
@@ -29,6 +30,7 @@ const prefixes = {
   led: 'led',
   switch: 'switch',
   button: 'button',
+  display: 'display',
   meter: 'meter',
   label: 'label',
   input: 'in',

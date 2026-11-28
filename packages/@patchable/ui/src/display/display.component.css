@@ -1,0 +1,18 @@
+/* Glass with lit letters on it, in the light of the module or its own. */
+@reference '../theme/theme.css';
+
+.display {
+  @apply absolute -translate-x-1/2 -translate-y-1/2 truncate rounded-xs px-1 py-1 text-center font-bold tracking-widest uppercase;
+  background: var(--color-jack-hole);
+  color: var(--color-glow);
+  box-shadow:
+    inset 0 1px 3px var(--color-shade),
+    0 0 0 1px color-mix(in srgb, var(--color-light) 18%, transparent);
+}
+
+/* Print has no light: ink on a block of the lettering's colour. */
+[data-finish='print'] .display {
+  background: var(--color-panel-ink);
+  color: var(--color-panel);
+  box-shadow: 3px 3px 0 var(--color-art);
+}

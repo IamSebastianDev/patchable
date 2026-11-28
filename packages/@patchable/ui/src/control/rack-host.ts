@@ -1,4 +1,4 @@
-import { combined, derived } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import { isSamePlug, supplyIn } from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { distinct } from '../shared/distinct.js';
@@ -65,6 +65,15 @@ export const rackHost = ({ module, patching, power }: Options): ControlHost => {
         onPress: () => value.update((index) => (index + 1) % options().length),
         select: (index) => value.set(index),
       };
+    },
+    // The label of the option that the switch wired to it stands on.
+    screen: ({ id }) => {
+      const [source] = module.spec.wires.find(([, to]) => to === id()) ?? [];
+      const wired = module.spec.controls.find((control) => control.id === source);
+      if (wired?.kind !== 'switch') return grain('');
+
+      const { options, labels = options } = wired;
+      return derived(module.values[wired.id]!, (index) => labels[index] ?? '');
     },
     // A toggle changes over with each push; any other is down while it is held.
     push: ({ id, mode }) => {

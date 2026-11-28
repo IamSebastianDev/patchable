@@ -2,6 +2,7 @@ import type { ModuleSpec } from '@patchable/spec';
 
 const SUPPORTED: ReadonlySet<string> = new Set([
   'button',
+  'display',
   'knob',
   'slider',
   'jack',
