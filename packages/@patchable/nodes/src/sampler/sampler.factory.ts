@@ -1,6 +1,6 @@
 import { processorNode } from '../instance/processor-node.factory.js';
 import { processorSource } from '../instance/processor-source.js';
-import { samplerExtension } from './sampler-extension.js';
+import { soundExtension } from '../sample/sound-extension.js';
 import { sampler } from './sampler.manifest.js';
 
 const NAME = 'patchable-sampler';
@@ -123,5 +123,5 @@ export const createSampler = processorNode({
   name: NAME,
   source,
   manifest: sampler,
-  extend: samplerExtension,
+  extend: soundExtension('None'),
 });

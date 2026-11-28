@@ -63,6 +63,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Sources',
     description: 'Plays and records sounds: once, looped or backwards, at any pitch.',
   },
+  granular: {
+    title: 'Granular',
+    group: 'Effects',
+    description: 'Clouds of tiny pieces of live input or a library sound, to freeze and smear.',
+  },
   biquadFilter: {
     title: 'Filter',
     group: 'Filters and shaping',

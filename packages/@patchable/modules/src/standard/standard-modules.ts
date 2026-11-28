@@ -12,6 +12,7 @@ import { out1u } from '../utility/out-1u.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkAtt } from './mk-att.js';
 import { mkClk } from './mk-clk.js';
+import { mkClouds } from './mk-clouds.js';
 import { mkCode } from './mk-code.js';
 import { mkDelay } from './mk-delay.js';
 import { mkDrum } from './mk-drum.js';
@@ -66,6 +67,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkDelay,
   mkTape,
   mkVerb,
+  mkClouds,
   limiter,
   mkScope,
   mkLoud,

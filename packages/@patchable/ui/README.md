@@ -52,6 +52,9 @@ records `in`, which becomes a "Take" in the library and the sound it plays. An e
 carries the sounds picked in it. "Edit" on the screen opens the library, where a
 sound can be renamed or deleted; the app answers that with `manageSounds`.
 
+A `granular` node shares that library and menu. With "Live input" picked it
+plays pieces of the last eight seconds of its inputs, which `freeze` holds.
+
 A knob, slider, switch, button or jack can have a `name` and a `description`, both
 optional. Without a name it goes by its id.
 

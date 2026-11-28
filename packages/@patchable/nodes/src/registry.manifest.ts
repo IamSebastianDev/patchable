@@ -13,6 +13,7 @@ import { firmware } from './firmware/firmware.manifest.js';
 import { keys } from './keys/keys.manifest.js';
 import { midi } from './midi/midi.manifest.js';
 import { sampler } from './sampler/sampler.manifest.js';
+import { granular } from './granular/granular.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
 import { scope } from './scope/scope.manifest.js';
@@ -70,6 +71,7 @@ export const manifests = {
   midi,
   keys,
   sampler,
+  granular,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

@@ -4,6 +4,7 @@ import {
   clockDivider,
   drum,
   firmware,
+  granular,
   keys,
   macro,
   midi,
@@ -63,5 +64,6 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   firmware: settingsForm(firmware),
   midi: settingsForm(midi),
   sampler: settingsForm(sampler),
+  granular: settingsForm(granular),
   keys: settingsForm(keys),
 };

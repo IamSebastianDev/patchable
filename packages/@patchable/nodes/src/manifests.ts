@@ -17,6 +17,7 @@ export { gain } from './gain/gain.manifest.js';
 export { keys } from './keys/keys.manifest.js';
 export { midi } from './midi/midi.manifest.js';
 export { sampler } from './sampler/sampler.manifest.js';
+export { granular } from './granular/granular.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';
 export { macro } from './macro/macro.manifest.js';
 export { noise } from './noise/noise.manifest.js';
