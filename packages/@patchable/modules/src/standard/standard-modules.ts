@@ -29,6 +29,7 @@ import { mkSeq } from './mk-seq.js';
 import { mkSlew } from './mk-slew.js';
 import { mkSnd } from './mk-snd.js';
 import { mkSwitch } from './mk-switch.js';
+import { mkTape } from './mk-tape.js';
 import { mkVerb } from './mk-verb.js';
 import { mkVlt } from './mk-vlt.js';
 
@@ -55,6 +56,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkSlew,
   mkSwitch,
   mkDelay,
+  mkTape,
   mkVerb,
   limiter,
   mkScope,

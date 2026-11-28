@@ -29,6 +29,7 @@ export { mkScope } from './standard/mk-scope.js';
 export { mkDrum } from './standard/mk-drum.js';
 export { mkMacro } from './standard/mk-macro.js';
 export { mkCode } from './standard/mk-code.js';
+export { mkTape } from './standard/mk-tape.js';
 export { mkSeq } from './standard/mk-seq.js';
 export { mult1u } from './utility/mult-1u.js';
 export { att1u } from './utility/att-1u.js';
