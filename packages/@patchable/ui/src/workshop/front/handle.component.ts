@@ -42,6 +42,16 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   image: '-z-10 -translate-y-1/2',
   // Where it starts from, which is what is moved.
   line: 'size-3 -translate-y-1/2',
+  // As big as its type of socket, and turned with it.
+  socket:
+    '-translate-y-1/2 data-[look=audio]:size-12 data-[look=midi]:h-14 data-[look=midi]:w-19 data-[look=usb-c]:h-5 data-[look=usb-c]:w-9 data-[look=usb-b]:size-11',
+};
+
+/** What sets the size of a box that has no number for it. */
+const lookOf = (control: ControlModel) => {
+  if (control.kind === 'meter') return control.style;
+  if (control.kind === 'switch') return control.appearance;
+  return control.kind === 'socket' ? control.type : '';
 };
 
 /** The height of what cannot be stretched. */
@@ -86,13 +96,20 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
 
   // Handles whose box follows a size are styled; the rest have it as classes.
   const text = control.kind === 'label' ? control.text : grain('');
+  const turned =
+    control.kind === 'socket'
+      ? derived(
+          combined([positionStyle(at), control.turn]),
+          ([placed, angle]) => `${placed}; rotate: ${angle || 0}deg`,
+        )
+      : positionStyle(at);
   const style = isResizable(control)
     ? derived(
         combined([at, control.size, 'height' in control ? control.height : unset, text]),
         ([point, size, height, written]) =>
           handleStyle({ control, point, size, height, letters: written.length }),
       )
-    : positionStyle(at);
+    : turned;
 
   return html`
     <div
@@ -100,7 +117,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
         boxes[control.kind]
       }"
       data-handle="${control.id}"
-      data-look="${control.kind === 'meter' ? control.style : control.kind === 'switch' ? control.appearance : ''}"
+      data-look="${lookOf(control)}"
       data-selected="${derived(chosen, (all) => all.includes(control))}"
       data-locked="${derived(control.locked, Boolean)}"
       style="${style}"

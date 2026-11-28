@@ -1,5 +1,5 @@
-/** The kinds that are only printed: no value, and nothing to wire to. */
-export const printedKinds = ['decal', 'image', 'label', 'line'] as const;
+/** The kinds that are only printed, or fitted for show: no value, and nothing to wire to. */
+export const printedKinds = ['decal', 'image', 'label', 'line', 'socket'] as const;
 
 export type PrintedKind = (typeof printedKinds)[number];
 

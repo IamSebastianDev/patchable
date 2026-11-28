@@ -19,6 +19,7 @@ import { Meter } from '../meter/meter.component.js';
 import { Label } from '../label/label.component.js';
 import { LedGroup } from '../switch/led-group.component.js';
 import { Slider } from '../slider/slider.component.js';
+import { Socket } from '../socket/socket.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
@@ -66,6 +67,7 @@ const jack = ({ control, at, host }: ViewProps<'jack'>) =>
     module: host.module,
     jack: control.id,
     style: positionStyle(at),
+    look: control.style,
     ...host.jack(control),
   });
 
@@ -119,6 +121,15 @@ const label = ({ control: { text, size, turn, color, plate }, at }: ViewProps<'l
 
 const line = ({ control: { d, width, dashed, filled, color }, at }: ViewProps<'line'>) =>
   Line({ d, width, dashed, filled, color, style: positionStyle(at) });
+
+const socket = ({ control: { type, turn }, at }: ViewProps<'socket'>) =>
+  Socket({
+    type,
+    style: derived(
+      combined([positionStyle(at), turn]),
+      ([placed, angle]) => `${placed}; rotate: ${angle || 0}deg`,
+    ),
+  });
 
 const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   const handling = host.toggle(control);
@@ -204,4 +215,5 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   image: lit(image),
   label,
   line: lit(line),
+  socket,
 };

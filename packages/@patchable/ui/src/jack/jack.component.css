@@ -85,3 +85,65 @@
 .jack-tip-text {
   @apply block whitespace-pre-line;
 }
+
+/*
+ * Round nuts, which look the same shape in every finish: knurled metal, or black
+ * plastic. A hex one is each finish's own, and is drawn there.
+ */
+.jack:is([data-style='knurled'], [data-style='black']) .jack-socket {
+  @apply relative size-6 border-0 bg-none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: auto;
+    height: auto;
+    border-radius: 50%;
+    clip-path: none;
+    rotate: none;
+  }
+
+  /* The face, in a rim of fine teeth. */
+  &::before {
+    inset: 0;
+    background:
+      radial-gradient(
+        circle closest-side,
+        transparent 76%,
+        color-mix(in srgb, var(--color-shade) 35%, transparent) 78% 80%,
+        transparent 81%
+      ),
+      radial-gradient(circle closest-side, var(--metal) 79%, transparent 81%),
+      repeating-conic-gradient(var(--metal-light) 0 7deg, var(--metal-dark) 7deg 15deg);
+    box-shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  }
+
+  &::after {
+    inset: 4px;
+    background: radial-gradient(
+      circle closest-side,
+      var(--color-jack-hole) 56%,
+      var(--color-jack-ring) 62%,
+      var(--color-jack) 72%,
+      var(--color-jack-shade)
+    );
+    box-shadow: none;
+  }
+}
+
+/* Its metal goes dark, whatever the finish's is. */
+.jack[data-style='black'] .jack-socket.jack-socket {
+  --metal-light: color-mix(in srgb, var(--color-jack-shade) 70%, var(--color-jack-ring));
+  --metal: var(--color-jack-ring);
+  --metal-dark: var(--color-jack-hole);
+}
+
+/* Printed: no shadow, and the teeth are cut out of the ink to the panel. */
+[data-finish='print'] .jack[data-style='knurled'] .jack-socket.jack-socket {
+  --metal-dark: var(--color-panel);
+}
+
+[data-finish='print'] .jack:is([data-style='knurled'], [data-style='black']) .jack-socket::before {
+  box-shadow: none;
+}

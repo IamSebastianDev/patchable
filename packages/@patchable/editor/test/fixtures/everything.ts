@@ -33,7 +33,7 @@ export const everything: ModuleSpec = {
     { id: 'push', kind: 'button', name: 'Push', mode: 'toggle', default: true, locked: true },
     { id: 'l', kind: 'jack', dir: 'in', name: 'Left', description: 'The left of a pair.' },
     { id: 'r', kind: 'jack', dir: 'in', gate: true, normal: 'l' },
-    { id: 'out', kind: 'jack', dir: 'out', color: 'teal' },
+    { id: 'out', kind: 'jack', dir: 'out', color: 'teal', style: 'knurled' },
     {
       id: 'lamp',
       kind: 'led',
@@ -76,6 +76,7 @@ export const everything: ModuleSpec = {
       color: 'rust',
       plate: true,
     },
+    { id: 'port', kind: 'socket', type: 'midi', x: 60, y: 300, turn: 90 },
   ],
   nodes: [
     { id: 'osc', type: 'oscillator', x: 150, y: 10, params: { type: 'sine', detune: 0 } },

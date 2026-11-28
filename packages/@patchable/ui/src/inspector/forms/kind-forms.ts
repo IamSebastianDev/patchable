@@ -11,6 +11,7 @@ import { JackForm } from './jack-form.component.js';
 import { LedForm } from './led-form.component.js';
 import { MeterForm } from './meter-form.component.js';
 import { RangeForm } from './range-form.component.js';
+import { SocketForm } from './socket-form.component.js';
 import { SwitchForm } from './switch-form.component.js';
 
 type Kind = ControlModel['kind'];
@@ -34,4 +35,5 @@ export const kindForms: {
   image: ImageForm,
   label: LabelForm,
   line: LineForm,
+  socket: SocketForm,
 };

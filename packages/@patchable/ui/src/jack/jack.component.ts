@@ -1,5 +1,6 @@
-import type { Grain } from '@grainular/grains';
+import { derived, grain, type Grain } from '@grainular/grains';
 import { html, type Fragment } from '@grainular/nord';
+import type { JackStyle } from '@patchable/spec';
 import { floating } from '../shared/floating.directive.js';
 import './jack.component.css';
 
@@ -19,11 +20,26 @@ type JackProps = {
   readonly probe?: Fragment | undefined;
   /** What the jack does when pressed. */
   readonly behaviour: Fragment;
+  /** The nut it is screwed down with. */
+  readonly look?: Grain<JackStyle | undefined> | undefined;
 };
+
+const plain = grain<JackStyle | undefined>(undefined);
 
 /** The given point is the centre of the socket. */
 export const Jack = (props: JackProps) => {
-  const { dir, module, jack, style, state, patched, tip = '', probe, behaviour } = props;
+  const {
+    dir,
+    module,
+    jack,
+    style,
+    state,
+    patched,
+    tip = '',
+    probe,
+    behaviour,
+    look = plain,
+  } = props;
 
   return html`
     <button
@@ -34,6 +50,7 @@ export const Jack = (props: JackProps) => {
       data-dir="${dir}"
       data-state="${state}"
       data-patched="${patched}"
+      data-style="${derived(look, (chosen) => chosen || 'hex')}"
       style="${style}"
       ${behaviour}
     >

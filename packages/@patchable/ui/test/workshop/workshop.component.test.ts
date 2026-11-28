@@ -118,7 +118,7 @@ test.each([
       'curve',
     ],
   ],
-  ['out', ['id', 'x', 'y', 'name', 'description']],
+  ['out', ['id', 'x', 'y', 'name', 'description', 'style']],
 ])('shows the fields that %s has', (id, fields) => {
   const { handle, press, all } = mountWorkshop();
 

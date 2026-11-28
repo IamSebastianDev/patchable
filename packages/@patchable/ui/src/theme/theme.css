@@ -14,6 +14,7 @@
 @import './finishes/gilt.css';
 @import './lights.css';
 @import './caps.css';
+@import './metal.css';
 
 /* Look for class names in the components next to this folder. */
 @source '..';

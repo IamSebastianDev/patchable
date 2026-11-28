@@ -6,6 +6,7 @@ import {
   Image,
   Lightbulb,
   Monitor,
+  Plug,
   Shapes,
   Spline,
   SlidersVertical,
@@ -29,4 +30,5 @@ export const layerIcons: Readonly<Record<ControlModel['kind'], IconNode>> = {
   decal: Shapes,
   image: Image,
   line: Spline,
+  socket: Plug,
 };

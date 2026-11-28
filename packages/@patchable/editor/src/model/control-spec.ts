@@ -82,7 +82,12 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...base(model),
     ...about(model),
     dir: model.dir(),
-    ...present({ gate: model.gate(), color: model.color(), normal: model.normal()?.id() }),
+    ...present({
+      gate: model.gate(),
+      color: model.color(),
+      style: model.style() || undefined,
+      normal: model.normal()?.id(),
+    }),
   }),
   led: (model) => ({
     kind: 'led',
@@ -143,6 +148,12 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       filled: model.filled() || undefined,
       color: model.color(),
     }),
+  }),
+  socket: (model) => ({
+    kind: 'socket',
+    ...base(model),
+    type: model.type(),
+    ...present({ turn: model.turn() }),
   }),
   label: (model) => ({
     kind: 'label',

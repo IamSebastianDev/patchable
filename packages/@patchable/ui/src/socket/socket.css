@@ -1,0 +1,180 @@
+/*
+ * The decorative sockets, at their real size against a panel's pixels (about
+ * three to the millimetre). Metal comes from `theme/metal.css`.
+ */
+@reference '../theme/theme.css';
+
+.socket {
+  @apply pointer-events-none absolute block -translate-x-1/2 -translate-y-1/2;
+  --shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  --face: linear-gradient(135deg, var(--metal-light), var(--metal) 45%, var(--metal-dark));
+
+  & > span {
+    position: absolute;
+    display: block;
+  }
+}
+
+/* 6.35 mm: a washer, a hex nut on it, and the barrel through both. */
+.socket[data-socket='audio'] {
+  @apply size-11;
+
+  & .socket-back {
+    inset: 0;
+    border-radius: 50%;
+    background: var(--face);
+    box-shadow: var(--shadow);
+  }
+
+  & .socket-body {
+    inset: 2px;
+    clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+    background: linear-gradient(315deg, var(--metal-light), var(--metal) 55%, var(--metal-dark));
+    rotate: 15deg;
+  }
+
+  & .socket-core {
+    inset: 8px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle closest-side,
+      var(--color-jack-hole) 64%,
+      var(--color-jack-ring) 68% 74%,
+      var(--metal-light) 77%,
+      var(--metal) 86%,
+      var(--metal-dark)
+    );
+  }
+}
+
+/* Five pin DIN: a flange with a screw at each end, a collar, and the pins. */
+.socket[data-socket='midi'] {
+  width: 70px;
+  height: 52px;
+
+  & .socket-back {
+    @apply rounded-full;
+    inset: 19px 0;
+    background:
+      radial-gradient(circle at 6px 50%, var(--color-jack-ring) 0 2.5px, transparent 3px),
+      radial-gradient(
+        circle at calc(100% - 6px) 50%,
+        var(--color-jack-ring) 0 2.5px,
+        transparent 3px
+      ),
+      var(--face);
+    box-shadow: var(--shadow);
+  }
+
+  & .socket-body {
+    inset: 0 9px;
+    border-radius: 50%;
+    background: var(--face);
+    box-shadow: var(--shadow);
+  }
+
+  /* Pins on a half circle, and the notch that keeps a plug the right way up. */
+  & .socket-core {
+    --pin: var(--color-jack-hole) 0 2px, var(--color-jack-shade) 2.4px 3.2px, transparent 3.6px;
+    inset: 4px 13px;
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--color-jack), var(--color-jack)) top / 8px 6px no-repeat,
+      radial-gradient(circle at 10px 20px, var(--pin)),
+      radial-gradient(circle at 13.5px 28.5px, var(--pin)),
+      radial-gradient(circle at 22px 32px, var(--pin)),
+      radial-gradient(circle at 30.5px 28.5px, var(--pin)),
+      radial-gradient(circle at 34px 20px, var(--pin)),
+      radial-gradient(
+        circle closest-side,
+        var(--color-jack-ring) 80%,
+        var(--color-jack-shade) 83% 88%,
+        var(--color-jack-hole) 90%
+      );
+  }
+}
+
+/* USB-C: a pill of metal, the opening, and the tongue with its row of contacts. */
+.socket[data-socket='usb-c'] {
+  width: 30px;
+  height: 14px;
+
+  & .socket-back {
+    @apply rounded-full;
+    inset: 0;
+    background: var(--face);
+    box-shadow: var(--shadow);
+  }
+
+  & .socket-body {
+    @apply rounded-full;
+    inset: 2px;
+    background: var(--color-jack-hole);
+  }
+
+  & .socket-core {
+    @apply rounded-full;
+    inset: 5.5px 6px;
+    background:
+      repeating-linear-gradient(90deg, var(--color-pin) 0 1px, transparent 1px 2px) 1px 0 / 16px 50%
+        no-repeat,
+      var(--color-jack-ring);
+  }
+}
+
+/* USB-B: a square with its upper corners taken off, around a block of contacts. */
+.socket[data-socket='usb-b'] {
+  --outline: polygon(0 20%, 20% 0, 80% 0, 100% 20%, 100% 100%, 0 100%);
+  width: 36px;
+  height: 35px;
+
+  /* A shadow of the same outline, which a box shadow would not follow. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    translate: 2px 3px;
+    clip-path: var(--outline);
+    background: color-mix(in srgb, var(--color-shade) 40%, transparent);
+  }
+
+  & > span {
+    clip-path: var(--outline);
+  }
+
+  & .socket-back {
+    inset: 0;
+    background: var(--face);
+  }
+
+  & .socket-body {
+    inset: 3.5px;
+    background: var(--color-jack-hole);
+  }
+
+  /* The tongue is square: only the housing has its corners off. */
+  & .socket-core {
+    inset: 12px 9px 9px;
+    clip-path: none;
+    background:
+      linear-gradient(90deg, var(--color-pin) 0 0) 4px 0 / 4px 2.5px no-repeat,
+      linear-gradient(90deg, var(--color-pin) 0 0) 10px 0 / 4px 2.5px no-repeat,
+      linear-gradient(90deg, var(--color-pin) 0 0) 4px 100% / 4px 2.5px no-repeat,
+      linear-gradient(90deg, var(--color-pin) 0 0) 10px 100% / 4px 2.5px no-repeat,
+      var(--color-jack);
+  }
+}
+
+/* Printed rather than fitted: no shadows, and the metal is one flat ink. */
+[data-finish='print'] .socket {
+  --shadow: none;
+  --face: linear-gradient(currentColor, currentColor);
+
+  &::before {
+    display: none;
+  }
+}
+
+[data-finish='print'] .socket[data-socket='audio'] .socket-body {
+  background: var(--color-panel);
+}

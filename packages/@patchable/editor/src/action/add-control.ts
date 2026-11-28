@@ -20,6 +20,14 @@ const templates = {
     createControlModel({ id, kind: 'label', text: 'Label' }, create),
   line: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'line', d: 'M-20 0H20' }, create),
+  audio_socket: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'socket', type: 'audio' }, create),
+  midi_socket: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'socket', type: 'midi' }, create),
+  usb_c: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'socket', type: 'usb-c' }, create),
+  usb_b: (id: string, create: CreateGrain) =>
+    createControlModel({ id, kind: 'socket', type: 'usb-b' }, create),
   input: (id: string, create: CreateGrain) =>
     createControlModel({ id, kind: 'jack', dir: 'in' }, create),
   output: (id: string, create: CreateGrain) =>
@@ -36,6 +44,10 @@ const prefixes = {
   meter: 'meter',
   label: 'label',
   line: 'line',
+  audio_socket: 'socket',
+  midi_socket: 'socket',
+  usb_c: 'socket',
+  usb_b: 'socket',
   input: 'in',
   output: 'out',
 };

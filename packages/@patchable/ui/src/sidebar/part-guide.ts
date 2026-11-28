@@ -2,7 +2,7 @@ import type { Part } from '@patchable/editor';
 import type { Control } from '@patchable/spec';
 
 /** The groups panel parts are offered in, in order. Printing holds decals too. */
-export const partGroups = ['Controls', 'Indicators', 'Jacks', 'Printing'] as const;
+export const partGroups = ['Controls', 'Indicators', 'Jacks', 'Sockets', 'Printing'] as const;
 
 type Guide = {
   readonly title: string;
@@ -73,6 +73,31 @@ export const partGuide: Readonly<Record<Part, Guide>> = {
     group: 'Jacks',
     description: 'Gives what is wired to it, for a cable to take to another module.',
     sample: { id: 'sample', kind: 'jack', dir: 'out' },
+  },
+  audio_socket: {
+    title: '6.35 mm',
+    group: 'Sockets',
+    description: 'A large audio socket. Only for the look of it: it takes no cable.',
+    sample: { id: 'sample', kind: 'socket', type: 'audio' },
+  },
+  midi_socket: {
+    title: 'MIDI DIN',
+    group: 'Sockets',
+    description:
+      'A five pin MIDI socket, at least 5 HP wide unless turned. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'midi' },
+  },
+  usb_c: {
+    title: 'USB-C',
+    group: 'Sockets',
+    description: 'A USB-C port. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'usb-c' },
+  },
+  usb_b: {
+    title: 'USB-B',
+    group: 'Sockets',
+    description: 'The square USB port of an instrument. Only for the look of it.',
+    sample: { id: 'sample', kind: 'socket', type: 'usb-b' },
   },
   line: {
     title: 'Line',

@@ -3,9 +3,11 @@ import { blends } from '../look/blends.js';
 import { colors } from '../look/colors.js';
 import { decalShapes } from '../look/decal-shapes.js';
 import { displayStyles } from '../look/display-styles.js';
+import { jackStyles } from '../look/jack-styles.js';
 import { knobStyles } from '../look/knob-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
+import { socketTypes } from '../look/socket-types.js';
 import { valueFormats } from '../look/value-formats.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
@@ -128,6 +130,8 @@ export const ControlSchema = v.variant('kind', [
     // Id of the input jack whose signal this input takes while nothing is patched into it.
     normal: v.optional(IdSchema),
     color: light,
+    // The nut it is screwed down with.
+    style: v.optional(v.picklist(jackStyles)),
   }),
   v.strictObject({
     kind: v.literal('led'),
@@ -190,6 +194,14 @@ export const ControlSchema = v.variant('kind', [
     filled: v.optional(v.boolean()),
     // Left out, it takes the second ink of the module's colour.
     color: v.optional(v.picklist(colors)),
+  }),
+  // A socket for the look of it, at its real size: it takes no cable.
+  v.strictObject({
+    kind: v.literal('socket'),
+    ...base,
+    type: v.picklist(socketTypes),
+    // How far it is turned in degrees.
+    turn: v.optional(NumberSchema),
   }),
   // Lettering, wherever it is wanted. No control draws a name of its own.
   v.strictObject({

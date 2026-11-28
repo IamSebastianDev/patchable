@@ -84,6 +84,7 @@ const builders: {
     dir: create(spec.dir),
     gate: create(spec.gate),
     color: create(spec.color),
+    style: create(spec.style),
     // Filled in once every control exists, as it points at one of them.
     normal: create<ControlModel | undefined>(undefined),
   }),
@@ -140,6 +141,12 @@ const builders: {
     dashed: create(spec.dashed),
     filled: create(spec.filled),
     color: create(spec.color),
+  }),
+  socket: (spec, create) => ({
+    kind: 'socket',
+    ...base(spec, create),
+    type: create(spec.type),
+    turn: create(spec.turn),
   }),
   label: (spec, create) => ({
     kind: 'label',

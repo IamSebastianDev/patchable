@@ -5,6 +5,7 @@ import { html } from '@grainular/nord';
 import type { ControlModel, ModuleModel, Selection } from '@patchable/editor';
 import { ColorRow } from '../rows/color-row.component.js';
 import { LightRow } from '../rows/light-row.component.js';
+import { NutRow } from '../rows/nut-row.component.js';
 import { NumberRow } from '../rows/number-row.component.js';
 import { sharedGrain } from '../shared-grain.js';
 
@@ -31,6 +32,7 @@ export const SeveralForm = ({ model, items }: SeveralFormProps) => {
   const dials = all.flatMap((control) =>
     control.kind === 'knob' || control.kind === 'switch' ? [control.style] : [],
   );
+  const nuts = all.flatMap((control) => (control.kind === 'jack' ? [control.style] : []));
   const sizes = all.flatMap((control) => ('size' in control ? [control.size] : []));
 
   const light = every(({ kind }) => lights.has(kind))
@@ -43,9 +45,10 @@ export const SeveralForm = ({ model, items }: SeveralFormProps) => {
     ? CapRow({ value: sharedGrain(caps), of: model.color })
     : '';
   const dial = every(({ kind }) => kind === 'knob') ? DialRow({ value: sharedGrain(dials) }) : '';
+  const nut = every(({ kind }) => kind === 'jack') ? NutRow({ value: sharedGrain(nuts) }) : '';
   const size = every((control) => 'size' in control)
     ? NumberRow({ name: 'size', value: sharedGrain(sizes), placeholder: grain('') })
     : '';
 
-  return html`${size} ${dial} ${light} ${cap} ${ink}`;
+  return html`${size} ${dial} ${nut} ${light} ${cap} ${ink}`;
 };
