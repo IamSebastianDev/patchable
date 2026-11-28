@@ -86,20 +86,42 @@ section[data-finish='gilt'] {
   }
 }
 
-/* A gilt nut round a black hole. */
+/*
+ * A machined gold nut: a flat brushed face with hard edges, a groove, a step in
+ * to the bright collar of the socket, and the hole. It stands out very little.
+ */
 [data-finish='gilt'] .jack-socket {
-  background: radial-gradient(
-    circle closest-side,
-    var(--color-jack-hole) 38%,
-    #c9ccd1 40% 47%,
-    #2a2418 50%,
-    var(--gold-shade) 55%,
-    var(--gold) 72%,
-    #f0dcb0 82%,
-    var(--gold-shade) 92%,
-    #3a3022 100%
-  );
-  box-shadow: 2px 3px 4px color-mix(in srgb, var(--color-shade) 55%, transparent);
+  width: 22px;
+  height: 22px;
+  background:
+    /* The cuts, from the hole outwards; the face is left clear. */
+    radial-gradient(
+      circle closest-side,
+      var(--color-jack-hole) 36%,
+      #17140e 37% 42%,
+      #e9ebee 43% 47%,
+      #8b8e94 48% 52%,
+      #2b2416 53% 57%,
+      #a98c55 58% 68%,
+      #4a3c22 69% 72%,
+      #ead29c 73% 76%,
+      transparent 77% 91%,
+      #7d6537 92% 96%,
+      #2c2413 97% 100%,
+      transparent 101%
+    ),
+    /* The marks of the tool on the face, fine and uneven. */
+    repeating-conic-gradient(
+      from 8deg,
+      rgb(255 244 208 / 45%) 0 3deg,
+      transparent 4deg 7deg,
+      rgb(70 52 20 / 40%) 8deg 9deg,
+      transparent 10deg 13deg
+    ),
+    /* Light from the top left, across the face. */
+    linear-gradient(135deg, #f1dca6, #c3a262 40%, #8f7440 65%, #d2b574);
+  border-radius: 50%;
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--color-shade) 50%, transparent);
 }
 
 /* A deep slot, and a dark cap that carries its light. */
