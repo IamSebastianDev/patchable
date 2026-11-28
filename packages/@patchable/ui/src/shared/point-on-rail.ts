@@ -10,5 +10,9 @@ export const pointOnRail = (element: HTMLElement, { clientX, clientY }: PointerE
   // The case may be zoomed on its canvas.
   const scale = scaleOf(rail);
 
-  return { x: (clientX - left) / scale, y: (clientY - top) / scale };
+  // Cables are drawn within the case's frame, which a wooden or metal one has.
+  return {
+    x: (clientX - left) / scale - rail.clientLeft,
+    y: (clientY - top) / scale - rail.clientTop,
+  };
 };
