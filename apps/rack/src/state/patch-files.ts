@@ -4,6 +4,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
+import { clouds } from '../patch/clouds.js';
 import { generative } from '../patch/generative.js';
 import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
@@ -19,13 +20,14 @@ import { toKept } from './to-kept.js';
 
 /**
  * The patches that are always there: the one a new rack starts with, one that
- * plays itself at length, an acid beat, and one of samplers.
+ * plays itself at length, an acid beat, one of samplers, and one of granular clouds.
  */
 const BUILT_IN = [
   { id: 'intro', name: 'INTRO', fixed: true, patch: starter },
   { id: 'generative', name: 'GENERATIVE', fixed: true, patch: generative },
   { id: 'acid', name: 'ACID', fixed: true, patch: acid },
   { id: 'sampling', name: 'SAMPLING', fixed: true, patch: sampling },
+  { id: 'clouds', name: 'CLOUDS', fixed: true, patch: clouds },
 ];
 const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id === id);
 
