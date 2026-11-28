@@ -1,6 +1,10 @@
 export { createBench } from './bench/create-bench.js';
 export { openMidi } from './midi/open-midi.js';
-export { createSampleStore, type KeptSample } from './samples/create-sample-store.js';
+export {
+  type BuiltInSample,
+  createSampleStore,
+  type KeptSample,
+} from './samples/create-sample-store.js';
 export { soundFromText, soundToText, type SoundText } from './samples/sound-text.js';
 export { readSound } from './samples/read-sound.js';
 export { moduleDraw } from './power/module-draw.js';

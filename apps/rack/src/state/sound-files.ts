@@ -4,8 +4,10 @@ import { patches } from './patches.js';
 import { rack } from './rack.js';
 import { samples } from './samples.js';
 
-const listed = grain(samples.list());
-samples.watch(() => listed.set(samples.list()));
+/** The ones of your own, which are all there is to look after. */
+const own = () => samples.list().filter(({ fixed }) => !fixed);
+const listed = grain(own());
+samples.watch(() => listed.set(own()));
 
 /** Whether any module there picks a sound. */
 const picks = (

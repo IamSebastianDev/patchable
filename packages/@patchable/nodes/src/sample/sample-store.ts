@@ -8,7 +8,12 @@ export type Sample = {
 
 /** The sounds there are to play. Kept by whoever can keep them; a test can be one. */
 export type SampleStore = {
-  readonly list: () => readonly { readonly id: string; readonly name: string }[];
+  readonly list: () => readonly {
+    readonly id: string;
+    readonly name: string;
+    /** One that comes with the app, and cannot be renamed or deleted. */
+    readonly fixed?: boolean | undefined;
+  }[];
   readonly read: (id: string) => Promise<Sample | undefined>;
   /** Keeps a sound, and answers with what it is known by. */
   readonly add: (sample: Sample, id?: string) => Promise<string>;

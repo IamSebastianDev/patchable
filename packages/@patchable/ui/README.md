@@ -44,7 +44,8 @@ of the devices (`A W S E D …` from middle C, `Z` and `X` for octaves). Without
 power the screen is blank and nothing can be picked. A `keys` node turns thirteen
 buttons into pitch, gate and trigger.
 
-A `sampler` node plays sounds from a library the app keeps in the browser. Its
+A `sampler` node plays sounds from a library the app keeps in the browser, which
+starts with the app's built-in ones (`apps/rack/src/sounds`, credited there). Its
 menu picks one, and a file can be loaded there or dropped on it; its `view` draws
 the waveform with the part and the playing head marked. While `record` is up it
 records `in`, which becomes a "Take" in the library and the sound it plays. An exported patch

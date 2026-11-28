@@ -38,3 +38,27 @@ test('renames a sound under the same id, and throws one away', async () => {
   await store.remove('one');
   expect([store.list(), store.peek('one'), dropped]).toEqual([[], undefined, ['one']]);
 });
+
+test('lists what is built in first, fetching each once, and again if that fails', async () => {
+  const sound = { name: 'Clap', data: new Float32Array(2), rate: 48_000 };
+  let fetches = 0;
+  const load = async () => {
+    fetches += 1;
+    if (fetches === 1) throw new Error('offline');
+
+    return sound;
+  };
+  const store = createSampleStore({ builtIn: [{ id: 'builtin:clap', name: 'Clap', load }] });
+  await store.add({ ...sound, name: 'Aaa' }, 'own');
+
+  expect(store.list()).toEqual([
+    { id: 'builtin:clap', name: 'Clap', fixed: true },
+    { id: 'own', name: 'Aaa' },
+  ]);
+  expect(fetches).toBe(0);
+  expect(await store.read('builtin:clap')).toBeUndefined();
+  expect(await store.read('builtin:clap')).toBe(sound);
+  expect([await store.read('builtin:clap'), fetches]).toEqual([sound, 2]);
+  // Not carried in a patch file, as every app has it.
+  expect(store.peek('builtin:clap')).toBeUndefined();
+});
