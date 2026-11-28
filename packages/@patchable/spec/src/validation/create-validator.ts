@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { checkControls } from '../control/check-controls.js';
 import { checkNormals } from '../control/check-normals.js';
 import { checkLamps } from '../control/check-lamps.js';
+import { checkStencils } from '../control/check-stencils.js';
 import { ModuleSpecSchema } from '../module/module-schema.js';
 import { checkNodes } from '../node/check-nodes.js';
 import type { ManifestRegistry } from '../node/node-manifest.js';
@@ -21,6 +22,7 @@ export const createValidator = (manifests: ManifestRegistry) => {
     checkControls,
     checkNormals,
     checkLamps,
+    checkStencils,
     checkNodes(manifests),
     checkWires(manifests),
   ];

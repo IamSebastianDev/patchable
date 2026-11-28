@@ -1,7 +1,7 @@
 import { LightRow } from '../rows/light-row.component.js';
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { NormalRow } from '../rows/normal-row.component.js';
+import { PartRow } from '../rows/part-row.component.js';
 import type { ControlFormProps } from './control-form-props.js';
 
 /** What input jacks have besides: where they listen while nothing is patched. */
@@ -14,5 +14,5 @@ export const JackForm = ({ model, control }: ControlFormProps<'jack'>) => {
     all.filter((other) => other !== control && other.kind === 'jack' && other.dir() === 'in'),
   );
 
-  return html`${NormalRow({ jack: control, sources })} ${light}`;
+  return html`${PartRow({ name: 'normal', value: control.normal, sources })} ${light}`;
 };

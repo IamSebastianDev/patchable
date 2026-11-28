@@ -12,6 +12,7 @@ import type { Guides as Lines } from '../../snap/snap.js';
 import { PanelGrid } from '../grid/panel-grid.component.js';
 import { Handle } from './handle.component.js';
 import { isResizable } from './is-resizable.js';
+import { stencilsOf } from '../../stencil/stencils-of.js';
 import { lampsOf } from '../../control/lamp-of.js';
 import { toSpec } from '@patchable/editor';
 import { ResizeGrip } from './resize-grip.component.js';
@@ -31,6 +32,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
     ...designHost,
     // As the module is when the panel is drawn: lit, so that its colour is seen.
     ...lampsOf(toSpec(model), () => grain(1)),
+    ...stencilsOf({ model, layout, glow: designHost.glow }),
     view: (display) =>
       derived(combined([model.wires]), ([wires]) => {
         const from = wires.find(({ to }) => to === display)?.from;

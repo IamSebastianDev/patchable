@@ -132,6 +132,9 @@ export const ControlSchema = v.variant('kind', [
   v.strictObject({
     kind: v.literal('led'),
     ...base,
+    // Id of a decal, image or line it shines through from behind, rather than
+    // being a lamp of its own.
+    behind: v.optional(IdSchema),
     behaviour: v.optional(v.picklist(ledBehaviours)),
     // For a bipolar one: what it shines in below zero.
     negative: v.optional(v.picklist(colors)),

@@ -5,6 +5,8 @@ import type { ControlModel } from '@patchable/editor';
 import type { ButtonHandling } from '../button/button-handling.js';
 import type { MeterReading } from '../meter/meter-reading.js';
 import type { Lamp } from './lamp.js';
+import type { StencilModel } from '../stencil/is-stencil.js';
+import type { Stencil } from '../stencil/stencil.js';
 
 type Kind = ControlModel['kind'];
 
@@ -40,6 +42,8 @@ export type ControlHost = {
   readonly lamp?: (control: ModelBy['button' | 'slider']) => Lamp | undefined;
   /** Whether an LED shines from inside another part, and is not drawn by itself. */
   readonly inside?: (control: ModelBy['led']) => boolean;
+  /** What shines through a decal, image or line from behind. */
+  readonly stencil?: (control: StencilModel) => Stencil;
   /** What a meter shows. */
   readonly meter: (control: ModelBy['meter']) => MeterReading;
   /** How a jack looks while a cable is in the hand, and what pressing it does. */

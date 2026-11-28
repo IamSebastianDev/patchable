@@ -27,9 +27,12 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
 
   spec.controls.forEach((control) => {
     const model = controls.get(control.id)!;
-    if (control.kind !== 'jack' || model.kind !== 'jack') return;
-
-    model.normal.set(controls.get(control.normal ?? ''));
+    if (control.kind === 'jack' && model.kind === 'jack') {
+      model.normal.set(controls.get(control.normal ?? ''));
+    }
+    if (control.kind === 'led' && model.kind === 'led') {
+      model.behind.set(controls.get(control.behind ?? ''));
+    }
   });
 
   /** `controlId`, or `nodeId.portName`. */

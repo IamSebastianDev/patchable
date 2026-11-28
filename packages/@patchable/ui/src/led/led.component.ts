@@ -15,6 +15,7 @@ type LedProps = {
   readonly size: Grain<number | undefined>;
   /** From square at 0 to round at 100. */
   readonly rounding: Grain<number | undefined>;
+  readonly hidden?: Grain<boolean> | undefined;
   /** What a glow below zero shines in. */
   readonly negative?: Grain<Color | undefined> | undefined;
 };
@@ -22,11 +23,12 @@ type LedProps = {
 /** The given point is the centre of the lamp. */
 export const Led = (props: LedProps) => {
   const { glow, color, style, size, rounding, negative = grain(undefined) } = props;
+  const { hidden = grain(false) } = props;
 
   const placed = sizedStyle({ style, size, property: '--lamp', fallback: controlSizes.led });
 
   return html`
-    <div class="led absolute grid justify-items-center gap-1" style="${placed}">
+    <div class="led absolute grid justify-items-center gap-1" hidden="${hidden}" style="${placed}">
       <span
         class="led-lamp"
         data-color="${derived(color, (chosen) => chosen || 'theme')}"

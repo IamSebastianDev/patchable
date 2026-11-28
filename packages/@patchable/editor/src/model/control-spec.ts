@@ -88,6 +88,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     kind: 'led',
     ...base(model),
     ...present({
+      behind: model.behind()?.id(),
       behaviour: model.behaviour(),
       negative: model.negative() || undefined,
       threshold: model.threshold(),

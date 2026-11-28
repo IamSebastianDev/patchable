@@ -45,7 +45,8 @@ export const partGuide: Readonly<Record<Part, Guide>> = {
   led: {
     title: 'LED',
     group: 'Indicators',
-    description: 'Lights with the signal wired to it: as bright as it is, or on past a threshold.',
+    description:
+      'Lights with the signal wired to it: as bright as it is, or on past a threshold. Set behind a decal, image or line, it shines through that shape.',
     sample: { id: 'sample', kind: 'led', size: 14 },
   },
   meter: {

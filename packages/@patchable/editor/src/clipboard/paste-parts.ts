@@ -35,12 +35,14 @@ const pasteControls = (options: Options<Extract<Clip, { side: 'front' }>>): Sele
     ),
   );
 
-  // Normals point at a model, so they are set once every copy exists.
+  // References point at a model, so they are set once every copy exists.
+  const copyOf = (original: string | undefined) =>
+    pasted[clip.controls.findIndex(({ id }) => id === original)];
+
   clip.controls.forEach((spec, index) => {
     const control = pasted[index]!;
-    if (spec.kind !== 'jack' || control.kind !== 'jack' || !spec.normal) return;
-
-    control.normal.set(pasted[clip.controls.findIndex(({ id }) => id === spec.normal)]);
+    if (spec.kind === 'jack' && control.kind === 'jack') control.normal.set(copyOf(spec.normal));
+    if (spec.kind === 'led' && control.kind === 'led') control.behind.set(copyOf(spec.behind));
   });
 
   model.controls.update((all) => [...all, ...pasted]);

@@ -9,6 +9,7 @@ export const removeControl = ({ controls, wires }: ModuleModel, control: Control
   wires.update((all) => all.filter(({ from, to }) => from !== control && to !== control));
   controls().forEach((other) => {
     if (other.kind === 'jack' && other.normal() === control) other.normal.set(undefined);
+    if (other.kind === 'led' && other.behind() === control) other.behind.set(undefined);
   });
   controls.update((all) => all.filter((other) => other !== control));
 };

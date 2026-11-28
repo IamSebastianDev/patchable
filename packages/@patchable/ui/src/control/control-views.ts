@@ -22,6 +22,8 @@ import { Slider } from '../slider/slider.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
+import { Stencil } from '../stencil/stencil.component.js';
+import type { StencilModel } from '../stencil/is-stencil.js';
 import { coloredBy } from './colored-by.js';
 
 type Kind = ControlModel['kind'];
@@ -74,6 +76,8 @@ const led = ({ control, at, host }: ViewProps<'led'>) =>
         negative: control.negative,
         glow: host.glow(control),
         color: control.color,
+        // Behind printing it is seen only through that.
+        hidden: derived(control.behind, Boolean),
         style: positionStyle(at),
         size: control.size,
         rounding: control.rounding,
@@ -159,6 +163,15 @@ const meter = ({ control, at, host }: ViewProps<'meter'>) =>
     style: positionStyle(at),
   });
 
+/** Printing, and what shines through it where LEDs are behind. */
+const lit =
+  <K extends StencilModel['kind']>(draw: (props: ViewProps<K>) => ComponentFragment) =>
+  (props: ViewProps<K>) => {
+    const behind = props.host.stencil?.(props.control);
+
+    return html`${draw(props)} ${behind ? Stencil(behind) : ''}`;
+  };
+
 /** The cap of what has none. */
 const capless = grain<undefined>(undefined);
 
@@ -187,8 +200,8 @@ export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => Comp
   button: inItsColors(button),
   led,
   display: inItsColors(display),
-  decal,
-  image,
+  decal: lit(decal),
+  image: lit(image),
   label,
-  line,
+  line: lit(line),
 };

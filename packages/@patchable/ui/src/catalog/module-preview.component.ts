@@ -9,6 +9,7 @@ import { ModulePanel } from '../panel/module-panel.component.js';
 import type { ControlHost } from '../control/control-host.js';
 import { sampleView } from '../display/sample-view.js';
 import { previewHost } from './preview-host.js';
+import { stencilsOf } from '../stencil/stencils-of.js';
 import { lampsOf } from '../control/lamp-of.js';
 
 type ModulePreviewProps = {
@@ -30,6 +31,7 @@ export const ModulePreview = ({ spec, most = 0.36, within = 106 }: ModulePreview
   const host: ControlHost = {
     ...previewHost,
     ...lampsOf(spec, () => grain(0)),
+    ...stencilsOf({ model, layout, glow: previewHost.glow }),
     view: ({ id }) => {
       const [from] = spec.wires.find(([, to]) => to === id()) ?? [];
       const source = from?.includes('.') ? 'node' : 'switch';

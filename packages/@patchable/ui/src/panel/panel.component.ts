@@ -5,6 +5,7 @@ import type { Patching } from '../cable/create-patching.js';
 import { controlView } from '../control/control-view.js';
 import { rackHost } from '../control/rack-host.js';
 import { layoutModel } from '../layout/layout-model.js';
+import { stencilsOf } from '../stencil/stencils-of.js';
 import { ModulePanel } from './module-panel.component.js';
 import type { RackModule } from './rack-module.js';
 import type { PowerState } from '../rack/power-state.js';
@@ -22,7 +23,8 @@ type PanelProps = {
 export const Panel = ({ module, patching, power }: PanelProps) => {
   const model = createModel({ spec: module.spec, manifests });
   const layout = layoutModel(model);
-  const host = rackHost({ module, patching, power });
+  const played = rackHost({ module, patching, power });
+  const host = { ...played, ...stencilsOf({ model, layout, glow: played.glow }) };
 
   return ModulePanel({
     module: module.id,

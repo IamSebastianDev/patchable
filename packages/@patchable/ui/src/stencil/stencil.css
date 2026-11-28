@@ -1,0 +1,52 @@
+/* Printing that light comes through, cut to its shape by the mask set on it. */
+@reference '../theme/theme.css';
+
+.stencil {
+  @apply pointer-events-none absolute inset-0 -z-10;
+  background: color-mix(in srgb, var(--color-light) 14%, transparent);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* The printing it stands in for. */
+:is([data-part='decal'], [data-part='picture'], [data-part='line']):has(+ .stencil:not([hidden])) {
+  visibility: hidden;
+}
+
+/* A soft pool, centred on its LED. A gradient: a blur or a filter costs frames. */
+.stencil-light {
+  --led: var(--color-led);
+  @apply absolute -translate-1/2;
+  width: var(--spread);
+  height: var(--spread);
+
+  &[data-tinted='true'] {
+    --led: var(--color-glow);
+  }
+}
+
+.stencil-above,
+.stencil-below {
+  @apply absolute inset-0;
+}
+
+.stencil-above {
+  background: radial-gradient(
+    closest-side,
+    var(--led),
+    color-mix(in srgb, var(--led) 70%, transparent) 45%,
+    transparent
+  );
+  opacity: var(--glow);
+}
+
+/* What a bipolar LED shines below zero. */
+.stencil-below {
+  background: radial-gradient(
+    closest-side,
+    var(--color-glow),
+    color-mix(in srgb, var(--color-glow) 70%, transparent) 45%,
+    transparent
+  );
+  opacity: var(--below);
+}
