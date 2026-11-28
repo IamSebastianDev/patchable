@@ -1,0 +1,17 @@
+/* Hair lines over the whole panel, above what is on it and never in the way. */
+@reference '../../theme/theme.css';
+
+.panel-grid {
+  @apply pointer-events-none absolute inset-0 z-1;
+  --line: color-mix(in srgb, var(--color-guide) 45%, transparent);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size:
+    var(--column) 100%,
+    100% var(--row);
+  /* Each line is centred on its place. */
+  background-position:
+    -0.5px 0,
+    0 -0.5px;
+}

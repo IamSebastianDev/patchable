@@ -5,6 +5,7 @@ import type { ModelLayout } from '../../layout/layout-model.js';
 import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import type { Point } from '../../layout/point.js';
 import { positionStyle } from '../../layout/position-style.js';
+import { gridStep } from '../../snap/grid-step.js';
 import { controlLines } from '../../snap/control-lines.js';
 import type { Guides } from '../../snap/snap.js';
 import { createDragging } from '../create-dragging.js';
@@ -63,6 +64,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
         .filter((other) => other !== control)
         .map((other) => layout.controlAt(other)()),
       panel: { width: layout.width(), height: PANEL_HEIGHT },
+      grid: editor.grid.shown() ? gridStep(editor.grid.step()) : undefined,
     });
 
   // A control stays on its panel.

@@ -43,6 +43,11 @@ export const createEditor = () => {
   const selection = derived(chosen, (all) => (all.length === 1 ? all[0] : undefined));
   /** The panel in front, or the logic board behind it. */
   const side = grain<'front' | 'back'>('front');
+  /**
+   * The helper grid on the front: whether it shows, and how far apart its
+   * horizontal lines are, in panel pixels. A way of looking, not part of a module.
+   */
+  const grid = { shown: grain(false), step: grain(20) };
 
   /** A module as text, which is how a change from what was saved is told. */
   const written = (current: ReturnType<typeof modelOf>) => JSON.stringify(toSpec(current));
@@ -172,6 +177,7 @@ export const createEditor = () => {
     chosen: readonly(chosen),
     toggle,
     side: readonly(side),
+    grid,
     spec,
     issues,
     select,

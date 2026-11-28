@@ -7,6 +7,7 @@ import type { ModelLayout } from '../../layout/layout-model.js';
 import { ModulePanel } from '../../panel/module-panel.component.js';
 import { Guides } from '../../snap/guides.component.js';
 import type { Guides as Lines } from '../../snap/snap.js';
+import { PanelGrid } from '../grid/panel-grid.component.js';
 import { Handle } from './handle.component.js';
 import { isResizable } from './is-resizable.js';
 import { ResizeGrip } from './resize-grip.component.js';
@@ -31,6 +32,6 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
     module: 'draft',
     model,
     layout,
-    children: html`${$each(model.controls).$as(control)} ${Guides({ guides })}`,
+    children: html`${$each(model.controls).$as(control)} ${PanelGrid(editor)} ${Guides({ guides })}`,
   });
 };

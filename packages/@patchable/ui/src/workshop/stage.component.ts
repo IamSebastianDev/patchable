@@ -9,6 +9,7 @@ import type { Point } from '../layout/point.js';
 import { deselects } from './deselects.directive.js';
 import { droppable } from './droppable.directive.js';
 import { FlipButton } from './flip-button.component.js';
+import { GridTools } from './grid/grid-tools.component.js';
 import { Front } from './front/front.component.js';
 import { nudge } from './nudge.js';
 
@@ -43,7 +44,7 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
 
     return html`
       <div class="relative w-max" style="${anchor}">
-        ${FlipButton({ editor })}
+        ${FlipButton({ editor })} ${GridTools(editor)}
         <div hidden="${derived(side, (facing) => facing !== 'front')}">
           ${Front({ editor, model, layout })}
         </div>
@@ -57,6 +58,8 @@ export const Stage = ({ editor }: { readonly editor: Editor }) => {
   const press = (event: KeyboardEvent) => {
     const by = arrows[event.key];
     const deletes = event.key === 'Delete' || event.key === 'Backspace';
+    // A field has its own use for these keys.
+    if (event.target instanceof HTMLInputElement) return;
     // A focused pin has its own use for Delete.
     const onPin = event.target instanceof HTMLElement && 'pin' in event.target.dataset;
     if (onPin || (!by && !deletes)) return;
