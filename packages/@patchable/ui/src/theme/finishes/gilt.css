@@ -125,17 +125,30 @@ section[data-finish='gilt'] {
   box-shadow: 0 1px 1px color-mix(in srgb, var(--color-shade) 50%, transparent);
 }
 
-/* The notch in the nut that a spanner takes hold of. */
+/*
+ * A spanner's notches: a shallow dent on each side of the nut's rim, with the face
+ * and its rings carrying on beneath.
+ */
+[data-finish='gilt'] .jack-socket::before,
 [data-finish='gilt'] .jack-socket::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: calc(50% - 1.25px);
-  width: 2.5px;
-  height: 3.5px;
-  border-radius: 0 0 1px 1px;
-  background: #241d10;
-  box-shadow: 0 0.5px 0 #f3dfae;
+  top: calc(50% - 1.5px);
+  width: 1.5px;
+  height: 3px;
+  background: var(--color-panel);
+}
+
+[data-finish='gilt'] .jack-socket::before {
+  left: -0.25px;
+  border-radius: 0 1.5px 1.5px 0;
+  box-shadow: 0.5px 0 0 #6b5530;
+}
+
+[data-finish='gilt'] .jack-socket::after {
+  right: -0.25px;
+  border-radius: 1.5px 0 0 1.5px;
+  box-shadow: -0.5px 0 0 #6b5530;
 }
 
 /* A deep slot, and a dark cap that carries its light. */
