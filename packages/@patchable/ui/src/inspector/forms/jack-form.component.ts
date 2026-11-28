@@ -1,3 +1,4 @@
+import { LightRow } from '../rows/light-row.component.js';
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { NormalRow } from '../rows/normal-row.component.js';
@@ -5,12 +6,13 @@ import type { ControlFormProps } from './control-form-props.js';
 
 /** What input jacks have besides: where they listen while nothing is patched. */
 export const JackForm = ({ model, control }: ControlFormProps<'jack'>) => {
+  const light = LightRow({ value: control.color, of: model.color });
   // Only an input can be normalled.
-  if (control.dir() !== 'in') return html``;
+  if (control.dir() !== 'in') return light;
 
   const sources = derived(model.controls, (all) =>
     all.filter((other) => other !== control && other.kind === 'jack' && other.dir() === 'in'),
   );
 
-  return html`${NormalRow({ jack: control, sources })}`;
+  return html`${NormalRow({ jack: control, sources })} ${light}`;
 };

@@ -36,7 +36,6 @@ export const ModulePanel = ({ module, model, layout, children }: ModulePanelProp
       data-module="${module}"
       data-color="${color}"
       data-finish="${finish}"
-      data-light="${derived(model.light, (chosen) => chosen || '')}"
       style="${style}"
     >
       <h2

@@ -13,12 +13,28 @@ const base = ({ id, x, y }: Pick<ControlModel, 'id' | 'x' | 'y'>) => ({
 
 type Ranged = ModelBy['knob' | 'slider'];
 
-const range = ({ min, max, default: initial, curve, size, readout, format, ...rest }: Ranged) => ({
+const range = ({
+  min,
+  max,
+  default: initial,
+  curve,
+  size,
+  readout,
+  format,
+  color,
+  ...rest
+}: Ranged) => ({
   ...base(rest),
   min: min(),
   max: max(),
   default: initial(),
-  ...present({ curve: curve(), size: size(), readout: readout(), format: format() || undefined }),
+  ...present({
+    curve: curve(),
+    size: size(),
+    readout: readout(),
+    format: format() || undefined,
+    color: color(),
+  }),
 });
 
 /** How the spec of each kind of control is read back from its model. */
@@ -31,6 +47,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     options: model.options(),
     ...present({
       appearance: model.appearance() || undefined,
+      color: model.color(),
       labels: model.labels(),
       default: model.default() || undefined,
     }),
@@ -38,13 +55,18 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   button: (model) => ({
     kind: 'button',
     ...base(model),
-    ...present({ mode: model.mode(), shape: model.shape() || undefined, default: model.default() }),
+    ...present({
+      mode: model.mode(),
+      shape: model.shape() || undefined,
+      color: model.color(),
+      default: model.default(),
+    }),
   }),
   jack: (model) => ({
     kind: 'jack',
     ...base(model),
     dir: model.dir(),
-    ...present({ gate: model.gate(), normal: model.normal()?.id() }),
+    ...present({ gate: model.gate(), color: model.color(), normal: model.normal()?.id() }),
   }),
   led: (model) => ({
     kind: 'led',

@@ -25,8 +25,7 @@ const within = <T>(list: Grain<T[]>, of: (item: T) => Grain[]) =>
  * Grains are not batched, so a change of several fields is seen one at a time.
  */
 export const watchSpec = (model: ModuleModel) => {
-  const { name, label, description, category, hp, color, finish, light, controls, nodes, wires } =
-    model;
+  const { name, label, description, category, hp, color, finish, controls, nodes, wires } = model;
 
   const changes = combined([
     name,
@@ -36,7 +35,6 @@ export const watchSpec = (model: ModuleModel) => {
     hp,
     color,
     finish,
-    light,
     // Renames reach the wires and normals too: their ends are in these lists.
     within(controls, controlGrains),
     within(nodes, nodeGrains),

@@ -15,6 +15,9 @@ const base = {
   y: v.optional(NumberSchema),
 };
 
+/** What a part that lights shines in; left out, in the light of its module. */
+const light = v.optional(v.picklist(colors));
+
 /** Knobs and sliders differ only in looks. All their numbers are real units. */
 const range = {
   ...base,
@@ -25,6 +28,7 @@ const range = {
   // How large it is drawn, in panel pixels: a knob across, a slider along.
   size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
   readout: v.optional(v.picklist(readouts)),
+  color: light,
   // Reads the value as semitones and prints the name of the note, from C1 at 0.
   format: v.optional(v.picklist(['note'])),
 };
@@ -62,6 +66,7 @@ export const ControlSchema = v.variant('kind', [
     ...base,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
     appearance: v.optional(v.picklist(['toggle', 'rotary', 'leds'])),
+    color: light,
     // Panel text per option, for when it differs from the value.
     labels: v.optional(v.array(v.string())),
     default: v.optional(v.string()),
@@ -72,6 +77,7 @@ export const ControlSchema = v.variant('kind', [
     mode: v.optional(v.picklist(['momentary', 'toggle'])),
     // A square one is a pad, which lights up while it is down.
     shape: v.optional(v.picklist(['round', 'square'])),
+    color: light,
     default: v.optional(v.boolean()),
   }),
   v.strictObject({
@@ -82,6 +88,7 @@ export const ControlSchema = v.variant('kind', [
     gate: v.optional(v.boolean()),
     // Id of the input jack whose signal this input takes while nothing is patched into it.
     normal: v.optional(IdSchema),
+    color: light,
   }),
   v.strictObject({
     kind: v.literal('led'),

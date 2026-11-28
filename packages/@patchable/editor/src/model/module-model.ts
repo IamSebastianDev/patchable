@@ -25,7 +25,6 @@ export type ModuleModel = {
   readonly hp: WritableGrain<number | undefined>;
   readonly color: WritableGrain<Color | undefined>;
   readonly finish: WritableGrain<Finish | undefined>;
-  readonly light: WritableGrain<Color | undefined>;
   readonly controls: WritableGrain<ControlModel[]>;
   readonly nodes: WritableGrain<NodeModel[]>;
   readonly wires: WritableGrain<WireModel[]>;

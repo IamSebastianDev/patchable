@@ -9,7 +9,6 @@ export const everything: ModuleSpec = {
   hp: 12,
   color: 'moss',
   finish: 'print',
-  light: 'rust',
   controls: [
     {
       id: 'tune',
@@ -22,6 +21,7 @@ export const everything: ModuleSpec = {
       default: 100,
       size: 60,
       readout: 'always',
+      color: 'rust',
     },
     { id: 'level', kind: 'slider', min: 0, max: 1, default: 0.5 },
     {
@@ -34,7 +34,7 @@ export const everything: ModuleSpec = {
     { id: 'push', kind: 'button', mode: 'toggle', default: true },
     { id: 'l', kind: 'jack', dir: 'in' },
     { id: 'r', kind: 'jack', dir: 'in', gate: true, normal: 'l' },
-    { id: 'out', kind: 'jack', dir: 'out' },
+    { id: 'out', kind: 'jack', dir: 'out', color: 'teal' },
     {
       id: 'lamp',
       kind: 'led',

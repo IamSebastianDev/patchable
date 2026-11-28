@@ -20,6 +20,12 @@ const held = steps.map(({ step }, index) => ({
   step,
 }));
 
+/** Everything on it that lights does so in orange; lettering has none to give. */
+const lit = (controls: ModuleSpec['controls']): ModuleSpec['controls'] =>
+  controls.map((control) =>
+    control.kind === 'label' ? control : Object.assign({}, control, { color: 'rust' as const }),
+  );
+
 const jacks = [
   { id: 'clock', dir: 'in', text: 'Clock', x: 265 },
   { id: 'cv', dir: 'out', text: 'Pitch', x: 325 },
@@ -38,8 +44,7 @@ export const sequencer: ModuleSpec = {
   hp: 28,
   color: 'graphite',
   finish: 'lit',
-  light: 'rust',
-  controls: [
+  controls: lit([
     { id: 'tempo', kind: 'knob', min: 40, max: 240, default: 120, size: 46, x: 45, y: 82 },
     { id: 'gate_length', kind: 'knob', min: 0.05, max: 1, default: 0.5, size: 32, x: 115, y: 78 },
     { id: 'run', kind: 'button', mode: 'toggle', shape: 'square', default: true, x: 180, y: 78 },
@@ -99,7 +104,7 @@ export const sequencer: ModuleSpec = {
       x,
       y: 313,
     })),
-  ],
+  ]),
   // A core that counts, two blocks of four steps and a quantiser for the scale.
   nodes: [
     { id: 'seq', type: 'sequencer' },

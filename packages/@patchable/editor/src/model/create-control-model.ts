@@ -29,6 +29,7 @@ const range = <K extends 'knob' | 'slider'>({ kind, spec, create }: Ranged<K>) =
   curve: create(spec.curve),
   size: create(spec.size),
   readout: create(spec.readout),
+  color: create(spec.color),
   format: create(spec.format),
 });
 
@@ -43,6 +44,7 @@ const builders: {
     ...base(spec, create),
     options: create(spec.options),
     appearance: create(spec.appearance),
+    color: create(spec.color),
     labels: create(spec.labels),
     default: create(spec.default),
   }),
@@ -51,6 +53,7 @@ const builders: {
     ...base(spec, create),
     mode: create(spec.mode),
     shape: create(spec.shape),
+    color: create(spec.color),
     default: create(spec.default),
   }),
   jack: (spec, create) => ({
@@ -58,6 +61,7 @@ const builders: {
     ...base(spec, create),
     dir: create(spec.dir),
     gate: create(spec.gate),
+    color: create(spec.color),
     // Filled in once every control exists, as it points at one of them.
     normal: create<ControlModel | undefined>(undefined),
   }),

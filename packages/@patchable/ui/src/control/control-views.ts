@@ -20,6 +20,7 @@ import { Slider } from '../slider/slider.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
+import { litBy } from './lit-by.js';
 
 type Kind = ControlModel['kind'];
 
@@ -131,13 +132,21 @@ const blank = () => html``;
  * How each kind of control is drawn, wherever its panel is. The type asks for
  * every kind, so a new one cannot be forgotten.
  */
+/** Binds how a part that lights is drawn, and draws it in its own light. */
+const inItsLight =
+  <K extends 'knob' | 'slider' | 'jack' | 'switch' | 'button'>(
+    draw: (props: ViewProps<K>) => ComponentFragment,
+  ) =>
+  (props: ViewProps<K>) =>
+    litBy({ color: props.control.color, view: draw(props) });
+
 export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => ComponentFragment } = {
-  knob: range(Knob),
-  slider: range(Slider),
-  jack,
-  switch: toggle,
+  knob: inItsLight(range(Knob)),
+  slider: inItsLight(range(Slider)),
+  jack: inItsLight(jack),
+  switch: inItsLight(toggle),
   meter,
-  button,
+  button: inItsLight(button),
   led,
   scope: blank,
   decal,

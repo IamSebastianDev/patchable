@@ -1,3 +1,4 @@
+import { LightRow } from '../rows/light-row.component.js';
 import { html } from '@grainular/nord';
 import { NumberRow } from '../rows/number-row.component.js';
 import { PickRow } from '../rows/pick-row.component.js';
@@ -5,7 +6,7 @@ import type { ControlFormProps } from './control-form-props.js';
 import { controlSizes } from '../../layout/control-sizes.js';
 
 /** What knobs and sliders have besides: the range of values they cover. */
-export const RangeForm = ({ control }: ControlFormProps<'knob' | 'slider'>) => html`
+export const RangeForm = ({ model, control }: ControlFormProps<'knob' | 'slider'>) => html`
   ${NumberRow({ name: 'min', value: control.min })}
   ${NumberRow({ name: 'max', value: control.max })}
   ${NumberRow({ name: 'default', value: control.default })}
@@ -23,4 +24,5 @@ export const RangeForm = ({ control }: ControlFormProps<'knob' | 'slider'>) => h
     options: ['', 'exp', 'square'],
     empty: 'linear',
   })}
+  ${LightRow({ value: control.color, of: model.color })}
 `;

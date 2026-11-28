@@ -9,8 +9,7 @@ const endName = (end: EndModel) => ('node' in end ? `${end.node.id()}.${end.name
 
 /** The module as plain data, as it is at this moment. */
 export const toSpec = (model: ModuleModel): ModuleSpec => {
-  const { name, label, description, category, hp, color, finish, light, controls, nodes, wires } =
-    model;
+  const { name, label, description, category, hp, color, finish, controls, nodes, wires } = model;
 
   return {
     name: name(),
@@ -21,7 +20,6 @@ export const toSpec = (model: ModuleModel): ModuleSpec => {
       hp: hp(),
       color: color(),
       finish: finish(),
-      light: light(),
     }),
     controls: controls().map((control) => controlSpec(control)),
     nodes: nodes().map(nodeSpec),
