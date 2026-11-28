@@ -3,6 +3,7 @@ import { html } from '@grainular/nord';
 import { endRole, type EndModel } from '@patchable/editor';
 import type { ModelLayout } from '../layout/layout-model.js';
 import { positionStyle } from '../layout/position-style.js';
+import { chipPlaces } from './chip-places.js';
 import type { Wiring } from './create-wiring.js';
 import { wirable } from './wirable.directive.js';
 import './pin.component.css';
@@ -34,6 +35,7 @@ export const Pin = ({ end, name, layout, wiring }: PinProps) => {
       data-type="${type}"
       data-role="${role}"
       data-state="${state}"
+      data-shared="${'node' in end && chipPlaces(end.node).ports.get(end)!.shared}"
       style="${positionStyle(layout.endAt(end))}"
       ${wirable({ wiring, end })}
     ></button>

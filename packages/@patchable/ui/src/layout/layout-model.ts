@@ -2,6 +2,7 @@ import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import type { ControlModel, EndModel, ModuleModel, NodeModel } from '@patchable/editor';
 import { CHIP } from '../board/board-size.js';
 import { chipHeight } from '../board/chip-height.js';
+import { chipPlaces } from '../board/chip-places.js';
 import { layoutControls } from './layout-controls.js';
 import { DEFAULT_HP, PANEL_HEIGHT, panelWidth } from './panel-size.js';
 import type { Point } from './point.js';
@@ -59,15 +60,10 @@ export const layoutModel = (model: ModuleModel) => {
   const endAt = (end: EndModel): Grain<Point> => {
     if (!('node' in end)) return controlAt(end);
 
-    const { node, role } = end;
-    const row = Object.values(node.ports)
-      .filter((port) => port.role === role)
-      .indexOf(end);
+    const { node } = end;
+    const place = chipPlaces(node).ports.get(end)!;
 
-    return derived(nodeAt(node), ({ x, y }) => ({
-      x: x + (role === 'source' ? CHIP.width : 0),
-      y: y + CHIP.header + (row + 0.5) * CHIP.row,
-    }));
+    return derived(nodeAt(node), ({ x, y }) => ({ x: x + place.x, y: y + place.y }));
   };
 
   // The board grows with the nodes on it.

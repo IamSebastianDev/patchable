@@ -4,6 +4,11 @@
 .pin {
   @apply border-board bg-pin absolute size-3.5 -translate-x-1/2 -translate-y-1/2 cursor-crosshair touch-none rounded-full border-2 p-0;
 
+  /* One of a row of them, which are closer together. */
+  &[data-shared='true'] {
+    @apply size-2.5 border;
+  }
+
   &:focus-visible {
     @apply outline-accent outline-2;
   }
