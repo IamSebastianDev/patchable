@@ -31,7 +31,7 @@ export const mkScope: ModuleSpec = withParts(parts)({
   color: 'graphite',
   finish: 'machined',
   controls: [
-    { id: 'view', kind: 'screen', x: 105, y: 108, size: 186, height: 136, color: 'moss' },
+    { id: 'view', kind: 'screen', x: 105, y: 108, size: 186, height: 136 },
     {
       id: 'time',
       kind: 'knob',
