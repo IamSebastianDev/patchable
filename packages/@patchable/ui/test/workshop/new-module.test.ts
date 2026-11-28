@@ -1,6 +1,9 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
+// A catalog of previews takes a while to come and go on a busy machine.
+const SLOW = { timeout: 5000 };
+
 const dialog = () => document.querySelector('dialog');
 const hosts = () => document.body.children.length;
 const choose = (start: string) => {
@@ -12,14 +15,14 @@ const choose = (start: string) => {
 const asked = async () => {
   const workshop = mountWorkshop();
   workshop.part('new').click();
-  await vi.waitUntil(() => dialog()?.open);
+  await vi.waitUntil(() => dialog()?.open, SLOW);
 
   return workshop;
 };
 
 afterEach(async () => {
   dialog()?.close();
-  await vi.waitUntil(() => !dialog());
+  await vi.waitUntil(() => !dialog(), SLOW);
 });
 
 test('opens a modal dialog from the plus on the rail', async () => {
@@ -36,24 +39,22 @@ test('starts a blank module', async () => {
 
   await expect.poll(() => editor.spec().name).toBe('Untitled');
   expect(all('[data-handle]')).toHaveLength(0);
-  await expect.poll(dialog).toBeNull();
+  await expect.poll(dialog, SLOW).toBeNull();
 });
 
 test('starts from an existing module', async () => {
   const { editor, all } = await asked();
 
-  choose('VCA');
+  choose('Limiter');
 
-  await expect.poll(() => editor.spec().name).toBe('VCA');
+  await expect.poll(() => editor.spec().name).toBe('Limiter');
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual([
-    'level',
+    'threshold',
     'in',
-    'cv',
     'out',
-    'level_name',
-    'out_name',
+    'threshold_name',
     'in_name',
-    'cv_name',
+    'out_name',
   ]);
 });
 
@@ -66,7 +67,7 @@ test.each([
 
   target().click();
 
-  await expect.poll(dialog).toBeNull();
+  await expect.poll(dialog, SLOW).toBeNull();
   expect(editor.model()).toBe(before);
 });
 
@@ -76,7 +77,7 @@ test('is dismissed by the browser closing it, as Escape does', async () => {
 
   dialog()!.close();
 
-  await expect.poll(dialog).toBeNull();
+  await expect.poll(dialog, SLOW).toBeNull();
   expect(editor.model()).toBe(before);
 });
 

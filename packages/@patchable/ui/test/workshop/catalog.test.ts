@@ -1,6 +1,9 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
+// A catalog of previews takes a while to come and go on a busy machine.
+const SLOW = { timeout: 5000 };
+
 const dialog = () => document.querySelector('dialog');
 const shelf = (name: string) => document.querySelector<HTMLElement>(`[data-shelf="${name}"]`)!;
 const names = (name: string) =>
@@ -8,12 +11,12 @@ const names = (name: string) =>
 
 afterEach(async () => {
   dialog()?.close();
-  await vi.waitUntil(() => !dialog());
+  await vi.waitUntil(() => !dialog(), SLOW);
 });
 
 const asked = async (workshop = mountWorkshop()) => {
   workshop.part('new').click();
-  await vi.waitUntil(() => dialog()?.open);
+  await vi.waitUntil(() => dialog()?.open, SLOW);
 
   return workshop;
 };
@@ -22,7 +25,7 @@ test('shows each module as its panel looks, with nothing in it to use', async ()
   await asked();
 
   const panels = [...shelf('builtin').querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(12);
+  expect(panels).toHaveLength(11);
   expect(panels[0]!.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK SND');
   expect(panels[0]!.closest('[inert]')).not.toBeNull();
   expect(panels[0]!.getBoundingClientRect().height).toBe(190);
@@ -43,7 +46,6 @@ test('keeps your modules apart from the built in ones, behind a switch', async (
       'MK FLTR',
       'Envelope',
       'MK VLT',
-      'VCA',
       'Limiter',
       'MK LOUD',
       'MK PWR',

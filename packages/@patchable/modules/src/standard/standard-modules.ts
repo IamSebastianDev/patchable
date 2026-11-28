@@ -2,7 +2,6 @@ import type { ModuleSpec } from '@patchable/spec';
 import { envelope } from '../envelope/envelope.js';
 import { limiter } from '../limiter/limiter.js';
 import { supplies } from '../supply/supplies.js';
-import { vca } from '../vca/vca.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkFltr } from './mk-fltr.js';
 import { mkLoud } from './mk-loud.js';
@@ -20,7 +19,6 @@ export const standardModules: readonly ModuleSpec[] = [
   mkFltr,
   envelope,
   mkVlt,
-  vca,
   limiter,
   mkLoud,
   mkPwr,
