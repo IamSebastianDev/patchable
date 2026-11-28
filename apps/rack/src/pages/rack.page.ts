@@ -40,6 +40,7 @@ export const RackPage = () => {
     onConnectPower: rack.connectPower,
     onDisconnectPower: rack.disconnectPower,
     onPower: rack.togglePower,
+    onPowerAll: rack.toggleAll,
     onPlug: rack.plug,
     onUnplug: rack.unplug,
     onScrews: rack.setScrews,

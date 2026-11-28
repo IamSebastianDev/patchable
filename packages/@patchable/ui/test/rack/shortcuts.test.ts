@@ -25,3 +25,27 @@ test('takes out the module picked in the list on Delete', () => {
 
   expect(modules().map(({ id }) => id)).toEqual(['vco', 'psu']);
 });
+
+/** Presses Space on an element, and says whether the page was kept from it. */
+const space = (target: Element, init: KeyboardEventInit = {}) => {
+  const event = new KeyboardEvent('keydown', {
+    key: ' ',
+    bubbles: true,
+    cancelable: true,
+    ...init,
+  });
+  target.dispatchEvent(event);
+
+  return event.defaultPrevented;
+};
+
+test('switches the rack with Space, a focused button notwithstanding, but not in a field', () => {
+  const { find, asked } = mountRack();
+  expect(space(find('[data-part="unpatch"]'))).toBe(true);
+  space(document.body, { repeat: true });
+  const field = document.body.appendChild(document.createElement('input'));
+  expect(space(field)).toBe(false);
+  field.remove();
+
+  expect(asked).toEqual(['power all']);
+});

@@ -30,6 +30,9 @@ Two clicks on bare case, or beside it, ask for another module, which goes where 
 clicks were if there is room. A right click offers what can be done with the module,
 cable or jack there, or with the rack as a whole.
 
+Space switches the whole rack on or off, wherever the focus is short of a field or
+menu.
+
 A rack can hold several supplies, each with its own switch, headers and load.
 A power supply is a module like any other: a switch and a meter wired to a
 `supply` node. Three are built in and you can design your own. A module

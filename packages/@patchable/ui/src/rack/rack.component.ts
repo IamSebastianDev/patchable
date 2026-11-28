@@ -57,6 +57,8 @@ type RackProps = RackSidebarProps & {
   readonly onConnectPower: (module: string, supply: string, header: number) => void;
   readonly onDisconnectPower: (module: string) => void;
   readonly onPower: (supply: string) => void;
+  /** One switch for every supply. */
+  readonly onPowerAll: () => void;
   /** Makes a row one for 1U modules, or for full ones, taking out what is in it. */
   readonly onRowKind: (row: number, utility: boolean) => void;
   /** Takes a module to the workshop. */
@@ -233,6 +235,7 @@ export const Rack = (props: RackProps) => {
   });
 
   const keys = rackShortcuts({
+    onPlay: props.onPowerAll,
     onUndo: history.undo,
     onRedo: history.redo,
     onSave: () => void patchActions(files).save(),

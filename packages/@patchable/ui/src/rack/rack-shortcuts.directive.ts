@@ -7,29 +7,45 @@ type Shortcuts = {
   /** Takes away whatever is picked out. */
   readonly onDelete: () => void;
   readonly onFit: () => void;
+  /** Switches the whole rack on or off. */
+  readonly onPlay: () => void;
 };
 
 /** Text being typed has keys of its own, and so has a jack with its cable. */
 const claims = 'input, textarea, select, dialog, [data-jack]';
 
 /**
- * Cmd or Ctrl with Z undoes, and redoes with Shift, and with S saves. Delete
- * takes away what is picked, and F fits the case into view.
+ * Space is for the rack wherever it is pressed, a button just clicked included,
+ * but for where it is typed, or picks from a list or menu.
  */
-export const rackShortcuts = ({ onUndo, onRedo, onSave, onDelete, onFit }: Shortcuts) => {
+const spaceClaims =
+  'input:not([type=checkbox], [type=radio], [type=range]), textarea, select, dialog, [popover]';
+
+/**
+ * Cmd or Ctrl with Z undoes, and redoes with Shift, and with S saves. Delete
+ * takes away what is picked, F fits the case into view, and Space switches the
+ * rack on or off.
+ */
+export const rackShortcuts = (shortcuts: Shortcuts) => {
+  const { onUndo, onRedo, onSave, onDelete, onFit, onPlay } = shortcuts;
   const withCommand: Readonly<Record<string, (event: KeyboardEvent) => void>> = {
     z: ({ shiftKey }) => (shiftKey ? onRedo : onUndo)(),
     s: onSave,
   };
-  const alone: Readonly<Record<string, () => void>> = {
+  const alone: Readonly<Record<string, (event: KeyboardEvent) => void>> = {
     delete: onDelete,
     backspace: onDelete,
     f: onFit,
+    // Held down, it is still one press.
+    ' ': ({ repeat }: KeyboardEvent) => {
+      if (!repeat) onPlay();
+    },
   };
 
   const press = (event: KeyboardEvent) => {
     const { key, metaKey, ctrlKey, target } = event;
-    if (target instanceof Element && target.closest(claims)) return;
+    const claimed = key === ' ' ? spaceClaims : claims;
+    if (target instanceof Element && target.closest(claimed)) return;
     if (document.querySelector('dialog[open]')) return;
 
     const act = (metaKey || ctrlKey ? withCommand : alone)[key.toLowerCase()];

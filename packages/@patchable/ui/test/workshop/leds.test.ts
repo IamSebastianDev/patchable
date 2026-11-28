@@ -74,6 +74,7 @@ const mountLamp = (settings: Settings) => {
         onCableColor: nothing,
         onRecolor: nothing,
         onPower: nothing,
+        onPowerAll: () => undefined,
         onPlug: nothing,
         onUnplug: nothing,
         onScrews: nothing,

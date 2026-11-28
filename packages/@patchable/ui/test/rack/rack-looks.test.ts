@@ -65,6 +65,7 @@ test('draws a module in a rack as it was designed', () => {
         onCableColor: nothing,
         onRecolor: nothing,
         onPower: nothing,
+        onPowerAll: nothing,
         onPlug: nothing,
         onUnplug: nothing,
         onScrews: nothing,

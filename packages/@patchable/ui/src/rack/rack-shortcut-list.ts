@@ -5,6 +5,7 @@ export const rackShortcutList: readonly Shortcut[] = [
   ['Double click', 'add a module, or reset a knob'],
   ['Drag knob', 'turn it, finer with Shift'],
   ['Scroll', 'move, zoom with ⌘'],
+  ['Space', 'switch on or off'],
   ['F', 'fit to view'],
   ['Delete', 'remove what is picked'],
   ['⌘Z  ⇧⌘Z', 'undo, redo'],

@@ -90,6 +90,7 @@ export const mountRack = () => {
         onMove: (id, place) => built.find((module) => module.id === id)?.at.set(place),
         onScrews: (head) => screws.set(head),
         onPower: () => void presses.push(true),
+        onPowerAll: () => void asked.push('power all'),
         history,
         onDuplicate: (id) => void asked.push(`duplicate ${id}`),
         onEdit: (id) => void asked.push(`edit ${id}`),
