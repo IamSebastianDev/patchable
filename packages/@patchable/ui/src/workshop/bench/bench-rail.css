@@ -1,14 +1,11 @@
 /*
- * As slim as its sockets. On a screen too low to hold them all, they carry on in
- * a second column.
+ * As slim as its sockets. A column that wraps: on a screen too low to hold them
+ * all, they carry on beside it, and the rail grows as wide as that takes.
  */
 @reference '../../theme/theme.css';
 
 .bench-rail {
-  @apply bg-surface border-line shrink-0 overflow-y-auto overscroll-none border-r py-1.5;
-  width: --spacing(13);
-  columns: 1;
-  column-gap: 0;
+  @apply bg-surface border-line flex shrink-0 flex-col flex-wrap content-start overflow-auto overscroll-none border-r py-1.5;
 
   &[data-running='false'] {
     /* What it draws is worth reading while designing, so that stays bright. */
@@ -19,14 +16,5 @@
 }
 
 .bench-group {
-  @apply grid justify-items-center pb-1;
-  break-inside: avoid;
-}
-
-/* One column is 672 px of rail under a top bar of 45: split only below that. */
-@media (max-height: 716px) {
-  .bench-rail {
-    width: --spacing(26);
-    columns: 2;
-  }
+  @apply grid w-13 justify-items-center pb-1;
 }
