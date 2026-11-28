@@ -3,17 +3,17 @@ import type { ControlModel, EndModel, ModuleModel, NodeModel } from '@patchable/
 import { CHIP } from '../board/board-size.js';
 import { chipHeight } from '../board/chip-height.js';
 import { layoutControls } from './layout-controls.js';
-import { DEFAULT_HP, PANEL_HEIGHT, panelWidth } from './panel-size.js';
+import { DEFAULT_HP, PANEL_HEIGHT, panelHeight, panelWidth } from './panel-size.js';
 import type { Point } from './point.js';
 
 /** Down a column, then into the next. */
-const stackNodes = (nodes: readonly NodeModel[], left: number) => {
+const stackNodes = (nodes: readonly NodeModel[], left: number, bottom: number) => {
   let next = { x: left, y: CHIP.gap };
 
   return new Map(
     nodes.map((node) => {
       const height = chipHeight(node);
-      if (next.y + height > PANEL_HEIGHT && next.y > CHIP.gap) {
+      if (next.y + height > bottom && next.y > CHIP.gap) {
         next = { x: next.x + CHIP.width + CHIP.margin, y: CHIP.gap };
       }
       const here = next;
@@ -38,18 +38,22 @@ const ownOrAuto = <T>(item: T & Pick<NodeModel, 'x' | 'y'>, auto: Grain<Map<T, P
  */
 export const layoutModel = (model: ModuleModel) => {
   const width = derived(model.hp, (hp) => panelWidth(hp || DEFAULT_HP));
+  const height = derived(model.height, panelHeight);
 
-  const autoControls = derived(combined([model.controls, model.hp]), ([controls, hp]) => {
+  const places = combined([model.controls, model.hp, model.height]);
+  const autoControls = derived(places, ([controls, hp, tall]) => {
     const placed = layoutControls({
       hp: hp || DEFAULT_HP,
+      height: tall || undefined,
       controls: controls.map(({ kind }, index) => ({ id: String(index), kind })),
     });
 
     return new Map(controls.map((control, index) => [control, placed.get(String(index))!]));
   });
 
+  // The board is never so low that chips could not be stacked on it.
   const autoNodes = derived(combined([model.nodes, width]), ([nodes, panel]) =>
-    stackNodes(nodes, panel + CHIP.margin),
+    stackNodes(nodes, panel + CHIP.margin, PANEL_HEIGHT),
   );
 
   const controlAt = (control: ControlModel) => ownOrAuto<ControlModel>(control, autoControls);
@@ -71,16 +75,19 @@ export const layoutModel = (model: ModuleModel) => {
   };
 
   // The board grows with the nodes on it.
-  const places = flattened(derived(model.nodes, (nodes) => combined(nodes.map(nodeAt))));
-  const size = derived(combined([places, width, model.nodes]), ([points, panel, nodes]) => ({
-    width: Math.max(panel, ...points.map(({ x }) => x + CHIP.width)) + CHIP.margin,
-    height: Math.max(
-      PANEL_HEIGHT,
-      ...points.map(({ y }, index) => y + chipHeight(nodes[index]!) + CHIP.gap),
-    ),
-  }));
+  const chips = flattened(derived(model.nodes, (nodes) => combined(nodes.map(nodeAt))));
+  const size = derived(
+    combined([chips, width, model.nodes, height]),
+    ([points, panel, nodes, tall]) => ({
+      width: Math.max(panel, ...points.map(({ x }) => x + CHIP.width)) + CHIP.margin,
+      height: Math.max(
+        tall,
+        ...points.map(({ y }, index) => y + chipHeight(nodes[index]!) + CHIP.gap),
+      ),
+    }),
+  );
 
-  return { width, size, controlAt, nodeAt, endAt };
+  return { width, height, size, controlAt, nodeAt, endAt };
 };
 
 export type ModelLayout = ReturnType<typeof layoutModel>;

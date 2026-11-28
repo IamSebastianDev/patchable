@@ -1,7 +1,7 @@
 import { combined, derived, grain } from '@grainular/grains';
 import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
-import type { Cable, Color, ScrewHead, CaseStyle } from '@patchable/spec';
+import type { Cable, Color, ScrewHead, CaseStyle, CaseSize } from '@patchable/spec';
 import '../../src/theme/theme.css';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
@@ -35,7 +35,7 @@ export const mountRack = () => {
   const wired = grain<readonly string[]>(['vco', 'out']);
   const screws = grain<ScrewHead>('slit');
   const caseStyle = grain<CaseStyle>('wood');
-  const size = grain({ hp: 30, rows: 2 });
+  const size = grain<CaseSize>({ hp: 30, rows: 2 });
   const cableColor = grain<Color>('rust');
   const cables = grain<readonly Cable[]>([
     { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
@@ -83,6 +83,8 @@ export const mountRack = () => {
             all.map((other) => (other === cable ? { ...cable, color } : other)),
           ),
         onResize: (next) => size.set(next),
+        onRowKind: (row, utility) =>
+          size.update((current) => ({ ...current, utility: utility ? [row] : [] })),
         onMove: (id, place) => built.find((module) => module.id === id)?.at.set(place),
         onScrews: (head) => screws.set(head),
         onPower: () => void presses.push(true),

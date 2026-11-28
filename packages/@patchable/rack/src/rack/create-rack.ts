@@ -26,7 +26,7 @@ import { plugHeader } from '../power/plug-header.js';
 import { plugIn } from '../power/plug-in.js';
 import { strainOf } from '../power/strain-of.js';
 import { opened } from './opened.js';
-import { fits, freePlace, placeAt, smallestCase } from './placement.js';
+import { fits, freePlace, grownFor, placeAt, sized, smallestCase } from './placement.js';
 
 type Options = {
   readonly patch: RackPatch;
@@ -201,7 +201,7 @@ export const createRack = (options: Options) => {
     const at = (module.at && placeAt({ ...room, at: module.at })) ?? freePlace(room);
     const added = createRackModule({ ...module, id: crypto.randomUUID(), at });
 
-    size.update(({ hp, rows }) => ({ hp, rows: Math.max(rows, at.row + 1) }));
+    size.update((current) => grownFor(current, at, module.spec));
     modules.update((all) => [...all, added]);
     rewire();
 
@@ -222,7 +222,18 @@ export const createRack = (options: Options) => {
   /** Resizes the case, never below what holds the modules where they are. */
   const resize = ({ hp, rows }: CaseSize) => {
     const least = smallestCase(occupants());
-    size.set({ hp: Math.max(least.hp, hp), rows: Math.max(least.rows, rows) });
+    const { utility } = size();
+    size.set(sized({ hp: Math.max(least.hp, hp), rows: Math.max(least.rows, rows), utility }));
+  };
+
+  /** Makes a row one for 1U modules, or for full ones. A row with modules stays. */
+  const setRowUtility = (row: number, utility: boolean) => {
+    if (modules().some(({ at }) => at().row === row)) return;
+
+    size.update((current) => {
+      const others = (current.utility ?? []).filter((other) => other !== row);
+      return sized({ ...current, utility: utility ? [...others, row] : others });
+    });
   };
 
   /** Gives one cable a colour of its own. */
@@ -417,6 +428,7 @@ export const createRack = (options: Options) => {
     setCableColor: (color: Color) => cableColor.set(color),
     move,
     resize,
+    setRowUtility,
     recolor,
     togglePower,
     plug,

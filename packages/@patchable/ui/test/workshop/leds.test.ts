@@ -68,6 +68,7 @@ const mountLamp = (settings: Settings) => {
         onCaseStyle: nothing,
         size: grain({ hp: 30, rows: 1 }),
         onResize: nothing,
+        onRowKind: nothing,
         onMove: nothing,
         cableColor: grain('rust'),
         onCableColor: nothing,

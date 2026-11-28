@@ -2,7 +2,6 @@ import { combined, derived, grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { Editor } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
-import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import { movable, type Drag } from '../movable.directive.js';
 import type { Resizable } from './is-resizable.js';
 import { sizeLimits } from './size-limits.js';
@@ -66,12 +65,12 @@ export const ResizeGrip = ({ editor, layout, control }: ResizeGripProps) => {
 
   // At the corner, or as near to it as the panel goes.
   const style = derived(
-    combined([layout.controlAt(control), size, height ?? unstretched, layout.width]),
-    ([{ x, y }, side, tall, width]) => {
+    combined([layout.controlAt(control), size, height ?? unstretched, layout.width, layout.height]),
+    ([{ x, y }, side, tall, width, panel]) => {
       const across = side || fallback;
       const reach = { x: corner(across).x, y: corner(tall || across).y };
 
-      return `left: ${within(x + reach.x, width)}px; top: ${within(y + reach.y, PANEL_HEIGHT)}px`;
+      return `left: ${within(x + reach.x, width)}px; top: ${within(y + reach.y, panel)}px`;
     },
   );
 

@@ -2,6 +2,8 @@
 export type CaseSize = {
   readonly hp: number;
   readonly rows: number;
+  /** Which rows are utility rows, for 1U modules; the others take full ones. */
+  readonly utility?: readonly number[] | undefined;
 };
 
 /** A module's place in the case: which row, and how many HP from its left. */

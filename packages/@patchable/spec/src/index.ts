@@ -22,6 +22,8 @@ export type {
 export { type ModuleNode, NodeSchema } from './node/node-schema.js';
 export type { Cable, Plug } from './patch/cable.js';
 export { DEFAULT_CABLE_COLOR } from './patch/default-cable-color.js';
+export { isUtility } from './module/is-utility.js';
+export { type ModuleHeight, moduleHeights } from './module/module-heights.js';
 export { type CaseSize, DEFAULT_CASE, DEFAULT_HP, type Place } from './patch/case-size.js';
 export { isSamePlug } from './patch/is-same-plug.js';
 export { type CaseStyle, caseStyles } from './patch/case-styles.js';

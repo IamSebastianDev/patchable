@@ -1,13 +1,16 @@
-import { isPrinted, type Control } from '@patchable/spec';
-import { PANEL_HEIGHT, panelWidth } from './panel-size.js';
+import { isPrinted, type Control, type ModuleHeight } from '@patchable/spec';
+import { panelHeight, panelWidth } from './panel-size.js';
 
 const KNOB = { top: 96, step: 84 };
-const JACK = { bottom: PANEL_HEIGHT - 44, step: 56, width: 40 };
+const JACK = { margin: 44, step: 56, width: 40 };
+/** On a 1U panel, knobs stand side by side above the one row of jacks. */
+const SHORT = { knobs: 46, jacks: 26 };
 
 /** All the layout needs to know: which controls there are, and any set places. */
 type Laid = {
   readonly controls: readonly Pick<Control, 'id' | 'kind' | 'x' | 'y'>[];
   readonly hp?: number | undefined;
+  readonly height?: ModuleHeight | undefined;
 };
 
 const isJack = ({ kind }: Laid['controls'][number]) => kind === 'jack';
@@ -17,8 +20,10 @@ const isJack = ({ kind }: Laid['controls'][number]) => kind === 'jack';
  * leaves open is placed automatically, so any spec can be drawn: knobs from the
  * top down, jacks in rows from the bottom up.
  */
-export const layoutControls = ({ controls, hp }: Laid) => {
+export const layoutControls = ({ controls, hp, height }: Laid) => {
   const width = panelWidth(hp);
+  const tall = panelHeight(height);
+  const short = height === '1u';
 
   // What is printed is put wherever it looks best, and pushes nothing along.
   const printed = controls.filter(isPrinted);
@@ -30,21 +35,24 @@ export const layoutControls = ({ controls, hp }: Laid) => {
 
   const placedKnobs = knobs.map((control, index) => ({
     control,
-    x: width / 2,
-    y: KNOB.top + index * KNOB.step,
+    x: short ? (width / knobs.length) * (index + 0.5) : width / 2,
+    y: short ? SHORT.knobs : KNOB.top + index * KNOB.step,
   }));
 
   const placedJacks = jacks.map((control, index) => ({
     control,
     x: (width / columns) * ((index % columns) + 0.5),
-    y: JACK.bottom - (rows - 1 - Math.floor(index / columns)) * JACK.step,
+    y:
+      tall -
+      (short ? SHORT.jacks : JACK.margin) -
+      (rows - 1 - Math.floor(index / columns)) * JACK.step,
   }));
 
   // Until it is moved, what is printed sits in the middle.
   const placedPrints = printed.map((control) => ({
     control,
     x: width / 2,
-    y: PANEL_HEIGHT / 2,
+    y: tall / 2,
   }));
 
   return new Map(

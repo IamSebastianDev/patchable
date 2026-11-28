@@ -1,6 +1,13 @@
 import { combined, derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { type Place, needsPower, supplyIn, type SupplyPower, type Wiring } from '@patchable/spec';
+import {
+  type CaseSize,
+  type Place,
+  needsPower,
+  supplyIn,
+  type SupplyPower,
+  type Wiring,
+} from '@patchable/spec';
 import type { Patching } from '../cable/create-patching.js';
 import { HP } from '../layout/panel-size.js';
 import { Panel } from '../panel/panel.component.js';
@@ -19,13 +26,15 @@ type SlotProps = {
   /** Whether it is the one picked out in the list. */
   readonly focused: Grain<boolean>;
   readonly onMove: (id: string, place: Place) => void;
+  /** The case it sits in. */
+  readonly size: Grain<CaseSize>;
   /** Whether another module is being pointed at, which this one gives way to. */
   readonly dimmed: Grain<boolean>;
 };
 
 /** A module in its place in the case. */
 export const Slot = (props: SlotProps) => {
-  const { module, patching, power, wired, onPower, focused, onMove, dimmed } = props;
+  const { module, patching, power, wired, onPower, focused, onMove, dimmed, size } = props;
   const { id, spec, at } = module;
   /** The supply that feeds it, which a supply is to itself. */
   const feeder = derived(wired, (all) =>
@@ -38,8 +47,9 @@ export const Slot = (props: SlotProps) => {
     () => power()[feeder() ?? '']?.powered ?? false,
   );
   const style = derived(
-    combined([at, strain]),
-    ([{ row, x }, sag]) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px; --strain: ${sag}`,
+    combined([at, strain, size]),
+    ([{ row, x }, sag, current]) =>
+      `left: ${x * HP}px; top: ${caseGeometry(current).top(row)}px; --strain: ${sag}`,
   );
 
   return html`
@@ -52,7 +62,7 @@ export const Slot = (props: SlotProps) => {
       data-powered="${powered}"
       data-unplugged="${derived(feeder, (supply) => supply === undefined && needsPower(spec))}"
       style="${style}"
-      ${carried({ at, onMove: (place) => onMove(id, place) })}
+      ${carried({ at, size, onMove: (place) => onMove(id, place) })}
     >
       ${Panel({ module, patching, power: powerOf({ supply: id, power, onPower }) })}
       <span class="slot-unplugged">no power</span>

@@ -95,10 +95,10 @@ export const Rack = (props: RackProps) => {
   const { power, wired, onPower } = props;
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
-  const jacks = derived(modules, locateJacks);
+  const jacks = derived(combined([modules, size]), ([all, current]) => locateJacks(all, current));
   const locate = (plug: Plug) => jacks()(plug);
   const moved = flattened(
-    derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
+    derived(modules, (all) => combined([modules, size, ...all.map(({ at }) => at)])),
   );
   const patching = createPatching({ cables, locate, onPlug, onUnplug });
 
@@ -164,11 +164,11 @@ export const Rack = (props: RackProps) => {
   );
   const dimensions = derived(
     size,
-    ({ hp, rows }) => `width: ${hp * HP}px; height: ${caseGeometry.height(rows)}px`,
+    (current) => `width: ${current.hp * HP}px; height: ${caseGeometry(current).height}px`,
   );
   // Two rails to a row, which the panels are screwed onto.
-  const strips = derived(size, ({ rows }) =>
-    Array.from({ length: rows }, (_, row) => caseGeometry.rails(row)).flat(),
+  const strips = derived(size, (current) =>
+    Array.from({ length: current.rows }, (_, row) => caseGeometry(current).rails(row)).flat(),
   );
   const percent = derived(camera.view, ({ zoom }) => `${Math.round(zoom * 100)}%`);
 
@@ -270,7 +270,7 @@ export const Rack = (props: RackProps) => {
         module: jack?.dataset['module'] ?? slot?.dataset['slot'] ?? slot?.dataset['board'],
         jack: jack?.dataset['jack'],
         cable: jack ? undefined : cableAt(currentTarget, event),
-        place: placeAtPoint(currentTarget, event),
+        place: placeAtPoint({ stage: currentTarget, event, size: size() }),
       }),
     );
   };
@@ -282,7 +282,7 @@ export const Rack = (props: RackProps) => {
     if (target.closest('[data-slot], [data-board], button') || cableAt(currentTarget, event))
       return;
 
-    void addModule(placeAtPoint(currentTarget, event));
+    void addModule(placeAtPoint({ stage: currentTarget, event, size: size() }));
   };
 
   const front = () => html`
@@ -292,6 +292,7 @@ export const Rack = (props: RackProps) => {
         patching,
         power,
         wired,
+        size,
         onPower,
         focused: derived(focused, (current) => current === module.id),
         onMove,
@@ -345,6 +346,7 @@ export const Rack = (props: RackProps) => {
                   BackView({
                     modules,
                     wired,
+                    size,
                     onConnect: onConnectPower,
                     onDisconnect: onDisconnectPower,
                   }),

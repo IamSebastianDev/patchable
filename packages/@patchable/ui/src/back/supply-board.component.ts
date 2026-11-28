@@ -1,7 +1,7 @@
-import { derived, type Grain } from '@grainular/grains';
+import { combined, derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
-import { supplyIn, type Wiring } from '@patchable/spec';
-import { HP, panelWidth } from '../layout/panel-size.js';
+import { supplyIn, type Wiring, type CaseSize } from '@patchable/spec';
+import { HP, panelHeight, panelWidth } from '../layout/panel-size.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { caseGeometry } from '../rack/case-geometry.js';
 import type { Powering } from './create-powering.js';
@@ -11,18 +11,21 @@ import './back.css';
 
 type SupplyBoardProps = {
   readonly module: RackModule;
+  readonly size: Grain<CaseSize>;
   readonly powering: Powering;
   readonly wired: Grain<Wiring>;
 };
 
 /** The back of a supply: a header for each module it can feed. */
-export const SupplyBoard = ({ module, powering, wired }: SupplyBoardProps) => {
+export const SupplyBoard = ({ module, size, powering, wired }: SupplyBoardProps) => {
   const { id, spec, at } = module;
   const width = panelWidth(spec.hp);
-  const places = headerPlaces({ width, headers: supplyIn(spec)!.headers });
+  const height = panelHeight(spec.height);
+  const places = headerPlaces({ width, height, headers: supplyIn(spec)!.headers });
   const style = derived(
-    at,
-    ({ row, x }) => `left: ${x * HP}px; top: ${caseGeometry.top(row)}px; width: ${width}px`,
+    combined([at, size]),
+    ([{ row, x }, current]) =>
+      `left: ${x * HP}px; top: ${caseGeometry(current).top(row)}px; width: ${width}px; height: ${height}px`,
   );
   const own = derived(wired, (all) => all[id] ?? []);
   const used = derived(own, (all) => `${all.filter(Boolean).length}/${places.length}`);

@@ -1,6 +1,7 @@
 import { derived, type Grain } from '@grainular/grains';
 import {
   isSamePlug,
+  type CaseSize,
   needsPower,
   supplyIn,
   type Cable,
@@ -20,6 +21,8 @@ type Rack = {
   readonly wired: Grain<Wiring>;
   readonly power: Grain<Readonly<Record<string, SupplyPower>>>;
   readonly cableColor: Grain<Color>;
+  readonly size: Grain<CaseSize>;
+  readonly onRowKind: (row: number, utility: boolean) => void;
   readonly history: History;
   /** Whether the back of the case is looked at. */
   readonly behind: () => boolean;
@@ -98,12 +101,26 @@ export const menuFor = (rack: Rack) => {
     };
   };
 
+  /** Offered for a row under the pointer, which only an empty one can take up. */
+  const rowItems = (row: number) => {
+    const utility = Boolean(rack.size().utility?.includes(row));
+
+    return [
+      {
+        label: utility ? 'Make this a full row' : 'Make this a 1U row',
+        disabled: rack.modules().some(({ at }) => at().row === row),
+        run: () => rack.onRowKind(row, !utility),
+      },
+    ];
+  };
+
   const caseMenu = ({ x, y, place }: MenuTarget): RackMenu => ({
     x,
     y,
     title: 'Rack',
     groups: [
       [{ label: place ? 'Add module here…' : 'Add module…', run: () => rack.addModule(place) }],
+      place ? rowItems(place.row) : [],
       [
         { label: 'Undo', keys: '⌘Z', disabled: !rack.history.canUndo(), run: rack.history.undo },
         { label: 'Redo', keys: '⇧⌘Z', disabled: !rack.history.canRedo(), run: rack.history.redo },

@@ -1,0 +1,6 @@
+/* A 1U panel has no height to spare: its name small, and close to the top. */
+@reference '../theme/theme.css';
+
+section[data-height='1u'] [data-part='panel-title'] {
+  @apply text-label m-0 border-0 pt-1 text-center leading-none;
+}

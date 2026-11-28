@@ -81,3 +81,18 @@ test('makes the case of what is picked', async () => {
   expect(find('[data-rail]').dataset['case']).toBe('minimal');
   expect(getComputedStyle(find('[data-rail]')).borderTopWidth).toBe('1px');
 });
+
+test('turns an empty row into a 1U row, and leaves an occupied one', async () => {
+  const { find, size } = mountRack();
+  await expect.poll(() => find('[data-row-utility="1"]')).toBeTruthy();
+  const box = (row: number) => find(`[data-row-utility="${row}"]`);
+  expect(box(0).hasAttribute('disabled')).toBe(true);
+  size.set({ hp: 30, rows: 3 });
+  await expect.poll(() => box(2)).toBeTruthy();
+  const tall = find('[data-rail]').offsetHeight;
+
+  box(2).click();
+
+  expect(size().utility).toEqual([2]);
+  await expect.poll(() => tall - find('[data-rail]').offsetHeight).toBe(380 - 117);
+});

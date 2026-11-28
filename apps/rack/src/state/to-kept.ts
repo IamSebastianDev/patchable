@@ -24,6 +24,12 @@ const keptWiring = (wired: NonNullable<RackPatch['wired']>): NonNullable<KeptRac
 const isList = (wired: NonNullable<RackPatch['wired']>): wired is readonly string[] =>
   Array.isArray(wired);
 
+const keptSize = ({ hp, rows, utility }: NonNullable<RackPatch['size']>) => ({
+  hp,
+  rows,
+  ...(utility && { utility: [...utility] }),
+});
+
 /** A rack as it is kept: modules by source, without their specs. */
 export const toKept = (patch: RackPatch): KeptRack => {
   const { modules, cables, size, cableColor, wired, autowire } = patch;
@@ -32,7 +38,7 @@ export const toKept = (patch: RackPatch): KeptRack => {
   return {
     screws,
     ...(caseStyle && { caseStyle }),
-    ...(size && { size: { ...size } }),
+    ...(size && { size: keptSize(size) }),
     ...(cableColor && { cableColor }),
     ...(wired && { wired: keptWiring(wired) }),
     ...(autowire !== undefined && { autowire }),

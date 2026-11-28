@@ -27,7 +27,9 @@ export const RackSchema = v.object({
       color,
     }),
   ),
-  size: v.optional(v.object({ hp: v.number(), rows: v.number() })),
+  size: v.optional(
+    v.object({ hp: v.number(), rows: v.number(), utility: v.optional(v.array(v.number())) }),
+  ),
   cableColor: color,
   // A list is how it was written when there was only ever one supply.
   wired: v.optional(v.union([v.array(v.string()), v.record(v.string(), v.array(v.string()))])),

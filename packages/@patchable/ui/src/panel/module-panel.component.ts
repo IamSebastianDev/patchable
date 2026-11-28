@@ -1,8 +1,9 @@
-import { derived } from '@grainular/grains';
+import { combined, derived } from '@grainular/grains';
 import { $each, html, type ComponentFragment } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
 import type { ModelLayout } from '../layout/layout-model.js';
-import { HP, PANEL_HEIGHT } from '../layout/panel-size.js';
+import { HP } from '../layout/panel-size.js';
+import './module-panel.css';
 import { DEFAULT_COLOR } from './default-color.js';
 import { DEFAULT_FINISH } from './default-finish.js';
 
@@ -28,7 +29,10 @@ export const ModulePanel = ({ module, model, layout, children }: ModulePanelProp
   const title = derived(model.label, (text) => text ?? '');
   const color = derived(model.color, (chosen) => chosen ?? DEFAULT_COLOR);
   const finish = derived(model.finish, (chosen) => chosen ?? DEFAULT_FINISH);
-  const style = derived(layout.width, (width) => `width: ${width}px; height: ${PANEL_HEIGHT}px`);
+  const style = derived(
+    combined([layout.width, layout.height]),
+    ([width, height]) => `width: ${width}px; height: ${height}px`,
+  );
 
   return html`
     <section
@@ -36,6 +40,7 @@ export const ModulePanel = ({ module, model, layout, children }: ModulePanelProp
       data-module="${module}"
       data-color="${color}"
       data-finish="${finish}"
+      data-height="${derived(model.height, (height) => height || '3u')}"
       style="${style}"
     >
       <h2

@@ -48,6 +48,7 @@ export const RackPage = () => {
     onRemove: rack.remove,
     onMove: rack.move,
     onResize: rack.resize,
+    onRowKind: rack.setRowUtility,
     onCableColor: rack.setCableColor,
     onRecolor: rack.recolor,
   });

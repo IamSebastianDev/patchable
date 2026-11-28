@@ -1,9 +1,9 @@
-import { DEFAULT_HP, type CaseSize, type ModuleSpec, type Place } from '@patchable/spec';
+import { DEFAULT_HP, isUtility, type CaseSize, type ModuleSpec, type Place } from '@patchable/spec';
 
 /** Something that takes up room in a row. */
 export type Occupant = {
   readonly id: string;
-  readonly spec: Pick<ModuleSpec, 'hp'>;
+  readonly spec: Pick<ModuleSpec, 'hp' | 'height'>;
   readonly at: Place;
 };
 
@@ -15,14 +15,19 @@ type Candidate = {
   readonly size: CaseSize;
 };
 
-/** Whether it lies inside the case without overlapping anything else. */
+/** Whether a row takes 1U modules. */
+export const isUtilityRow = ({ utility }: CaseSize, row: number) => Boolean(utility?.includes(row));
+
+/** Whether it lies inside the case, in a row of its height, overlapping nothing. */
 export const fits = ({ occupant: { id, spec, at }, others, size }: Candidate) => {
   const { row, x } = at;
   const end = x + widthOf(spec);
   const inside = row >= 0 && row < size.rows && x >= 0 && end <= size.hp;
+  const suits = isUtility(spec) === isUtilityRow(size, row);
 
   return (
     inside &&
+    suits &&
     others.every(
       (other) =>
         other.id === id ||
@@ -34,14 +39,14 @@ export const fits = ({ occupant: { id, spec, at }, others, size }: Candidate) =>
 };
 
 type Search = {
-  readonly spec: Pick<ModuleSpec, 'hp'>;
+  readonly spec: Pick<ModuleSpec, 'hp' | 'height'>;
   readonly others: readonly Occupant[];
   readonly size: CaseSize;
 };
 
 /**
- * The first room for a module, row by row from the left. A full case gets
- * another row rather than refusing.
+ * The first room for a module, row by row from the left, among the rows of its
+ * height. A case without such room gets another row rather than refusing.
  */
 export const freePlace = ({ spec, others, size }: Search): Place => {
   const starts = (row: number) => [
@@ -68,6 +73,20 @@ export const placeAt = ({ spec, at: { row, x }, others, size }: Wanted) =>
   Array.from({ length: widthOf(spec) }, (_, back) => ({ row, x: x - back })).find((at) =>
     fits({ occupant: { id: '', spec, at }, others, size }),
   );
+
+/** The case as it is once a module stands at a place, with the row that may add. */
+export const grownFor = (size: CaseSize, { row }: Place, spec: Pick<ModuleSpec, 'height'>) => {
+  if (row < size.rows) return size;
+
+  const utility = isUtility(spec) ? [...(size.utility ?? []), row] : size.utility;
+  return { ...size, rows: row + 1, ...(utility && { utility }) };
+};
+
+/** A case of a number of rows, without utility rows that it no longer has. */
+export const sized = ({ hp, rows, utility = [] }: CaseSize): CaseSize => {
+  const kept = utility.filter((row) => row < rows);
+  return { hp, rows, ...(kept.length > 0 && { utility: kept }) };
+};
 
 /** The smallest case that still holds everything where it is. */
 export const smallestCase = (occupants: readonly Occupant[]): CaseSize => ({

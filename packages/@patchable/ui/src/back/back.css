@@ -2,7 +2,7 @@
 @reference '../theme/theme.css';
 
 .board {
-  @apply border-rail bg-board absolute h-95 touch-none border;
+  @apply border-rail bg-board absolute touch-none overflow-hidden border;
   /* Fine tracks across the board. */
   background-image:
     repeating-linear-gradient(

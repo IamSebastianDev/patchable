@@ -79,3 +79,34 @@ test('gives one cable a colour of its own, and the rest the usual one', () => {
   expect([rack.cableColor(), rack.cables()[0]!.color]).toEqual(['moss', 'teal']);
   expect(rack.patch().cables[0]!.color).toBe('teal');
 });
+
+const tiny = { ...oscillator, name: 'Tiny', height: '1u' as const };
+
+test('keeps 1U modules to utility rows, and full ones out of them', () => {
+  const { rack } = offlineRack();
+  const at = (id: string) =>
+    rack
+      .modules()
+      .find((module) => module.id === id)!
+      .at();
+  rack.resize({ hp: 84, rows: 3 });
+  rack.setRowUtility(2, true);
+
+  const small = rack.add({ spec: tiny, at: { row: 2, x: 0 } });
+  const full = rack.add({ spec: oscillator, at: { row: 2, x: 20 } });
+  rack.move(small, { row: 0, x: 40 });
+
+  expect(at(small)).toEqual({ row: 2, x: 0 });
+  expect(at(full).row).not.toBe(2);
+  expect(rack.size().utility).toEqual([2]);
+});
+
+test('adds a utility row for a 1U module without one, and converts only empty rows', () => {
+  const { rack } = offlineRack();
+  const { rows } = rack.size();
+
+  rack.add({ spec: tiny });
+  rack.setRowUtility(0, true);
+
+  expect(rack.size()).toEqual({ hp: 84, rows: rows + 1, utility: [rows] });
+});

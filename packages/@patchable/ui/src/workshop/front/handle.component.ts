@@ -2,7 +2,6 @@ import { combined, derived, grain, type WritableGrain } from '@grainular/grains'
 import { html } from '@grainular/nord';
 import type { ControlModel, Editor, ModuleModel } from '@patchable/editor';
 import type { ModelLayout } from '../../layout/layout-model.js';
-import { PANEL_HEIGHT } from '../../layout/panel-size.js';
 import type { Point } from '../../layout/point.js';
 import { positionStyle } from '../../layout/position-style.js';
 import { gridStep } from '../../snap/grid-step.js';
@@ -62,14 +61,14 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
         .controls()
         .filter((other) => other !== control)
         .map((other) => layout.controlAt(other)()),
-      panel: { width: layout.width(), height: PANEL_HEIGHT },
+      panel: { width: layout.width(), height: layout.height() },
       grid: editor.grid.shown() ? gridStep(editor.grid.step()) : undefined,
     });
 
   // A control stays on its panel.
   const within = ({ x, y }: Point) => ({
     x: clamp(x, layout.width()),
-    y: clamp(y, PANEL_HEIGHT),
+    y: clamp(y, layout.height()),
   });
 
   const dragging = createDragging({
