@@ -17,13 +17,16 @@ const KEY_STEPS: Readonly<Record<string, number>> = {
  * Makes an element turn a value by dragging and by arrow keys. The drag listens
  * on the window, so the pointer may leave the knob while turning it.
  */
-export const turnable = ({ moveBy }: Turning, travel: () => number = () => TRAVEL) => {
+export const turnable = (
+  { moveBy, step: nudgeBy }: Turning,
+  travel: () => number = () => TRAVEL,
+) => {
   const nudge = (event: KeyboardEvent) => {
     const step = KEY_STEPS[event.key];
     if (step === undefined) return;
 
     event.preventDefault();
-    moveBy(event.shiftKey ? step / FINE : step);
+    nudgeBy(event.shiftKey ? step / FINE : step);
   };
 
   return createDirective<HTMLElement>((knob) => {

@@ -1,6 +1,6 @@
 import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Readout } from '@patchable/spec';
+import type { Readout, ValueFormat } from '@patchable/spec';
 import { sizedStyle } from '../shared/sized-style.js';
 import { readout } from '../shared/readout.js';
 import '../shared/readout.css';
@@ -23,7 +23,7 @@ type SliderProps = {
   readonly size: Grain<number | undefined>;
   /** When the value is printed; left out, on hover. */
   readonly shown: Grain<Readout | undefined>;
-  readonly format: Grain<'note' | undefined>;
+  readonly format: Grain<ValueFormat | undefined>;
 };
 
 /** A knob laid out straight: the same turning, shown and dragged along a track. */

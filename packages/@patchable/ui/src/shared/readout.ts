@@ -1,16 +1,14 @@
-import { derived, type Grain } from '@grainular/grains';
-import { noteName } from './note-name.js';
+import { combined, derived, grain, type Grain } from '@grainular/grains';
+import type { ValueFormat } from '@patchable/spec';
+import { formatValue } from './format-value.js';
 
 type Options = {
   readonly value: Grain<number>;
-  /** Whether the value is semitones, to be printed as a note. */
-  readonly format?: Grain<'note' | undefined> | undefined;
+  readonly format?: Grain<ValueFormat | undefined> | undefined;
 };
 
-/** A value as printed below its control: to three figures, or as a note. */
-export const readout = ({ value, format }: Options) =>
-  derived(value, (current) => {
-    if (!Number.isFinite(current)) return '';
+const plain = grain<ValueFormat | undefined>(undefined);
 
-    return format?.() === 'note' ? noteName(current) : String(Number(current.toPrecision(3)));
-  });
+/** A value as printed for its control, kept current. */
+export const readout = ({ value, format = plain }: Options) =>
+  derived(combined([value, format]), ([current, chosen]) => formatValue(current, chosen));

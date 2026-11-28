@@ -5,6 +5,8 @@ export type Range = {
   readonly min: number;
   readonly max: number;
   readonly curve?: keyof typeof curves | undefined;
+  /** Whether it stands on whole numbers only. */
+  readonly whole?: boolean | undefined;
 };
 
 type Options = {
@@ -23,18 +25,32 @@ export const createTurning = ({ value, range }: Options) => {
     return curves[curve].toPosition(bounds, current);
   };
 
-  const moveTo = (position: number) => {
-    const { curve = 'linear', ...bounds } = range();
-    const clamped = Math.min(1, Math.max(0, position));
-    value.set(curves[curve].toValue(bounds, clamped));
+  // Where it was last turned to. A value in whole steps stands still while small
+  // moves add up to the next one, so they are not to be read back from it.
+  let turned: { readonly value: number; readonly position: number } | undefined;
+  const position = () => (turned?.value === value() ? turned.position : positionOf(value()));
+
+  const moveTo = (to: number) => {
+    const { curve = 'linear', whole, ...bounds } = range();
+    const clamped = Math.min(1, Math.max(0, to));
+    const exact = curves[curve].toValue(bounds, clamped);
+    const next = whole ? Math.round(exact) : exact;
+
+    turned = { value: next, position: clamped };
+    value.set(next);
   };
 
-  return {
-    positionOf,
-    position: () => positionOf(value()),
-    moveTo,
-    moveBy: (delta: number) => moveTo(positionOf(value()) + delta),
+  const moveBy = (delta: number) => moveTo(position() + delta);
+
+  /** One press of an arrow, which in whole steps is at least one of them. */
+  const step = (delta: number) => {
+    const { min, max, whole } = range();
+    if (!whole) return moveBy(delta);
+
+    value.set(Math.min(max, Math.max(min, Math.round(value()) + Math.sign(delta))));
   };
+
+  return { positionOf, position: () => positionOf(value()), moveTo, moveBy, step };
 };
 
 export type Turning = ReturnType<typeof createTurning>;

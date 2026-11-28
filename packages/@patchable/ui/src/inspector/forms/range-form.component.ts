@@ -2,6 +2,7 @@ import { DialRow } from '../rows/dial-row.component.js';
 import { CapRow } from '../rows/cap-row.component.js';
 import { LightRow } from '../rows/light-row.component.js';
 import { html } from '@grainular/nord';
+import { valueFormats } from '@patchable/spec';
 import { NumberRow } from '../rows/number-row.component.js';
 import { PickRow } from '../rows/pick-row.component.js';
 import type { ControlFormProps } from './control-form-props.js';
@@ -20,7 +21,7 @@ export const RangeForm = ({ model, control }: ControlFormProps<'knob' | 'slider'
     options: ['', 'always', 'never'],
     empty: 'on hover',
   })}
-  ${PickRow({ name: 'format', value: control.format, options: ['', 'note'], empty: 'number' })}
+  ${PickRow({ name: 'format', value: control.format, options: ['', ...valueFormats], empty: 'number' })}
   ${PickRow({
     name: 'curve',
     value: control.curve,

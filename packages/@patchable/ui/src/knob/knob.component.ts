@@ -1,6 +1,6 @@
 import { combined, derived, grain, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { KnobStyle, Readout } from '@patchable/spec';
+import type { KnobStyle, Readout, ValueFormat } from '@patchable/spec';
 import { sizedStyle } from '../shared/sized-style.js';
 import { readout } from '../shared/readout.js';
 import '../shared/readout.css';
@@ -22,7 +22,7 @@ type KnobProps = {
   readonly size: Grain<number | undefined>;
   /** When the value is printed; left out, on hover. */
   readonly shown: Grain<Readout | undefined>;
-  readonly format: Grain<'note' | undefined>;
+  readonly format: Grain<ValueFormat | undefined>;
   /** The shape of the dial. */
   readonly look?: Grain<KnobStyle | undefined> | undefined;
 };

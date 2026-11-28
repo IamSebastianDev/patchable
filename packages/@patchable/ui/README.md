@@ -86,7 +86,8 @@ is strong (`level`), or on past a threshold (`gate`). It rises at once and fades
 so short pulses are seen. Its `rounding` goes from square (0) to round (100).
 
 A knob or slider prints its value on hover or while in use, or `always`, or
-`never`, as its `readout` says.
+`never`, as its `readout` says. Its `format` says how it reads: a plain number, a
+note, a `whole` number (which it also turns in), `percent`, `hz` or `time`.
 
 No control draws a name. A label is a placeable thing of its own: text, size,
 turn, colour, and a plate behind it, which is how the built-in modules mark

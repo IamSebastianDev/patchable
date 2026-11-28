@@ -36,21 +36,22 @@ export type ViewProps<K extends Kind = Kind> = {
 const range =
   (draw: typeof Knob) =>
   ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
-    const { min, max, curve, size, readout } = control;
+    const { min, max, curve, size, readout, format } = control;
 
     return draw({
       value: host.value(control),
-      range: derived(combined([min, max, curve]), ([low, high, bend]) => ({
+      range: derived(combined([min, max, curve, format]), ([low, high, bend, shown]) => ({
         min: low,
         max: high,
-        // An unset curve is held as `''` once it has been through a select.
+        // An unset choice is held as `''` once it has been through a select.
         curve: bend || undefined,
+        whole: shown === 'whole',
       })),
       initial: control.default,
       style: positionStyle(at),
       size,
       shown: readout,
-      format: control.format,
+      format,
       // A slider has no dial, and takes no notice.
       look: 'style' in control ? control.style : undefined,
     });

@@ -6,6 +6,7 @@ import { knobStyles } from '../look/knob-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
 import { readouts } from '../look/readouts.js';
+import { valueFormats } from '../look/value-formats.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
 
@@ -39,8 +40,7 @@ const range = {
   readout: v.optional(v.picklist(readouts)),
   color: light,
   cap,
-  // Reads the value as semitones and prints the name of the note, from C1 at 0.
-  format: v.optional(v.picklist(['note'])),
+  format: v.optional(v.picklist(valueFormats)),
 };
 
 /** What can be placed and turned, and is only ever printed on the panel. */
