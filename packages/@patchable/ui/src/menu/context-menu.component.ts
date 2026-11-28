@@ -1,11 +1,11 @@
 import { grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { CableColorPicker } from '../../cable/cable-color-picker.component.js';
-import type { MenuItem, RackMenu } from './rack-menu.js';
+import { CableColorPicker } from '../cable/cable-color-picker.component.js';
+import type { Menu, MenuItem } from './menu.js';
 import { opensAsPopover } from './opens-as-popover.directive.js';
 import './context-menu.css';
 
-type ContextMenuProps = RackMenu & { readonly close: () => void };
+type ContextMenuProps = Menu & { readonly close: () => void };
 
 /** What can be done with whatever was right-clicked. Any choice closes it. */
 export const ContextMenu = (props: ContextMenuProps) => {

@@ -8,6 +8,7 @@ import { gridStep } from '../../snap/grid-step.js';
 import { controlLines } from '../../snap/control-lines.js';
 import type { Guides } from '../../snap/snap.js';
 import { createDragging } from '../create-dragging.js';
+import { placeOf } from '../../layout/place-of.js';
 import { movable } from '../movable.directive.js';
 import { handleStyle } from './handle-style.js';
 import { isResizable } from './is-resizable.js';
@@ -75,7 +76,7 @@ export const Handle = ({ editor, model, layout, control, guides }: HandleProps) 
     editor,
     item: control,
     at,
-    placeOf: (other) => ('ports' in other ? layout.nodeAt(other) : layout.controlAt(other))(),
+    placeOf: placeOf(layout),
     lines,
     within,
     guides,

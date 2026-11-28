@@ -2,6 +2,7 @@ export { endRole } from './action/end-role.js';
 export { removeControl } from './action/remove-control.js';
 export { rewire } from './action/rewire.js';
 export type { Part } from './action/add-control.js';
+export type { PlaceOf, Point } from './clipboard/place.js';
 export { createEditor, type Editor } from './editor/create-editor.js';
 export type { SaveState } from './editor/save-state.js';
 export type { Selection } from './editor/selection.js';

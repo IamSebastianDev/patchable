@@ -2,18 +2,18 @@
  * A popover hung from the point that was clicked. Where it would leave the window
  * it opens to the other side of the point, which anchor positioning sees to.
  */
-@reference '../../theme/theme.css';
+@reference '../theme/theme.css';
 
 .menu-anchor {
   position: fixed;
-  anchor-name: --rack-menu;
+  anchor-name: --context-menu;
 }
 
 .context-menu {
   @apply bg-surface border-line text-panel-ink m-0 min-w-48 rounded-md border p-1 shadow-xl;
   position: fixed;
   inset: auto;
-  position-anchor: --rack-menu;
+  position-anchor: --context-menu;
   position-area: block-end span-inline-end;
   position-try-fallbacks:
     flip-block,

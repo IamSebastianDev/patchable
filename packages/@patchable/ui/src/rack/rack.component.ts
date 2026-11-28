@@ -11,9 +11,9 @@ import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { scaleOf } from '../shared/scale-of.js';
 import { RowButtons } from './row-buttons.component.js';
 import { cableAt } from '../cable/cable-at.js';
-import { ContextMenu } from './menu/context-menu.component.js';
+import { ContextMenu } from '../menu/context-menu.component.js';
 import { menuFor } from './menu/menu-for.js';
-import type { RackMenu } from './menu/rack-menu.js';
+import type { Menu } from '../menu/menu.js';
 import { placeAtPoint } from './place-at-point.js';
 import { ShortcutLegend } from '../shared/shortcut-legend.component.js';
 import { FlipButton } from '../shared/flip-button.component.js';
@@ -284,7 +284,7 @@ export const Rack = (props: RackProps) => {
     pointed.set(near && row >= 0 && row < size().rows ? row : undefined);
   };
 
-  const menu = grain<RackMenu | undefined>(undefined);
+  const menu = grain<Menu | undefined>(undefined);
   const openFor = menuFor({
     ...props,
     onRowKind: (row) => void convertRow(row),

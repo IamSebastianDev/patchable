@@ -4,6 +4,7 @@ import type { Editor } from '@patchable/editor';
 import { Play, Square } from 'lucide';
 import { Icon } from '../../shared/icon.component.js';
 import type { Bench } from './bench.js';
+import { isBroken, toggleRun } from './toggle-run.js';
 
 /** Runs the module on the bench, or stops it to be worked on. */
 export const RunButton = ({
@@ -13,17 +14,8 @@ export const RunButton = ({
   readonly editor: Editor;
   readonly bench: Bench;
 }) => {
-  const { running, start, stop } = bench;
-  const broken = derived(editor.issues, (issues) =>
-    issues.some(({ severity }) => severity === 'error'),
-  );
-
-  const toggle = () => {
-    if (running()) return stop();
-
-    editor.select(undefined);
-    start(editor.spec());
-  };
+  const { running } = bench;
+  const broken = derived(editor.issues, isBroken);
 
   return html`
     <button
@@ -33,7 +25,7 @@ export const RunButton = ({
       data-part="run"
       data-on="${running}"
       disabled="${derived(combined([broken, running]), ([cannot, runs]) => cannot && !runs)}"
-      ${on('click', toggle)}
+      ${on('click', () => toggleRun(editor, bench))}
     >
       <span class="grid" hidden="${running}">${Icon({ src: Play, size: 16 })}</span>
       <span class="grid" hidden="${derived(running, (runs) => !runs)}">

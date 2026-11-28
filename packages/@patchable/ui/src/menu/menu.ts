@@ -12,7 +12,7 @@ export type MenuItem = {
 };
 
 /** A menu at a point of the screen, its items in groups that belong together. */
-export type RackMenu = {
+export type Menu = {
   readonly x: number;
   readonly y: number;
   readonly pointerId?: number | undefined;

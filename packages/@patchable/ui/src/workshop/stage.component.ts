@@ -20,6 +20,7 @@ import { workshopShortcutList } from './workshop-shortcut-list.js';
 import { GridTools } from './grid/grid-tools.component.js';
 import { Front } from './front/front.component.js';
 import { nudge } from './nudge.js';
+import { stageMenu } from './menu/stage-menu.js';
 
 /** Without a bench nothing has to be found. */
 const unheld = createDirective(() => undefined);
@@ -43,6 +44,7 @@ const takeFocus = ({ currentTarget }: Event) => {
 export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>) => {
   const { side, removeSelected } = editor;
   const camera = createCamera();
+  const menu = stageMenu({ editor, bench });
   const patched = bench && benchPatching(bench, camera.view);
 
   // A change to the module is for editing, which ends its run; another module
@@ -144,6 +146,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
           ${deselects(editor)}
           ${on('pointerdown', takeFocus)}
           ${on('keydown', press)}
+          ${on('contextmenu', menu.ask)}
         >
           <div class="absolute top-12 left-1/3 origin-top-left" style="${world}" data-world>
             ${$each(derived(editor.model, (model) => [model])).$as(drawing)}
@@ -160,7 +163,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
           ${percent}
         </button>
       </div>
-      ${patched ? patched.Cables() : ''}
+      ${patched ? patched.Cables() : ''} ${menu.Menu()}
     </div>
   `;
 };

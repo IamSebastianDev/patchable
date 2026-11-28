@@ -14,6 +14,10 @@ import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
 import { reorder as moved } from '../action/reorder.js';
+import type { Clip } from '../clipboard/clip.js';
+import { copyParts } from '../clipboard/copy-parts.js';
+import { pasteParts } from '../clipboard/paste-parts.js';
+import type { PlaceOf, Point } from '../clipboard/place.js';
 import { moduleFile } from '../file/module-file.js';
 import { createHistory } from '../history/create-history.js';
 import { readModule } from '../file/read-module.js';
@@ -48,6 +52,10 @@ export const createEditor = () => {
    * horizontal lines are, in panel pixels. A way of looking, not part of a module.
    */
   const grid = { shown: grain(false), step: grain(20) };
+  /** What was last copied. It stays when another module is opened. */
+  const clipboard = grain<Clip | undefined>(undefined);
+  /** Whether there is something that belongs on the side that shows. */
+  const canPaste = derived(combined([clipboard, side]), ([clip, facing]) => clip?.side === facing);
 
   /** A module as text, which is how a change from what was saved is told. */
   const written = (current: ReturnType<typeof modelOf>) => JSON.stringify(toSpec(current));
@@ -152,6 +160,47 @@ export const createEditor = () => {
     });
   };
 
+  const copied = (placeOf: PlaceOf) => copyParts({ model: model(), items: chosen(), placeOf });
+
+  /** Keeps what is chosen to be pasted. With nothing chosen, keeps what there was. */
+  const copy = (placeOf: PlaceOf) => {
+    const clip = copied(placeOf);
+    if (clip) clipboard.set(clip);
+  };
+
+  const cut = (placeOf: PlaceOf) => {
+    copy(placeOf);
+    removeSelected();
+  };
+
+  type Pasting = {
+    readonly clip: Clip;
+    readonly placeOf: PlaceOf;
+    readonly at?: Point | undefined;
+  };
+
+  // What is pasted is chosen, ready to be carried off.
+  const put = ({ clip, placeOf, at }: Pasting) =>
+    chosen.set(pasteParts({ model: model(), clip, placeOf, at, manifests: registry, create }));
+
+  /** Puts what was copied on the side it belongs to, if that is the one showing. */
+  const paste = (placeOf: PlaceOf, at?: Point) => {
+    const clip = clipboard();
+    if (clip && canPaste()) put({ clip, placeOf, at });
+  };
+
+  /** A copy next to what is chosen, leaving the clipboard alone. */
+  const duplicate = (placeOf: PlaceOf) => {
+    const clip = copied(placeOf);
+    if (clip) put({ clip, placeOf });
+  };
+
+  /** All there is on the side that shows. */
+  const selectAll = () => {
+    const { controls, nodes } = model();
+    chosen.set(side() === 'front' ? controls() : nodes());
+  };
+
   /** Undo can take away what is selected, which then no longer is. */
   const traverse = (step: () => void) => () => {
     step();
@@ -191,6 +240,12 @@ export const createEditor = () => {
     insert,
     removeSelected,
     reorder,
+    canPaste,
+    copy,
+    cut,
+    paste,
+    duplicate,
+    selectAll,
   };
 };
 

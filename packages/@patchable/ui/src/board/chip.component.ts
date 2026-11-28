@@ -7,6 +7,7 @@ import type { Point } from '../layout/point.js';
 import { nodeLines } from '../snap/node-lines.js';
 import type { Guides } from '../snap/snap.js';
 import { createDragging } from '../workshop/create-dragging.js';
+import { placeOf } from '../layout/place-of.js';
 import { movable } from '../workshop/movable.directive.js';
 import { CHIP } from './board-size.js';
 
@@ -31,7 +32,7 @@ export const Chip = ({ editor, model, layout, node, guides }: ChipProps) => {
     editor,
     item: node,
     at,
-    placeOf: (other) => ('ports' in other ? layout.nodeAt(other) : layout.controlAt(other))(),
+    placeOf: placeOf(layout),
     lines: () => nodeLines({ node, model, layout }),
     within,
     guides,

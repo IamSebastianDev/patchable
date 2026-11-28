@@ -13,7 +13,7 @@ import {
 } from '@patchable/spec';
 import type { RackModule } from '../../panel/rack-module.js';
 import type { History } from '../../sidebar/history-buttons.component.js';
-import type { RackMenu } from './rack-menu.js';
+import type { Menu } from '../../menu/menu.js';
 
 type Rack = {
   readonly modules: Grain<readonly RackModule[]>;
@@ -56,7 +56,7 @@ export type MenuTarget = {
 
 /** Binds the rack once, and answers each right click with the menu for it. */
 export const menuFor = (rack: Rack) => {
-  const cableMenu = (cable: Cable, { x, y }: MenuTarget): RackMenu => ({
+  const cableMenu = (cable: Cable, { x, y }: MenuTarget): Menu => ({
     x,
     y,
     title: 'Cable',
@@ -67,7 +67,7 @@ export const menuFor = (rack: Rack) => {
     groups: [[{ label: 'Remove cable', danger: true, run: () => rack.onUnplug(cable.to) }]],
   });
 
-  const moduleMenu = ({ id, spec }: RackModule, { x, y }: MenuTarget): RackMenu => {
+  const moduleMenu = ({ id, spec }: RackModule, { x, y }: MenuTarget): Menu => {
     const own = rack.cables().filter(({ from, to }) => from.module === id || to.module === id);
     const supply = supplyIn(spec);
     const plugged = Object.values(rack.wired()).some((headers) => headers.includes(id));
@@ -114,7 +114,7 @@ export const menuFor = (rack: Rack) => {
     ];
   };
 
-  const caseMenu = ({ x, y, place }: MenuTarget): RackMenu => ({
+  const caseMenu = ({ x, y, place }: MenuTarget): Menu => ({
     x,
     y,
     title: 'Rack',
@@ -137,7 +137,7 @@ export const menuFor = (rack: Rack) => {
     ],
   });
 
-  return (target: MenuTarget): RackMenu => {
+  return (target: MenuTarget): Menu => {
     const { module, jack, cable } = target;
     const found = rack.modules().find(({ id }) => id === module);
     // A jack stands for what is plugged into it.
