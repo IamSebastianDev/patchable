@@ -349,7 +349,7 @@ export const Rack = (props: RackProps) => {
 
   return html`
     <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row" ${keys}>
-      <div class="relative min-h-120 min-w-0 flex-1 lg:min-h-0">
+      <div class="relative min-h-0 min-w-0 flex-1">
         <div
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
           data-part="stage"

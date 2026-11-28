@@ -128,7 +128,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
 
   return html`
     <div
-      class="relative flex min-h-120 min-w-0 flex-1 overflow-hidden lg:min-h-0"
+      class="relative flex min-h-0 min-w-0 flex-1 overflow-hidden"
       data-rail
       ${patched?.holds ?? unheld}
     >

@@ -41,7 +41,7 @@ export const Files = ({ editor, onSave }: WorkshopProps) => {
   return html`
     <div class="grid gap-2">
       <div class="grid grid-cols-2 gap-2">
-        <label class="tool flex items-center justify-center">
+        <label class="tool relative flex items-center justify-center">
           Import…
           <input
             class="sr-only"

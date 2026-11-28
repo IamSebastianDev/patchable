@@ -10,7 +10,7 @@ dialog[ui-dialog]:has(.catalog) {
   @apply border-line bg-rack flex w-fit gap-1 rounded-md border p-1;
 
   & label {
-    @apply text-muted cursor-pointer rounded-sm px-3 py-1 text-xs;
+    @apply text-muted relative cursor-pointer rounded-sm px-3 py-1 text-xs;
 
     &:has(:checked) {
       @apply bg-button text-panel-ink;

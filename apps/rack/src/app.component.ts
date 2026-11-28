@@ -30,7 +30,7 @@ const unsaved = derived(
 
 /** The frame around every view: a way to switch between them, and what holds in each. */
 export const App = () => html`
-  <div class="flex h-screen flex-col">
+  <div class="flex h-dvh flex-col">
     <nav
       class="font-rack text-panel-ink border-line flex items-center gap-4 border-b py-1.5 pr-1.5 pl-6 text-xs tracking-widest uppercase"
     >
@@ -55,6 +55,6 @@ export const App = () => html`
         onReset: () => void resetData(),
       })}
     </nav>
-    <div class="min-h-0 flex-1 overflow-auto">${$outlet({ for: router })}</div>
+    <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>
   </div>
 `;

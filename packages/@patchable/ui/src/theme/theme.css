@@ -119,6 +119,12 @@
   color: var(--color-panel-ink);
 }
 
+/* What scrolls stops at its ends, and passes nothing on to what holds it. */
+*,
+::backdrop {
+  overscroll-behavior: none;
+}
+
 /* Tailwind has no utility for the ends of a stroke. */
 @utility stroke-round {
   stroke-linecap: round;

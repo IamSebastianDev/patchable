@@ -34,7 +34,7 @@ export const PatchBar = (props: PatchBarProps) => {
     <div class="grid min-w-0 gap-2">
       <span class="text-panel-ink text-xs" data-part="patch-title">${title}</span>
       <div class="grid grid-cols-2 gap-2">
-        <label class="tool flex items-center justify-center">
+        <label class="tool relative flex items-center justify-center">
           Import…
           <input
             class="sr-only"

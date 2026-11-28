@@ -18,7 +18,7 @@ export type Settings = {
 /** How the app looks, and what it keeps. */
 export const settingsDialog = createDialog<Settings, true>(({ theme, onTheme, onReset }) => {
   const choice = (name: Theme) => html`
-    <label class="tool choice flex items-center justify-center capitalize">
+    <label class="tool choice relative flex items-center justify-center capitalize">
       <input
         class="sr-only"
         type="radio"

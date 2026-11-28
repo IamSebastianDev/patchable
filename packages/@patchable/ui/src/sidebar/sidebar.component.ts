@@ -59,7 +59,7 @@ export const Sidebar = (props: WorkshopProps) => {
 
   return html`
     <aside
-      class="bg-surface border-line flex min-h-0 w-full border-t lg:w-96 lg:border-t-0 lg:border-l"
+      class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l"
       data-part="aside"
     >
       <div class="flex min-w-0 flex-1 flex-col">
@@ -79,7 +79,7 @@ export const Sidebar = (props: WorkshopProps) => {
           </div>
         </div>
       </div>
-      <nav class="border-line flex flex-col gap-1 border-l p-1.5">
+      <nav class="border-line flex flex-col gap-1 overflow-y-auto border-l p-1.5">
         <button
           type="button"
           class="rail-button"

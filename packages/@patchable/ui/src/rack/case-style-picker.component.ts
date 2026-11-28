@@ -17,7 +17,9 @@ export const CaseStylePicker = ({ value, onPick }: CaseStylePickerProps) => {
     <div class="flex gap-1.5">
       ${caseStyles.map(
         (style) => html`
-          <label class="tool choice flex flex-auto items-center justify-center px-1! capitalize">
+          <label
+            class="tool choice relative flex flex-auto items-center justify-center px-1! capitalize"
+          >
             <input
               class="sr-only"
               type="radio"

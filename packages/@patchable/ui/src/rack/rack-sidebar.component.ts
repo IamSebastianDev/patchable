@@ -74,7 +74,7 @@ export const RackSidebar = (
 
   return html`
     <aside
-      class="bg-surface border-line flex min-h-0 w-full border-t lg:w-80 lg:border-t-0 lg:border-l"
+      class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-80 lg:border-t-0 lg:border-l"
       data-part="aside"
     >
       <div class="min-h-0 min-w-0 flex-1 overflow-y-auto">
@@ -97,7 +97,7 @@ export const RackSidebar = (
           ${Collapsible({ title: 'Patch', children: PatchBar({ ...files, mayReplace }) })}
         </div>
       </div>
-      <nav class="border-line flex flex-col gap-1 border-l p-1.5">
+      <nav class="border-line flex flex-col gap-1 overflow-y-auto border-l p-1.5">
         ${actions.map(
           ({ part, title, icon, run }) => html`
             <button

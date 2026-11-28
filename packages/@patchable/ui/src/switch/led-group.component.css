@@ -6,7 +6,7 @@
 }
 
 .led-choice {
-  @apply text-panel-ink flex cursor-pointer items-center gap-1.5 tracking-widest uppercase;
+  @apply text-panel-ink relative flex cursor-pointer items-center gap-1.5 tracking-widest uppercase;
 
   & .led-lamp {
     --lamp: --spacing(1.5);

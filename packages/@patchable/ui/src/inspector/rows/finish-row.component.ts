@@ -14,7 +14,7 @@ export const FinishRow = ({ value }: { readonly value: WritableGrain<Finish | un
       <div class="flex gap-1.5">
         ${finishes.map(
           (finish) => html`
-            <label class="tool choice flex flex-auto items-center justify-center px-1!">
+            <label class="tool choice relative flex flex-auto items-center justify-center px-1!">
               <input
                 class="sr-only"
                 type="radio"
