@@ -36,7 +36,7 @@ export const mkPwr: ModuleSpec = {
       id: 'rating',
       x: 45,
       y: 75.5,
-      text: '200 mA',
+      text: '400 mA',
       plate: true,
     },
     {
@@ -64,8 +64,8 @@ export const mkPwr: ModuleSpec = {
       id: 'psu',
       type: 'supply',
       params: {
-        capacity: 200,
-        headers: 12,
+        capacity: 400,
+        headers: 8,
       },
     },
   ],
