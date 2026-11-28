@@ -97,6 +97,13 @@
   --color-button: #1a1b1f;
   --color-button-edge: #3a3c41;
 
+  /* Code in the firmware field. */
+  --color-code-comment: #7d7a70;
+  --color-code-string: #9ece7a;
+  --color-code-number: #e3a94b;
+  --color-code-keyword: #b892f2;
+  --color-code-given: #62b8ea;
+
   --color-accent: #f08a4b;
   --color-cable: #f0884a;
 }
@@ -117,6 +124,11 @@
   --color-button-edge: #c8c2b6;
   --color-accent: #b4500f;
   --color-danger: #b3261e;
+  --color-code-comment: #6b675c;
+  --color-code-string: #3d6b1f;
+  --color-code-number: #8f5a00;
+  --color-code-keyword: #6b3fb5;
+  --color-code-given: #15607f;
   color-scheme: light;
 }
 

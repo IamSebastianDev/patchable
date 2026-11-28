@@ -40,16 +40,22 @@ export const FirmwareDrawer = ({
         </summary>
         <form
           class="grid gap-2 px-3 pb-3"
-          ${firmwareForm({ code: node.code, standard: registry[node.type]!.code!.default })}
+          ${firmwareForm({ code: node.code, standard: registry[node.type]!.code!.default, fault })}
         >
-          <textarea
-            name="code"
-            class="firmware-code"
-            rows="12"
-            spellcheck="false"
-            autocomplete="off"
-            data-part="code"
-          ></textarea>
+          <div class="firmware-editor">
+            <div class="firmware-lines" data-part="lines"></div>
+            <div class="firmware-field">
+              <pre class="firmware-paint" data-part="paint"></pre>
+              <textarea
+                name="code"
+                class="firmware-code"
+                wrap="off"
+                spellcheck="false"
+                autocomplete="off"
+                data-part="code"
+              ></textarea>
+            </div>
+          </div>
           <div class="flex flex-wrap items-center gap-3">
             <button type="submit" class="tool" data-part="apply">Apply</button>
             <output

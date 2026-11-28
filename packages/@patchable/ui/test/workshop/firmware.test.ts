@@ -64,3 +64,18 @@ test('is not there for a module that runs no code', () => {
 
   expect(part('firmware').hidden).toBe(true);
 });
+
+test('draws the code behind the field, and marks the line that is wrong', async () => {
+  const { part, field, faults } = await mounted();
+  field().value = 'const a = 1;\nreturn b;';
+  field().dispatchEvent(new Event('input', { bubbles: true }));
+  const lines = () => [...part('lines').children];
+
+  expect(part('paint').textContent).toContain('return b;');
+  expect(lines().map((line) => line.textContent)).toEqual(['1', '2']);
+
+  part('run').click();
+  faults.set({ firmware1: { message: 'ReferenceError: b is not defined', line: 2 } });
+
+  await expect.poll(() => lines()[1]?.hasAttribute('data-wrong')).toBe(true);
+});

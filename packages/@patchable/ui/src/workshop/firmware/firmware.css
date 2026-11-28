@@ -1,7 +1,63 @@
-/* The code field: too much to repeat inline once it is highlighted or numbered. */
+/*
+ * The code field: the field itself, with its letters clear, over the same code
+ * drawn in colour. Both are set alike to the letter, and what holds them does the
+ * scrolling, so that the two never part.
+ */
 @reference '../../theme/theme.css';
 
+.firmware-editor {
+  @apply border-line bg-rack focus-within:border-accent grid h-64 resize-y overflow-auto rounded-md border font-mono text-xs;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-auto-rows: minmax(100%, max-content);
+}
+
+.firmware-lines {
+  @apply border-line text-muted bg-rack sticky left-0 z-10 border-r px-2 py-2 text-right select-none;
+
+  & [data-wrong] {
+    @apply bg-danger text-rack rounded-xs;
+  }
+}
+
+.firmware-field {
+  display: grid;
+  min-width: max-content;
+}
+
+.firmware-paint,
 .firmware-code {
-  @apply border-line bg-rack text-panel-ink focus:border-accent w-full resize-y rounded-md border p-2 font-mono text-xs whitespace-pre outline-none;
+  @apply m-0 border-0 p-2 font-mono text-xs;
+  grid-area: 1 / 1;
+  white-space: pre;
   tab-size: 2;
+}
+
+.firmware-paint {
+  @apply text-panel-ink pointer-events-none;
+
+  & [data-code='comment'] {
+    @apply text-code-comment;
+  }
+
+  & [data-code='string'] {
+    @apply text-code-string;
+  }
+
+  & [data-code='number'] {
+    @apply text-code-number;
+  }
+
+  & [data-code='keyword'] {
+    @apply text-code-keyword;
+  }
+
+  & [data-code='given'] {
+    @apply text-code-given;
+  }
+}
+
+.firmware-code {
+  @apply caret-panel-ink resize-none overflow-hidden bg-transparent text-transparent outline-none;
+  field-sizing: content;
+  min-width: 100%;
 }

@@ -154,7 +154,8 @@ rectangles (square, frame and bar) take a `rounding` too, from sharp (0) to as
 round as their shorter side allows (100).
 
 A node that runs code, `firmware`, has it under the stage, in a drawer that
-stays while the module runs. Apply, Cmd or Ctrl with Enter, or leaving the field
+stays while the module runs. The code is coloured, its lines are numbered and a
+line that is wrong is marked. Apply, Cmd or Ctrl with Enter, or leaving the field
 takes it. `patched[0]` and so on say whether a cable, or another node, is patched
 to an input. Code ending in `return () => { ... }` runs what is above once and the
 returned function per sample. A running module gets it without stopping, and what is wrong with it is
