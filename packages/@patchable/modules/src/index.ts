@@ -17,3 +17,6 @@ export { mkVlt } from './standard/mk-vlt.js';
 export { mkAtt } from './standard/mk-att.js';
 export { mkLfo } from './standard/mk-lfo.js';
 export { mkMix } from './standard/mk-mix.js';
+export { mkDelay } from './standard/mk-delay.js';
+export { mkRnd } from './standard/mk-rnd.js';
+export { mkVerb } from './standard/mk-verb.js';
