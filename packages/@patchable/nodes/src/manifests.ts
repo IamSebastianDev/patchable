@@ -4,6 +4,7 @@ export { channelMerger } from './channel-merger/channel-merger.manifest.js';
 export { constantSource } from './constant-source/constant-source.manifest.js';
 export { delay } from './delay/delay.manifest.js';
 export { steps } from './steps/steps.manifest.js';
+export { random } from './random/random.manifest.js';
 export { SCALES } from './scale/scales.manifest.js';
 export { sequencer } from './sequencer/sequencer.manifest.js';
 export { MAX_DELAY_SECONDS } from './delay/max-delay-seconds.manifest.js';

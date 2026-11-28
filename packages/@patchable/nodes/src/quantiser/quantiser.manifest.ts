@@ -4,7 +4,7 @@ import { SCALES } from '../scale/scales.manifest.js';
 /** Snaps pitch CV, 1 per octave, to the nearest semitone and down into `scale`. */
 export const quantiser = {
   type: 'quantiser',
-  draw: 10,
+  draw: 5,
   inputs: {
     in: { type: 'sig' },
     scale: { type: 'enum', options: SCALES, default: 'chr' },

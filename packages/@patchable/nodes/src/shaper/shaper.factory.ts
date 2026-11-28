@@ -8,7 +8,7 @@ import { shaper } from './shaper.manifest.js';
 export const createShaper: NodeFactory = (context, params = {}) => {
   const drive = new GainNode(context);
   // A wave shaper reads from -1 to 1, so the signal is brought within it.
-  const within = new GainNode(context, { gain: 1 / REACH });
+  const within = new GainNode(context);
   const out = new GainNode(context);
   drive.connect(within);
   let bend: WaveShaperNode | undefined;
@@ -19,6 +19,7 @@ export const createShaper: NodeFactory = (context, params = {}) => {
     assign: (name) => {
       within.disconnect();
       bend?.disconnect();
+      within.gain.value = 1 / REACH[name];
       bend = new WaveShaperNode(context, { curve: curveOf(name) });
       within.connect(bend).connect(out);
     },

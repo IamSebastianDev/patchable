@@ -7,7 +7,7 @@ import type { NodeManifest } from '@patchable/spec';
  */
 export const shaper = {
   type: 'shaper',
-  draw: 10,
+  draw: 2,
   inputs: {
     in: { type: 'sig' },
     drive: { type: 'param', default: 1 },

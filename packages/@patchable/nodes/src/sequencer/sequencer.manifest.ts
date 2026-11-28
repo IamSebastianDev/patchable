@@ -3,7 +3,7 @@ import type { NodeManifest } from '@patchable/spec';
 const gate = { type: 'sig', gate: true } as const;
 
 /**
- * Counts steps: at its own `tempo` in beats a minute (a step is a sixteenth), or
+ * Counts steps: at its own `tempo` in beats a minute (`ticks` steps to a beat), or
  * at each rising edge of `clock` while there are any. `run` stops it while off,
  * and is on where nothing is wired to it; `reset` goes back to the first step.
  * `position` is the step it is on, from 0, and -1 before the first; `gate` lasts
@@ -17,7 +17,8 @@ export const sequencer = {
     clock: gate,
     reset: gate,
     run: gate,
-    length: { type: 'value', default: 8, min: 1, max: 16 },
+    length: { type: 'value', default: 8, min: 1, max: 64 },
+    ticks: { type: 'value', default: 4, min: 1, max: 8 },
     tempo: { type: 'value', default: 120, min: 20, max: 300 },
     gateLength: { type: 'value', default: 0.5, min: 0.05, max: 1 },
   },

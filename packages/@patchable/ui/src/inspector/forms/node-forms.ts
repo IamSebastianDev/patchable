@@ -5,6 +5,7 @@ import {
   type NodeType,
   pan,
   quantiser,
+  random,
   reverb,
   sampleHold,
   selector,
@@ -48,4 +49,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   pan: settingsForm(pan),
   reverb: settingsForm(reverb),
   steps: settingsForm(steps),
+  random: settingsForm(random),
 };

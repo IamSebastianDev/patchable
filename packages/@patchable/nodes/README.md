@@ -6,7 +6,7 @@ The node types, in two entry points:
 - `@patchable/nodes/factories`: creates the Web Audio node behind each manifest.
 
 Nodes: `oscillator`, `noise`, `limiter`, `biquadFilter`, `gain`, `constantSource`, `delay`,
-`channelMerger`, `destination`, `envelope`, `sequencer`, `steps`, `shaper`, `sampleHold`, `slew`, `clockDivider`,
+`channelMerger`, `destination`, `envelope`, `sequencer`, `steps`, `random`, `shaper`, `sampleHold`, `slew`, `clockDivider`,
 `quantiser`, `selector`, `pan`, `reverb`, `supply`. Port names and enum values are Web
 Audio's own. `delayTime` is limited to 2 seconds.
 

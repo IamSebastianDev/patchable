@@ -4,7 +4,7 @@ import type { NodeManifest } from '@patchable/spec';
  * to move by 1. */
 export const slew = {
   type: 'slew',
-  draw: 10,
+  draw: 5,
   inputs: {
     in: { type: 'sig' },
     rise: { type: 'value', default: 0.1, min: 0, max: 10 },

@@ -2,7 +2,7 @@ import type { NodeManifest } from '@patchable/spec';
 
 export const gain = {
   type: 'gain',
-  draw: 10,
+  draw: 2,
   inputs: {
     in: { type: 'sig' },
     gain: { type: 'param', default: 1 },

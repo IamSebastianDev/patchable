@@ -18,6 +18,7 @@ import { createSelector } from './selector/selector.factory.js';
 import { createPan } from './pan/pan.factory.js';
 import { createReverb } from './reverb/reverb.factory.js';
 import { createSteps } from './steps/steps.factory.js';
+import { createRandom } from './random/random.factory.js';
 import type { NodeType } from './registry.manifest.js';
 import { createSequencer } from './sequencer/sequencer.factory.js';
 import { createSupply } from './supply/supply.factory.js';
@@ -45,4 +46,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   pan: createPan,
   reverb: createReverb,
   steps: createSteps,
+  random: createRandom,
 };

@@ -8,11 +8,16 @@ const WAIT = 0.02;
 /** How long an outside clock may be quiet before its own takes over again. */
 const QUIET = 4;
 
-const { length, tempo, gateLength } = sequencer.inputs;
+const { length, ticks, tempo, gateLength } = sequencer.inputs;
 
 const source = processorSource({
   name: NAME,
-  parameters: { length: length.default, tempo: tempo.default, gateLength: gateLength.default },
+  parameters: {
+    length: length.default,
+    ticks: ticks.default,
+    tempo: tempo.default,
+    gateLength: gateLength.default,
+  },
   start: `
     this.step = 0;
     this.started = false;
@@ -25,7 +30,7 @@ const source = processorSource({
     const [[clock], [reset], [run]] = inputs;
     const [[position], [gate]] = outputs;
     const count = Math.max(1, Math.round(parameters.length[0]));
-    const period = 15 / parameters.tempo[0];
+    const period = 60 / (parameters.tempo[0] * Math.max(1, Math.round(parameters.ticks[0])));
     const advance = () => {
       this.step = this.started ? (this.step + 1) % count : 0;
       this.started = true;

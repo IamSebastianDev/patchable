@@ -2,6 +2,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import { envelope } from '../envelope/envelope.js';
 import { limiter } from '../limiter/limiter.js';
 import { sequencer } from '../sequencer/sequencer.js';
+import { wednesday } from '../wednesday/wednesday.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkFltr } from './mk-fltr.js';
 import { mkLoud } from './mk-loud.js';
@@ -14,6 +15,7 @@ import { mkVlt } from './mk-vlt.js';
 export const standardModules: readonly ModuleSpec[] = [
   mkSnd,
   sequencer,
+  wednesday,
   mkNoise,
   mkFltr,
   envelope,

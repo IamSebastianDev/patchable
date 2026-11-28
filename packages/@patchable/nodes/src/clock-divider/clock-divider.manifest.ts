@@ -4,7 +4,7 @@ import type { NodeManifest } from '@patchable/spec';
  * third, and so on, starting with the first. `reset` starts the count again. */
 export const clockDivider = {
   type: 'clockDivider',
-  draw: 10,
+  draw: 5,
   inputs: {
     clock: { type: 'sig', gate: true },
     reset: { type: 'sig', gate: true },
