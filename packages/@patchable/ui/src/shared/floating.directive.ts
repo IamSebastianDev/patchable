@@ -5,9 +5,36 @@ const LINGER = 200;
 /** Between the control and its popover, in pixels. */
 const GAP = 4;
 
+type Placed = {
+  readonly side: 'below' | 'above' | 'right' | 'left';
+  readonly x: number;
+  readonly y: number;
+};
+
+/** Below the control and centred on it, or above where there is no room. */
+const block = (anchor: DOMRect, box: HTMLElement): Placed => {
+  const fits = anchor.bottom + GAP + box.offsetHeight <= window.innerHeight;
+  const x = anchor.left + anchor.width / 2;
+
+  return fits
+    ? { side: 'below', x, y: anchor.bottom + GAP }
+    : { side: 'above', x, y: anchor.top - GAP - box.offsetHeight };
+};
+
+/** Right of the control and level with it, or left where there is no room. */
+const inline = (anchor: DOMRect, box: HTMLElement): Placed => {
+  const fits = anchor.right + GAP + box.offsetWidth <= window.innerWidth;
+  const y = anchor.top + anchor.height / 2 - box.offsetHeight / 2;
+
+  return fits
+    ? { side: 'right', x: anchor.right + GAP, y }
+    : { side: 'left', x: anchor.left - GAP - box.offsetWidth, y };
+};
+
 /**
  * Opens a popover by its parent while that is pointed at or holds the focus,
- * which takes in whatever in the popover is being used.
+ * which takes in whatever in the popover is being used. It goes below, or beside
+ * the parent where it says `data-axis="inline"`.
  */
 export const floating = createDirective<HTMLElement>((box) => {
   const lifetime = new AbortController();
@@ -21,13 +48,12 @@ export const floating = createDirective<HTMLElement>((box) => {
     const anchor = box.parentElement!;
     if (!anchor.checkVisibility()) return box.hidePopover();
 
-    const { left, width, top, bottom } = anchor.getBoundingClientRect();
-    const below = bottom + GAP;
-    const fits = below + box.offsetHeight <= window.innerHeight;
+    const place = box.dataset['axis'] === 'inline' ? inline : block;
+    const { side, x, y } = place(anchor.getBoundingClientRect(), box);
     // Which side of its control it is on, for whatever points back at it.
-    box.dataset['side'] = fits ? 'below' : 'above';
-    box.style.left = `${left + width / 2}px`;
-    box.style.top = `${fits ? below : top - GAP - box.offsetHeight}px`;
+    box.dataset['side'] = side;
+    box.style.left = `${x}px`;
+    box.style.top = `${y}px`;
     frame = requestAnimationFrame(follow);
   };
 

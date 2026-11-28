@@ -36,7 +36,9 @@ export const Jack = (props: JackProps) => {
       ${behaviour}
     >
       <span class="jack-socket"></span>
-      <span class="jack-tip" popover="manual" data-part="jack-tip" ${floating}>${tip}</span>
+      <span class="jack-tip" popover="manual" data-part="jack-tip" data-axis="inline" ${floating}
+        >${tip}</span
+      >
     </button>
   `;
 };
