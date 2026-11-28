@@ -42,7 +42,7 @@ export const ModuleBoard = ({ module, size, powering, plugged }: ModuleBoardProp
   `;
 
   return html`
-    <section class="board" style="${style}" data-board="${id}">
+    <section class="board" style="${style}" data-board="${id}" data-height="${spec.height ?? '3u'}">
       <span class="board-name">${spec.label ?? ''}</span>
       <div class="board-chips">
         ${spec.nodes.map(({ type }) => html`<span class="board-chip">${type}</span>`)}

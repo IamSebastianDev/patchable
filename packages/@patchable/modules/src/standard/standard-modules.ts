@@ -3,6 +3,11 @@ import { envelope } from '../envelope/envelope.js';
 import { limiter } from '../limiter/limiter.js';
 import { sequencer } from '../sequencer/sequencer.js';
 import { wednesday } from '../wednesday/wednesday.js';
+import { mult1u } from '../utility/mult-1u.js';
+import { att1u } from '../utility/att-1u.js';
+import { rnd1u } from '../utility/rnd-1u.js';
+import { slew1u } from '../utility/slew-1u.js';
+import { out1u } from '../utility/out-1u.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkAtt } from './mk-att.js';
 import { mkClk } from './mk-clk.js';
@@ -44,6 +49,11 @@ export const standardModules: readonly ModuleSpec[] = [
   mkVerb,
   limiter,
   mkLoud,
+  mult1u,
+  att1u,
+  rnd1u,
+  slew1u,
+  out1u,
   mkPwr,
   blank2hp,
 ];

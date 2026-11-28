@@ -25,3 +25,8 @@ export { mkQnt } from './standard/mk-qnt.js';
 export { mkSlew } from './standard/mk-slew.js';
 export { mkSwitch } from './standard/mk-switch.js';
 export { mkSeq } from './standard/mk-seq.js';
+export { mult1u } from './utility/mult-1u.js';
+export { att1u } from './utility/att-1u.js';
+export { rnd1u } from './utility/rnd-1u.js';
+export { slew1u } from './utility/slew-1u.js';
+export { out1u } from './utility/out-1u.js';

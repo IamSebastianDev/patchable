@@ -101,3 +101,18 @@
     transform: perspective(2000px) rotateY(70deg);
   }
 }
+
+/* A 1U board has room for its name and its power, not for what is on it. */
+.board[data-height='1u'] {
+  & .board-name {
+    @apply top-2;
+  }
+
+  & .board-chips {
+    @apply hidden;
+  }
+
+  & .board-inlet {
+    @apply bottom-13;
+  }
+}
