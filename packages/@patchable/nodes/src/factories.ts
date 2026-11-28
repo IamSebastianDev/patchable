@@ -1,5 +1,6 @@
 // Entry point that needs Web Audio.
 export type { InputBinding } from './instance/input-binding.factory.js';
 export type { NodeFactory, NodeInstance, Params } from './instance/node-instance.factory.js';
+export { recordOutput } from './destination/record-output.js';
 export { setOutputLevel } from './destination/set-output-level.js';
 export { factories } from './registry.factory.js';

@@ -1,6 +1,6 @@
 import { derived, grain, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { Power, Settings as Cog, Volume2, VolumeX } from 'lucide';
+import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { type Settings, settingsDialog } from './settings.dialog.js';
@@ -18,6 +18,9 @@ type TopBarProps = Settings & {
   /** From 0 to 1. */
   readonly volume: Grain<number>;
   readonly onVolume: (volume: number) => void;
+  /** Whether the rack is being recorded, which it can only be while powered. */
+  readonly recording: Grain<boolean>;
+  readonly onRecord: () => void;
   /** Whether to say that nothing sounds yet. */
   readonly hint: Grain<boolean>;
 };
@@ -25,6 +28,7 @@ type TopBarProps = Settings & {
 /** What holds wherever you are: what is open, the power, how loud, and the settings. */
 export const TopBar = (props: TopBarProps) => {
   const { title, unsaved, powered, hasSupply, onPower, volume, onVolume, hint } = props;
+  const { recording, onRecord } = props;
   // What the volume was before it was muted.
   const before = grain(1);
 
@@ -65,6 +69,20 @@ export const TopBar = (props: TopBarProps) => {
           ${on('click', onPower)}
         >
           ${Icon({ src: Power })}
+        </button>
+        <button
+          type="button"
+          class="rail-button data-[recording=true]:text-danger!"
+          title="Record the rack to a file, while it is switched on"
+          data-part="record"
+          data-recording="${recording}"
+          disabled="${derived(powered, (live) => !live)}"
+          ${on('click', onRecord)}
+        >
+          <span class="grid" hidden="${recording}">${Icon({ src: Circle })}</span>
+          <span class="grid" hidden="${derived(recording, (runs) => !runs)}">
+            ${Icon({ src: Square })}
+          </span>
         </button>
         <button
           type="button"

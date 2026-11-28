@@ -12,6 +12,8 @@ const bar = () => {
   const volume = grain(0.8);
   const theme = grain<Theme>('dark');
   const unsaved = grain(false);
+  const powered = grain(false);
+  const recording = grain(false);
   const asked: string[] = [];
   const host = document.createElement('div');
   document.body.replaceChildren(host);
@@ -20,11 +22,13 @@ const bar = () => {
       TopBar({
         title: grain('Drone'),
         unsaved,
-        powered: grain(false),
+        powered,
         hasSupply: grain(true),
         onPower: () => void asked.push('power'),
         volume,
         onVolume: (level) => volume.set(level),
+        recording,
+        onRecord: () => void asked.push('record'),
         hint: grain(true),
         theme,
         onTheme: (next) => theme.set(next),
@@ -32,7 +36,7 @@ const bar = () => {
       }),
     { to: host },
   );
-  return { volume, theme, unsaved, asked };
+  return { volume, theme, unsaved, powered, recording, asked };
 };
 
 test('names the patch, and marks it while it is not saved', async () => {
@@ -84,4 +88,19 @@ test('opens the volume in a popover of its own, apart from mute', async () => {
 
   expect(popover().matches(':popover-open')).toBe(true);
   expect(volume()).toBe(0.8);
+});
+
+test('records only while powered, and shows that it does', async () => {
+  const { powered, recording, asked } = bar();
+  await expect.poll(() => part('record')).toBeTruthy();
+  const button = part('record');
+  expect(button.matches(':disabled')).toBe(true);
+
+  powered.set(true);
+  await expect.poll(() => button.matches(':disabled')).toBe(false);
+  button.click();
+  recording.set(true);
+
+  expect(asked).toEqual(['record']);
+  await expect.poll(() => button.dataset['recording']).toBe('true');
 });

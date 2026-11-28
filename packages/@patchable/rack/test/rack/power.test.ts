@@ -1,6 +1,8 @@
 import { oscillator, supplies } from '@patchable/modules';
 import { expect, test } from 'vitest';
+import { createRack } from '../../src/rack/create-rack.js';
 import { strainOf } from '../../src/power/strain-of.js';
+import { starter } from '../fixtures/starter.js';
 import { offlineRack } from '../fixtures/offline-rack.js';
 
 const [small, medium] = supplies;
@@ -186,4 +188,30 @@ test('switches every supply on with one switch, and then all off', () => {
   rack.toggleAll();
 
   expect(rack.powered()).toBe(false);
+});
+
+const settled = () => new Promise((resolve) => setTimeout(resolve, 200));
+
+test('records while powered, and ends the take with the sound', async () => {
+  const files: Blob[] = [];
+  const context = new OfflineAudioContext(2, 4800, 48_000);
+  const rack = createRack({
+    patch: starter,
+    openAudio: () => ({ context, close: () => undefined }),
+    onRecorded: (file) => files.push(file),
+  });
+
+  rack.toggleRecording();
+  expect(rack.recording()).toBe(false);
+  rack.toggleAll();
+  rack.toggleRecording();
+  expect(rack.recording()).toBe(true);
+  // Long enough for the recorder to be loaded, and later for its blocks to arrive:
+  // an offline context renders faster than either.
+  await settled();
+  await context.startRendering();
+  await settled();
+  rack.toggleAll();
+
+  expect([rack.recording(), files.map(({ type }) => type)]).toEqual([false, ['audio/wav']]);
 });

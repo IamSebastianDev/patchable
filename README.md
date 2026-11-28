@@ -1,6 +1,9 @@
 # Patchable
 
-A Eurorack-inspired Web Audio framework.
+A Eurorack-inspired Web Audio framework. The app supports Chrome only.
+
+The record button in the top bar takes down what the rack plays while it is
+switched on, and downloads it as a WAV file.
 
 The app keeps your modules, patches and preferences in the browser's IndexedDB
 (`apps/rack/src/storage`). Modules and patches are saved when you say; the rack

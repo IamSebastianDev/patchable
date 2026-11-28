@@ -15,6 +15,7 @@ import {
   type Wiring,
 } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
+import { createRecorder } from '../recording/create-recorder.js';
 import { createRackHistory } from '../history/create-rack-history.js';
 import { setOutputLevel } from '@patchable/nodes/factories';
 import { startEngine } from '../engine/start-engine.js';
@@ -36,6 +37,8 @@ type Options = {
   readonly repeat?: (tick: () => void) => () => void;
   /** How long the rack is still before that makes a step to undo. */
   readonly settle?: number;
+  /** Given each recording of the rack as a WAV file. */
+  readonly onRecorded?: (file: Blob) => void;
 };
 
 type State = {
@@ -67,6 +70,7 @@ const written = ({ modules, ...rest }: State) => ({
  */
 export const createRack = (options: Options) => {
   const { patch: initial, openAudio, repeat = eachFrame, settle = 300 } = options;
+  const recorder = createRecorder(options.onRecorded ?? (() => undefined));
   const start = opened(initial);
   const modules = grain<readonly RackModule[]>(start.modules);
   const cables = grain<readonly Cable[]>(start.cables);
@@ -366,8 +370,12 @@ export const createRack = (options: Options) => {
     tripped.update((all) => [...all.filter((id) => id !== supply), supply]);
   };
 
+  // What sounds, while anything does.
+  let audio: BaseAudioContext | undefined;
+
   const startAudio = () => {
     const { context, close } = openAudio();
+    audio = context;
     const stop = startEngine({ modules: live, cables, strain, context, repeat });
     // Squared, so that a turn is heard as evenly as it is made.
     const apply = () => setOutputLevel(context, muted() ? 0 : volume() ** 2);
@@ -382,6 +390,9 @@ export const createRack = (options: Options) => {
     );
 
     return () => {
+      // The take ends with the sound, while there is still a context to take it from.
+      recorder.stop();
+      audio = undefined;
       watch();
       follow();
       stop();
@@ -412,6 +423,8 @@ export const createRack = (options: Options) => {
     setVolume: (turned: number) => volume.set(Math.min(1, Math.max(0, turned))),
     toggleAll,
     mute: (on: boolean) => muted.set(on),
+    recording: recorder.recording,
+    toggleRecording: () => recorder.toggle(audio),
     /** Whether there is a supply to switch. */
     hasSupply: derived(modules, () => units().length > 0),
     modules: readonly(modules),

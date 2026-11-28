@@ -46,6 +46,8 @@ export const App = () => html`
           rack.setVolume(volume);
           prefer({ volume });
         },
+        recording: rack.recording,
+        onRecord: rack.toggleRecording,
         hint: derived(
           combined([preferences, rack.powered]),
           ([{ heard }, powered]) => !heard && !powered,
