@@ -54,7 +54,7 @@ const knobs = [
     id: 'tune',
     text: 'pitch',
     x: 46,
-    y: 143,
+    y: 130,
     size: 42,
     cap: 'signal',
     min: -36,
@@ -65,7 +65,7 @@ const knobs = [
     id: 'harmonics',
     text: 'harmonics',
     x: 134,
-    y: 143,
+    y: 130,
     size: 42,
     cap: 'teal',
     min: 0,
@@ -76,7 +76,7 @@ const knobs = [
     id: 'timbre',
     text: 'timbre',
     x: 36,
-    y: 201,
+    y: 186,
     size: 30,
     cap: 'mustard',
     min: 0,
@@ -87,7 +87,7 @@ const knobs = [
     id: 'morph',
     text: 'morph',
     x: 144,
-    y: 201,
+    y: 186,
     size: 30,
     cap: 'mustard',
     min: 0,
@@ -104,19 +104,19 @@ const amounts = [
 ];
 
 const jacks = [
-  ['model_cv', 'in', 'model', 22, 296],
-  ['timbre_cv', 'in', 'timbre', 56, 296],
-  ['fm_cv', 'in', 'fm', 90, 296],
-  ['morph_cv', 'in', 'morph', 124, 296],
-  ['harmonics_cv', 'in', 'harm', 158, 296],
-  ['trig', 'in', 'trig', 22, 351],
-  ['voct', 'in', 'v/oct', 56, 351],
-  ['out', 'out', 'out', 124, 351],
-  ['aux', 'out', 'aux', 158, 351],
+  ['model_cv', 'in', 'model', 22, 280],
+  ['timbre_cv', 'in', 'timbre', 56, 280],
+  ['fm_cv', 'in', 'fm', 90, 280],
+  ['morph_cv', 'in', 'morph', 124, 280],
+  ['harmonics_cv', 'in', 'harm', 158, 280],
+  ['trig', 'in', 'trig', 22, 340],
+  ['voct', 'in', 'v/oct', 56, 340],
+  ['out', 'out', 'out', 124, 340],
+  ['aux', 'out', 'aux', 158, 340],
 ] as const;
 
 /** The lamps stand in a column, each between the two models it can mean. */
-const rows = pitched.map((model, index) => ({ model, other: noisy[index]!, y: 32 + index * 11 }));
+const rows = pitched.map((model, index) => ({ model, other: noisy[index]!, y: 30 + index * 10 }));
 
 /**
  * One voice, several instruments, after Plaits by Mutable Instruments: pick a
@@ -133,23 +133,23 @@ export const weaves: ModuleSpec = withParts(parts)({
   color: 'chalk',
   finish: 'porcelain',
   controls: [
-    strand('strand1', 143, 30, 1.4),
-    strand('strand2', 143, -30, 1),
-    strand('strand3', 201, 18, 1),
-    strand('strand4', 201, -18, 1.4),
+    strand('strand1', 130, 30, 1.4),
+    strand('strand2', 130, -30, 1),
+    strand('strand3', 186, 18, 1),
+    strand('strand4', 186, -18, 1.4),
     {
       id: 'outputs',
       kind: 'decal',
       shape: 'square',
       x: 141,
-      y: 346,
+      y: 332,
       size: 70,
-      height: 44,
+      height: 52,
       rounding: 30,
       color: 'coal',
     },
     { ...label('title', 'weaves', 90, 15, 17), color: 'coal' },
-    label('maker', 'Nada Instruments', 90, 372, 7),
+    label('maker', 'Nada Instruments', 90, 370, 7),
     ...rows.flatMap(({ model, other, y }, index): ModuleSpec['controls'] => [
       {
         id: `lamp${index + 1}`,
@@ -164,8 +164,8 @@ export const weaves: ModuleSpec = withParts(parts)({
       { ...label(`${model}_name`, model, 63, y + 1, 8), color: 'moss' },
       { ...label(`${other}_name`, other, 117, y + 1, 8), color: 'signal' },
     ]),
-    { id: 'pitched', kind: 'button', size: 24, x: 24, y: 70 },
-    { id: 'noisy', kind: 'button', size: 24, x: 156, y: 70 },
+    { id: 'pitched', kind: 'button', size: 24, x: 24, y: 65 },
+    { id: 'noisy', kind: 'button', size: 24, x: 156, y: 65 },
     ...knobs.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
       { ...knob, kind: 'knob' },
       label(`${knob.id}_name`, text, knob.x, knob.y + knob.size / 2 + 12),
@@ -174,7 +174,7 @@ export const weaves: ModuleSpec = withParts(parts)({
       id: 'decay',
       kind: 'knob',
       x: 90,
-      y: 188,
+      y: 174,
       size: 24,
       min: 0.02,
       max: 4,
@@ -182,15 +182,15 @@ export const weaves: ModuleSpec = withParts(parts)({
       curve: 'exp',
       format: 'time',
     },
-    label('decay_name', 'decay', 90, 209, 8),
-    { id: 'drone', kind: 'button', shape: 'square', mode: 'toggle', default: true, x: 90, y: 226 },
-    label('drone_name', 'drone', 90, 243, 8),
+    label('decay_name', 'decay', 90, 195, 8),
+    { id: 'drone', kind: 'button', shape: 'square', mode: 'toggle', default: true, x: 90, y: 212 },
+    label('drone_name', 'drone', 90, 230, 8),
     ...amounts.flatMap(({ id, text, x }): ModuleSpec['controls'] => [
-      { id, kind: 'knob', x, y: 258, size: 18, min: -1, max: 1, default: 0 },
-      label(`${id}_name`, text, x, 273, 7),
+      { id, kind: 'knob', x, y: 244, size: 18, min: -1, max: 1, default: 0 },
+      label(`${id}_name`, text, x, 260, 7),
     ]),
     ...jacks.flatMap(([id, dir, text, x, y]): ModuleSpec['controls'] => {
-      const name = label(`${id}_name`, text, x, y === 296 ? 313 : 333, 8);
+      const name = label(`${id}_name`, text, x, y === 280 ? 298 : 320, 8);
 
       return [{ id, kind: 'jack', dir, x, y }, dir === 'out' ? { ...name, color: 'chalk' } : name];
     }),
