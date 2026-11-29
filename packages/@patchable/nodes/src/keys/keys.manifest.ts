@@ -26,7 +26,7 @@ export const keys = {
     k11: key,
     k12: key,
     k13: key,
-    octave: { type: 'value', default: 0, min: -4, max: 4 },
+    octave: { type: 'value', cv: true, default: 0, min: -4, max: 4 },
   },
   outputs: { pitch: { type: 'sig' }, gate: pulse, trigger: pulse },
 } as const satisfies NodeManifest;

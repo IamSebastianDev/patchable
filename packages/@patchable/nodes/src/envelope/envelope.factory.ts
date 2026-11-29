@@ -20,6 +20,8 @@ export const createEnvelope: NodeFactory = (context, params = {}) => {
     TIMES.map((name) => [name, Number(params[name] ?? envelope.inputs[name].default)]),
   );
   let node: AudioWorkletNode | undefined;
+  // What the signals added to each setting gather in, until there is a processor.
+  const added = new Map(TIMES.map((name) => [name, new GainNode(context)]));
   let disposed = false;
 
   const insert = async () => {
@@ -28,6 +30,7 @@ export const createEnvelope: NodeFactory = (context, params = {}) => {
 
     node = new AudioWorkletNode(context, ENVELOPE_PROCESSOR, { outputChannelCount: [1] });
     settings.forEach((value, name) => (node!.parameters.get(name)!.value = value));
+    added.forEach((gathered, name) => gathered.connect(node!.parameters.get(name)!));
     gate.connect(node).connect(out);
   };
   const ready = insert();
@@ -38,8 +41,9 @@ export const createEnvelope: NodeFactory = (context, params = {}) => {
       const param = node?.parameters.get(name);
       if (param) param.value = Number(value);
     },
-    // A wire from a knob carries no signal, as its setter does the work.
-    connect: () => undefined,
+    // A wire from a knob carries no signal, as its setter does the work. A signal is
+    // added to what the knob says.
+    connect: (source: AudioNode) => void source.connect(added.get(name)!),
   });
 
   const dispose = () => {
@@ -49,6 +53,7 @@ export const createEnvelope: NodeFactory = (context, params = {}) => {
     // oxlint-disable-next-line unicorn/require-post-message-target-origin
     node?.port.postMessage('stop');
     node?.disconnect();
+    added.forEach((gathered) => gathered.disconnect());
     gate.disconnect();
     out.disconnect();
   };

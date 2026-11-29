@@ -1,7 +1,7 @@
 import type { NodeManifest } from '@patchable/spec';
 
 const signal = { type: 'sig' } as const;
-const setting = { type: 'value', default: 0 } as const;
+const setting = { type: 'value', cv: true, default: 0 } as const;
 
 /** A tone on `p1` hertz above A3, to start from. */
 const starter = `// Runs once, to set up. The function returned runs once per sample.
@@ -26,7 +26,8 @@ return () => {
  * `plot(a, b)` and `bars(values)`, for a display wired to `view`: text, one or
  * two lists of levels from -1 to 1 drawn as lines, or levels from 0 to 1 side by
  * side. The latest of them is what shows. A number returned is `out1`. A switch wired to a
- * value gives it the number of its position, from 0.
+ * value gives it the number of its position, from 0, and a signal wired to one is
+ * added to it.
  */
 export const firmware = {
   type: 'firmware',

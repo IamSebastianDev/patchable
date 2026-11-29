@@ -72,7 +72,10 @@ export const processorNode = (options: Processor) => {
     type === 'sig' ? [port] : [],
   );
   const ranges = ports.flatMap(([port, input]) =>
-    'cv' in input && input.cv ? [[port, input.min, input.max]] : [],
+    // One without a range may be anything, as a knob of no known kind may.
+    'cv' in input && input.cv && input.min !== undefined && input.max !== undefined
+      ? [[port, input.min, input.max]]
+      : [],
   );
   const held = Object.entries(manifest.outputs).flatMap(([port, { type }]) =>
     type === 'sound' ? [port] : [],

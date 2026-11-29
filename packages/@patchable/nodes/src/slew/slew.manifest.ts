@@ -7,8 +7,8 @@ export const slew = {
   draw: 5,
   inputs: {
     in: { type: 'sig' },
-    rise: { type: 'value', default: 0.1, min: 0, max: 10 },
-    fall: { type: 'value', default: 0.1, min: 0, max: 10 },
+    rise: { type: 'value', cv: true, default: 0.1, min: 0, max: 10 },
+    fall: { type: 'value', cv: true, default: 0.1, min: 0, max: 10 },
   },
   outputs: { out: { type: 'sig' } },
 } as const satisfies NodeManifest;

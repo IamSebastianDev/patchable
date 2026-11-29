@@ -2,7 +2,7 @@ import type { NodeManifest } from '@patchable/spec';
 
 const signal = { type: 'sig' } as const;
 const gate = { type: 'sig', gate: true } as const;
-const seconds = { type: 'value', min: 0.0004, max: 20 } as const;
+const seconds = { type: 'value', cv: true, min: 0.0004, max: 20 } as const;
 
 /** How the gate is heeded, in the order a switch steps through them. */
 const modes = ['gate', 'trig'] as const;
@@ -29,9 +29,9 @@ export const contour = {
     releaseCv: signal,
     attack: { ...seconds, default: 0.01 },
     decay: { ...seconds, default: 0.3 },
-    sustain: { type: 'value', default: 0.6, min: 0, max: 1 },
+    sustain: { type: 'value', cv: true, default: 0.6, min: 0, max: 1 },
     release: { ...seconds, default: 0.5 },
-    shape: { type: 'value', default: 0.5, min: 0, max: 1 },
+    shape: { type: 'value', cv: true, default: 0.5, min: 0, max: 1 },
     mode: { type: 'enum', options: modes, default: 'gate' },
   },
   outputs: {

@@ -10,7 +10,12 @@ export const ENVELOPE_PROCESSOR = 'patchable-envelope';
 export const envelopeSource = `
 registerProcessor('${ENVELOPE_PROCESSOR}', class extends AudioWorkletProcessor {
   static get parameterDescriptors() {
-    return ['attack', 'decay', 'sustain', 'release'].map((name) => ({ name, automationRate: 'k-rate' }));
+    // A signal added to one is held within what it may be.
+    return [['attack', 0.001, 10], ['decay', 0.001, 10], ['sustain', 0, 1], ['release', 0.001, 10]].map(
+      ([name, minValue, maxValue]) =>
+        // A default has to be within its range to be taken.
+        ({ name, minValue, maxValue, defaultValue: minValue, automationRate: 'k-rate' }),
+    );
   }
 
   constructor() {

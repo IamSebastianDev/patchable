@@ -1,6 +1,6 @@
 import type { NodeManifest } from '@patchable/spec';
 
-const step = { type: 'value', default: 0, min: 0, max: 48 } as const;
+const step = { type: 'value', cv: true, default: 0, min: 0, max: 48 } as const;
 const gate = { type: 'sig', gate: true } as const;
 
 /**
@@ -15,7 +15,7 @@ export const steps = {
   inputs: {
     position: { type: 'sig' },
     pulse: gate,
-    from: { type: 'value', default: 1, min: 1, max: 13 },
+    from: { type: 'value', cv: true, default: 1, min: 1, max: 13 },
     step1: step,
     step2: step,
     step3: step,

@@ -12,8 +12,8 @@ export const scope = {
   inputs: {
     a: { type: 'sig' },
     b: { type: 'sig' },
-    time: { type: 'value', default: 0.02, min: 0.001, max: 10 },
-    trigger: { type: 'value', default: 0, min: -1, max: 1 },
+    time: { type: 'value', cv: true, default: 0.02, min: 0.001, max: 10 },
+    trigger: { type: 'value', cv: true, default: 0, min: -1, max: 1 },
   },
   outputs: { trace: { type: 'view' } },
 } as const satisfies NodeManifest;

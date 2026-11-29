@@ -19,7 +19,7 @@ export type InputPort =
   | {
       readonly type: 'param' | 'value';
       // For a value: a signal wired to it adds to it, in its own units, and the
-      // sum is held within `min` and `max`.
+      // sum is held within `min` and `max`, where it has them.
       readonly cv?: boolean;
       readonly default?: number;
       readonly min?: number;

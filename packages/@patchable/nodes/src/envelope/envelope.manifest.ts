@@ -10,10 +10,10 @@ export const envelope = {
   draw: 10,
   inputs: {
     gate: { type: 'sig', gate: true },
-    attack: { type: 'value', default: 0.01, min: 0.001, max: 10 },
-    decay: { type: 'value', default: 0.2, min: 0.001, max: 10 },
-    sustain: { type: 'value', default: 0.5, min: 0, max: 1 },
-    release: { type: 'value', default: 0.3, min: 0.001, max: 10 },
+    attack: { type: 'value', cv: true, default: 0.01, min: 0.001, max: 10 },
+    decay: { type: 'value', cv: true, default: 0.2, min: 0.001, max: 10 },
+    sustain: { type: 'value', cv: true, default: 0.5, min: 0, max: 1 },
+    release: { type: 'value', cv: true, default: 0.3, min: 0.001, max: 10 },
   },
   outputs: { out: { type: 'sig' } },
 } as const satisfies NodeManifest;
