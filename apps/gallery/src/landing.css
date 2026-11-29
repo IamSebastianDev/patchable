@@ -9,6 +9,8 @@
   align-items: center;
   gap: clamp(1.75rem, 5vw, 4rem);
   position: relative;
+  /* The rack asks how much room the hero has, rather than the window. */
+  container: hero / inline-size;
 
   &::before {
     content: '';
@@ -30,7 +32,7 @@
   }
 
   & > .landing-rack-slot {
-    flex: 1.4 1 30rem;
+    flex: 1.4 1 37rem;
   }
 }
 
@@ -87,6 +89,28 @@
   border: 1px solid var(--aurora-border-subtle);
   border-radius: 0.8rem;
   background: var(--color-rack);
+}
+
+/* Closer than a rack on its own, so that this one fits beside the words. */
+.landing-rack-stage [data-part='stage'] {
+  padding: 0.5rem;
+}
+
+/*
+ * A phone has no room for it, and a rack that must be scrolled about with a thumb
+ * cannot be played: where it does not fit whole, or a small screen is held on its
+ * side, it is not shown.
+ */
+@container hero (width < 37rem) {
+  .landing-rack-slot {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) and (height < 32rem) {
+  .landing-rack-slot {
+    display: none;
+  }
 }
 
 .landing-rack > p {
