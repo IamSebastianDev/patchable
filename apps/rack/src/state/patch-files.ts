@@ -10,6 +10,7 @@ import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
+import { currentSource } from './current-source.js';
 import { fromKept } from './from-kept.js';
 import { library } from './library.js';
 import { rack } from './rack.js';
@@ -97,7 +98,8 @@ const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sound
  * into the library, so that it is still there after a reload.
  */
 const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
-  if (specOf(source)) return [source, source] as const;
+  const current = currentSource(source);
+  if (specOf(current)) return [source, current] as const;
 
   // What a built-in or a folder goes by is not to be taken in the library.
   const id = /^(builtin|folder):/.test(source) ? undefined : source;

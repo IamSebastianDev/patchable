@@ -1,6 +1,6 @@
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkRipples } from '../../src/standard/mk-ripples.js';
+import { wakes } from '../../src/standard/wakes.js';
 
 const RATE = 48_000;
 
@@ -16,7 +16,7 @@ type Options = {
 /** The last half of half a second: how loud it is, and how high. */
 const heard = async ({ out = 'lp4', settings = {}, tone, volts = {} }: Options = {}) => {
   const context = new OfflineAudioContext(1, RATE / 2, RATE);
-  const module = instantiate(mkRipples, context);
+  const module = instantiate(wakes, context);
   Object.entries(settings).forEach(([control, value]) => module.set(control, value));
 
   const feed = (jack: string, source: AudioScheduledSourceNode, level = 1) => {

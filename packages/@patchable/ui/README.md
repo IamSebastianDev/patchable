@@ -59,7 +59,8 @@ makes the triggers a cloud of grains wants, and `crossfade` blends two signals.
 A `line` is printed from an SVG path, so rings, frames and curves are all it. A
 button or slider with a `lamp` naming an LED shows that LED's light inside
 itself, a button with a clear cap. A `bipolar` LED takes a second colour below
-zero. The `gilt` finish is a black panel printed in gold.
+zero. The `gilt` finish is a black panel printed in gold, and `porcelain` a white
+one with dark plates and fluted black knobs.
 
 An LED may sit `behind` a decal, image or line, which then is thin pale material
 in that shape: the LED is a soft pool of light seen only through it, and several
