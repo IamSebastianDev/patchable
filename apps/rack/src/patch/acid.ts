@@ -4,7 +4,7 @@ import {
   mkDelay,
   mkDrum,
   mkFltr,
-  mkLoud,
+  grundtonOut,
   mkMix,
   mkPwr,
   mkScope,
@@ -123,7 +123,7 @@ export const acid: RackPatch = {
       row: 2,
       values: { level1: 0.3, level2: 0.8, level3: 0.18, level4: 0.35, main: 0.8 },
     }),
-    mounted({ id: 'out', spec: mkLoud, x: 58, row: 2, values: { volume: 0.3 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 58, row: 2, values: { volume: 0.3 } }),
   ],
   cables: [
     time('clock.one', 'sequoia.clock'),
@@ -148,6 +148,6 @@ export const acid: RackPatch = {
     drums('kick.out', 'mix.in2'),
     drums('hat.out', 'mix.in3'),
     drums('clap.out', 'mix.in4'),
-    drums('mix.out', 'out.l'),
+    drums('mix.out', 'out.in_l'),
   ],
 };

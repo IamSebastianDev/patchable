@@ -1,4 +1,13 @@
-import { mkClk, drizzle, mkLfo, mkLoud, mkMix, mkPwr, mkSample, mkSeq } from '@patchable/modules';
+import {
+  mkClk,
+  drizzle,
+  mkLfo,
+  grundtonOut,
+  mkMix,
+  mkPwr,
+  mkSample,
+  mkSeq,
+} from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
@@ -78,7 +87,7 @@ export const clouds: RackPatch = {
     }),
     mounted({ id: 'left', spec: mkMix, x: 36, row: 1, values: levels }),
     mounted({ id: 'right', spec: mkMix, x: 44, row: 1, values: levels }),
-    mounted({ id: 'out', spec: mkLoud, x: 52, row: 1, values: { volume: 0.75 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 52, row: 1, values: { volume: 0.75 } }),
   ],
   cables: [
     notesCable('clock.one', 'melody.clock'),
@@ -95,7 +104,7 @@ export const clouds: RackPatch = {
     stereo('choir.out_l', 'left.in2'),
     stereo('echoes.out_r', 'right.in1'),
     stereo('choir.out_r', 'right.in2'),
-    stereo('left.out', 'out.l'),
-    stereo('right.out', 'out.r'),
+    stereo('left.out', 'out.in_l'),
+    stereo('right.out', 'out.in_r'),
   ],
 };

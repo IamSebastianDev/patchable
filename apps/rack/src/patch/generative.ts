@@ -5,7 +5,7 @@ import {
   mkDelay,
   mkFltr,
   mkLfo,
-  mkLoud,
+  grundtonOut,
   mkMix,
   mkNoise,
   mkPwr,
@@ -147,7 +147,7 @@ export const generative: RackPatch = {
       values: { time: ECHO, feedback: 0.45, mix: 0.35, tone: 2800 },
     }),
     mounted({ id: 'room', spec: mkVerb, x: 50, row: 2, values: { decay: 3.5, mix: 0.35 } }),
-    mounted({ id: 'out', spec: mkLoud, x: 56, row: 2, values: { volume: 0.35 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 56, row: 2, values: { volume: 0.35 } }),
   ],
   cables: [
     // The rhythm: a division at a time, moved on every eighth pulse.
@@ -189,7 +189,7 @@ export const generative: RackPatch = {
 
     cable('mix.out', 'echo.in', 'rose'),
     cable('echo.out', 'room.in', 'rose'),
-    cable('echo.out', 'out.l', 'rose'),
-    cable('room.out', 'out.r', 'rose'),
+    cable('echo.out', 'out.in_l', 'rose'),
+    cable('room.out', 'out.in_r', 'rose'),
   ],
 };

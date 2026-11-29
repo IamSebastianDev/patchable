@@ -8,7 +8,7 @@ export { output } from './output/output.js';
 export { supplies } from './supply/supplies.js';
 export { vca } from './vca/vca.js';
 export { mkFltr } from './standard/mk-fltr.js';
-export { mkLoud } from './standard/mk-loud.js';
+export { grundtonOut } from './grundton/grundton-out.js';
 export { mkNoise } from './standard/mk-noise.js';
 export { mkPwr } from './standard/mk-pwr.js';
 export { mkSnd } from './standard/mk-snd.js';

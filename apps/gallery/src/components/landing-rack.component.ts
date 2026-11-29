@@ -1,5 +1,5 @@
 import { html, mounted } from '@grainular/nord';
-import { chimes, mkLoud, mkPwr, mkSeq } from '@patchable/modules';
+import { chimes, grundtonOut, mkPwr, mkSeq } from '@patchable/modules';
 import { createRack, openLiveAudio, type RackPatch } from '@patchable/rack';
 import { RackCase } from '@patchable/ui';
 
@@ -32,13 +32,13 @@ const patch: RackPatch = {
       // Four notes ring on at once.
       choices: { 'voices_pick.keep': JSON.stringify({ bank: 0, at: [2, 0] }) },
     },
-    { id: 'output', spec: mkLoud, at: { x: 32, row: 0 } },
+    { id: 'output', spec: grundtonOut, at: { x: 32, row: 0 } },
   ],
   cables: [
     { ...cable('melody', 'cv', 'chimes', 'voct'), color: 'mustard' },
     { ...cable('melody', 'gate', 'chimes', 'strum'), color: 'plum' },
-    { ...cable('chimes', 'odd', 'output', 'l'), color: 'teal' },
-    { ...cable('chimes', 'even', 'output', 'r'), color: 'signal' },
+    { ...cable('chimes', 'odd', 'output', 'in_l'), color: 'teal' },
+    { ...cable('chimes', 'even', 'output', 'in_r'), color: 'signal' },
   ],
 };
 

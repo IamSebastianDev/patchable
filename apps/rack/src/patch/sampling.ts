@@ -1,4 +1,4 @@
-import { mkClk, mkDelay, mkLoud, mkMix, mkPwr, mkSample, mkSeq } from '@patchable/modules';
+import { mkClk, mkDelay, grundtonOut, mkMix, mkPwr, mkSample, mkSeq } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
@@ -90,7 +90,7 @@ export const sampling: RackPatch = {
       row: 1,
       values: { level1: 0.8, level2: 0.55, level3: 0, level4: 0, main: 0.8 },
     }),
-    mounted({ id: 'out', spec: mkLoud, x: 78, row: 1, values: { volume: 0.55 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 78, row: 1, values: { volume: 0.55 } }),
   ],
   cables: [
     time('clock.quarter', 'kick.trig'),
@@ -115,6 +115,6 @@ export const sampling: RackPatch = {
     chop('voice.out', 'drums.in4'),
 
     drum('drums.out', 'mix.in1'),
-    drum('mix.out', 'out.l'),
+    drum('mix.out', 'out.in_l'),
   ],
 };

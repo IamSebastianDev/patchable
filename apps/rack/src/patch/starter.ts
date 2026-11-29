@@ -1,4 +1,4 @@
-import { blank2hp, mkFltr, mkLoud, mkNoise, mkPwr, mkSnd, mkVlt } from '@patchable/modules';
+import { blank2hp, mkFltr, grundtonOut, mkNoise, mkPwr, mkSnd, mkVlt } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
@@ -25,13 +25,13 @@ export const starter: RackPatch = {
     mounted({ id: 'clock', spec: mkNoise, x: 30, values: { knoblfofreq: 1.04 } }),
     mounted({ id: 'blank', spec: blank2hp, x: 36 }),
     mounted({ id: 'vca', spec: mkVlt, x: 38, values: { level: 0.49 } }),
-    mounted({ id: 'out', spec: mkLoud, x: 44, values: { volume: 0.2 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 44, values: { volume: 0.2 } }),
   ],
   cables: [
     cable('vco.outsaw', 'filter.in1'),
     cable('drift.outlfo', 'vco.incv'),
     cable('filter.out1', 'vca.in'),
-    cable('vca.out', 'out.l'),
+    cable('vca.out', 'out.in_l'),
     cable('clock.outlfo', 'vca.cv'),
     cable('drift.outnoise', 'filter.in2'),
   ],

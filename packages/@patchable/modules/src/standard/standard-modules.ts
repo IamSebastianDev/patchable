@@ -23,7 +23,7 @@ import { mkDrum } from './mk-drum.js';
 import { mkFltr } from './mk-fltr.js';
 import { mkLfo } from './mk-lfo.js';
 import { mkKeys } from './mk-keys.js';
-import { mkLoud } from './mk-loud.js';
+import { grundtonOut } from '../grundton/grundton-out.js';
 import { mkMidi } from './mk-midi.js';
 import { weaves } from './weaves.js';
 import { mkMix } from './mk-mix.js';
@@ -80,7 +80,7 @@ export const standardModules: readonly ModuleSpec[] = [
   drizzle,
   limiter,
   mkScope,
-  mkLoud,
+  grundtonOut,
   mult1u,
   att1u,
   rnd1u,

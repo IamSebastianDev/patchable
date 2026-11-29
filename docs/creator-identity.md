@@ -162,7 +162,7 @@ is German for the fundamental tone.
 | Header and footer | Name on the white header, overtones below; maker at the foot |
 | Linework          | The fundamental and its second and third harmonic; one rule  |
 | Layout grid       | Jack rows at 284 and 332, outputs on plates                  |
-| Module names      | The plain word for what it does: Oscillator, Filter, Amp     |
+| Module names      | Grundton and a plain word, titled by the word: Grundton Out  |
 
 Left alone, `graphite` has black caps and a second ink too dark to see on it. So
 pick `chalk` on each knob, switch, button, lamp, output plate and printed shape.
@@ -201,13 +201,15 @@ ones around `y: 188`.
 
 ### The modules
 
+In so far: Grundton Out, which took the place of MK LOUD. Its source in
+`modules/src/grundton/` draws the overtones with `overtones(width)`.
+
 Planned, with what each comes from: MIDI (MK MIDI), Clock (MK CLK), Sequencer
 (MK SEQ), Oscillator (MK SND), Noise (MK NOISE), Filter (MK FLTR), Amp (MK VLT),
 Envelope, LFO (MK LFO), Mixer (MK MIX), Attenuverter (MK ATT), Delay (MK DELAY),
-Reverb (MK VERB), Output (MK LOUD) and Power (MK PWR).
+Reverb (MK VERB) and Power (MK PWR).
 
-Names have to be unique, and there is a `Sequencer` already. Neither 1U panels nor
-a panel too busy for the rule at 250 has been designed.
+Neither 1U panels nor a panel too busy for the rule at 250 has been designed.
 
 ## A suggested order
 
