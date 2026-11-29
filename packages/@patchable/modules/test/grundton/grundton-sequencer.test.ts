@@ -1,14 +1,26 @@
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkSeq } from '../../src/standard/mk-seq.js';
+import { grundtonSequencer } from '../../src/grundton/grundton-sequencer.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
-/** A second of one of its outputs, read at the times asked. */
+/** A second of one of its outputs, read at the times asked, five steps a second. */
 const play = async (out: string, set: Record<string, number>, times: readonly number[]) => {
   const context = offline();
-  const module = instantiate(mkSeq, context);
-  // Five steps a second: 75 beats a minute, four steps to a beat.
-  Object.entries({ tempo: 75, ...set }).forEach(([control, value]) => module.set(control, value));
+  const module = instantiate(grundtonSequencer, context);
+  Object.entries(set).forEach(([control, value]) => module.set(control, value));
+
+  // An outside clock, on for the first half of each fifth of a second.
+  const buffer = new AudioBuffer({ length: SAMPLE_RATE, sampleRate: SAMPLE_RATE });
+  buffer.copyToChannel(
+    Float32Array.from({ length: SAMPLE_RATE }, (_, at) => ((at / SAMPLE_RATE) % 0.2 < 0.1 ? 1 : 0)),
+    0,
+  );
+  const inlet = module.inlet('clock');
+  inlet.occupy();
+  const source = new AudioBufferSourceNode(context, { buffer });
+  source.connect(inlet.node);
+  source.start();
+
   module.connect(out, context.destination);
   await module.ready;
   const samples = (await context.startRendering()).getChannelData(0);

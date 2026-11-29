@@ -40,7 +40,7 @@ export { mkSample } from './standard/mk-sample.js';
 export { mkMidi } from './standard/mk-midi.js';
 export { mkKeys } from './standard/mk-keys.js';
 export { wakes } from './standard/wakes.js';
-export { mkSeq } from './standard/mk-seq.js';
+export { grundtonSequencer } from './grundton/grundton-sequencer.js';
 export { mult1u } from './utility/mult-1u.js';
 export { att1u } from './utility/att-1u.js';
 export { rnd1u } from './utility/rnd-1u.js';

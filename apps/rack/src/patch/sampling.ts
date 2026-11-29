@@ -5,7 +5,7 @@ import {
   grundtonMixer,
   grundtonPower,
   mkSample,
-  mkSeq,
+  grundtonSequencer,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
@@ -15,7 +15,7 @@ const TEMPO = 100;
 /** A dotted eighth, which the echo repeats at. */
 const ECHO = (60 / TEMPO) * 0.75;
 
-/** What MK SEQ's eight steps hold: a note for each, and which of them sound. */
+/** What the sequencer's eight steps hold: a note for each, and which of them sound. */
 const pattern = (notes: readonly number[], on: readonly number[]) =>
   Object.fromEntries(
     notes.flatMap((note, index) => [
@@ -31,7 +31,7 @@ const sixteenths = pattern(flat, [1, 0, 1, 1, 1, 0, 1, 1]);
 /** A minor line, in semitones above the C the harp is brought down to. */
 const melody = pattern([0, 7, 3, 10, 12, 7, 15, 10], [1, 1, 0, 1, 1, 0, 1, 1]);
 /**
- * Not notes: MK SEQ holds whole semitones, so each is a twelfth of the way into
+ * Not notes: the sequencer holds whole semitones, so each is a twelfth of the way into
  * the vocal. These are among those where there is singing straight away; 4, 7
  * and 10 begin in silence.
  */
@@ -66,10 +66,10 @@ export const sampling: RackPatch = {
   modules: [
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
     mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO } }),
-    mounted({ id: 'claps', spec: mkSeq, x: 10, values: backbeat }),
-    mounted({ id: 'hats', spec: mkSeq, x: 22, values: sixteenths }),
-    mounted({ id: 'melody', spec: mkSeq, x: 34, values: melody }),
-    mounted({ id: 'chops', spec: mkSeq, x: 46, values: slices }),
+    mounted({ id: 'claps', spec: grundtonSequencer, x: 10, values: backbeat }),
+    mounted({ id: 'hats', spec: grundtonSequencer, x: 22, values: sixteenths }),
+    mounted({ id: 'melody', spec: grundtonSequencer, x: 34, values: melody }),
+    mounted({ id: 'chops', spec: grundtonSequencer, x: 46, values: slices }),
     mounted({
       id: 'echo',
       spec: mkDelay,

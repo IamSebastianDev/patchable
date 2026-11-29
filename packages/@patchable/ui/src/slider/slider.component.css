@@ -3,6 +3,7 @@
 
 /* Centred on its place by the track, however long that is. */
 .slider {
+  --cap-height: --spacing(3);
   translate: -50% calc(var(--length) / -2);
 }
 
@@ -23,11 +24,51 @@
 }
 
 .slider-cap {
-  @apply bg-knob absolute inset-x-0 h-3 rounded-sm;
-  top: calc((1 - var(--at)) * (var(--length) - --spacing(3)));
+  @apply bg-knob absolute inset-x-0 rounded-sm;
+  height: var(--cap-height);
+  top: calc((1 - var(--at)) * (var(--length) - var(--cap-height)));
 
   &::after {
     @apply bg-knob-pointer absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2;
     content: '';
+  }
+}
+
+/*
+ * Upright: a thin slot with no scale, and a tall narrow cap with a line across
+ * it and its light above that. Whatever the finish, so named with more weight.
+ */
+.slider[data-style='upright'] {
+  --cap-height: --spacing(5);
+
+  & .slider-track {
+    width: --spacing(3);
+
+    &::before {
+      width: --spacing(0.5);
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  & .slider-cap {
+    @apply inset-x-0.5 rounded-xs;
+    background: linear-gradient(
+      90deg,
+      var(--color-knob-highlight),
+      var(--color-knob) 45%,
+      var(--color-knob-edge)
+    );
+    box-shadow: 1px 3px 4px color-mix(in srgb, var(--color-shade) 60%, transparent);
+
+    &::after {
+      @apply h-0.5;
+    }
+  }
+
+  & .slider-light {
+    @apply top-1/4 size-1.25;
   }
 }

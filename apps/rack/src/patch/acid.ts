@@ -8,7 +8,7 @@ import {
   grundtonMixer,
   grundtonPower,
   mkScope,
-  mkSeq,
+  grundtonSequencer,
   mkSlew,
   grundtonOscillator,
   grundtonAmp,
@@ -32,7 +32,7 @@ const line = Object.fromEntries(
   ]),
 );
 
-/** MK SEQ counts eighths here, so its third and seventh steps are beats two and four. */
+/** The sequencer counts eighths here, so its third and seventh steps are beats two and four. */
 const backbeat = Object.fromEntries(
   notes.map((_, index) => [`on${index + 1}`, index === 2 || index === 6 ? 1 : 0]),
 );
@@ -108,7 +108,7 @@ export const acid: RackPatch = {
     mounted({ id: 'kick', spec: mkDrum, x: 6, row: 2, values: { sound: KICK, decay: 1.5 } }),
     mounted({ id: 'hat', spec: mkDrum, x: 14, row: 2, values: { sound: HAT, decay: 0.8 } }),
     mounted({ id: 'clap', spec: mkDrum, x: 22, row: 2, values: { sound: CLAP } }),
-    mounted({ id: 'backbeat', spec: mkSeq, x: 30, row: 2, values: backbeat }),
+    mounted({ id: 'backbeat', spec: grundtonSequencer, x: 30, row: 2, values: backbeat }),
     mounted({
       id: 'echo',
       spec: mkDelay,

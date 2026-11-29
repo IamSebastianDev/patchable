@@ -5,6 +5,7 @@ import { decalShapes } from '../look/decal-shapes.js';
 import { displayStyles } from '../look/display-styles.js';
 import { jackStyles } from '../look/jack-styles.js';
 import { knobStyles } from '../look/knob-styles.js';
+import { sliderStyles } from '../look/slider-styles.js';
 import { labelStyles } from '../look/label-styles.js';
 import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
@@ -96,7 +97,12 @@ const lamp = v.optional(IdSchema);
  */
 export const ControlSchema = v.variant('kind', [
   v.strictObject({ kind: v.literal('knob'), ...range, style: dial }),
-  v.strictObject({ kind: v.literal('slider'), ...range, lamp }),
+  v.strictObject({
+    kind: v.literal('slider'),
+    ...range,
+    lamp,
+    style: v.optional(v.picklist(sliderStyles)),
+  }),
   v.strictObject({
     kind: v.literal('switch'),
     ...base,

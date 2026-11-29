@@ -53,6 +53,7 @@ const builders: {
   slider: (spec, create) => ({
     ...range({ kind: 'slider', spec, create }),
     lamp: create(spec.kind === 'slider' ? spec.lamp : undefined),
+    style: create(spec.kind === 'slider' ? spec.style : undefined),
   }),
   switch: (spec, create) => ({
     kind: 'switch',

@@ -48,7 +48,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   slider: (model) => ({
     kind: 'slider',
     ...range(model),
-    ...present({ lamp: model.lamp() || undefined }),
+    ...present({ lamp: model.lamp() || undefined, style: model.style() || undefined }),
   }),
   switch: (model) => ({
     kind: 'switch',

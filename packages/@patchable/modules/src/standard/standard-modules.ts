@@ -34,7 +34,7 @@ import { wakes } from './wakes.js';
 import { mkRnd } from './mk-rnd.js';
 import { mkSample } from './mk-sample.js';
 import { mkScope } from './mk-scope.js';
-import { mkSeq } from './mk-seq.js';
+import { grundtonSequencer } from '../grundton/grundton-sequencer.js';
 import { mkSlew } from './mk-slew.js';
 import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { mkSwell } from './mk-swell.js';
@@ -50,7 +50,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonOscillator,
   weaves,
   mkCode,
-  mkSeq,
+  grundtonSequencer,
   sequencer,
   sequoiaMini,
   wednesday,

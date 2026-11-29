@@ -39,29 +39,29 @@ export type ViewProps<K extends Kind = Kind> = {
 };
 
 /** Knobs and sliders hold the same kind of value, and differ in how it is drawn. */
-const range =
-  (draw: typeof Knob) =>
-  ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
-    const { min, max, curve, size, format } = control;
+const ranged = ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
+  const { min, max, curve, size, format } = control;
 
-    return draw({
-      value: host.value(control),
-      range: derived(combined([min, max, curve, format]), ([low, high, bend, shown]) => ({
-        min: low,
-        max: high,
-        // An unset choice is held as `''` once it has been through a select.
-        curve: bend || undefined,
-        whole: shown === 'whole',
-      })),
-      initial: control.default,
-      style: positionStyle(at),
-      size,
-      format,
-      lamp: control.kind === 'slider' ? host.lamp?.(control) : undefined,
-      // A slider has no dial, and takes no notice.
-      look: 'style' in control ? control.style : undefined,
-    });
+  return {
+    value: host.value(control),
+    range: derived(combined([min, max, curve, format]), ([low, high, bend, shown]) => ({
+      min: low,
+      max: high,
+      // An unset choice is held as `''` once it has been through a select.
+      curve: bend || undefined,
+      whole: shown === 'whole',
+    })),
+    initial: control.default,
+    style: positionStyle(at),
+    size,
+    format,
   };
+};
+
+const knob = (props: ViewProps<'knob'>) => Knob({ ...ranged(props), look: props.control.style });
+
+const slider = (props: ViewProps<'slider'>) =>
+  Slider({ ...ranged(props), look: props.control.style, lamp: props.host.lamp?.(props.control) });
 
 const jack = ({ control, at, host }: ViewProps<'jack'>) =>
   Jack({
@@ -218,8 +218,8 @@ const inItsColors =
  * every kind, so a new one cannot be forgotten.
  */
 export const controlViews: { readonly [K in Kind]: (props: ViewProps<K>) => ComponentFragment } = {
-  knob: inItsColors(range(Knob)),
-  slider: inItsColors(range(Slider)),
+  knob: inItsColors(knob),
+  slider: inItsColors(slider),
   jack: inItsColors(jack),
   switch: inItsColors(toggle),
   meter,

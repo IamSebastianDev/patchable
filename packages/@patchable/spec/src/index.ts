@@ -10,6 +10,7 @@ export { type JackStyle, jackStyles } from './look/jack-styles.js';
 export { type SocketType, socketTypes } from './look/socket-types.js';
 export { type LabelStyle, labelStyles } from './look/label-styles.js';
 export { type KnobStyle, knobStyles } from './look/knob-styles.js';
+export { type SliderStyle, sliderStyles } from './look/slider-styles.js';
 export { type MeterStyle, meterStyles } from './look/meter-styles.js';
 export { type ValueFormat, valueFormats } from './look/value-formats.js';
 export { type DisplayStyle, displayStyles } from './look/display-styles.js';
