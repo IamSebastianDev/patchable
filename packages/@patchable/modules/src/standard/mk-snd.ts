@@ -15,6 +15,7 @@ const parts: PartTexts = {
 /** An oscillator with an output per waveform, tuned together and by CV. */
 export const mkSnd: ModuleSpec = withParts(parts)({
   name: 'MK SND',
+  creator: 'Make Krach',
   description: 'Oscillator with sine, triangle, saw and square outputs.',
   category: 'Sources',
   label: 'MK SND',

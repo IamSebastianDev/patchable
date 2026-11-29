@@ -13,6 +13,7 @@ const parts: PartTexts = {
  */
 export const mkVerb: ModuleSpec = withParts(parts)({
   name: 'MK VERB',
+  creator: 'Make Krach',
   description: 'Reverb effect for adding space.',
   label: 'MK VERB',
   category: 'Effects',

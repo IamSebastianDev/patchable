@@ -13,6 +13,7 @@ const parts: PartTexts = {
 /** A resonant low-pass filter whose cutoff CV can sweep. */
 export const mkFltr: ModuleSpec = withParts(parts)({
   name: 'MK FLTR',
+  creator: 'Make Krach',
   description: 'Resonant low-pass filter with cutoff modulation.',
   category: 'Filters',
   label: 'MK FLTR',

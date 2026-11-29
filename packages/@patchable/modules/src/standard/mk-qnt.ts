@@ -14,6 +14,7 @@ const parts: PartTexts = {
  */
 export const mkQnt: ModuleSpec = withParts(parts)({
   name: 'MK QNT',
+  creator: 'Make Krach',
   description: 'Quantizes pitch voltages to a musical scale.',
   label: 'MK QNT',
   category: 'Pitch',

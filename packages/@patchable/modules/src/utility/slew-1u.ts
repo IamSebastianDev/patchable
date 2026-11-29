@@ -10,6 +10,7 @@ const parts: PartTexts = {
 /** Slows a voltage down, as much up as down. */
 export const slew1u: ModuleSpec = withParts(parts)({
   name: 'MK SLEW 1U',
+  creator: 'Make Krach',
   description: 'Smooths rising and falling voltages.',
   label: 'SLEW',
   category: 'Utility',

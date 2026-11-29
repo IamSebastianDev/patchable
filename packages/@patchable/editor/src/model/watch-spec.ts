@@ -25,7 +25,8 @@ const within = <T>(list: Grain<T[]>, of: (item: T) => Grain[]) =>
  * Grains are not batched, so a change of several fields is seen one at a time.
  */
 export const watchSpec = (model: ModuleModel) => {
-  const { name, label, description, category, hp, color, finish, controls, nodes, wires } = model;
+  const { name, label, description, category, creator, hp, color, finish, controls, nodes, wires } =
+    model;
   const { height } = model;
 
   const changes = combined([
@@ -33,6 +34,7 @@ export const watchSpec = (model: ModuleModel) => {
     label,
     description,
     category,
+    creator,
     hp,
     color,
     finish,

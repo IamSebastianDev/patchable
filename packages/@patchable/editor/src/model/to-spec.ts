@@ -9,7 +9,8 @@ const endName = (end: EndModel) => ('node' in end ? `${end.node.id()}.${end.name
 
 /** The module as plain data, as it is at this moment. */
 export const toSpec = (model: ModuleModel): ModuleSpec => {
-  const { name, label, description, category, hp, color, finish, controls, nodes, wires } = model;
+  const { name, label, description, category, creator, hp, color, finish, controls, nodes, wires } =
+    model;
   const { height } = model;
 
   return {
@@ -18,6 +19,7 @@ export const toSpec = (model: ModuleModel): ModuleSpec => {
       label: label(),
       description: description(),
       category: category(),
+      creator: creator(),
       hp: hp(),
       // An emptied choice is a full module again.
       height: height() || undefined,

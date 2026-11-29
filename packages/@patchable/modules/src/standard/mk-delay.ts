@@ -17,6 +17,7 @@ const parts: PartTexts = {
  */
 export const mkDelay: ModuleSpec = withParts(parts)({
   name: 'MK DELAY',
+  creator: 'Make Krach',
   description: 'Delay effect with time and feedback controls.',
   label: 'MK DELAY',
   category: 'Effects',

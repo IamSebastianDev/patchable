@@ -17,6 +17,7 @@ const parts: PartTexts = {
 /** Four signals into one, each at its own level. */
 export const mkMix: ModuleSpec = withParts(parts)({
   name: 'MK MIX',
+  creator: 'Make Krach',
   description: 'Mixes four signals, each with its own level.',
   label: 'MK MIX',
   category: 'Utility',

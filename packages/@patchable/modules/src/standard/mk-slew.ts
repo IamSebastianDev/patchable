@@ -13,6 +13,7 @@ const parts: PartTexts = {
  */
 export const mkSlew: ModuleSpec = withParts(parts)({
   name: 'MK SLEW',
+  creator: 'Make Krach',
   description: 'Smooths changes in voltage.',
   label: 'MK SLEW',
   category: 'Utility',

@@ -16,6 +16,7 @@ const parts: PartTexts = {
  */
 export const mkLfo: ModuleSpec = withParts(parts)({
   name: 'MK LFO',
+  creator: 'Make Krach',
   description: 'Low-frequency oscillator with four shapes and bipolar and unipolar outputs.',
   label: 'MK LFO',
   category: 'Modulation',

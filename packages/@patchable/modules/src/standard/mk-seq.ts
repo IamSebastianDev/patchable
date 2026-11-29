@@ -52,6 +52,7 @@ const parts: PartTexts = {
  */
 export const mkSeq: ModuleSpec = withParts(parts)({
   name: 'MK SEQ',
+  creator: 'Make Krach',
   description: 'Eight-step pitch sequencer with an internal or external clock.',
   label: 'MK SEQ',
   category: 'Sources',

@@ -10,6 +10,7 @@ const parts: PartTexts = {
 /** Noise, and a random voltage taken from it at each trigger. */
 export const rnd1u: ModuleSpec = withParts(parts)({
   name: 'MK RND 1U',
+  creator: 'Make Krach',
   description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',
   category: 'Utility',

@@ -37,6 +37,7 @@ const jacks = [
 /** One octave of keys to press, as a small keyboard has them. */
 export const mkKeys: ModuleSpec = withParts(parts)({
   name: 'MK KEYS',
+  creator: 'Make Krach',
   description: 'An octave of keys to play by hand, with pitch, gate and trigger.',
   label: 'MK KEYS',
   category: 'Sources',

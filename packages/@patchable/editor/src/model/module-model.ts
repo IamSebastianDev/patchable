@@ -22,6 +22,7 @@ export type ModuleModel = {
   readonly label: WritableGrain<string | undefined>;
   readonly description: WritableGrain<string | undefined>;
   readonly category: WritableGrain<string | undefined>;
+  readonly creator: WritableGrain<string | undefined>;
   readonly hp: WritableGrain<number | undefined>;
   readonly color: WritableGrain<Color | undefined>;
   readonly finish: WritableGrain<Finish | undefined>;

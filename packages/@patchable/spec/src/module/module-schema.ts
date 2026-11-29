@@ -12,6 +12,8 @@ export const ModuleSpecSchema = v.strictObject({
   label: v.optional(v.string()),
   description: v.optional(v.string()),
   category: v.optional(v.string()),
+  // Whose it is: a maker, a person or a line of modules.
+  creator: v.optional(v.string()),
   // Panel width in horizontal pitch units.
   hp: v.optional(v.pipe(NumberSchema, v.integer(), v.minValue(1))),
 

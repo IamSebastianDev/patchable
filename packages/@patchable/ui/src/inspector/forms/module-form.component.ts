@@ -9,13 +9,14 @@ import { NumberRow } from '../rows/number-row.component.js';
 import { TextRow } from '../rows/text-row.component.js';
 
 export const ModuleForm = (model: ModuleModel) => {
-  const { name, label, hp, category, description, color, finish, height } = model;
+  const { name, label, hp, category, creator, description, color, finish, height } = model;
 
   return html`
     ${TextRow({ name: 'name', value: name })} ${TextRow({ name: 'label', value: label })}
     ${NumberRow({ name: 'hp', value: hp })}
     ${PickRow({ name: 'height', value: height, options: ['', '1u'], empty: 'full' })}
     ${TextRow({ name: 'category', value: category })}
+    ${TextRow({ name: 'creator', value: creator })}
     ${TextRow({ name: 'description', value: description })}
     <!-- Gilt is black and gold, so it has no colour to pick; what was picked is kept. -->
     <div hidden="${derived(finish, (chosen) => chosen === 'gilt')}">

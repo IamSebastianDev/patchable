@@ -18,6 +18,7 @@ const parts: PartTexts = {
  */
 export const mkAtt: ModuleSpec = withParts(parts)({
   name: 'MK ATT',
+  creator: 'Make Krach',
   description: 'Two attenuverters with voltage offsets.',
   label: 'MK ATT',
   category: 'Utility',

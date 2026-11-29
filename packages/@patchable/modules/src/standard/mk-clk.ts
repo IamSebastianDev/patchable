@@ -21,6 +21,7 @@ const parts: PartTexts = {
  */
 export const mkClk: ModuleSpec = withParts(parts)({
   name: 'MK CLK',
+  creator: 'Make Krach',
   description: 'Clock generator with divisions and reset.',
   label: 'MK CLK',
   category: 'Clock',

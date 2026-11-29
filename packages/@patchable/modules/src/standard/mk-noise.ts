@@ -10,6 +10,7 @@ const parts: PartTexts = {
 /** White noise, and a slow sine to modulate with. */
 export const mkNoise: ModuleSpec = withParts(parts)({
   name: 'MK NOISE',
+  creator: 'Make Krach',
   description: 'White noise and a slow sine for modulation.',
   category: 'Sources',
   label: 'MK NOISE',

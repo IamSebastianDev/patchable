@@ -10,6 +10,7 @@ const parts: PartTexts = {
 /** The way to the speakers, metered and limited. */
 export const mkLoud: ModuleSpec = withParts(parts)({
   name: 'MK LOUD',
+  creator: 'Make Krach',
   description: 'Speaker output with metering and limiting.',
   label: 'MK LOUD',
   category: 'Utility',

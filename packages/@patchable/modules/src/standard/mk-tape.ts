@@ -138,6 +138,7 @@ const jacks = [
 /** A tape echo, written in firmware: open it in the workshop to see how. */
 export const mkTape: ModuleSpec = withParts(parts)({
   name: 'MK TAPE',
+  creator: 'Make Krach',
   description: 'Tape delay with one to three heads, wobble and saturation, written in code.',
   label: 'MK TAPE',
   category: 'Effects',

@@ -11,6 +11,7 @@ const parts: PartTexts = {
 /** A volume that voltage turns, with a light on its CV. */
 export const mkVlt: ModuleSpec = withParts(parts)({
   name: 'MK VLT',
+  creator: 'Make Krach',
   description: 'Voltage-controlled amplifier with a CV indicator.',
   label: 'MK VLT',
   category: 'Utility',

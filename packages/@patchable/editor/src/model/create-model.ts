@@ -48,13 +48,14 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
     return control;
   };
 
-  const { name, label, description, category, hp, color, finish, height } = spec;
+  const { name, label, description, category, creator, hp, color, finish, height } = spec;
 
   return {
     name: create(name),
     label: create(label),
     description: create(description),
     category: create(category),
+    creator: create(creator),
     hp: create(hp),
     color: create(color),
     finish: create(finish),
