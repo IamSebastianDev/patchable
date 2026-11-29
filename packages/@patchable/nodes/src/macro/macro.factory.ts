@@ -30,6 +30,9 @@ const source = processorSource({
     this.voice = {
       phases: new Float64Array(4),
       memory: 0,
+      // How far a drum is into its hit, and its drop in pitch.
+      hit: 0,
+      snap: 0,
       // Whether a note begins with this sample, and whether it sounds without end.
       strikes: false,
       drones: false,

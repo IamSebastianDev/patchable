@@ -64,3 +64,20 @@ test('plucks a string afresh at each strike, which rings on by itself', async ()
   expect(loudest(struck, 0, 0.05)).toBeGreaterThan(0.1);
   expect(loudest(struck, 0.3, 0.35)).toBeGreaterThan(0.02);
 });
+
+// Nothing a model keeps may be unset before its first strike: what is not a number
+// would stay in the filter after it, and silence whatever it is mixed into.
+test.each(macro.inputs.model.options)('waits for a first strike as %s', async (model) => {
+  const context = offline(0.5);
+  const node = factories.macro(context, { model, decay: 1 });
+  const gate = new ConstantSourceNode(context, { offset: 0 });
+  gate.offset.setValueAtTime(1, 0.2);
+  node.inputs['trigger']!.connect!(gate);
+  gate.start();
+  node.outputs['out']!.connect(context.destination);
+  await node.ready;
+  const samples = (await context.startRendering()).getChannelData(0);
+
+  expect(samples.every((sample) => Number.isFinite(sample))).toBe(true);
+  expect(loudest(samples, 0.2)).toBeGreaterThan(0.02);
+});
