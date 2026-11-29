@@ -22,7 +22,7 @@ const waves = [
   ['square', 'sq'],
 ] as const;
 
-/** Four waves at once, their overtones lit by the sine while it has power. */
+/** Four waves at once, their overtones lit by what arrives at V/Oct and FM. */
 export const grundtonOscillator: ModuleSpec = withParts(parts)({
   name: 'Grundton Oscillator',
   creator: 'Grundton',
@@ -190,7 +190,10 @@ export const grundtonOscillator: ModuleSpec = withParts(parts)({
       ['depth.out', `${type}_wave.detune`],
       [`${type}_wave.out`, jack],
     ]),
-    ['sine_wave.out', 'lamp_left'],
-    ['sine_wave.out', 'lamp_right'],
+    // Both lamps show both, as on the Amp. The sound itself would hold them lit.
+    ['voct', 'lamp_left'],
+    ['fm_in', 'lamp_left'],
+    ['voct', 'lamp_right'],
+    ['fm_in', 'lamp_right'],
   ],
 });
