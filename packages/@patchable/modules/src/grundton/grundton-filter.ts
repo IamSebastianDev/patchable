@@ -3,95 +3,85 @@ import { type PartTexts, withParts } from '../parts/with-parts.js';
 import { grundtonPanel } from './grundton-panel.js';
 
 /*
- * A mouth: two resonances where a voice has them, which the cutoff moves from
- * one vowel to the next. With Talk down only the low pass is heard.
+ * A state variable filter whose resonance goes past the point where it needs
+ * anything going in. It then sings a sine at its cutoff, which V/Oct plays, and
+ * a pulse at Ping strikes it like a drum.
  */
-const code = `// @in1 Low pass
-// @in2 Dry
-// @in3 Sweep
+const code = `// @in1 In
+// @in2 CV
+// @in3 V/Oct
+// @in4 Ping
 // @p1 Cutoff
-// @p2 Talk
-// @p3 Resonance
-// @out1 Out
+// @p2 Resonance
+// @p3 CV amount
+// @p4 Drive
+// @out1 Low pass
+// @out2 Band pass
 
-// The first two formants of each vowel, in Hz, from dark to bright.
-const vowels = [
-  ['OO', 300, 870],
-  ['OH', 500, 900],
-  ['AH', 800, 1200],
-  ['EH', 500, 1900],
-  ['EE', 300, 2300],
-];
-
-// A band pass that stays stable while its frequency moves, one at its peak.
-const band = () => {
-  let one = 0;
-  let two = 0;
-  return (input, hz, q) => {
-    const g = Math.tan((Math.PI * hz) / sampleRate);
-    const k = 1 / q;
-    const a = 1 / (1 + g * (g + k));
-    const rest = input - two;
-    const first = a * one + g * a * rest;
-    const second = two + g * a * one + g * g * a * rest;
-    one = 2 * first - one;
-    two = 2 * second - two;
-    return k * first;
-  };
-};
-const low = band();
-const high = band();
-let mouth;
-let shown;
+// What the two integrators of the filter hold.
+let band = 0;
+let low = 0;
+let ringing = 0;
 
 return () => {
-  // Six octaves of cutoff, from 100 Hz up, cross all five vowels.
-  const hz = p[0] * 2 ** (inputs[2] / 1200);
-  const target = Math.min(1, Math.max(0, Math.log2(hz / 100) / 6)) * 4;
-  // A jaw takes a moment to move.
-  mouth ??= target;
-  mouth += (target - mouth) * 0.002;
+  const cents = inputs[1] * p[2] + inputs[2] * 1200;
+  const hz = Math.min(sampleRate * 0.45, Math.max(16, p[0] * 2 ** (cents / 1200)));
+  const g = Math.tan((Math.PI * hz) / sampleRate);
 
-  const from = Math.min(3, Math.floor(mouth));
-  const share = mouth - from;
-  const between = (formant) =>
-    vowels[from][formant] + (vowels[from + 1][formant] - vowels[from][formant]) * share;
+  // Damping runs out at 0.85 of the way, past which the filter feeds itself.
+  const resonance = Math.min(1, Math.max(0, p[1]));
+  const damping =
+    resonance < 0.85 ? 2 * ((0.85 - resonance) / 0.85) ** 2 : (0.85 - resonance) * 0.67;
+  // The louder it rings, the more it is held back, so that it never runs away.
+  const k = damping + 0.35 * ringing * ringing;
 
-  // More resonance makes for a clearer voice.
-  const q = 4 + p[2] * 0.6;
-  const voice = (low(inputs[1], between(1), q) + high(inputs[1], between(2), q) * 0.7) * 2;
-  const talk = Math.min(1, Math.max(0, p[1]));
+  // Drive blends into a hotter, rounded off copy of what comes in.
+  const drive = Math.min(1, Math.max(0, p[3]));
+  const dry = inputs[0];
+  const input = dry + (Math.tanh(dry * (1 + 4 * drive)) - dry) * drive;
+  // A breath of noise, without which silence would stay silent for ever.
+  const breath = (Math.random() - 0.5) * 1e-5;
 
-  // The screen only needs telling when what it says changes.
-  const name = talk > 0.02 ? vowels[Math.round(mouth)][0] : 'LP';
-  if (name !== shown) show((shown = name));
+  // A strike goes straight into the filter, whatever its pitch.
+  if (rising(0, inputs[3])) band += 1;
 
-  return inputs[0] * (1 - talk) + voice * talk;
+  const high = (input + breath - low - (g + k) * band) / (1 + g * (g + k));
+  const first = g * high + band;
+  const second = g * first + low;
+  band = g * high + first;
+  low = g * first + second;
+  ringing = first;
+
+  out[0] = second;
+  out[1] = first;
 };
 `;
 
 const parts: PartTexts = {
-  cutoff: ['Cutoff', 'What lies above is taken away. With Talk up, it moves the mouth.'],
-  res: ['Resonance', 'Emphasises the cutoff, and makes the voice clearer.'],
+  cutoff: ['Cutoff', 'Where the filter turns, and the note it sings, in Hz.'],
+  res: ['Resonance', 'Emphasises the cutoff. Near the top the filter sings by itself.'],
   amount: ['CV amount', 'How far CV moves the cutoff, in cents.'],
-  talk: ['Talk', 'From a plain low pass to a mouth saying OO, OH, AH, EH, EE.'],
+  drive: ['Drive', 'Pushes what comes in, for grit.'],
   cv: ['CV', 'A voltage that sweeps the cutoff, such as an envelope or LFO.'],
-  talk_cv: ['Talk CV', 'Added to Talk.'],
+  voct: ['V/Oct', 'Each volt is an octave: play the singing filter as a voice.'],
+  ping: ['Ping', 'A pulse here strikes the filter, which rings as long as Resonance lets it.'],
   in: ['In', 'The sound to filter.'],
-  out: ['Out', 'The filtered sound.'],
+  band: ['Band', 'Only what lies around the cutoff.'],
+  out: ['Low', 'What lies below the cutoff.'],
 };
 
 const knob = { kind: 'knob', cap: 'chalk' } as const;
+const small = { ...knob, y: 190, size: 28, min: 0, max: 1 } as const;
 const name = { kind: 'label', y: 224 } as const;
 const jack = { size: 7, color: 'chalk' } as const;
 
-/** A resonant low pass that can be taught to talk. */
+/** A filter that is also a sine oscillator and a drum, lit by CV and Ping. */
 export const grundtonFilter: ModuleSpec = withParts(parts)({
   name: 'Grundton Filter',
   creator: 'Grundton',
-  description: 'Resonant low-pass filter that can talk in vowels.',
+  description: 'Resonant filter that sings by itself and rings when pinged.',
   category: 'Filters',
-  tags: ['vcf', 'filter', 'low pass', 'vowel', 'formant'],
+  tags: ['vcf', 'filter', 'low pass', 'band pass', 'self oscillating', 'ping'],
   hp: 8,
   color: 'graphite',
   finish: 'machined',
@@ -109,46 +99,40 @@ export const grundtonFilter: ModuleSpec = withParts(parts)({
       curve: 'exp',
     },
     { kind: 'label', id: 'cutoff_name', x: 60, y: 144, text: 'Cutoff' },
-    { ...knob, id: 'res', x: 24, y: 190, size: 28, min: 0, max: 20, default: 10 },
-    { ...knob, id: 'amount', x: 60, y: 190, size: 28, min: 0, max: 6000, default: 2400 },
-    { ...knob, id: 'talk', x: 96, y: 190, size: 28, min: 0, max: 1, default: 0 },
+    { ...small, id: 'res', x: 24, default: 0.4 },
+    { ...small, id: 'amount', x: 60, max: 6000, default: 2400 },
+    { ...small, id: 'drive', x: 96, default: 0 },
     { ...name, id: 'res_name', x: 24, text: 'Res' },
     { ...name, id: 'amount_name', x: 60, text: 'CV' },
-    { ...name, id: 'talk_name', x: 96, text: 'Talk' },
+    { ...name, id: 'drive_name', x: 96, text: 'Drive' },
     { kind: 'jack', id: 'cv', x: 24, y: 278, dir: 'in' },
-    { kind: 'jack', id: 'talk_cv', x: 60, y: 278, dir: 'in' },
-    { kind: 'display', id: 'screen', x: 96, y: 278, size: 30, height: 20 },
+    { kind: 'jack', id: 'voct', x: 60, y: 278, dir: 'in' },
+    { kind: 'jack', id: 'ping', x: 96, y: 278, dir: 'in', gate: true },
     { kind: 'jack', id: 'in', x: 24, y: 331, dir: 'in' },
+    { kind: 'jack', id: 'band', x: 60, y: 331, dir: 'out' },
     { kind: 'jack', id: 'out', x: 96, y: 331, dir: 'out' },
     { kind: 'label', id: 'cv_name', x: 24, y: 301, text: 'CV', ...jack },
-    { kind: 'label', id: 'talk_cv_name', x: 60, y: 301, text: 'Talk', ...jack },
+    { kind: 'label', id: 'voct_name', x: 60, y: 301, text: 'V/Oct', ...jack },
+    { kind: 'label', id: 'ping_name', x: 96, y: 301, text: 'Ping', ...jack },
     { kind: 'label', id: 'in_name', x: 24, y: 354, text: 'In', ...jack },
-    { kind: 'label', id: 'out_name', x: 96, y: 354, text: 'Out', plate: true, ...jack },
+    { kind: 'label', id: 'band_name', x: 60, y: 354, text: 'Band', plate: true, ...jack },
+    { kind: 'label', id: 'out_name', x: 96, y: 354, text: 'Low', plate: true, ...jack },
   ],
-  nodes: [
-    { id: 'low', type: 'biquadFilter' },
-    { id: 'sweep', type: 'gain', params: { gain: 0 } },
-    { id: 'mouth', type: 'firmware', code },
-  ],
+  nodes: [{ id: 'svf', type: 'firmware', code }],
   wires: [
-    ['in', 'low.in'],
-    ['cutoff', 'low.frequency'],
-    ['res', 'low.Q'],
-    ['cv', 'sweep.in'],
-    ['amount', 'sweep.gain'],
-    ['sweep.out', 'low.detune'],
-    ['low.out', 'mouth.in1'],
-    ['in', 'mouth.in2'],
-    ['sweep.out', 'mouth.in3'],
-    ['cutoff', 'mouth.p1'],
-    ['talk', 'mouth.p2'],
-    ['talk_cv', 'mouth.p2'],
-    ['res', 'mouth.p3'],
-    ['mouth.view', 'screen'],
-    ['mouth.out1', 'out'],
+    ['in', 'svf.in1'],
+    ['cv', 'svf.in2'],
+    ['voct', 'svf.in3'],
+    ['ping', 'svf.in4'],
+    ['cutoff', 'svf.p1'],
+    ['res', 'svf.p2'],
+    ['amount', 'svf.p3'],
+    ['drive', 'svf.p4'],
+    ['svf.out1', 'out'],
+    ['svf.out2', 'band'],
     ['cv', 'lamp_left'],
-    ['talk_cv', 'lamp_left'],
+    ['ping', 'lamp_left'],
     ['cv', 'lamp_right'],
-    ['talk_cv', 'lamp_right'],
+    ['ping', 'lamp_right'],
   ],
 });

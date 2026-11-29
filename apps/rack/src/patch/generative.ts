@@ -76,7 +76,7 @@ export const generative: RackPatch = {
       id: 'leadFilter',
       spec: grundtonFilter,
       x: 52,
-      values: { cutoff: 700, res: 6, amount: 2400 },
+      values: { cutoff: 700, res: 0.42, amount: 2400 },
     }),
 
     mounted({ id: 'power2', spec: mkPwr, x: 0, row: 1 }),
@@ -110,7 +110,7 @@ export const generative: RackPatch = {
       spec: grundtonFilter,
       x: 60,
       row: 1,
-      values: { cutoff: 220, res: 8, amount: 2400 },
+      values: { cutoff: 220, res: 0.47, amount: 2400 },
     }),
     mounted({
       id: 'bassEnv',

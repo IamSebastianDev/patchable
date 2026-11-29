@@ -1,47 +1,88 @@
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
 import { grundtonFilter } from '../../src/grundton/grundton-filter.js';
-import { listen } from '../fixtures/listen.js';
-import { offline } from '../fixtures/offline.js';
+
+const RATE = 48_000;
 
 type Played = {
-  readonly tone: number;
-  readonly talk: number;
-  readonly cutoff?: number;
+  readonly knobs?: Readonly<Record<string, number>>;
+  /** A tone to send in, in Hz. */
+  readonly tone?: number;
+  /** The steady voltage at each other patched jack. */
+  readonly into?: Readonly<Record<string, number>>;
+  readonly out?: string;
 };
 
-/** How loud a tone comes out. A cutoff of 800 Hz has the mouth say AH. */
-const loudness = async ({ tone, talk, cutoff = 800 }: Played) => {
-  const context = offline();
+/** A second of one output. */
+const heard = async ({ knobs = {}, tone, into = {}, out = 'out' }: Played) => {
+  const context = new OfflineAudioContext(1, RATE, RATE);
   const filter = instantiate(grundtonFilter, context);
-  Object.entries({ cutoff, talk, res: 0 }).forEach(([knob, value]) => filter.set(knob, value));
-  const inlet = filter.inlet('in');
-  inlet.occupy();
-  const source = new OscillatorNode(context, { frequency: tone });
-  source.connect(inlet.node);
-  source.start();
-  filter.connect('out', context.destination);
+  Object.entries(knobs).forEach(([knob, value]) => filter.set(knob, value));
+
+  const feed = (jack: string, source: AudioScheduledSourceNode) => {
+    const inlet = filter.inlet(jack);
+    inlet.occupy();
+    source.connect(inlet.node);
+    source.start();
+  };
+  if (tone) feed('in', new OscillatorNode(context, { frequency: tone }));
+  Object.entries(into).forEach(([jack, offset]) =>
+    feed(jack, new ConstantSourceNode(context, { offset })),
+  );
+
+  filter.connect(out, context.destination);
   await filter.ready;
 
-  return (await listen(context, 0.5))[0]!.peak;
+  return (await context.startRendering()).getChannelData(0);
 };
 
-test('only takes away what lies above while Talk is down', async () => {
-  expect(await loudness({ tone: 100, talk: 0 })).toBeGreaterThan(0.9);
-  expect(await loudness({ tone: 6000, talk: 0 })).toBeLessThan(0.1);
+/** The loudest between two points in time, in seconds. */
+const peak = (samples: Float32Array, from: number, to = 1) =>
+  samples
+    .subarray(RATE * from, RATE * to)
+    .reduce((most, value) => Math.max(most, Math.abs(value)), 0);
+
+/** Over the last half second, rising zero crossings twice over are Hertz. */
+const pitch = (samples: Float32Array) => {
+  const end = samples.subarray(RATE / 2);
+
+  return end.filter((value, at) => at > 0 && end[at - 1]! < 0 && value >= 0).length * 2;
+};
+
+test('takes away what lies above the cutoff', async () => {
+  const knobs = { cutoff: 1000, res: 0.2 };
+
+  expect(peak(await heard({ knobs, tone: 100 }), 0.5)).toBeGreaterThan(0.9);
+  expect(peak(await heard({ knobs, tone: 8000 }), 0.5)).toBeLessThan(0.05);
 });
 
-test('speaks with the resonances of a vowel while Talk is up', async () => {
-  // AH has its two at 800 and 1200 Hz; far below and above is left out.
-  expect(await loudness({ tone: 800, talk: 1 })).toBeGreaterThan(1);
-  expect(await loudness({ tone: 100, talk: 1 })).toBeLessThan(0.3);
-  expect(await loudness({ tone: 6000, talk: 1 })).toBeLessThan(0.3);
+test('says nothing by itself while Resonance is below the top', async () => {
+  expect(peak(await heard({ knobs: { res: 0.7 } }), 0)).toBeLessThan(0.001);
 });
 
-test('moves its mouth with the cutoff', async () => {
-  // EE, at the top, has a resonance where AH has next to nothing.
-  const ah = await loudness({ tone: 2300, talk: 1 });
-  const ee = await loudness({ tone: 2300, talk: 1, cutoff: 6400 });
+test.each([110, 440, 2000])('sings at %i Hz by itself with Resonance up', async (cutoff) => {
+  const samples = await heard({ knobs: { cutoff, res: 1 } });
 
-  expect(ee).toBeGreaterThan(ah * 3);
+  expect(Math.abs(pitch(samples) - cutoff)).toBeLessThanOrEqual(cutoff * 0.01 + 2);
+  expect(peak(samples, 0.5)).toBeGreaterThan(0.5);
+  expect(peak(samples, 0.5)).toBeLessThan(1.6);
+});
+
+test('plays an octave up for each volt at V/Oct', async () => {
+  const samples = await heard({ knobs: { cutoff: 220, res: 1 }, into: { voct: 1 } });
+
+  expect(Math.abs(pitch(samples) - 440)).toBeLessThanOrEqual(6);
+});
+
+test('rings when pinged, and dies away', async () => {
+  const samples = await heard({ knobs: { cutoff: 200, res: 0.7 }, into: { ping: 1 } });
+
+  expect(peak(samples, 0, 0.05)).toBeGreaterThan(0.3);
+  expect(peak(samples, 0.5)).toBeLessThan(0.01);
+});
+
+test('stays within bounds when a loud tone hits its resonance', async () => {
+  const samples = await heard({ knobs: { cutoff: 440, res: 1, drive: 1 }, tone: 440 });
+
+  expect(peak(samples, 0)).toBeLessThan(4);
 });

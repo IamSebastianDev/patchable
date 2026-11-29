@@ -27,7 +27,7 @@ export const starter: RackPatch = {
       id: 'filter',
       spec: grundtonFilter,
       x: 16,
-      values: { cutoff: 94.23, res: 6.57, amount: 2432.68 },
+      values: { cutoff: 94.23, res: 0.44, amount: 2432.68 },
     }),
     mounted({ id: 'drift', spec: mkNoise, x: 24, values: { knoblfofreq: 0.3 } }),
     mounted({ id: 'clock', spec: mkNoise, x: 30, values: { knoblfofreq: 1.04 } }),

@@ -85,7 +85,7 @@ export const acid: RackPatch = {
       spec: grundtonFilter,
       x: 30,
       row: 1,
-      values: { cutoff: 180, res: 15, amount: 3600 },
+      values: { cutoff: 180, res: 0.59, amount: 3600 },
     }),
     mounted({
       id: 'sweep',
