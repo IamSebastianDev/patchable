@@ -9,7 +9,8 @@ const half = { type: 'value', default: 0.5, min: 0, max: 1 } as const;
  * taken from (in a live sound, how far back), `size` how long they are, from a
  * hundredth of a second to a second, `tune` and `pitch` (1 per octave) how fast
  * they play, `texture` their shape from hard edged to smooth, and `spread` how far
- * across left and right they are placed.
+ * across left and right they are placed, which `spreadCv`
+ * adds to.
  */
 export const grains = {
   type: 'grains',
@@ -21,6 +22,7 @@ export const grains = {
     positionCv: signal,
     sizeCv: signal,
     textureCv: signal,
+    spreadCv: signal,
     position: half,
     size: half,
     tune: { type: 'value', default: 0, min: -24, max: 24 },

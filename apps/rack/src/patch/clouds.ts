@@ -29,7 +29,7 @@ const levels = { level1: 0.8, level2: 0.55, level3: 0, level4: 0, main: 0.8 };
 /**
  * Two granular clouds. On top, a harp playing a slow line, and two very slow
  * waves. Below, one cloud takes the harp as it plays and scatters it; the other
- * holds the vocal from the library, an octave down, and wanders through it.
+ * takes it an octave further down, and wanders through it.
  *
  * Press Freeze on the first cloud to hold what the harp has just played, then
  * turn its Pitch, Size and Density.
@@ -59,31 +59,23 @@ export const clouds: RackPatch = {
         density: 0.6,
         texture: 0.75,
         blend: 0.55,
-        spread: 0.9,
-        feedback: 0.35,
-        reverb: 0.55,
       },
     }),
-    {
-      ...mounted({
-        id: 'choir',
-        spec: drizzle,
-        x: 18,
-        row: 1,
-        values: {
-          position: 0.05,
-          size: 0.72,
-          // Two down to the harp's key, and an octave below that.
-          tune: -10,
-          density: 0.5,
-          texture: 0.9,
-          blend: 1,
-          spread: 0.8,
-          reverb: 0.7,
-        },
-      }),
-      choices: { 'screen.sample': 'builtin:voice' },
-    },
+    mounted({
+      id: 'choir',
+      spec: drizzle,
+      x: 18,
+      row: 1,
+      values: {
+        position: 0.05,
+        size: 0.72,
+        // Two down to the harp's key, and an octave below that.
+        tune: -10,
+        density: 0.5,
+        texture: 0.9,
+        blend: 1,
+      },
+    }),
     mounted({ id: 'left', spec: mkMix, x: 36, row: 1, values: levels }),
     mounted({ id: 'right', spec: mkMix, x: 44, row: 1, values: levels }),
     mounted({ id: 'out', spec: mkLoud, x: 52, row: 1, values: { volume: 0.75 } }),
@@ -94,6 +86,7 @@ export const clouds: RackPatch = {
     notesCable('melody.gate', 'harp.trig'),
 
     sound('harp.out', 'echoes.in_l'),
+    sound('harp.out', 'choir.in_l'),
 
     motion('drift.uni', 'choir.pos_cv'),
     motion('breath.bi', 'echoes.size_cv'),

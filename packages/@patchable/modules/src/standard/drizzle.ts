@@ -1,17 +1,65 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
 
+/** What the button walks through, in the order of its lamps. */
+const choices = ['mix', 'spread', 'fdbk', 'reverb'] as const;
+
+/*
+ * One knob for four settings, as Clouds has it: the button picks which, and the
+ * knob sets only that one, once it moves. The others hold. Mix starts where the
+ * knob stands; the rest are kept only while this runs.
+ */
+const knobCode = `// @p1 Knob
+// @in1 Select
+// @out1 Mix
+// @out2 Spread
+// @out3 Feedback
+// @out4 Reverb
+const values = [0, 0.5, 0, 0.3];
+const eased = [0, 0, 0, 0];
+let selected = 0;
+let was;
+
+return () => {
+  if (rising(0, inputs[0])) selected = (selected + 1) % 4;
+
+  const first = was === undefined;
+  if (first) values[0] = p[0];
+  else if (p[0] !== was) values[selected] = p[0];
+  was = p[0];
+
+  // Eased, so that a turn is not heard as steps.
+  for (let i = 0; i < 4; i += 1) {
+    eased[i] = first ? values[i] : eased[i] + (values[i] - eased[i]) * 0.002;
+    out[i] = eased[i];
+  }
+};
+`;
+
+/* The same walk through the four, for the lamps, as the knob has no output left. */
+const lampCode = `// @p1 Select
+// @out1 Mix
+// @out2 Spread
+// @out3 Feedback
+// @out4 Reverb
+let selected = 0;
+
+return () => {
+  if (rising(0, inputs[0])) selected = (selected + 1) % 4;
+  out[selected] = 1;
+};
+`;
+
 const parts: PartTexts = {
-  position: ['Position', 'Where pieces are taken from. In live input, how far back.'],
+  position: ['Position', 'Where pieces are taken from: how far back in what is held.'],
   size: ['Size', 'How long each piece is, from a hundredth of a second to a second.'],
   tune: ['Pitch', 'Moves the pieces up or down, in semitones.'],
+  gain: ['Input gain', 'How loud the input is taken, up to twice.'],
   density: ['Density', 'None in the middle. Right: pieces at random. Left: at even times.'],
   texture: ['Texture', 'The shape of each piece, from hard edged to smooth.'],
-  blend: ['Blend', 'From the dry input to only the pieces.'],
-  spread: ['Spread', 'How far across left and right the pieces are placed.'],
-  feedback: ['Feedback', 'Takes what comes out back into the live input.'],
-  reverb: ['Reverb', 'Adds a room around the pieces.'],
-  freeze: ['Freeze', 'Holds the live input still, to play on from what is there.'],
+  blend: ['Blend', 'Sets whichever of mix, spread, feedback and reverb is lit.'],
+  select: ['Select', 'Moves the Blend knob on to the next of its four settings.'],
+  freeze: ['Freeze', 'Holds the input still, to play on from what is there.'],
   freeze_in: ['Freeze CV', 'Holds the input while it is up.'],
   trig: ['Trig', 'Starts one piece each time it goes on.'],
   voct: ['V/Oct', 'Moves the pieces an octave per unit.'],
@@ -19,7 +67,7 @@ const parts: PartTexts = {
   size_cv: ['Size CV', 'Adds to Size.'],
   dens_cv: ['Density CV', 'Adds to Density.'],
   tex_cv: ['Texture CV', 'Adds to Texture.'],
-  blend_cv: ['Blend CV', 'Adds to Blend.'],
+  blend_cv: ['Blend CV', 'Adds to the mix.'],
   in_l: ['In L', 'The left input, and the right one while that is not patched.'],
   in_r: ['In R', 'The right input.'],
   out_l: ['Out L', 'Left.'],
@@ -33,34 +81,28 @@ const large = [
   { id: 'tune', text: 'pitch', x: 219, cap: 'mustard', min: -24, max: 24, default: 0 },
 ] as const;
 
-/** Six columns, which the small knobs and both rows of jacks keep to. */
-const column = (index: number) => 25 + index * 44;
-
 const small = [
-  { id: 'density', text: 'density', min: -1, max: 1, default: 0.5 },
-  { id: 'texture', text: 'texture', min: 0, max: 1, default: 0.75 },
-  { id: 'blend', text: 'blend', min: 0, max: 1, default: 0.6 },
-  { id: 'spread', text: 'spread', min: 0, max: 1, default: 0.5 },
-  { id: 'feedback', text: 'fdbk', min: 0, max: 1, default: 0 },
-  { id: 'reverb', text: 'reverb', min: 0, max: 1, default: 0.3 },
-];
-
-/** What moves a knob. The first three sit under the knob they move. */
-const cvs = [
-  ['dens_cv', 'dens'],
-  ['tex_cv', 'tex'],
-  ['blend_cv', 'blend'],
-  ['pos_cv', 'pos'],
-  ['size_cv', 'size'],
-  ['voct', 'v/oct'],
+  { id: 'gain', text: 'gain', x: 36, min: 0, max: 2, default: 1 },
+  { id: 'density', text: 'density', x: 102, min: -1, max: 1, default: 0.5 },
+  { id: 'texture', text: 'texture', x: 168, min: 0, max: 1, default: 0.75 },
+  { id: 'blend', text: 'blend', x: 234, min: 0, max: 1, default: 0.6 },
 ] as const;
 
-/** What comes in and goes out, the two outputs last, on their plate. */
-const ends = [
+/** Six columns, which both rows of jacks keep to. */
+const column = (index: number) => 25 + index * 44;
+
+/** Two rows of six, the outputs last, on their plate. */
+const jacks = [
   ['freeze_in', 'in', 'freeze'],
   ['trig', 'in', 'trig'],
+  ['pos_cv', 'in', 'pos'],
+  ['size_cv', 'in', 'size'],
+  ['voct', 'in', 'v/oct'],
+  ['blend_cv', 'in', 'blend'],
   ['in_l', 'in', 'in l'],
   ['in_r', 'in', 'in r'],
+  ['dens_cv', 'in', 'dens'],
+  ['tex_cv', 'in', 'tex'],
   ['out_l', 'out', 'out l'],
   ['out_r', 'out', 'out r'],
 ] as const;
@@ -68,35 +110,43 @@ const ends = [
 const label = (id: string, text: string, x: number, y: number, size = 9) =>
   ({ id, kind: 'label', text, x, y, size }) as const;
 
-const line = (id: string, x: number, y: number, d: string, width: number) =>
-  ({ id, kind: 'line', x, y, d, width }) as const;
-
 /**
- * Rain behind the large knobs: where each streak starts, how long it is and how
- * heavy. All of them lean the same way.
+ * Rain falling between and behind the knobs: where each streak starts and how long
+ * it is, in loose columns. All of them lean the same way.
  */
 const streaks = [
-  [18, 134, 30, 0.9],
-  [36, 126, 18, 1.4],
-  [88, 130, 44, 1.2],
-  [104, 148, 22, 0.8],
-  [98, 182, 20, 1.5],
-  [172, 128, 28, 1.4],
-  [188, 150, 40, 0.9],
-  [176, 184, 18, 1.1],
-  [256, 132, 34, 1.2],
-  [264, 176, 24, 0.8],
-  [14, 178, 24, 1.2],
-  [90, 196, 10, 1],
+  [14, 100, 16],
+  [30, 114, 12],
+  [86, 96, 20],
+  [100, 120, 14],
+  [90, 148, 18],
+  [182, 100, 14],
+  [170, 118, 22],
+  [186, 150, 16],
+  [258, 98, 18],
+  [264, 134, 20],
+  [16, 150, 22],
+  [102, 176, 12],
+  [180, 180, 14],
+  [256, 178, 12],
+  [66, 190, 14],
+  [136, 192, 10],
+  [204, 188, 16],
+  [70, 98, 10],
+  [204, 96, 12],
+  [134, 96, 8],
 ] as const;
 
-/** The panel's printing: the rain, threads from three knobs down, and the plate. */
+/** The panel's printing: the rain and the plate behind the outputs. */
 const printing: ModuleSpec['controls'] = [
-  ...streaks.map(([x, y, length, width], index) =>
-    line(`rain${index}`, x, y, `M 0 0 L ${-length * 0.35} ${length}`, width),
-  ),
-  ...[0, 1, 2].map((index) => line(`thread${index}`, column(index), 250, 'M 0 0 L 0 16', 1.2)),
-  // Behind the outputs.
+  ...streaks.map(([x, y, length], index): ModuleSpec['controls'][number] => ({
+    id: `rain${index}`,
+    kind: 'line',
+    x,
+    y,
+    d: `M 0 0 L ${-length * 0.35} ${length}`,
+    width: index % 3 === 0 ? 1.5 : 1,
+  })),
   {
     id: 'outputs',
     kind: 'decal',
@@ -116,8 +166,7 @@ const sides = ['l', 'r'] as const;
 /** A granular texture maker, after Clouds by Mutable Instruments, wired from parts. */
 export const drizzle: ModuleSpec = withParts(parts)({
   name: 'Drizzle',
-  description:
-    'A granular texture maker for live input or a library sound, with freeze and reverb.',
+  description: 'A granular texture maker for what is played into it, with freeze and reverb.',
   label: '',
   category: 'Effects',
   hp: 18,
@@ -126,27 +175,29 @@ export const drizzle: ModuleSpec = withParts(parts)({
   controls: [
     ...printing,
     { ...label('title', 'drizzle', 135, 15, 17), color: 'coal' },
-    { id: 'wave', kind: 'display', x: 135, y: 51, size: 244, height: 40 },
-    { id: 'screen', kind: 'display', x: 98, y: 100, size: 170, height: 38 },
-    { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 215, y: 100 },
-    { id: 'freeze_lamp', kind: 'led', x: 240, y: 86, size: 8, color: 'cobalt' },
-    label('freeze_name', 'freeze', 248, 104, 8),
+    { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 34, y: 60 },
+    { id: 'freeze_lamp', kind: 'led', x: 60, y: 46, size: 8, color: 'cobalt' },
+    label('freeze_name', 'freeze', 34, 83),
+    ...choices.flatMap((choice, index): ModuleSpec['controls'] => [
+      { id: `${choice}_lamp`, kind: 'led', x: 90 + index * 30, y: 52, size: 7, color: 'moss' },
+      label(`${choice}_name`, choice, 90 + index * 30, 68, 8),
+    ]),
+    { id: 'select', kind: 'button', x: 214, y: 56 },
+    label('select_name', 'select', 214, 83),
+    { id: 'level', kind: 'meter', style: 'segmented', color: 'moss', x: 252, y: 62 },
     ...large.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
-      { ...knob, kind: 'knob', y: 158, size: 42 },
-      label(`${knob.id}_name`, text, knob.x, 192),
+      { ...knob, kind: 'knob', y: 134, size: 42 },
+      label(`${knob.id}_name`, text, knob.x, 168),
     ]),
-    ...small.flatMap(({ text, ...knob }, index): ModuleSpec['controls'] => [
-      { ...knob, kind: 'knob', x: column(index), y: 220, size: 24 },
-      label(`${knob.id}_name`, text, column(index), 242, 8),
+    ...small.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
+      { ...knob, kind: 'knob', y: 218, size: 28 },
+      label(`${knob.id}_name`, text, knob.x, 243),
     ]),
-    ...cvs.flatMap(([id, text], index): ModuleSpec['controls'] => [
-      { id, kind: 'jack', dir: 'in', x: column(index), y: 280 },
-      label(`${id}_name`, text, column(index), 297, 8),
-    ]),
-    ...ends.flatMap(([id, dir, text], index): ModuleSpec['controls'] => {
-      const x = column(index);
-      const jack = { id, kind: 'jack' as const, dir, x, y: 340 };
-      const name = label(`${id}_name`, text, x, 320, 8);
+    ...jacks.flatMap(([id, dir, text], index): ModuleSpec['controls'] => {
+      const x = column(index % 6);
+      const top = index < 6;
+      const jack = { id, kind: 'jack' as const, dir, x, y: top ? 280 : 340 };
+      const name = label(`${id}_name`, text, x, top ? 298 : 320, 8);
 
       return [
         // With nothing in the right input, it hears the left.
@@ -155,18 +206,27 @@ export const drizzle: ModuleSpec = withParts(parts)({
       ];
     }),
   ],
-  // A buffer, grains read from it as often as the scatter says, a room for each
-  // side, and a blend from the dry input. What comes out of the grains goes back
-  // into the buffer, as much as Feedback lets, rounded off so it cannot grow.
-  // Placed on the board from left to right as the sound goes, the way back below.
+  // The input, through its gain, into a buffer; grains read from it as often as
+  // the scatter says; a room for each side, blended in; and a blend from the dry
+  // input. What comes out of the grains goes back into the buffer, as much as
+  // Feedback lets, rounded off so it cannot grow.
   nodes: [
+    { id: 'knob', type: 'firmware', code: knobCode, x: 144, y: 280 },
+    { id: 'lamps', type: 'firmware', code: lampCode, x: 144, y: 420 },
     { id: 'memory', type: 'buffer', x: 300, y: 20 },
-    { id: 'draw', type: 'waveform', x: 300, y: 130 },
     { id: 'timing', type: 'scatter', x: 300, y: 200 },
-    { id: 'cloud', type: 'grains', x: 456, y: 20 },
+    { id: 'cloud', type: 'grains', params: { spread: 0 }, x: 456, y: 20 },
     ...sides.flatMap((side, index): ModuleSpec['nodes'] => [
-      { id: `room_${side}`, type: 'reverb', params: { decay: 3 }, x: 612, y: 20 + index * 86 },
-      { id: `blend_${side}`, type: 'crossfade', x: 768, y: 20 + index * 102 },
+      { id: `pre_${side}`, type: 'gain', params: { gain: 0 }, x: 144, y: 20 + index * 86 },
+      {
+        id: `room_${side}`,
+        type: 'reverb',
+        params: { decay: 3, mix: 1 },
+        x: 612,
+        y: 20 + index * 86,
+      },
+      { id: `wet_${side}`, type: 'crossfade', params: { mix: 0 }, x: 768, y: 20 + index * 102 },
+      { id: `blend_${side}`, type: 'crossfade', params: { mix: 0 }, x: 924, y: 20 + index * 102 },
       { id: `back_${side}`, type: 'gain', params: { gain: 0 }, x: 612, y: 240 + index * 86 },
       {
         id: `round_${side}`,
@@ -178,15 +238,21 @@ export const drizzle: ModuleSpec = withParts(parts)({
     ]),
   ],
   wires: [
-    ['in_l', 'memory.left'],
-    ['in_r', 'memory.right'],
+    ['blend', 'knob.p1'],
+    ['select', 'knob.in1'],
+    ['select', 'lamps.in1'],
+    ...choices.map((choice, index): ModuleSpec['wires'][number] => [
+      `lamps.out${index + 1}`,
+      `${choice}_lamp`,
+    ]),
+
+    ['pre_l.out', 'memory.left'],
+    ['pre_r.out', 'memory.right'],
+    ['pre_l.out', 'level'],
     ['freeze', 'memory.freeze'],
     ['freeze_in', 'memory.freeze'],
     ['freeze', 'freeze_lamp'],
-    ['memory.menu', 'screen'],
     ['memory.sound', 'cloud.sound'],
-    ['memory.sound', 'draw.sound'],
-    ['draw.view', 'wave'],
 
     ['density', 'timing.density'],
     ['dens_cv', 'timing.densityCv'],
@@ -199,7 +265,7 @@ export const drizzle: ModuleSpec = withParts(parts)({
     ['size', 'cloud.size'],
     ['tune', 'cloud.tune'],
     ['texture', 'cloud.texture'],
-    ['spread', 'cloud.spread'],
+    ['knob.out2', 'cloud.spreadCv'],
     ['voct', 'cloud.pitch'],
     ['pos_cv', 'cloud.positionCv'],
     ['size_cv', 'cloud.sizeCv'],
@@ -210,15 +276,19 @@ export const drizzle: ModuleSpec = withParts(parts)({
       const input = side === 'l' ? 'memory.left' : 'memory.right';
 
       return [
+        [`in_${side}`, `pre_${side}.in`],
+        ['gain', `pre_${side}.gain`],
         [grain, `room_${side}.in`],
-        ['reverb', `room_${side}.mix`],
-        [`in_${side}`, `blend_${side}.a`],
-        [`room_${side}.out`, `blend_${side}.b`],
-        ['blend', `blend_${side}.mix`],
+        [grain, `wet_${side}.a`],
+        [`room_${side}.out`, `wet_${side}.b`],
+        ['knob.out4', `wet_${side}.mixCv`],
+        [`pre_${side}.out`, `blend_${side}.a`],
+        [`wet_${side}.out`, `blend_${side}.b`],
+        ['knob.out1', `blend_${side}.mixCv`],
         ['blend_cv', `blend_${side}.mixCv`],
         [`blend_${side}.out`, `out_${side}`],
         [grain, `back_${side}.in`],
-        ['feedback', `back_${side}.gain`],
+        ['knob.out3', `back_${side}.gain`],
         [`back_${side}.out`, `round_${side}.in`],
         [`round_${side}.out`, input],
       ];
