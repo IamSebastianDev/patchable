@@ -77,7 +77,18 @@ export const grundtonOut: ModuleSpec = withParts(parts)({
     { kind: 'jack', id: 'in_r', x: 67.5, y: 320, dir: 'in', normal: 'in_l' },
     { kind: 'label', id: 'label1', x: 22.5, y: 352, text: 'L', color: 'chalk', plate: true },
     { kind: 'label', id: 'label2', x: 67.5, y: 352, text: 'R', color: 'chalk', plate: true },
-    { kind: 'knob', id: 'volume', x: 45, y: 120, min: 0, max: 1, default: 0.5, cap: 'chalk' },
+    {
+      kind: 'knob',
+      id: 'volume',
+      x: 45,
+      y: 120,
+      min: 0,
+      max: 1,
+      default: 0.2,
+      // The ear hears changes at the quiet end, which this gives more of the travel.
+      curve: 'square',
+      cap: 'chalk',
+    },
     {
       kind: 'knob',
       id: 'pan',

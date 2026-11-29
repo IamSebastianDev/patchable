@@ -197,7 +197,7 @@ The overtones are outlines of three waves: one across `w`, 13 high and 3 thick; 
 them anew.
 
 Knobs sit between the overtones and the rule: a main one around `y: 106`, small
-ones around `y: 188`.
+ones around `y: 188`. A volume knob has `square` travel and starts at 0.2.
 
 ### The modules
 
