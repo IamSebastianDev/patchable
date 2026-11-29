@@ -74,13 +74,13 @@ export const generative: RackPatch = {
       x: 18,
       values: { a_amount: 0.8, b_amount: 0.3 },
     }),
-    mounted({ id: 'quantizer', spec: mkQnt, x: 22, values: { scale: QUANTIZER_PENTATONIC } }),
-    mounted({ id: 'glide', spec: mkSlew, x: 28, values: { rise: 0.03, fall: 0.03 } }),
-    mounted({ id: 'lead', spec: grundtonOscillator, x: 34, values: { freq: 261.63 } }),
+    mounted({ id: 'quantizer', spec: mkQnt, x: 24, values: { scale: QUANTIZER_PENTATONIC } }),
+    mounted({ id: 'glide', spec: mkSlew, x: 30, values: { rise: 0.03, fall: 0.03 } }),
+    mounted({ id: 'lead', spec: grundtonOscillator, x: 36, values: { freq: 261.63 } }),
     mounted({
       id: 'leadFilter',
       spec: grundtonFilter,
-      x: 44,
+      x: 46,
       values: { cutoff: 700, res: 0.42, amount: 2400 },
     }),
 
