@@ -63,7 +63,6 @@ export const knots: ModuleSpec = withParts(parts)({
     { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 57 0', width: 1.4 },
     { id: 'mark', kind: 'decal', shape: 'paisley', x: 11, y: 34, size: 11, turn: -12 },
     { ...label('title', 'knots', 35, 34, 14), style: 'deco' },
-    { ...label('maker', 'Nada', 30, 357, 9), style: 'deco' },
 
     tie('tie1', 66, 66),
     tie('tie2', 66, 94),
