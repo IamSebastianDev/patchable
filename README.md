@@ -20,7 +20,8 @@ repository. The `.json` files directly in it are offered beside your own, each
 known by its file name, and are never written to. Refresh reads it again.
 
 Modules are grouped by who made them. [Giving a creator an identity](docs/creator-identity.md)
-says what goes into a line of its own.
+says what goes into a line of its own. [Designing a module](docs/module-design.md) is the
+short guide to building one.
 
 ## Development
 
