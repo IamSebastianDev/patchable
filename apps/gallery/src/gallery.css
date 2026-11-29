@@ -1,0 +1,30 @@
+@reference '@patchable/ui/theme.css';
+
+/*
+ * Aurora's `page` layout leaves its content to the site: a column with room for
+ * the fixed header. These rules are in no layer on purpose: Tailwind's reset
+ * comes in a layer declared after Aurora's, and so wins over `aurora.overrides`.
+ */
+:root {
+  --aurora-accent: var(--color-accent);
+}
+
+.application-shell {
+  @apply mx-auto w-full max-w-4xl px-4 pt-24 pb-12;
+
+  h1 {
+    @apply mt-4 text-2xl font-bold;
+  }
+
+  h2 {
+    @apply mt-6 mb-2 text-base font-bold;
+  }
+
+  p {
+    @apply my-4;
+  }
+
+  dd {
+    @apply mb-2;
+  }
+}

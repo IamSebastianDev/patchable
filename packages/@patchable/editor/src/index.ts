@@ -16,3 +16,4 @@ export type { EndModel, ModuleModel, WireModel } from './model/module-model.js';
 export type { NodeModel, PortModel } from './model/node-model.js';
 export { toSpec } from './model/to-spec.js';
 export { watchSpec } from './model/watch-spec.js';
+export { readModule } from './file/read-module.js';

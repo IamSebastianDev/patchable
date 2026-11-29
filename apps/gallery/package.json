@@ -1,0 +1,26 @@
+{
+  "name": "@patchable/gallery-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "aurora dev --port 5180",
+    "build": "tsc -p . && aurora build",
+    "preview": "aurora preview --port 5181"
+  },
+  "dependencies": {
+    "@grainular/aurora": "^2.4.0",
+    "@grainular/grains": "^2.4.0",
+    "@grainular/nord": "^2.4.0",
+    "@patchable/editor": "*",
+    "@patchable/spec": "*",
+    "@patchable/ui": "*",
+    "tailwindcss": "^4.3.5",
+    "valibot": "^1.5.0"
+  },
+  "devDependencies": {
+    "@repository/configs": "*",
+    "@tailwindcss/vite": "^4.3.5",
+    "vite": "^8.4.0"
+  }
+}

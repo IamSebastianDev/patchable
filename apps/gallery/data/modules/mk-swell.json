@@ -1,0 +1,311 @@
+{
+  "name": "MK SWELL",
+  "description": "A slow sine LFO in four phases, with a wave lit from behind.",
+  "label": "swell",
+  "category": "Modulation",
+  "hp": 8,
+  "color": "coal",
+  "finish": "gilt",
+  "controls": [
+    {
+      "id": "water",
+      "kind": "line",
+      "x": 0,
+      "y": 228,
+      "d": "M0 40C20 40 30 6 62 2C90 0 106 18 98 34C92 45 76 41 79 29C68 33 66 50 83 57C98 63 112 52 120 44V135H0Z",
+      "width": 0,
+      "filled": true
+    },
+    {
+      "id": "deep",
+      "kind": "led",
+      "x": 60,
+      "y": 325,
+      "size": 28,
+      "color": "cobalt",
+      "behind": "water"
+    },
+    {
+      "id": "crest1",
+      "kind": "led",
+      "x": 15,
+      "y": 262,
+      "size": 11,
+      "color": "slate",
+      "behind": "water"
+    },
+    {
+      "id": "crest2",
+      "kind": "led",
+      "x": 45,
+      "y": 262,
+      "size": 11,
+      "color": "slate",
+      "behind": "water"
+    },
+    {
+      "id": "crest3",
+      "kind": "led",
+      "x": 75,
+      "y": 262,
+      "size": 11,
+      "color": "slate",
+      "behind": "water"
+    },
+    {
+      "id": "crest4",
+      "kind": "led",
+      "x": 105,
+      "y": 262,
+      "size": 11,
+      "color": "slate",
+      "behind": "water"
+    },
+    {
+      "id": "under1",
+      "kind": "led",
+      "x": 45,
+      "y": 318,
+      "size": 13,
+      "color": "cobalt",
+      "behind": "water"
+    },
+    {
+      "id": "under2",
+      "kind": "led",
+      "x": 75,
+      "y": 318,
+      "size": 13,
+      "color": "cobalt",
+      "behind": "water"
+    },
+    {
+      "id": "under3",
+      "kind": "led",
+      "x": 105,
+      "y": 318,
+      "size": 13,
+      "color": "cobalt",
+      "behind": "water"
+    },
+    {
+      "id": "under4",
+      "kind": "led",
+      "x": 15,
+      "y": 318,
+      "size": 13,
+      "color": "cobalt",
+      "behind": "water"
+    },
+    {
+      "id": "surf",
+      "kind": "line",
+      "x": 0,
+      "y": 228,
+      "d": "M0 40C20 40 30 6 62 2C90 0 106 18 98 34C92 45 76 41 79 29C68 33 66 50 83 57C98 63 112 52 120 44",
+      "width": 1.2
+    },
+    {
+      "id": "swell1",
+      "kind": "line",
+      "x": 0,
+      "y": 300,
+      "d": "M0 8C15 -2 30 -2 45 8S75 18 90 8S112 0 120 4",
+      "width": 0.8
+    },
+    {
+      "id": "swell2",
+      "kind": "line",
+      "x": 0,
+      "y": 336,
+      "d": "M0 4C15 14 30 14 45 4S75 -6 90 4S112 12 120 8",
+      "width": 0.8
+    },
+    {
+      "id": "ring",
+      "kind": "line",
+      "x": 60,
+      "y": 72,
+      "d": "M-29 0a29 29 0 1 0 58 0a29 29 0 1 0 -58 0Z",
+      "width": 1.5
+    },
+    {
+      "id": "rate_name",
+      "kind": "label",
+      "text": "rate",
+      "x": 98,
+      "y": 100,
+      "size": 8
+    },
+    {
+      "id": "cv_name",
+      "kind": "label",
+      "text": "cv",
+      "x": 84,
+      "y": 128,
+      "size": 8
+    },
+    {
+      "id": "name1",
+      "kind": "label",
+      "text": "0°",
+      "x": 17,
+      "y": 192,
+      "size": 7
+    },
+    {
+      "id": "name2",
+      "kind": "label",
+      "text": "90°",
+      "x": 46,
+      "y": 192,
+      "size": 7
+    },
+    {
+      "id": "name3",
+      "kind": "label",
+      "text": "180°",
+      "x": 74,
+      "y": 192,
+      "size": 7
+    },
+    {
+      "id": "name4",
+      "kind": "label",
+      "text": "270°",
+      "x": 103,
+      "y": 192,
+      "size": 7
+    },
+    {
+      "id": "rate",
+      "kind": "knob",
+      "x": 60,
+      "y": 72,
+      "size": 44,
+      "min": 0.03,
+      "max": 20,
+      "default": 0.35,
+      "curve": "exp",
+      "format": "hz",
+      "name": "Rate",
+      "description": "How long a swell takes, from half a minute to twenty a second."
+    },
+    {
+      "id": "cv",
+      "kind": "jack",
+      "dir": "in",
+      "x": 60,
+      "y": 128,
+      "name": "Rate CV",
+      "description": "Moves the rate: up by 1 doubles it."
+    },
+    {
+      "id": "out1",
+      "kind": "jack",
+      "dir": "out",
+      "x": 17,
+      "y": 172,
+      "name": "0°",
+      "description": "The sine, 0° on."
+    },
+    {
+      "id": "out2",
+      "kind": "jack",
+      "dir": "out",
+      "x": 46,
+      "y": 172,
+      "name": "90°",
+      "description": "The sine, 90° on."
+    },
+    {
+      "id": "out3",
+      "kind": "jack",
+      "dir": "out",
+      "x": 74,
+      "y": 172,
+      "name": "180°",
+      "description": "The sine, 180° on."
+    },
+    {
+      "id": "out4",
+      "kind": "jack",
+      "dir": "out",
+      "x": 103,
+      "y": 172,
+      "name": "270°",
+      "description": "The sine, 270° on."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lfo",
+      "type": "firmware",
+      "code": "// @in1 Rate CV\n// @p1 Rate\n// @out1 0\n// @out2 90\n// @out3 180\n// @out4 270\n\nlet phase = 0;\n\nreturn () => {\n  // The CV at 1 per doubling.\n  phase = (phase + (p[0] * 2 ** inputs[0]) / sampleRate) % 1;\n  for (let tap = 0; tap < 4; tap++) out[tap] = Math.sin(2 * Math.PI * (phase - tap / 4));\n};\n"
+    },
+    {
+      "id": "half",
+      "type": "constantSource",
+      "params": {
+        "offset": 0.5
+      }
+    },
+    {
+      "id": "lift1",
+      "type": "gain",
+      "params": {
+        "gain": 0.5
+      }
+    },
+    {
+      "id": "lift2",
+      "type": "gain",
+      "params": {
+        "gain": 0.5
+      }
+    },
+    {
+      "id": "lift3",
+      "type": "gain",
+      "params": {
+        "gain": 0.5
+      }
+    },
+    {
+      "id": "lift4",
+      "type": "gain",
+      "params": {
+        "gain": 0.5
+      }
+    }
+  ],
+  "wires": [
+    ["cv", "lfo.in1"],
+    ["rate", "lfo.p1"],
+    ["half.out", "deep"],
+    ["lfo.out1", "out1"],
+    ["lfo.out1", "lift1.in"],
+    ["lift1.out", "crest1"],
+    ["half.out", "crest1"],
+    ["lift1.out", "under1"],
+    ["half.out", "under1"],
+    ["lfo.out2", "out2"],
+    ["lfo.out2", "lift2.in"],
+    ["lift2.out", "crest2"],
+    ["half.out", "crest2"],
+    ["lift2.out", "under2"],
+    ["half.out", "under2"],
+    ["lfo.out3", "out3"],
+    ["lfo.out3", "lift3.in"],
+    ["lift3.out", "crest3"],
+    ["half.out", "crest3"],
+    ["lift3.out", "under3"],
+    ["half.out", "under3"],
+    ["lfo.out4", "out4"],
+    ["lfo.out4", "lift4.in"],
+    ["lift4.out", "crest4"],
+    ["half.out", "crest4"],
+    ["lift4.out", "under4"],
+    ["half.out", "under4"]
+  ]
+}

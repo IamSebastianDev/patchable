@@ -18,3 +18,5 @@ export { announceChanged } from './rack/announce-changed.js';
 export type { PatchFiles, SavedPatch } from './rack/patch-files.js';
 export { manageSounds } from './sounds/manage-sounds.js';
 export type { SoundFiles } from './sounds/sound-files.js';
+export { ModulePreview } from './catalog/module-preview.component.js';
+export { describeModule } from './explorer/describe-module.js';
