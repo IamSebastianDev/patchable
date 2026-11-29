@@ -5,12 +5,12 @@ import { type PartTexts, withParts } from '../parts/with-parts.js';
 const choices = ['mix', 'spread', 'fdbk', 'reverb'] as const;
 
 /*
- * One knob for four settings, as Clouds has it: the button picks which, and the
+ * One knob for four settings, as Clouds has it: a chooser says which, and the
  * knob sets only that one, once it moves. The others hold. Until something is
  * changed, Mix stands where the knob does; from then on all of it is kept.
  */
 const knobCode = `// @p1 Knob
-// @in1 Select
+// @in1 Which
 // @out1 Mix
 // @out2 Spread
 // @out3 Feedback
@@ -23,11 +23,11 @@ return () => {
   const first = was === undefined;
   if (first) defaults[0] = p[0];
 
-  if (rising(0, inputs[0])) keep.selected = ((keep.selected ?? 0) + 1) % 4;
+  const selected = Math.round(inputs[0]);
 
   if (!first && p[0] !== was) {
     const values = (keep.values ?? defaults).slice();
-    values[keep.selected ?? 0] = p[0];
+    values[selected] = p[0];
     keep.values = values;
   }
   was = p[0];
@@ -38,18 +38,6 @@ return () => {
     eased[i] = first ? values[i] : eased[i] + (values[i] - eased[i]) * 0.002;
     out[i] = eased[i];
   }
-};
-`;
-
-/* The same walk through the four, for the lamps, as the knob has no output left. */
-const lampCode = `// @in1 Select
-// @out1 Mix
-// @out2 Spread
-// @out3 Feedback
-// @out4 Reverb
-return () => {
-  if (rising(0, inputs[0])) keep.selected = ((keep.selected ?? 0) + 1) % 4;
-  out[keep.selected ?? 0] = 1;
 };
 `;
 
@@ -230,7 +218,7 @@ export const drizzle: ModuleSpec = withParts(parts)({
   // Feedback lets, rounded off so it cannot grow.
   nodes: [
     { id: 'knob', type: 'firmware', code: knobCode, x: 144, y: 280 },
-    { id: 'lamps', type: 'firmware', code: lampCode, x: 144, y: 420 },
+    { id: 'select_one', type: 'chooser', params: { count: 4 }, x: 144, y: 420 },
     { id: 'memory', type: 'buffer', x: 300, y: 20 },
     { id: 'timing', type: 'scatter', x: 300, y: 200 },
     { id: 'cloud', type: 'grains', params: { spread: 0 }, x: 456, y: 20 },
@@ -257,10 +245,10 @@ export const drizzle: ModuleSpec = withParts(parts)({
   ],
   wires: [
     ['blend', 'knob.p1'],
-    ['select', 'knob.in1'],
-    ['select', 'lamps.in1'],
+    ['select', 'select_one.a'],
+    ['select_one.out', 'knob.in1'],
     ...choices.map((choice, index): ModuleSpec['wires'][number] => [
-      `lamps.out${index + 1}`,
+      `select_one.lamp${index + 1}`,
       `${choice}_lamp`,
     ]),
 

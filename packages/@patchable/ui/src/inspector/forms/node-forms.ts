@@ -10,6 +10,7 @@ import {
   scatter,
   waveform,
   crossfade,
+  chooser,
   contour,
   keys,
   macro,
@@ -74,6 +75,7 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   scatter: settingsForm(scatter),
   waveform: settingsForm(waveform),
   crossfade: settingsForm(crossfade),
+  chooser: settingsForm(chooser),
   contour: settingsForm(contour),
   keys: settingsForm(keys),
 };

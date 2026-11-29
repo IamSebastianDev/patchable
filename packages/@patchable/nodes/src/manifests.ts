@@ -21,6 +21,7 @@ export { player } from './player/player.manifest.js';
 export { grains } from './grains/grains.manifest.js';
 export { scatter } from './scatter/scatter.manifest.js';
 export { waveform } from './waveform/waveform.manifest.js';
+export { chooser } from './chooser/chooser.manifest.js';
 export { contour } from './contour/contour.manifest.js';
 export { crossfade } from './crossfade/crossfade.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';

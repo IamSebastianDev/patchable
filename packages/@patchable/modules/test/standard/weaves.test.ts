@@ -38,11 +38,11 @@ test('drones on its first model', async () => {
   expect(Math.max(...samples)).toBeGreaterThan(0.2);
 });
 
-test('moves on to another model at a press, and back again at the other', async () => {
+test('moves to another model at a press of either button', async () => {
   const first = await heard();
-  const moved = await heard(press('next', 0.1));
-  const back = await heard([...press('next', 0.1), ...press('back', 0.25)]);
+  const pitched = await heard(press('pitched', 0.1));
+  const noisy = await heard(press('noisy', 0.1));
 
-  expect(apart(first, moved)).toBeGreaterThan(0.05);
-  expect(apart(first, back)).toBeLessThan(apart(first, moved) / 2);
+  expect(apart(first, pitched)).toBeGreaterThan(0.05);
+  expect(apart(first, noisy)).toBeGreaterThan(0.05);
 });

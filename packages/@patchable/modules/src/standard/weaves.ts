@@ -1,53 +1,23 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
 
-/** The models of the voice, in the order the buttons walk through them. */
-const models = ['analog', 'fold', 'fm', 'chord', 'table', 'additive', 'string', 'noise'] as const;
-
-/*
- * Which model is picked: two buttons walk through them, the pick is kept with the
- * rack, and CV steps on from it. Run by the node that tells the voice and by both
- * that light the lamps, as the three see the same presses.
- */
-const pick = `// @in1 Back
-// @in2 On
-// @in3 Model CV
-return () => {
-  if (rising(0, inputs[0])) keep.selected = ((keep.selected ?? 0) + 7) % 8;
-  if (rising(1, inputs[1])) keep.selected = ((keep.selected ?? 0) + 1) % 8;
-
-  const picked = (keep.selected ?? 0) + Math.round(inputs[2] * 8);
-  const model = ((picked % 8) + 8) % 8;
-`;
-
-const pickCode = `// @out1 Model
-${pick}  out[0] = model;
-};
-`;
-
-/** Four lamps, of the models from `first` on. */
-const lampCode = (
-  first: number,
-) => `${pick}  if (model >= ${first} && model < ${first + 4}) out[model - ${first}] = 1;
-};
-`;
+/** The models of the voice: the pitched ones, then those of noise and percussion. */
+const pitched = ['analog', 'fold', 'fm', 'grain', 'additive', 'table', 'chord', 'speech'] as const;
+const noisy = ['swarm', 'noise', 'particle', 'string', 'modal', 'kick', 'snare', 'hat'] as const;
 
 const parts: PartTexts = {
-  back: ['Model back', 'Picks the model before the lit one.'],
-  next: ['Model on', 'Picks the model after the lit one.'],
+  pitched: ['Pitched models', 'Steps through the pitched models, lit green.'],
+  noisy: ['Noise models', 'Steps through noise and percussion, lit red.'],
   tune: ['Tune', 'The note, in semitones from C3.'],
   harmonics: [
     'Harmonics',
-    'Analog: detune. Fold: lopsidedness. FM: ratio. Chord: which one. Table: bank. Additive: fewer evens. String: ring. Noise: filter type.',
+    'Shapes the sound, as each model has it: detune, ratio, chord, bank, spread, tone against noise.',
   ],
   timbre: [
     'Timbre',
-    'Analog: pulse width. Fold: how hard. FM: depth. Chord: inversion. Table: wave. Additive: peak. String: brightness. Noise: rate.',
+    'The main tone of each model: width, depth, formant, wave, brightness, how many.',
   ],
-  morph: [
-    'Morph',
-    'Analog: saw to pulse. FM: feedback. Fold, chord: sine to saw. Table: steps. Additive: spread. String: soft pluck. Noise: resonance.',
-  ],
+  morph: ['Morph', 'The other: shape, feedback, vowel, steps, how long it rings or lasts.'],
   decay: ['Decay', 'Seconds a struck note takes to die away.'],
   drone: ['Drone', 'On, it sounds without end; off, it waits to be struck.'],
   timbre_amount: ['Timbre amount', 'How far, and which way, Timbre CV moves Timbre.'],
@@ -83,7 +53,7 @@ const knobs = [
     id: 'tune',
     text: 'pitch',
     x: 46,
-    y: 129,
+    y: 143,
     size: 42,
     cap: 'signal',
     min: -36,
@@ -94,7 +64,7 @@ const knobs = [
     id: 'harmonics',
     text: 'harmonics',
     x: 134,
-    y: 129,
+    y: 143,
     size: 42,
     cap: 'teal',
     min: 0,
@@ -105,7 +75,7 @@ const knobs = [
     id: 'timbre',
     text: 'timbre',
     x: 36,
-    y: 187,
+    y: 201,
     size: 30,
     cap: 'mustard',
     min: 0,
@@ -116,7 +86,7 @@ const knobs = [
     id: 'morph',
     text: 'morph',
     x: 144,
-    y: 187,
+    y: 201,
     size: 30,
     cap: 'mustard',
     min: 0,
@@ -133,23 +103,19 @@ const amounts = [
 ];
 
 const jacks = [
-  ['model_cv', 'in', 'model', 22, 288],
-  ['timbre_cv', 'in', 'timbre', 56, 288],
-  ['fm_cv', 'in', 'fm', 90, 288],
-  ['morph_cv', 'in', 'morph', 124, 288],
-  ['harmonics_cv', 'in', 'harm', 158, 288],
-  ['trig', 'in', 'trig', 22, 348],
-  ['voct', 'in', 'v/oct', 56, 348],
-  ['out', 'out', 'out', 124, 348],
-  ['aux', 'out', 'aux', 158, 348],
+  ['model_cv', 'in', 'model', 22, 296],
+  ['timbre_cv', 'in', 'timbre', 56, 296],
+  ['fm_cv', 'in', 'fm', 90, 296],
+  ['morph_cv', 'in', 'morph', 124, 296],
+  ['harmonics_cv', 'in', 'harm', 158, 296],
+  ['trig', 'in', 'trig', 22, 351],
+  ['voct', 'in', 'v/oct', 56, 351],
+  ['out', 'out', 'out', 124, 351],
+  ['aux', 'out', 'aux', 158, 351],
 ] as const;
 
-/** Where each model's lamp and name sit: two columns of four. */
-const placed = models.map((model, index) => ({
-  model,
-  x: index < 4 ? 30 : 108,
-  y: 33 + (index % 4) * 13,
-}));
+/** The lamps stand in a column, each between the two models it can mean. */
+const rows = pitched.map((model, index) => ({ model, other: noisy[index]!, y: 32 + index * 11 }));
 
 /**
  * One voice, several instruments, after Plaits by Mutable Instruments: pick a
@@ -158,36 +124,45 @@ const placed = models.map((model, index) => ({
  */
 export const weaves: ModuleSpec = withParts(parts)({
   name: 'Weaves',
-  description: 'A macro oscillator with eight ways of making a sound.',
+  description: 'A macro oscillator with sixteen ways of making a sound.',
   label: '',
   category: 'Sources',
   hp: 12,
   color: 'chalk',
   finish: 'porcelain',
   controls: [
-    strand('strand1', 129, 30, 1.4),
-    strand('strand2', 129, -30, 1),
-    strand('strand3', 187, 18, 1),
-    strand('strand4', 187, -18, 1.4),
+    strand('strand1', 143, 30, 1.4),
+    strand('strand2', 143, -30, 1),
+    strand('strand3', 201, 18, 1),
+    strand('strand4', 201, -18, 1.4),
     {
       id: 'outputs',
       kind: 'decal',
       shape: 'square',
       x: 141,
-      y: 343,
+      y: 346,
       size: 70,
-      height: 46,
+      height: 44,
       rounding: 30,
       color: 'coal',
     },
     { ...label('title', 'weaves', 90, 15, 17), color: 'coal' },
-    ...placed.flatMap(({ model, x, y }): ModuleSpec['controls'] => [
-      { id: `${model}_lamp`, kind: 'led', x, y, size: 7, color: 'moss' },
-      label(`${model}_name`, model, x + 29, y + 1, 8),
+    ...rows.flatMap(({ model, other, y }, index): ModuleSpec['controls'] => [
+      {
+        id: `lamp${index + 1}`,
+        kind: 'led',
+        behaviour: 'bipolar',
+        x: 90,
+        y,
+        size: 7,
+        color: 'moss',
+        negative: 'signal',
+      },
+      { ...label(`${model}_name`, model, 63, y + 1, 8), color: 'moss' },
+      { ...label(`${other}_name`, other, 117, y + 1, 8), color: 'signal' },
     ]),
-    { id: 'back', kind: 'button', x: 34, y: 91 },
-    { id: 'next', kind: 'button', x: 146, y: 91 },
-    label('model_name', '‹ model ›', 90, 93, 8),
+    { id: 'pitched', kind: 'button', x: 24, y: 70 },
+    { id: 'noisy', kind: 'button', x: 156, y: 70 },
     ...knobs.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
       { ...knob, kind: 'knob' },
       label(`${knob.id}_name`, text, knob.x, knob.y + knob.size / 2 + 12),
@@ -196,7 +171,7 @@ export const weaves: ModuleSpec = withParts(parts)({
       id: 'decay',
       kind: 'knob',
       x: 90,
-      y: 174,
+      y: 188,
       size: 24,
       min: 0.02,
       max: 4,
@@ -204,40 +179,36 @@ export const weaves: ModuleSpec = withParts(parts)({
       curve: 'exp',
       format: 'time',
     },
-    label('decay_name', 'decay', 90, 196, 8),
-    { id: 'drone', kind: 'button', shape: 'square', mode: 'toggle', default: true, x: 90, y: 214 },
-    label('drone_name', 'drone', 90, 232, 8),
+    label('decay_name', 'decay', 90, 209, 8),
+    { id: 'drone', kind: 'button', shape: 'square', mode: 'toggle', default: true, x: 90, y: 226 },
+    label('drone_name', 'drone', 90, 243, 8),
     ...amounts.flatMap(({ id, text, x }): ModuleSpec['controls'] => [
-      { id, kind: 'knob', x, y: 245, size: 18, min: -1, max: 1, default: 0 },
-      label(`${id}_name`, text, x, 261, 7),
+      { id, kind: 'knob', x, y: 258, size: 18, min: -1, max: 1, default: 0 },
+      label(`${id}_name`, text, x, 273, 7),
     ]),
     ...jacks.flatMap(([id, dir, text, x, y]): ModuleSpec['controls'] => {
-      const name = label(`${id}_name`, text, x, y === 288 ? 306 : 328, 8);
+      const name = label(`${id}_name`, text, x, y === 296 ? 313 : 333, 8);
 
       return [{ id, kind: 'jack', dir, x, y }, dir === 'out' ? { ...name, color: 'chalk' } : name];
     }),
   ],
-  // The pick is code, as are its lamps; each CV with an amount goes through a gain.
+  // A chooser picks the model and lights it; each CV with an amount goes through a gain.
   nodes: [
-    { id: 'picker', type: 'firmware', code: pickCode, x: 240, y: 20 },
-    { id: 'lamps_a', type: 'firmware', code: lampCode(0), x: 240, y: 160 },
-    { id: 'lamps_b', type: 'firmware', code: lampCode(4), x: 240, y: 300 },
+    { id: 'picker', type: 'chooser', params: { count: 8, banks: 2 }, x: 240, y: 20 },
     { id: 'timbre_in', type: 'gain', params: { gain: 0 }, x: 396, y: 120 },
     { id: 'fm_in', type: 'gain', params: { gain: 0 }, x: 396, y: 200 },
     { id: 'morph_in', type: 'gain', params: { gain: 0 }, x: 396, y: 280 },
     { id: 'voice', type: 'macro', x: 552, y: 20 },
   ],
   wires: [
-    ...['picker', 'lamps_a', 'lamps_b'].flatMap((node): ModuleSpec['wires'] => [
-      ['back', `${node}.in1`],
-      ['next', `${node}.in2`],
-      ['model_cv', `${node}.in3`],
+    ['pitched', 'picker.a'],
+    ['noisy', 'picker.b'],
+    ['model_cv', 'picker.cv'],
+    ...rows.map((_, index): ModuleSpec['wires'][number] => [
+      `picker.lamp${index + 1}`,
+      `lamp${index + 1}`,
     ]),
-    ...models.map((model, index): ModuleSpec['wires'][number] => [
-      `${index < 4 ? 'lamps_a' : 'lamps_b'}.out${(index % 4) + 1}`,
-      `${model}_lamp`,
-    ]),
-    ['picker.out1', 'voice.modelCv'],
+    ['picker.out', 'voice.modelCv'],
     ['tune', 'voice.tune'],
     ['harmonics', 'voice.harmonics'],
     ['timbre', 'voice.timbre'],

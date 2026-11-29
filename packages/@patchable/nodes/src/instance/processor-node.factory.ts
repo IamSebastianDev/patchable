@@ -39,6 +39,8 @@ type Processor = {
    * to, as it may have something to take in or to show.
    */
   readonly extend?: (context: BaseAudioContext, send: Send) => Extension;
+  /** For one with something to keep with the rack, as one with code may. */
+  readonly keeps?: boolean;
 };
 
 const asWritten = (code: string): Prepared => ({ code });
@@ -62,7 +64,7 @@ const asWritten = (code: string): Prepared => ({ code });
  * it can tell which are not.
  */
 export const processorNode = (options: Processor) => {
-  const { name, source, manifest, prepare = asWritten, extend } = options;
+  const { name, source, manifest, prepare = asWritten, extend, keeps = false } = options;
   const load = processorLoader(source);
   const ports = Object.entries(manifest.inputs);
   const signals = ports.flatMap(([port, { type }]) => (type === 'sig' ? [port] : []));
@@ -100,7 +102,7 @@ export const processorNode = (options: Processor) => {
     // what it says of older code may arrive after.
     let thrown: Fault | undefined;
     let unreadable: Fault | undefined;
-    // What a processor with code keeps, as written: what it last was, what it was
+    // What a processor that keeps something keeps, as written: what it last was, what it was
     // last given from outside, and what it has said that nobody has asked for yet.
     let kept: string | undefined;
     let given: string | undefined;
@@ -118,7 +120,7 @@ export const processorNode = (options: Processor) => {
     // Whether something is patched to each signal input, in their order.
     let patched = signals.map(() => false);
     // Only what is heard is run: this hears a node, and lets nothing through.
-    const runs = manifest.code !== undefined || extension !== undefined || shares;
+    const runs = manifest.code !== undefined || extension !== undefined || shares || keeps;
     const unheard = runs ? new GainNode(context, { gain: 0 }) : undefined;
     unheard?.connect(context.destination);
     const soundId = held.length > 0 ? crypto.randomUUID() : undefined;
@@ -246,13 +248,8 @@ export const processorNode = (options: Processor) => {
 
       return { item: 'keep', value: given };
     };
-    const coded = manifest.code && {
-      rewrite,
-      tellPatched,
-      choose,
-      chosen,
-      fault: () => unreadable ?? thrown,
-    };
+    const coded = manifest.code && { rewrite, tellPatched, fault: () => unreadable ?? thrown };
+    const keeping = (coded || keeps) && { choose, chosen };
     const outputs = Object.fromEntries(ends);
 
     const extended = extension && {
@@ -261,6 +258,15 @@ export const processorNode = (options: Processor) => {
       chosen: extension.chosen!,
     };
 
-    return { inputs, outputs, ready, view: () => latest, ...coded, ...extended, dispose };
+    return {
+      inputs,
+      outputs,
+      ready,
+      view: () => latest,
+      ...coded,
+      ...keeping,
+      ...extended,
+      dispose,
+    };
   };
 };
