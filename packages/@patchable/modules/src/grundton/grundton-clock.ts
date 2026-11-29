@@ -7,10 +7,10 @@ const PER_BEAT = 4;
 
 /** The clock and its slower relations, with how low each one's jack sits. */
 const outputs = [
-  ['one', 'x1', 212],
-  ['half', '/2', 252],
-  ['quarter', '/4', 292],
-  ['eighth', '/8', 332],
+  ['one', 'x1', 196],
+  ['half', '/2', 242],
+  ['quarter', '/4', 288],
+  ['eighth', '/8', 334],
 ] as const;
 
 /** One column of jacks, each with its name under it. */
@@ -42,8 +42,8 @@ export const grundtonClock: ModuleSpec = withParts(parts)({
       kind: 'knob',
       id: 'tempo',
       x: 30,
-      y: 105,
-      size: 40,
+      y: 92,
+      size: 28,
       min: 20,
       max: 300,
       default: 120,
@@ -51,9 +51,9 @@ export const grundtonClock: ModuleSpec = withParts(parts)({
       format: 'whole',
       cap: 'chalk',
     },
-    { kind: 'label', id: 'tempo_name', x: 30, y: 144, text: 'Tempo' },
-    { kind: 'jack', id: 'reset', y: 168, dir: 'in', gate: true, ...jack },
-    { ...name, id: 'reset_name', y: 187, text: 'Reset' },
+    { kind: 'label', id: 'tempo_name', x: 30, y: 117, text: 'Tempo' },
+    { kind: 'jack', id: 'reset', y: 150, dir: 'in', gate: true, ...jack },
+    { ...name, id: 'reset_name', y: 169, text: 'Reset' },
     ...outputs.flatMap(([id, text, y]): Control[] => [
       { kind: 'jack', id, y, dir: 'out', gate: true, ...jack },
       { ...name, id: `${id}_name`, y: y + 19, text, plate: true },
