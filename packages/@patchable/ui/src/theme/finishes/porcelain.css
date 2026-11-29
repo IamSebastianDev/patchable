@@ -15,6 +15,10 @@ section[data-finish='porcelain'] {
   --color-knob-highlight: #4a4c51;
   --color-knob-edge: #08090a;
   --color-knob-pointer: #f6f4ee;
+  /* The skirt stays black, whatever the top of a knob is moulded in. */
+  --skirt: #1b1c1e;
+  --skirt-light: #4a4c51;
+  --skirt-edge: #08090a;
 
   background-color: var(--color-panel);
   /* A soft glaze: light from the top left, dying away. */
@@ -39,12 +43,12 @@ section[data-finish='porcelain'] {
   position: relative;
   border: 0;
   background: repeating-conic-gradient(
-    var(--color-knob) 0 7deg,
-    var(--color-knob-highlight) 10deg,
-    var(--color-knob-edge) 14deg 18deg
+    var(--skirt) 0 7deg,
+    var(--skirt-light) 10deg,
+    var(--skirt-edge) 14deg 18deg
   );
   box-shadow:
-    0 0 0 1px var(--color-knob-edge),
+    0 0 0 1px var(--skirt-edge),
     2px 4px 5px color-mix(in srgb, var(--color-shade) 35%, transparent);
 
   &::before {
