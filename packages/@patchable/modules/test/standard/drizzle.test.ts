@@ -1,7 +1,7 @@
 import { setSampleStore, type Sample, type SampleStore } from '@patchable/nodes/factories';
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkClouds } from '../../src/standard/mk-clouds.js';
+import { drizzle } from '../../src/standard/drizzle.js';
 
 const RATE = 48_000;
 
@@ -34,7 +34,7 @@ type Options = {
 const heard = async ({ settings = {}, picked = false, until = 1, freeze }: Options = {}) => {
   const context = new OfflineAudioContext(1, RATE, RATE);
   setSampleStore(context, store);
-  const module = instantiate(mkClouds, context);
+  const module = instantiate(drizzle, context);
   const set = {
     blend: 1,
     reverb: 0,

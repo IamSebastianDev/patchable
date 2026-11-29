@@ -10,7 +10,6 @@ import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
-import { currentSource } from './current-source.js';
 import { fromKept } from './from-kept.js';
 import { library } from './library.js';
 import { rack } from './rack.js';
@@ -28,7 +27,7 @@ const BUILT_IN = [
   { id: 'generative', name: 'GENERATIVE', fixed: true, patch: generative },
   { id: 'acid', name: 'ACID', fixed: true, patch: acid },
   { id: 'sampling', name: 'SAMPLING', fixed: true, patch: sampling },
-  { id: 'clouds', name: 'CLOUDS', fixed: true, patch: clouds },
+  { id: 'clouds', name: 'DRIZZLE', fixed: true, patch: clouds },
 ];
 const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id === id);
 
@@ -98,8 +97,7 @@ const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sound
  * into the library, so that it is still there after a reload.
  */
 const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
-  const current = currentSource(source);
-  if (specOf(current)) return [source, current] as const;
+  if (specOf(source)) return [source, source] as const;
 
   // What a built-in or a folder goes by is not to be taken in the library.
   const id = /^(builtin|folder):/.test(source) ? undefined : source;

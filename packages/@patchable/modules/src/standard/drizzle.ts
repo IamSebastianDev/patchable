@@ -28,70 +28,130 @@ const parts: PartTexts = {
 
 /** The three that matter most, large and each in a colour. */
 const large = [
-  { id: 'position', text: 'Position', x: 51, cap: 'signal', min: 0, max: 1, default: 0.2 },
-  { id: 'size', text: 'Size', x: 135, cap: 'teal', min: 0, max: 1, default: 0.5 },
-  { id: 'tune', text: 'Pitch', x: 219, cap: 'chalk', min: -24, max: 24, default: 0 },
+  { id: 'position', text: 'position', x: 51, cap: 'signal', min: 0, max: 1, default: 0.2 },
+  { id: 'size', text: 'size', x: 135, cap: 'teal', min: 0, max: 1, default: 0.5 },
+  { id: 'tune', text: 'pitch', x: 219, cap: 'mustard', min: -24, max: 24, default: 0 },
 ] as const;
+
+/** Six columns, which the small knobs and both rows of jacks keep to. */
+const column = (index: number) => 25 + index * 44;
 
 const small = [
-  { id: 'density', text: 'Density', x: 25, min: -1, max: 1, default: 0.5 },
-  { id: 'texture', text: 'Texture', x: 69, min: 0, max: 1, default: 0.75 },
-  { id: 'blend', text: 'Blend', x: 113, min: 0, max: 1, default: 0.6 },
-  { id: 'spread', text: 'Spread', x: 157, min: 0, max: 1, default: 0.5 },
-  { id: 'feedback', text: 'Fdbk', x: 201, min: 0, max: 1, default: 0 },
-  { id: 'reverb', text: 'Reverb', x: 245, min: 0, max: 1, default: 0.3 },
+  { id: 'density', text: 'density', min: -1, max: 1, default: 0.5 },
+  { id: 'texture', text: 'texture', min: 0, max: 1, default: 0.75 },
+  { id: 'blend', text: 'blend', min: 0, max: 1, default: 0.6 },
+  { id: 'spread', text: 'spread', min: 0, max: 1, default: 0.5 },
+  { id: 'feedback', text: 'fdbk', min: 0, max: 1, default: 0 },
+  { id: 'reverb', text: 'reverb', min: 0, max: 1, default: 0.3 },
 ];
 
-/** Two rows of six. */
-const jacks = [
-  ['freeze_in', 'in', 'Freeze'],
-  ['trig', 'in', 'Trig'],
-  ['pos_cv', 'in', 'Pos'],
-  ['size_cv', 'in', 'Size'],
-  ['voct', 'in', 'V/Oct'],
-  ['blend_cv', 'in', 'Blend'],
-  ['in_l', 'in', 'In L'],
-  ['in_r', 'in', 'In R'],
-  ['dens_cv', 'in', 'Dens'],
-  ['tex_cv', 'in', 'Tex'],
-  ['out_l', 'out', 'Out L'],
-  ['out_r', 'out', 'Out R'],
+/** What moves a knob. The first three sit under the knob they move. */
+const cvs = [
+  ['dens_cv', 'dens'],
+  ['tex_cv', 'tex'],
+  ['blend_cv', 'blend'],
+  ['pos_cv', 'pos'],
+  ['size_cv', 'size'],
+  ['voct', 'v/oct'],
 ] as const;
+
+/** What comes in and goes out, the two outputs last, on their plate. */
+const ends = [
+  ['freeze_in', 'in', 'freeze'],
+  ['trig', 'in', 'trig'],
+  ['in_l', 'in', 'in l'],
+  ['in_r', 'in', 'in r'],
+  ['out_l', 'out', 'out l'],
+  ['out_r', 'out', 'out r'],
+] as const;
+
+const label = (id: string, text: string, x: number, y: number, size = 9) =>
+  ({ id, kind: 'label', text, x, y, size }) as const;
+
+const line = (id: string, x: number, y: number, d: string, width: number) =>
+  ({ id, kind: 'line', x, y, d, width }) as const;
+
+/**
+ * Rain behind the large knobs: where each streak starts, how long it is and how
+ * heavy. All of them lean the same way.
+ */
+const streaks = [
+  [18, 134, 30, 0.9],
+  [36, 126, 18, 1.4],
+  [88, 130, 44, 1.2],
+  [104, 148, 22, 0.8],
+  [98, 182, 20, 1.5],
+  [172, 128, 28, 1.4],
+  [188, 150, 40, 0.9],
+  [176, 184, 18, 1.1],
+  [256, 132, 34, 1.2],
+  [264, 176, 24, 0.8],
+  [14, 178, 24, 1.2],
+  [90, 196, 10, 1],
+] as const;
+
+/** The panel's printing: the rain, threads from three knobs down, and the plate. */
+const printing: ModuleSpec['controls'] = [
+  ...streaks.map(([x, y, length, width], index) =>
+    line(`rain${index}`, x, y, `M 0 0 L ${-length * 0.35} ${length}`, width),
+  ),
+  ...[0, 1, 2].map((index) => line(`thread${index}`, column(index), 250, 'M 0 0 L 0 16', 1.2)),
+  // Behind the outputs.
+  {
+    id: 'outputs',
+    kind: 'decal',
+    shape: 'square',
+    x: 223,
+    y: 332,
+    size: 88,
+    height: 52,
+    rounding: 30,
+    color: 'coal',
+  },
+  label('maker', 'MK Instruments', 135, 370, 7),
+];
 
 const sides = ['l', 'r'] as const;
 
 /** A granular texture maker, after Clouds by Mutable Instruments, wired from parts. */
-export const mkClouds: ModuleSpec = withParts(parts)({
-  name: 'MK CLOUDS',
-  description: 'Granular clouds of live input or a library sound, with freeze and reverb.',
-  label: 'MK CLOUDS',
+export const drizzle: ModuleSpec = withParts(parts)({
+  name: 'Drizzle',
+  description:
+    'A granular texture maker for live input or a library sound, with freeze and reverb.',
+  label: '',
   category: 'Effects',
   hp: 18,
   color: 'chalk',
-  finish: 'machined',
+  finish: 'porcelain',
   controls: [
-    { id: 'wave', kind: 'display', x: 135, y: 55, size: 244, height: 44 },
-    { id: 'screen', kind: 'display', x: 98, y: 104, size: 170, height: 38 },
-    { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 215, y: 104 },
-    { id: 'freeze_lamp', kind: 'led', x: 240, y: 90, size: 8, color: 'cobalt' },
-    { id: 'freeze_name', kind: 'label', text: 'Freeze', x: 215, y: 126, size: 8 },
+    ...printing,
+    { ...label('title', 'drizzle', 135, 15, 17), color: 'coal' },
+    { id: 'wave', kind: 'display', x: 135, y: 51, size: 244, height: 40 },
+    { id: 'screen', kind: 'display', x: 98, y: 100, size: 170, height: 38 },
+    { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 215, y: 100 },
+    { id: 'freeze_lamp', kind: 'led', x: 240, y: 86, size: 8, color: 'cobalt' },
+    label('freeze_name', 'freeze', 248, 104, 8),
     ...large.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
-      { ...knob, kind: 'knob', y: 162, size: 44 },
-      { id: `${knob.id}_name`, kind: 'label', text, x: knob.x, y: 195 },
+      { ...knob, kind: 'knob', y: 158, size: 42 },
+      label(`${knob.id}_name`, text, knob.x, 192),
     ]),
-    ...small.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
-      { ...knob, kind: 'knob', y: 230, size: 26, cap: 'graphite' },
-      { id: `${knob.id}_name`, kind: 'label', text, x: knob.x, y: 253, size: 7 },
+    ...small.flatMap(({ text, ...knob }, index): ModuleSpec['controls'] => [
+      { ...knob, kind: 'knob', x: column(index), y: 220, size: 24 },
+      label(`${knob.id}_name`, text, column(index), 242, 8),
     ]),
-    ...jacks.flatMap(([id, dir, text], index): ModuleSpec['controls'] => {
-      const x = 25 + (index % 6) * 44;
-      const y = index < 6 ? 292 : 336;
-      const jack = { id, kind: 'jack' as const, dir, x, y };
+    ...cvs.flatMap(([id, text], index): ModuleSpec['controls'] => [
+      { id, kind: 'jack', dir: 'in', x: column(index), y: 280 },
+      label(`${id}_name`, text, column(index), 297, 8),
+    ]),
+    ...ends.flatMap(([id, dir, text], index): ModuleSpec['controls'] => {
+      const x = column(index);
+      const jack = { id, kind: 'jack' as const, dir, x, y: 340 };
+      const name = label(`${id}_name`, text, x, 320, 8);
 
       return [
         // With nothing in the right input, it hears the left.
         id === 'in_r' ? { ...jack, normal: 'in_l' } : jack,
-        { id: `${id}_name`, kind: 'label', text, x, y: y + 21, size: 7, plate: dir === 'out' },
+        dir === 'out' ? { ...name, color: 'chalk' } : name,
       ];
     }),
   ],

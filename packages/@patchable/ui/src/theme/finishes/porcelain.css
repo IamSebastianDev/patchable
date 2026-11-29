@@ -83,3 +83,8 @@ section[data-finish='porcelain'] {
   stroke-dasharray: 0.1 3.2;
   opacity: 0.85;
 }
+
+/* Screens keep the lettering their rows are measured for. */
+[data-finish='porcelain'] .display {
+  font-family: var(--font-rack);
+}

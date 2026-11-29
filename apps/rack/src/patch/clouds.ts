@@ -1,4 +1,4 @@
-import { mkClk, mkClouds, mkLfo, mkLoud, mkMix, mkPwr, mkSample, mkSeq } from '@patchable/modules';
+import { mkClk, drizzle, mkLfo, mkLoud, mkMix, mkPwr, mkSample, mkSeq } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
@@ -50,7 +50,7 @@ export const clouds: RackPatch = {
 
     mounted({
       id: 'echoes',
-      spec: mkClouds,
+      spec: drizzle,
       x: 0,
       row: 1,
       values: {
@@ -67,7 +67,7 @@ export const clouds: RackPatch = {
     {
       ...mounted({
         id: 'choir',
-        spec: mkClouds,
+        spec: drizzle,
         x: 18,
         row: 1,
         values: {
