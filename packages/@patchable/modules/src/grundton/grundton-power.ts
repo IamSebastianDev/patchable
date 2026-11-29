@@ -5,19 +5,19 @@ import { grundtonPanel } from './grundton-panel.js';
 const CAPACITY = 600;
 const HEADERS = 16;
 
-/** The rails of a Eurorack bus, each with a light and where it stands. */
-const rails = [
-  ['plus12', '+12', 23],
-  ['minus12', '-12', 45],
-  ['plus5', '+5', 67],
+/** From how many mA drawn each load light is on, and where it sits. */
+const marks = [
+  [0, 195],
+  [250, 160],
+  [500, 125],
 ] as const;
 
 /** On while there is power, however little is drawn. */
 const whilePowered = { behaviour: 'gate', threshold: 0 } as const;
 
 /**
- * The supply: a meter, a light for each rail, a socket to feed it and a rocker.
- * Its overtones are lit while there is power.
+ * The supply: three lights for how much is drawn, a socket to feed it and a
+ * rocker. Its overtones are lit while there is power.
  */
 export const grundtonPower: ModuleSpec = {
   name: 'Grundton Power',
@@ -41,10 +41,19 @@ export const grundtonPower: ModuleSpec = {
       plate: true,
       color: 'chalk',
     },
-    { kind: 'meter', id: 'load', x: 45, y: 144, color: 'chalk' },
-    ...rails.flatMap(([id, text, x]): Control[] => [
-      { kind: 'led', id, x, y: 210, size: 8, color: 'chalk', ...whilePowered },
-      { kind: 'label', id: `${id}_name`, x, y: 227, text, size: 7 },
+    // Green from the bottom up: power, then past each mark of what it can give.
+    ...marks.flatMap(([from, y]): Control[] => [
+      {
+        kind: 'led',
+        id: `load${from}`,
+        x: 36,
+        y,
+        size: 12,
+        color: 'moss',
+        behaviour: 'gate',
+        threshold: from / CAPACITY,
+      },
+      { kind: 'label', id: `load${from}_name`, x: 60, y, text: String(from), size: 7 },
     ]),
     // Only for the look of it: the supply makes its power from nothing.
     { kind: 'socket', id: 'usb', type: 'usb-c', x: 45, y: 272 },
@@ -64,9 +73,8 @@ export const grundtonPower: ModuleSpec = {
   nodes: [{ id: 'psu', type: 'supply', params: { capacity: CAPACITY, headers: HEADERS } }],
   wires: [
     ['power', 'psu.on'],
-    ['psu.load', 'load'],
     ['psu.load', 'lamp_left'],
     ['psu.load', 'lamp_right'],
-    ...rails.map(([id]): [string, string] => ['psu.load', id]),
+    ...marks.map(([from]): [string, string] => ['psu.load', `load${from}`]),
   ],
 };
