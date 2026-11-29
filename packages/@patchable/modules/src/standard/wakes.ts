@@ -94,7 +94,7 @@ const label = (id: string, text: string, x: number, y: number, size = 9) =>
 const pale = (id: string, text: string, x: number, y: number) =>
   ({ ...label(id, text, x, y), color: 'chalk' }) as const;
 
-const line = (id: string, x: number, y: number, d: string, width = 1.8) =>
+const line = (id: string, x: number, y: number, d: string, width = 1.2) =>
   ({ id, kind: 'line', x, y, d, width }) as const;
 
 /**
@@ -103,9 +103,9 @@ const line = (id: string, x: number, y: number, d: string, width = 1.8) =>
  */
 const printing: ModuleSpec['controls'] = [
   ...[
-    [34, 2.4],
-    [42, 1.9],
-    [50, 1.4],
+    [34, 1.6],
+    [42, 1.2],
+    [50, 0.9],
   ].map(([reach = 0, width = 1]) =>
     line(
       `wake${reach}`,
