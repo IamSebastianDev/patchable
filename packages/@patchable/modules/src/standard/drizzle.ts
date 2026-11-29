@@ -107,6 +107,14 @@ const jacks = [
   ['out_r', 'out', 'out r'],
 ] as const;
 
+/** How loud the input is: each lamp lights once the level passes its own mark. */
+const levels = [
+  { color: 'moss', threshold: 0.02 },
+  { color: 'moss', threshold: 0.15 },
+  { color: 'mustard', threshold: 0.4 },
+  { color: 'signal', threshold: 0.75 },
+] as const;
+
 const label = (id: string, text: string, x: number, y: number, size = 9) =>
   ({ id, kind: 'label', text, x, y, size }) as const;
 
@@ -176,15 +184,22 @@ export const drizzle: ModuleSpec = withParts(parts)({
     ...printing,
     { ...label('title', 'drizzle', 135, 15, 17), color: 'coal' },
     { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 34, y: 60 },
-    { id: 'freeze_lamp', kind: 'led', x: 60, y: 46, size: 8, color: 'cobalt' },
     label('freeze_name', 'freeze', 34, 83),
+    ...levels.map((lamp, index): ModuleSpec['controls'][number] => ({
+      id: `level${index}`,
+      kind: 'led',
+      behaviour: 'gate',
+      x: 90 + index * 30,
+      y: 40,
+      size: 7,
+      ...lamp,
+    })),
     ...choices.flatMap((choice, index): ModuleSpec['controls'] => [
-      { id: `${choice}_lamp`, kind: 'led', x: 90 + index * 30, y: 52, size: 7, color: 'moss' },
-      label(`${choice}_name`, choice, 90 + index * 30, 68, 8),
+      { id: `${choice}_lamp`, kind: 'led', x: 90 + index * 30, y: 58, size: 7, color: 'moss' },
+      label(`${choice}_name`, choice, 90 + index * 30, 72, 8),
     ]),
-    { id: 'select', kind: 'button', x: 214, y: 56 },
-    label('select_name', 'select', 214, 83),
-    { id: 'level', kind: 'meter', style: 'segmented', color: 'moss', x: 252, y: 62 },
+    { id: 'select', kind: 'button', x: 232, y: 56 },
+    label('select_name', 'select', 232, 83),
     ...large.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
       { ...knob, kind: 'knob', y: 134, size: 42 },
       label(`${knob.id}_name`, text, knob.x, 168),
@@ -248,10 +263,9 @@ export const drizzle: ModuleSpec = withParts(parts)({
 
     ['pre_l.out', 'memory.left'],
     ['pre_r.out', 'memory.right'],
-    ['pre_l.out', 'level'],
+    ...levels.map((_, index): ModuleSpec['wires'][number] => ['pre_l.out', `level${index}`]),
     ['freeze', 'memory.freeze'],
     ['freeze_in', 'memory.freeze'],
-    ['freeze', 'freeze_lamp'],
     ['memory.sound', 'cloud.sound'],
 
     ['density', 'timing.density'],
