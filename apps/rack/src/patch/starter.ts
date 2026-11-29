@@ -4,7 +4,7 @@ import {
   grundtonOut,
   mkNoise,
   mkPwr,
-  mkSnd,
+  grundtonOscillator,
   grundtonAmp,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
@@ -22,7 +22,7 @@ export const starter: RackPatch = {
   cableColor: 'signal',
   modules: [
     mounted({ id: 'psu', spec: mkPwr, x: 0 }),
-    mounted({ id: 'vco', spec: mkSnd, x: 6, values: { knobfreq: 110, knobtune: 0, knobcv: 700 } }),
+    mounted({ id: 'vco', spec: grundtonOscillator, x: 6, values: { freq: 110, tune: 0, fm: 700 } }),
     mounted({
       id: 'filter',
       spec: mkFltr,
@@ -36,8 +36,8 @@ export const starter: RackPatch = {
     mounted({ id: 'out', spec: grundtonOut, x: 44, values: { volume: 0.2 } }),
   ],
   cables: [
-    cable('vco.outsaw', 'filter.in1'),
-    cable('drift.outlfo', 'vco.incv'),
+    cable('vco.saw', 'filter.in1'),
+    cable('drift.outlfo', 'vco.fm_in'),
     cable('filter.out1', 'vca.in_1'),
     cable('vca.out_1', 'out.in_l'),
     cable('clock.outlfo', 'vca.cv_in_1'),

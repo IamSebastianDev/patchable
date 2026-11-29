@@ -201,12 +201,12 @@ ones around `y: 188`. A volume knob has `square` travel and starts at 0.2.
 
 ### The modules
 
-In so far: Grundton Out and Grundton Amp, which took the places of MK LOUD and
-MK VLT. Their sources in `modules/src/grundton/` draw the overtones with
+In so far: Grundton Out, Amp and Oscillator, which took the places of MK LOUD,
+MK VLT and MK SND. Their sources in `modules/src/grundton/` draw the overtones with
 `overtones(width)`.
 
 Planned, with what each comes from: MIDI (MK MIDI), Clock (MK CLK), Sequencer
-(MK SEQ), Oscillator (MK SND), Noise (MK NOISE), Filter (MK FLTR),
+(MK SEQ), Noise (MK NOISE), Filter (MK FLTR),
 Envelope, LFO (MK LFO), Mixer (MK MIX), Attenuverter (MK ATT), Delay (MK DELAY),
 Reverb (MK VERB) and Power (MK PWR).
 

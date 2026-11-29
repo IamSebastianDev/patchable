@@ -39,11 +39,11 @@ test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
   expect(panels).toHaveLength(43);
-  const oscillator = panels.find((panel) =>
-    panel.closest('.catalog-card')?.querySelector('[data-pick="MK SND"]'),
+  const titled = panels.find((panel) =>
+    panel.closest('.catalog-card')?.querySelector('[data-pick="MK LFO"]'),
   )!;
-  expect(oscillator.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK SND');
-  expect(oscillator.closest('[inert]')).not.toBeNull();
+  expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK LFO');
+  expect(titled.closest('[inert]')).not.toBeNull();
   const wide = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="Sequencer"]'),
   )!;
@@ -70,12 +70,12 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   await asked(workshop);
 
   search('oscillator');
-  await expect.poll(() => names()).toEqual(['Mine', 'MK LFO', 'MK SND', 'Weaves']);
+  await expect.poll(() => names()).toEqual(['Grundton Oscillator', 'Mine', 'MK LFO', 'Weaves']);
   view('category');
-  await expect.poll(() => inCategory('Sources')).toEqual(['Mine', 'MK SND', 'Weaves']);
+  await expect.poll(() => inCategory('Sources')).toEqual(['Grundton Oscillator', 'Mine', 'Weaves']);
   expect(inCategory('Modulation')).toEqual(['MK LFO']);
   chip('category', 'Sources').click();
-  await expect.poll(() => names()).toEqual(['Mine', 'MK SND', 'Weaves']);
+  await expect.poll(() => names()).toEqual(['Grundton Oscillator', 'Mine', 'Weaves']);
   view('custom');
   await expect.poll(() => names()).toEqual(['Mine']);
   view('name');
@@ -94,7 +94,7 @@ test('finds modules by their tags', async () => {
   search('vca');
   await expect.poll(() => names()).toEqual(['Grundton Amp', 'Mists']);
   search('vco');
-  await expect.poll(() => names()).toEqual(['MK SND', 'Weaves']);
+  await expect.poll(() => names()).toEqual(['Grundton Oscillator', 'Weaves']);
 });
 
 test('finds a whole line by its creator', async () => {

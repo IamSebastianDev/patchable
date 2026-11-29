@@ -10,7 +10,7 @@ import {
   mkScope,
   mkSeq,
   mkSlew,
-  mkSnd,
+  grundtonOscillator,
   grundtonAmp,
   sequoiaMini,
 } from '@patchable/modules';
@@ -75,10 +75,10 @@ export const acid: RackPatch = {
     mounted({ id: 'glide', spec: mkSlew, x: 14, row: 1, values: { rise: 0.04, fall: 0.04 } }),
     mounted({
       id: 'vco',
-      spec: mkSnd,
+      spec: grundtonOscillator,
       x: 20,
       row: 1,
-      values: { knobfreq: 55, knobtune: 0, knobcv: 1200 },
+      values: { freq: 55, tune: 0 },
     }),
     mounted({
       id: 'filter',
@@ -133,8 +133,8 @@ export const acid: RackPatch = {
     time('backbeat.gate', 'clap.gate_in'),
 
     acidLine('sequoia.out_pitch', 'glide.in'),
-    acidLine('glide.out', 'vco.incv'),
-    acidLine('vco.outsaw', 'filter.in1'),
+    acidLine('glide.out', 'vco.voct'),
+    acidLine('vco.saw', 'filter.in1'),
     acidLine('filter.out1', 'vca.in_1'),
     acidLine('vca.out_1', 'scope.a_in'),
     acidLine('scope.a_thru', 'echo.in'),

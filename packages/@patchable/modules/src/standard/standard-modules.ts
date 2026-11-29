@@ -36,7 +36,7 @@ import { mkSample } from './mk-sample.js';
 import { mkScope } from './mk-scope.js';
 import { mkSeq } from './mk-seq.js';
 import { mkSlew } from './mk-slew.js';
-import { mkSnd } from './mk-snd.js';
+import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { mkSwell } from './mk-swell.js';
 import { mkSwitch } from './mk-switch.js';
 import { mkTape } from './mk-tape.js';
@@ -47,7 +47,7 @@ import { grundtonAmp } from '../grundton/grundton-amp.js';
 export const standardModules: readonly ModuleSpec[] = [
   mkMidi,
   mkKeys,
-  mkSnd,
+  grundtonOscillator,
   weaves,
   mkCode,
   mkSeq,
