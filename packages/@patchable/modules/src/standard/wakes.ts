@@ -130,12 +130,13 @@ const printing: ModuleSpec['controls'] = [
     rounding: 22,
     color: 'coal',
   },
-  label('maker', 'MK Instruments', 60, 370, 7),
+  label('maker', 'Nada Instruments', 60, 370, 7),
 ];
 
 /** After the first Ripples by Mutable Instruments: a resonant filter with an amplifier. */
 export const wakes: ModuleSpec = withParts(parts)({
   name: 'Wakes',
+  creator: 'Nada Instruments',
   description: 'A resonant filter: band pass, low pass and an amplified low pass.',
   label: '',
   category: 'Filters',

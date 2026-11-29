@@ -125,6 +125,7 @@ const rows = pitched.map((model, index) => ({ model, other: noisy[index]!, y: 32
  */
 export const weaves: ModuleSpec = withParts(parts)({
   name: 'Weaves',
+  creator: 'Nada Instruments',
   description: 'A macro oscillator with sixteen ways of making a sound.',
   label: '',
   category: 'Sources',
@@ -148,6 +149,7 @@ export const weaves: ModuleSpec = withParts(parts)({
       color: 'coal',
     },
     { ...label('title', 'weaves', 90, 15, 17), color: 'coal' },
+    label('maker', 'Nada Instruments', 90, 372, 7),
     ...rows.flatMap(({ model, other, y }, index): ModuleSpec['controls'] => [
       {
         id: `lamp${index + 1}`,

@@ -158,7 +158,7 @@ const printing: ModuleSpec['controls'] = [
     rounding: 30,
     color: 'coal',
   },
-  label('maker', 'MK Instruments', 135, 370, 7),
+  label('maker', 'Nada Instruments', 135, 370, 7),
 ];
 
 const sides = ['l', 'r'] as const;
@@ -166,6 +166,7 @@ const sides = ['l', 'r'] as const;
 /** A granular texture maker, after Clouds by Mutable Instruments, wired from parts. */
 export const drizzle: ModuleSpec = withParts(parts)({
   name: 'Drizzle',
+  creator: 'Nada Instruments',
   description: 'A granular texture maker for what is played into it, with freeze and reverb.',
   label: '',
   category: 'Effects',
