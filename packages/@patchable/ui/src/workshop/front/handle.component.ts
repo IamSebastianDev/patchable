@@ -31,7 +31,8 @@ const boxes: Readonly<Record<ControlModel['kind'], string>> = {
   switch:
     'h-10 w-8 -translate-y-1/2 data-[look=rotary]:size-12 data-[look=leds]:h-24 data-[look=leds]:w-12',
   // A ring takes less height than a column.
-  meter: 'h-20 w-8 -translate-y-1/2 data-[look=circular]:size-12',
+  meter:
+    'h-20 w-8 -translate-y-1/2 data-[look=circular]:size-12 data-[look=readout]:h-24 data-[look=readout]:w-12',
   button: 'size-9 -translate-y-1/2',
   display: '-translate-y-1/2',
   led: '-translate-y-1/2',

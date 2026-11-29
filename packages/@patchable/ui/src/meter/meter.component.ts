@@ -1,9 +1,11 @@
 import { derived, type Grain } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
 import type { Color, MeterStyle } from '@patchable/spec';
+import { floating } from '../shared/floating.directive.js';
 import type { MeterReading } from './meter-reading.js';
 import '../led/led.component.css';
 import './meter.component.css';
+import '../shared/value-popover.css';
 
 type MeterProps = MeterReading & {
   /** How it is drawn; left out, as one elongated LED. */
@@ -15,7 +17,13 @@ type MeterProps = MeterReading & {
 };
 
 /** How many LEDs each style is made of. */
-const lamps: Readonly<Record<MeterStyle, number>> = { full: 1, segmented: 8, circular: 9 };
+const lamps: Readonly<Record<MeterStyle, number>> = {
+  full: 1,
+  segmented: 8,
+  circular: 9,
+  // Nothing to see: only its reading, while pointed at.
+  readout: 0,
+};
 
 /**
  * Binds the colour once, and draws one LED of the meter; `step` counts up from the
@@ -25,6 +33,16 @@ const lamp = (color: Grain<string>) => (step: number) =>
   html`
     <span class="led-lamp" data-color="${color}" data-tinted="true" style="--step: ${step}"></span>
   `;
+
+/** What a meter says: printed below it. */
+const printed = (text: Grain<string>) =>
+  html`<output class="meter-text text-label" data-part="meter-text">${text}</output>`;
+
+/** Or floating by it while it is pointed at, for one that is only a readout. */
+const floated = (text: Grain<string>) =>
+  html`<output class="value-popover text-xs" popover="manual" data-part="meter-text" ${floating}>
+    ${text}
+  </output>`;
 
 /** LEDs that light one after another with the level, centred on its place. */
 export const Meter = ({ level, text, state, look, color, style }: MeterProps) => {
@@ -43,7 +61,9 @@ export const Meter = ({ level, text, state, look, color, style }: MeterProps) =>
       <div class="meter-gauge" style="${derived(level, (full) => `--level: ${Math.min(1, full)}`)}">
         ${$each(steps).$as(lamp(tone))}
       </div>
-      <output class="meter-text text-label" data-part="meter-text">${text}</output>
+      ${$each(derived(chosen, (name) => [name])).$as((name) =>
+        (name === 'readout' ? floated : printed)(text),
+      )}
     </div>
   `;
 };

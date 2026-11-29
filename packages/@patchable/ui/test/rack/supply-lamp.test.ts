@@ -46,3 +46,25 @@ test('lights a rail light, a gate at 0, even with nothing drawing', async () => 
 
   expect(find('[data-slot="psu"] .led .led-lamp').style.getPropertyValue('--glow')).toBe('1');
 });
+
+test('says what is drawn only while its readout is pointed at', async () => {
+  const { find, modules, cables } = mountRack();
+  const quiet: ModuleSpec = {
+    ...supplies[0],
+    controls: supplies[0].controls.map((control) =>
+      control.kind === 'meter' ? Object.assign({}, control, { style: 'readout' }) : control,
+    ),
+  };
+  cables.set([]);
+  modules.set([{ id: 'psu', spec: quiet, at: grain({ row: 0, x: 0 }), values: {}, levels: {} }]);
+  await expect.poll(() => find('[data-slot="psu"] [data-part="meter-text"]')).toBeTruthy();
+  const reading = () => find('[data-slot="psu"] [data-part="meter-text"]');
+  expect(reading().matches(':popover-open')).toBe(false);
+
+  // The directive takes up its parent once it is in the page.
+  await Promise.resolve();
+  find('[data-slot="psu"] [data-part="meter"]').dispatchEvent(new PointerEvent('pointerenter'));
+
+  expect(reading().matches(':popover-open')).toBe(true);
+  expect(reading().textContent.trim()).toBe('60/200');
+});

@@ -5,19 +5,20 @@ import { grundtonPanel } from './grundton-panel.js';
 const CAPACITY = 600;
 const HEADERS = 16;
 
-/** From how many mA drawn each load light is on, and where it sits. */
-const marks = [
-  [0, 195],
-  [250, 160],
-  [500, 125],
+/** The rails of a Eurorack bus, each with a light, from the top. */
+const rails = [
+  ['plus12', '+12', 125],
+  ['minus12', '-12', 160],
+  ['plus5', '+5', 195],
 ] as const;
 
 /** On while there is power, however little is drawn. */
 const whilePowered = { behaviour: 'gate', threshold: 0 } as const;
 
 /**
- * The supply: three lights for how much is drawn, a socket to feed it and a
- * rocker. Its overtones are lit while there is power.
+ * The supply: a light for each rail, a socket to feed it and a rocker. What is
+ * drawn shows on pointing at the lights. Its overtones are lit while there is
+ * power.
  */
 export const grundtonPower: ModuleSpec = {
   name: 'Grundton Power',
@@ -41,20 +42,12 @@ export const grundtonPower: ModuleSpec = {
       plate: true,
       color: 'chalk',
     },
-    // Green from the bottom up: power, then past each mark of what it can give.
-    ...marks.flatMap(([from, y]): Control[] => [
-      {
-        kind: 'led',
-        id: `load${from}`,
-        x: 36,
-        y,
-        size: 12,
-        color: 'moss',
-        behaviour: 'gate',
-        threshold: from / CAPACITY,
-      },
-      { kind: 'label', id: `load${from}_name`, x: 60, y, text: String(from), size: 7 },
+    ...rails.flatMap(([id, text, y]): Control[] => [
+      { kind: 'led', id, x: 36, y, size: 12, color: 'moss', ...whilePowered },
+      { kind: 'label', id: `${id}_name`, x: 60, y, text, size: 7 },
     ]),
+    // Over the lights, so that pointing at any of them says what is drawn.
+    { kind: 'meter', id: 'load', x: 45, y: 160, style: 'readout' },
     // Only for the look of it: the supply makes its power from nothing.
     { kind: 'socket', id: 'usb', type: 'usb-c', x: 45, y: 272 },
     { kind: 'label', id: 'usb_name', x: 45, y: 288, text: 'USB-C', size: 7 },
@@ -75,6 +68,7 @@ export const grundtonPower: ModuleSpec = {
     ['power', 'psu.on'],
     ['psu.load', 'lamp_left'],
     ['psu.load', 'lamp_right'],
-    ...marks.map(([from]): [string, string] => ['psu.load', `load${from}`]),
+    ['psu.load', 'load'],
+    ...rails.map(([id]): [string, string] => ['psu.load', id]),
   ],
 };
