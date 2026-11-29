@@ -58,23 +58,21 @@ export default () => {
         if (rack.powered()) rack.toggleAll();
       })}
     >
-      <div class="landing-rack-stage">
-        ${RackCase({
-          modules: rack.modules,
-          cables: rack.cables,
-          size: rack.size,
-          screws: rack.screws,
-          caseStyle: rack.caseStyle,
-          cableColor: rack.cableColor,
-          power: rack.power,
-          wired: rack.wired,
-          reading: rack.reading,
-          onPlug: rack.plug,
-          onUnplug: rack.unplug,
-          onProbe: rack.probe,
-          onPower: rack.togglePower,
-        })}
-      </div>
+      ${RackCase({
+        modules: rack.modules,
+        cables: rack.cables,
+        size: rack.size,
+        screws: rack.screws,
+        caseStyle: rack.caseStyle,
+        cableColor: rack.cableColor,
+        power: rack.power,
+        wired: rack.wired,
+        reading: rack.reading,
+        onPlug: rack.plug,
+        onUnplug: rack.unplug,
+        onProbe: rack.probe,
+        onPower: rack.togglePower,
+      })}
       <p>Flip Power to hear it play, then turn and repatch.</p>
     </div>
   `;

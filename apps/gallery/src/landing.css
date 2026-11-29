@@ -99,15 +99,10 @@
   margin-inline: auto;
 }
 
-.landing-rack-stage {
-  overflow: hidden;
-  border: 1px solid var(--aurora-border-subtle);
-  border-radius: 0.8rem;
-  background: var(--color-rack);
-}
-
-/* Closer than a rack on its own, so that this one fits beside the words. */
-.landing-rack-stage [data-part='stage'] {
+/* The landing rack fits whole, so its cables can hang past the stage. */
+.landing-rack [data-part='stage'] {
+  overflow: visible;
+  background: none;
   padding: 0.5rem;
 }
 
@@ -129,7 +124,7 @@
 }
 
 .landing-rack > p {
-  margin: 0.65rem 0 0;
+  margin: 2rem 0 0;
   color: var(--aurora-text-muted);
   font-size: 0.8rem;
   text-align: center;
