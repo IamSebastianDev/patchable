@@ -7,16 +7,52 @@
  */
 :root {
   --aurora-accent: var(--color-accent);
+  --gallery-content-width: 78rem;
+  --gallery-gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+.aurora-app:not(:has(.aurora-sidebar)) .aurora-header {
+  padding-inline: max(
+    var(--gallery-gutter),
+    calc((100% - var(--gallery-content-width)) / 2 + var(--gallery-gutter))
+  );
+}
+
+.aurora-header .aurora-top-navigation {
+  display: flex;
+  flex: 1;
+  margin-inline-start: 0;
+
+  & a:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-inline-end: auto;
+    padding-inline-start: 0;
+    color: var(--aurora-text);
+    font-size: 1rem;
+    font-weight: 750;
+
+    &::before {
+      content: '';
+      width: 0.9rem;
+      aspect-ratio: 1;
+      border: 0.24rem solid var(--color-accent);
+      border-radius: 50%;
+    }
+  }
 }
 
 .application-shell {
   @apply mx-auto w-full max-w-4xl px-4 pt-24 pb-12;
+}
 
+.aurora-page-content {
   h1 {
     @apply mt-4 text-2xl font-bold;
   }
 
-  h2 {
+  h2:not([data-part='panel-title']) {
     @apply mt-6 mb-2 text-base font-bold;
   }
 

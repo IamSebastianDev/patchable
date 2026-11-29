@@ -3,18 +3,44 @@ import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import '@patchable/ui/theme.css';
 import './src/gallery.css';
+import './src/landing.css';
+import { moduleDownloads } from './src/module-downloads.plugin';
 
 export default defineConfig({
   content: 'docs/**/*.md',
-  site: { title: 'Patchable modules', description: 'Modules for Patchable, free to download.' },
+  site: {
+    title: 'Patchable',
+    description: 'A modular synth and module workshop in your browser.',
+    navigation: [
+      { text: 'Patchable', link: '/' },
+      { text: 'Modules', link: '/modules' },
+    ],
+    social: [
+      {
+        icon: 'github',
+        label: 'Patchable on GitHub',
+        link: 'https://github.com/IamSebastianDev/patchable',
+      },
+    ],
+    footer: false,
+  },
+  layouts: [{ name: 'landing', layout: () => import('./src/components/landing.layout') }],
   components: [
-    { name: 'Shelf', client: true, component: () => import('./src/components/shelf.component') },
+    {
+      name: 'LandingRack',
+      client: true,
+      component: () => import('./src/components/landing-rack.component'),
+    },
+    { name: 'Shelf', client: false, component: () => import('./src/components/shelf.component') },
     {
       name: 'ModulePage',
-      client: true,
+      client: false,
       component: () => import('./src/components/module-page.component'),
     },
   ],
   // The workspace packages are read as they are built, as the rack's build does.
-  vite: { plugins: [tailwindcss()], resolve: { conditions: [...defaultClientConditions] } },
+  vite: {
+    plugins: [tailwindcss(), moduleDownloads()],
+    resolve: { conditions: [...defaultClientConditions] },
+  },
 });

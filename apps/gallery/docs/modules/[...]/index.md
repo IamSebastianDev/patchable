@@ -2,7 +2,7 @@
 loader: ./modules.loader.ts
 ---
 
-[All modules](/)
+[All modules](/modules)
 
 :::ModulePage
 :::

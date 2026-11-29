@@ -1,0 +1,31 @@
+import type { Plugin } from 'vite';
+import { readModules } from './read-modules';
+
+/** Serve the workshop files in development and emit the same files in the static build. */
+export const moduleDownloads = () => {
+  const files = new Map(readModules().map(({ file }) => [`downloads/${file.name}`, file.text]));
+
+  return {
+    name: 'patchable-module-downloads',
+    configureServer(server) {
+      const prefix = new URL(server.config.base, 'http://localhost').pathname;
+
+      server.middlewares.use((request, response, next) => {
+        const { method, url = '/' } = request;
+        if (method !== 'GET' && method !== 'HEAD') return next();
+
+        const { pathname } = new URL(url, 'http://localhost');
+        const text = pathname.startsWith(prefix) && files.get(pathname.slice(prefix.length));
+        if (!text) return next();
+
+        response.setHeader('Content-Type', 'application/json; charset=utf-8');
+        response.end(method === 'HEAD' ? undefined : text);
+      });
+    },
+    generateBundle() {
+      for (const [fileName, source] of files) {
+        this.emitFile({ type: 'asset', fileName, source });
+      }
+    },
+  } satisfies Plugin;
+};

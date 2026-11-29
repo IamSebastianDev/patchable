@@ -1,12 +1,15 @@
 import { readData } from '@grainular/aurora';
-import { html, on } from '@grainular/nord';
-import { moduleFile } from '@patchable/editor';
+import { context } from '@grainular/aurora/runtime';
+import { html } from '@grainular/nord';
 import { ModuleSpecSchema } from '@patchable/spec';
-import { describeModule, download, ModulePreview } from '@patchable/ui';
+import { describeModule, ModulePreview } from '@patchable/ui';
+import * as v from 'valibot';
 
 /** One module: its front, what it takes and gives, and the file to take away. */
 export default () => {
   const spec = readData('module', ModuleSpecSchema);
+  const filename = readData('filename', v.string());
+  const { base = '/' } = context();
   const { inputs, outputs, controls } = describeModule(spec);
 
   const section = (title: string, parts: typeof inputs) => html`
@@ -27,9 +30,7 @@ export default () => {
     <p>${spec.description ?? ''}</p>
     ${ModulePreview({ spec, most: 1, within: 600 })}
     <p>
-      <button type="button" class="tool" ${on('click', () => download(moduleFile(spec)))}>
-        Download
-      </button>
+      <a class="tool" href="${base}downloads/${filename}" download="${filename}">Download JSON</a>
     </p>
     ${section('Inputs', inputs)} ${section('Outputs', outputs)} ${section('Controls', controls)}
   `;

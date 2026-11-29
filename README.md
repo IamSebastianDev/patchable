@@ -39,9 +39,9 @@ enforced by commitlint through a lefthook `commit-msg` hook.
 
 ## Gallery
 
-`apps/gallery` is a static site of modules to download, built with Aurora. It
-makes a page for every module file in `apps/gallery/data/modules`, and stops the
-build at one that is not valid.
+`apps/gallery` is a static site built with Aurora. It generates a page and a
+downloadable JSON file for each module in `standardModules`. The gallery validates
+each file with the same reader the workshop uses.
 
 ```sh
 npm run build

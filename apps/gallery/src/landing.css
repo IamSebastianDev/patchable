@@ -1,0 +1,97 @@
+.application-shell:has(.landing) {
+  max-width: var(--gallery-content-width);
+  padding: calc(var(--aurora-header-height) + clamp(2rem, 5vw, 4.5rem)) var(--gallery-gutter) 4rem;
+}
+
+.landing-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4rem);
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -4rem -1rem -2rem;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-accent), transparent 68%) 1px,
+        transparent 1px
+      )
+      0 0 / 18px 18px;
+    mask-image: radial-gradient(ellipse at 78% 42%, black, transparent 76%);
+    pointer-events: none;
+  }
+
+  & > * {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  & > .landing-rack-slot {
+    flex: 1.4 1 30rem;
+  }
+}
+
+.landing-intro {
+  flex: 1 1 24rem;
+
+  & h1 {
+    margin: 0;
+    max-inline-size: 12ch;
+    font-size: clamp(2.8rem, 5.8vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    font-weight: 750;
+    text-wrap: balance;
+
+    & span {
+      color: var(--color-accent);
+    }
+  }
+
+  & p {
+    max-width: 40ch;
+    margin-block: 1.25rem 1.5rem;
+    color: var(--aurora-text-muted);
+    font-size: clamp(1rem, 1.65vw, 1.125rem);
+    line-height: 1.65;
+  }
+}
+
+.landing-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.05rem;
+  border-radius: 0.5rem;
+  background: var(--color-accent);
+  color: var(--color-shade);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-accent), var(--color-light) 15%);
+  }
+}
+
+.landing-rack {
+  max-inline-size: 39rem;
+  margin-inline: auto;
+}
+
+.landing-rack-stage {
+  overflow: hidden;
+  border: 1px solid var(--aurora-border-subtle);
+  border-radius: 0.8rem;
+  background: var(--color-rack);
+}
+
+.landing-rack > p {
+  margin: 0.65rem 0 0;
+  color: var(--aurora-text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
