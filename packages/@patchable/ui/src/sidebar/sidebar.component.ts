@@ -1,4 +1,4 @@
-import { combined, derived, grain } from '@grainular/grains';
+import { combined, derived, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { blankModule, existingModules } from '@patchable/editor';
 import { FolderOpen, Plus, Save, SaveAll, Trash2 } from 'lucide';
@@ -13,13 +13,17 @@ import { HistoryButtons } from './history-buttons.component.js';
 import { sections } from './sections.js';
 import './sidebar.component.css';
 
+type SidebarProps = WorkshopProps & {
+  /** The name of the section in sight. */
+  readonly shown: WritableGrain<string>;
+};
+
 /**
  * A section, and a rail on the window's edge to pick it. Every section is kept and
  * only hidden, so that what is folded, scrolled or typed in stays as it was.
  */
-export const Sidebar = (props: WorkshopProps) => {
-  const { editor, library, onSave, onDeleteModule, usedBy } = props;
-  const shown = grain('properties');
+export const Sidebar = (props: SidebarProps) => {
+  const { editor, library, onSave, onDeleteModule, usedBy, shown } = props;
   // Problems are counted on the rail, as their section may be out of sight.
   const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
 

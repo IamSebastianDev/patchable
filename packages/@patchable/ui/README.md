@@ -160,6 +160,9 @@ Layers, on the rail, lists what the module is made of: the panel's parts and wha
 is printed behind them, or the nodes on the back. A click selects; dragging a row
 restacks. The properties of the selection follow, as they do under Design.
 
+A click chooses and leaves the rail where it is; a double click on a part or node
+also turns it to Properties.
+
 ## Styling
 
 Tailwind utilities inline; a CSS file with `@apply` beside a component where that

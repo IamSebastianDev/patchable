@@ -16,6 +16,22 @@ test('shows one section at a time, picked on the rail', () => {
   expect(shown(all('[data-panel]'))).toEqual(['source']);
 });
 
+test.each(['handle', 'pad', 'layer'])(
+  'turns to Properties on a double click on a part’s %s, not on a single one',
+  (kind) => {
+    const { all, find, press } = mountWorkshop();
+    const part = find(`[data-${kind}="tune"]`);
+    section('design').click();
+
+    press(part);
+    part.click();
+    expect(shown(all('[data-panel]'))).toEqual(['design']);
+
+    part.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    expect(shown(all('[data-panel]'))).toEqual(['properties']);
+  },
+);
+
 test('keeps what was folded when coming back to a section', () => {
   mountWorkshop();
   section('design').click();
