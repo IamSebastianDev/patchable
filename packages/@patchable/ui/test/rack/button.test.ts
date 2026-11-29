@@ -1,5 +1,5 @@
 import { grain } from '@grainular/grains';
-import { envelope } from '@patchable/modules';
+import { grundtonEnvelope } from '@patchable/modules';
 import { expect, test } from 'vitest';
 import { grab } from '../fixtures/drag.js';
 import { mountRack } from '../fixtures/mount-rack.js';
@@ -13,9 +13,16 @@ const withEnvelope = () => {
     decay: grain(0.2),
     sustain: grain(0.5),
     release: grain(0.3),
+    bounce: grain(0),
   };
   rack.modules.set([
-    { id: 'env', spec: envelope, at: grain({ row: 0, x: 0 }), values, levels: { lamp: grain(0) } },
+    {
+      id: 'env',
+      spec: grundtonEnvelope,
+      at: grain({ row: 0, x: 0 }),
+      values,
+      levels: { lamp_left: grain(0), lamp_right: grain(0) },
+    },
   ]);
   rack.cables.set([]);
 

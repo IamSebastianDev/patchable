@@ -1,5 +1,5 @@
 import type { ModuleSpec } from '@patchable/spec';
-import { envelope } from '../envelope/envelope.js';
+import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
 import { limiter } from '../limiter/limiter.js';
 import { sequencer } from '../sequencer/sequencer.js';
 import { sequoiaMini } from '../sequencer/sequoia-mini.js';
@@ -20,7 +20,7 @@ import { drizzle } from './drizzle.js';
 import { mkCode } from './mk-code.js';
 import { mkDelay } from './mk-delay.js';
 import { mkDrum } from './mk-drum.js';
-import { mkFltr } from './mk-fltr.js';
+import { grundtonFilter } from '../grundton/grundton-filter.js';
 import { mkLfo } from './mk-lfo.js';
 import { mkKeys } from './mk-keys.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
@@ -61,9 +61,9 @@ export const standardModules: readonly ModuleSpec[] = [
   mkNoise,
   mkSample,
   mkDrum,
-  mkFltr,
+  grundtonFilter,
   wakes,
-  envelope,
+  grundtonEnvelope,
   grundtonAmp,
   mkMix,
   mkAtt,

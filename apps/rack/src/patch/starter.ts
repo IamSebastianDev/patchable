@@ -1,6 +1,6 @@
 import {
   blank2hp,
-  mkFltr,
+  grundtonFilter,
   grundtonOut,
   mkNoise,
   mkPwr,
@@ -25,9 +25,9 @@ export const starter: RackPatch = {
     mounted({ id: 'vco', spec: grundtonOscillator, x: 6, values: { freq: 110, tune: 0, fm: 700 } }),
     mounted({
       id: 'filter',
-      spec: mkFltr,
+      spec: grundtonFilter,
       x: 16,
-      values: { frequency: 94.23, knob2: 6.57, knob1: 2432.68 },
+      values: { cutoff: 94.23, res: 6.57, amount: 2432.68 },
     }),
     mounted({ id: 'drift', spec: mkNoise, x: 24, values: { knoblfofreq: 0.3 } }),
     mounted({ id: 'clock', spec: mkNoise, x: 30, values: { knoblfofreq: 1.04 } }),
@@ -36,11 +36,11 @@ export const starter: RackPatch = {
     mounted({ id: 'out', spec: grundtonOut, x: 44, values: { volume: 0.2 } }),
   ],
   cables: [
-    cable('vco.saw', 'filter.in1'),
+    cable('vco.saw', 'filter.in'),
     cable('drift.outlfo', 'vco.fm_in'),
-    cable('filter.out1', 'vca.in_1'),
+    cable('filter.out', 'vca.in_1'),
     cable('vca.out_1', 'out.in_l'),
     cable('clock.outlfo', 'vca.cv_in_1'),
-    cable('drift.outnoise', 'filter.in2'),
+    cable('drift.outnoise', 'filter.cv'),
   ],
 };

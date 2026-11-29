@@ -1,4 +1,4 @@
-export { envelope } from './envelope/envelope.js';
+export { grundtonEnvelope } from './grundton/grundton-envelope.js';
 export { sequencer } from './sequencer/sequencer.js';
 export { sequoiaMini } from './sequencer/sequoia-mini.js';
 export { wednesday } from './wednesday/wednesday.js';
@@ -7,7 +7,7 @@ export { oscillator } from './oscillator/oscillator.js';
 export { output } from './output/output.js';
 export { supplies } from './supply/supplies.js';
 export { vca } from './vca/vca.js';
-export { mkFltr } from './standard/mk-fltr.js';
+export { grundtonFilter } from './grundton/grundton-filter.js';
 export { grundtonOut } from './grundton/grundton-out.js';
 export { mkNoise } from './standard/mk-noise.js';
 export { mkPwr } from './standard/mk-pwr.js';

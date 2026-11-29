@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
 import {
-  envelope,
   limiter,
   oscillator,
   output,
@@ -16,7 +15,6 @@ const builtIn = [
   ...new Set([
     ...standardModules,
     ...supplies,
-    envelope,
     limiter,
     oscillator,
     output,
