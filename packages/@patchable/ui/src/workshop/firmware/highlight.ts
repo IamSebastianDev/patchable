@@ -15,7 +15,7 @@ const PATTERN = new RegExp(
     String.raw`(?<number>\b\d[\d_]*(?:\.\d*)?(?:e[+-]?\d+)?)`,
     String.raw`(?<keyword>\b(?:break|case|catch|class|const|continue|default|do|else|false|finally|for|function|if|in|let|new|null|of|return|switch|this|throw|true|try|typeof|undefined|var|while)\b)`,
     // What the firmware is given.
-    String.raw`(?<given>\b(?:inputs|patched|p|out|state|sampleRate|rising|show|plot|bars|Math)\b)`,
+    String.raw`(?<given>\b(?:inputs|patched|p|out|state|keep|sampleRate|rising|show|plot|bars|Math)\b)`,
     // Any other name is taken whole, so that nothing is found inside one.
     String.raw`[A-Za-z_$][\w$]*`,
   ].join('|'),

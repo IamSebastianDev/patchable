@@ -6,8 +6,8 @@ const choices = ['mix', 'spread', 'fdbk', 'reverb'] as const;
 
 /*
  * One knob for four settings, as Clouds has it: the button picks which, and the
- * knob sets only that one, once it moves. The others hold. Mix starts where the
- * knob stands; the rest are kept only while this runs.
+ * knob sets only that one, once it moves. The others hold. Until something is
+ * changed, Mix stands where the knob does; from then on all of it is kept.
  */
 const knobCode = `// @p1 Knob
 // @in1 Select
@@ -15,20 +15,25 @@ const knobCode = `// @p1 Knob
 // @out2 Spread
 // @out3 Feedback
 // @out4 Reverb
-const values = [0, 0.5, 0, 0.3];
+const defaults = [0, 0.5, 0, 0.3];
 const eased = [0, 0, 0, 0];
-let selected = 0;
 let was;
 
 return () => {
-  if (rising(0, inputs[0])) selected = (selected + 1) % 4;
-
   const first = was === undefined;
-  if (first) values[0] = p[0];
-  else if (p[0] !== was) values[selected] = p[0];
+  if (first) defaults[0] = p[0];
+
+  if (rising(0, inputs[0])) keep.selected = ((keep.selected ?? 0) + 1) % 4;
+
+  if (!first && p[0] !== was) {
+    const values = (keep.values ?? defaults).slice();
+    values[keep.selected ?? 0] = p[0];
+    keep.values = values;
+  }
   was = p[0];
 
   // Eased, so that a turn is not heard as steps.
+  const values = keep.values ?? defaults;
   for (let i = 0; i < 4; i += 1) {
     eased[i] = first ? values[i] : eased[i] + (values[i] - eased[i]) * 0.002;
     out[i] = eased[i];
@@ -37,16 +42,14 @@ return () => {
 `;
 
 /* The same walk through the four, for the lamps, as the knob has no output left. */
-const lampCode = `// @p1 Select
+const lampCode = `// @in1 Select
 // @out1 Mix
 // @out2 Spread
 // @out3 Feedback
 // @out4 Reverb
-let selected = 0;
-
 return () => {
-  if (rising(0, inputs[0])) selected = (selected + 1) % 4;
-  out[selected] = 1;
+  if (rising(0, inputs[0])) keep.selected = ((keep.selected ?? 0) + 1) % 4;
+  out[keep.selected ?? 0] = 1;
 };
 `;
 

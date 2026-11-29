@@ -19,7 +19,9 @@ return () => {
  * what it returns runs once per sample; other code is itself run per sample.
  * Either is the body of a function given:
  * `inputs`, the eight signals; `patched`, whether something is patched to each; `p`, the eight values; `out`, four to write,
- * zero until written; `state`, which is kept; `sampleRate`; `rising(slot,
+ * zero until written; `state`, which stays while the code changes; `keep`, an object of plain numbers,
+ * strings, lists and objects which is saved with the rack and is there again when the
+ * code starts; `sampleRate`; `rising(slot,
  * value)`, true as a value goes above 0.5, told apart by slot; and `show(text)`,
  * `plot(a, b)` and `bars(values)`, for a display wired to `view`: text, one or
  * two lists of levels from -1 to 1 drawn as lines, or levels from 0 to 1 side by

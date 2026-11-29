@@ -125,18 +125,25 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return () => pitches.forEach((pitch) => source.disconnect(pitch));
   };
 
-  /** Hands what was picked on a display to the node whose menu it shows. */
+  /**
+   * Hands what was picked on a display to the node whose menu it shows, and what a
+   * node keeps back to it: that is under its own id.
+   */
   const choose = (display: string, item: string, value: string) => {
-    const [from = ''] = spec.wires.find(([, to]) => to === display) ?? [];
+    const [from = display] = spec.wires.find(([, to]) => to === display) ?? [];
     nodes.get(from.split('.')[0]!)?.choose?.(item, value);
   };
 
-  /** What nodes have picked for themselves since last asked, by the `display.item` of their menu. */
+  /**
+   * What nodes have picked for themselves since last asked, by the `display.item` of
+   * their menu, and what they want kept, by `node.keep`.
+   */
   const picks = () =>
     Object.fromEntries(
       [...nodes].flatMap(([id, node]) => {
         const own = node.chosen?.();
         if (!own) return [];
+        if (own.item === 'keep') return [[`${id}.keep`, own.value] as const];
 
         // Kept under the display that shows the menu, as what is picked there is.
         return spec.wires

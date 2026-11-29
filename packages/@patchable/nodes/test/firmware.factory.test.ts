@@ -169,3 +169,27 @@ test('stands levels side by side as bars, held between empty and full', async ()
 
   expect(view).toEqual({ kind: 'bars', values: Float32Array.from([0.5, 1, 0, 0]) });
 });
+
+test('says what the code keeps, and is handed it back when it starts', async () => {
+  const code =
+    'return () => (keep.count = (keep.count ?? 5) + (state.once ? 0 : (state.once = 1)));';
+  const context = offline();
+  const node = factories.firmware(context, {}, code);
+  node.outputs['out1']!.connect(context.destination);
+  await node.ready;
+  await render(context);
+  await arrive();
+  const said = node.chosen!();
+
+  expect(said).toEqual({ item: 'keep', value: '{"count":6}' });
+  // Nothing is said twice.
+  expect(node.chosen!()).toBeUndefined();
+
+  const again = offline();
+  const next = factories.firmware(again, {}, code);
+  next.choose!('keep', said!.value);
+  next.outputs['out1']!.connect(again.destination);
+  await next.ready;
+
+  expect((await render(again)).at(-1)).toBe(7);
+});

@@ -12,6 +12,12 @@ type Report = { readonly kind: 'fault'; readonly fault: Fault | undefined };
 const isReport = (told: unknown): told is Report =>
   typeof told === 'object' && told !== null && 'kind' in told && told.kind === 'fault';
 
+/** What a processor with code says of what it wants kept. */
+type Kept = { readonly kind: 'keep'; readonly keep: string };
+
+const isKept = (told: unknown): told is Kept =>
+  typeof told === 'object' && told !== null && 'kind' in told && told.kind === 'keep';
+
 /** What a node adds on the main thread to what its processor does. */
 export type Extension = Pick<NodeInstance, 'view' | 'choose' | 'chosen' | 'dispose'> & {
   /** Takes what the processor says. */
@@ -94,8 +100,14 @@ export const processorNode = (options: Processor) => {
     // what it says of older code may arrive after.
     let thrown: Fault | undefined;
     let unreadable: Fault | undefined;
+    // What a processor with code keeps, as written: what it last was, what it was
+    // last given from outside, and what it has said that nobody has asked for yet.
+    let kept: string | undefined;
+    let given: string | undefined;
+    let unasked: string | undefined;
     const hear = ({ data }: MessageEvent<unknown>) => {
       if (extension) return extension.hear(data);
+      if (isKept(data)) return void (unasked = kept = data.keep);
       if (isReport(data)) return ({ fault: thrown } = data);
 
       latest = data;
@@ -180,7 +192,7 @@ export const processorNode = (options: Processor) => {
         numberOfOutputs: outputCount,
         outputChannelCount: Array.from({ length: outputCount }, () => 1),
         // Goes along, so that it is there from the first sample.
-        processorOptions: { ...compiled, patched, soundId, linked },
+        processorOptions: { ...compiled, patched, soundId, linked, keep: kept },
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
@@ -213,7 +225,34 @@ export const processorNode = (options: Processor) => {
       // oxlint-disable-next-line unicorn/require-post-message-target-origin
       node?.port.postMessage({ patched });
     };
-    const coded = manifest.code && { rewrite, tellPatched, fault: () => unreadable ?? thrown };
+    const choose = (item: string, value: string) => {
+      // Only a change from outside is one: the same again is not to undo what the
+      // code has kept since.
+      if (item !== 'keep' || value === given) return;
+
+      given = value;
+      if (value === kept) return;
+
+      kept = value;
+      // A port to the audio thread has no origin to name.
+      // oxlint-disable-next-line unicorn/require-post-message-target-origin
+      node?.port.postMessage({ keep: value });
+    };
+    const chosen = () => {
+      if (unasked === undefined) return undefined;
+
+      given = unasked;
+      unasked = undefined;
+
+      return { item: 'keep', value: given };
+    };
+    const coded = manifest.code && {
+      rewrite,
+      tellPatched,
+      choose,
+      chosen,
+      fault: () => unreadable ?? thrown,
+    };
     const outputs = Object.fromEntries(ends);
 
     const extended = extension && {

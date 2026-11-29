@@ -11,6 +11,8 @@ const LIMIT = 10;
  * than there is time for in earnest, and enough to fill a long memory at once.
  */
 const ROUNDS = 1_000_000;
+/** As long as what is kept may be, written down: it goes wherever the rack is saved. */
+const KEPT = 65_536;
 /** As many columns and bars as a screen has any use for. */
 const COLUMNS = 256;
 const BARS = 64;
@@ -39,6 +41,22 @@ const source = processorSource({
     this.patch = (now) => now?.forEach((value, port) => { this.patched[port] = value; });
     this.patch(options.processorOptions.patched);
     this.state = {};
+    // What outlives this: handed in as it was last written, and said when it differs.
+    this.keep = {};
+    this.written = '{}';
+    this.unsaid = 0;
+    this.recall = (text) => {
+      try {
+        const held = JSON.parse(text);
+        // The same object throughout, as code may hold on to it.
+        Object.keys(this.keep).forEach((key) => delete this.keep[key]);
+        Object.assign(this.keep, held);
+        this.written = text;
+      } catch {
+        // What cannot be read is as good as nothing kept.
+      }
+    };
+    if (options.processorOptions.keep !== undefined) this.recall(options.processorOptions.keep);
     // What there is to show, until it is handed over, and the text last handed.
     this.pending = undefined;
     this.told = undefined;
@@ -118,7 +136,7 @@ const source = processorSource({
     this.compile = ({ code, staged }) => {
       try {
         const made = new Function(
-          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop', 'plot', 'bars', 'patched',
+          'inputs', 'p', 'out', 'state', 'sampleRate', 'rising', 'show', '__loop', 'plot', 'bars', 'patched', 'keep',
           '"use strict";\\n' + code,
         );
         this.rounds = 0;
@@ -126,7 +144,7 @@ const source = processorSource({
           ? made(
               this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
               this.loop, this.plot, this.bars,
-              this.patched)
+              this.patched, this.keep)
           : made;
         this.report();
       } catch (error) {
@@ -137,7 +155,8 @@ const source = processorSource({
     if (options.processorOptions.code !== undefined) this.compile(options.processorOptions);
   `,
   hear: `
-    if (data.patched && data.code === undefined) this.patch(data.patched);
+    if (data.keep !== undefined) this.recall(data.keep);
+    else if (data.patched && data.code === undefined) this.patch(data.patched);
     else this.compile(data);
   `,
   block: `
@@ -154,7 +173,7 @@ const source = processorSource({
 
         const result = this.tick(
           this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
-          this.loop, this.plot, this.bars, this.patched);
+          this.loop, this.plot, this.bars, this.patched, this.keep);
         if (typeof result === 'number') this.out[0] = result;
 
         for (let port = 0; port < 4; port += 1) {
@@ -162,6 +181,17 @@ const source = processorSource({
           outputs[port][0][i] = Number.isFinite(value)
             ? Math.max(-${LIMIT}, Math.min(${LIMIT}, value))
             : 0;
+        }
+      }
+
+      // What is kept is looked over some sixteen times a second, and said once it differs.
+      this.unsaid += 128;
+      if (this.unsaid >= sampleRate / 16) {
+        this.unsaid = 0;
+        const written = JSON.stringify(this.keep);
+        if (written !== this.written && written.length <= ${KEPT}) {
+          this.written = written;
+          this.port.postMessage({ kind: 'keep', keep: written });
         }
       }
 
