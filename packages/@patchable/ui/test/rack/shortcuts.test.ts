@@ -49,3 +49,10 @@ test('switches the rack with Space, a focused button notwithstanding, but not in
 
   expect(asked).toEqual(['power all']);
 });
+
+test('switches the rack with Space after an import, rather than asking for a file', () => {
+  const { find, asked } = mountRack();
+
+  expect(space(find('[data-part="import-patch"]'))).toBe(true);
+  expect(asked).toEqual(['power all']);
+});
