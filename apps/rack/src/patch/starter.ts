@@ -1,5 +1,5 @@
 import {
-  blank2hp,
+  grundtonBlanks,
   grundtonFilter,
   grundtonOut,
   grundtonLfo,
@@ -33,7 +33,7 @@ export const starter: RackPatch = {
     mounted({ id: 'drift', spec: grundtonLfo, x: 24, values: { rate: 0.3 } }),
     mounted({ id: 'hiss', spec: grundtonNoise, x: 28 }),
     mounted({ id: 'clock', spec: grundtonLfo, x: 32, values: { rate: 1.04 } }),
-    mounted({ id: 'blank', spec: blank2hp, x: 36 }),
+    mounted({ id: 'blank', spec: grundtonBlanks[0]!, x: 36 }),
     mounted({ id: 'vca', spec: grundtonAmp, x: 38, values: { cv_1: 0.49 } }),
     mounted({ id: 'out', spec: grundtonOut, x: 44, values: { volume: 0.2 } }),
   ],

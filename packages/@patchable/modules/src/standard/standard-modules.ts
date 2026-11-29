@@ -9,7 +9,7 @@ import { att1u } from '../utility/att-1u.js';
 import { rnd1u } from '../utility/rnd-1u.js';
 import { slew1u } from '../utility/slew-1u.js';
 import { out1u } from '../utility/out-1u.js';
-import { blank2hp } from './blank-2hp.js';
+import { grundtonBlanks } from '../grundton/grundton-blanks.js';
 import { grundtonAttenuverter } from '../grundton/grundton-attenuverter.js';
 import { grundtonClock } from '../grundton/grundton-clock.js';
 import { chimes } from './chimes.js';
@@ -87,5 +87,5 @@ export const standardModules: readonly ModuleSpec[] = [
   slew1u,
   out1u,
   grundtonPower,
-  blank2hp,
+  ...grundtonBlanks,
 ];

@@ -13,7 +13,7 @@ export { grundtonNoise } from './grundton/grundton-noise.js';
 export { grundtonPower } from './grundton/grundton-power.js';
 export { grundtonOscillator } from './grundton/grundton-oscillator.js';
 export { standardModules } from './standard/standard-modules.js';
-export { blank2hp } from './standard/blank-2hp.js';
+export { grundtonBlanks } from './grundton/grundton-blanks.js';
 export { grundtonAmp } from './grundton/grundton-amp.js';
 export { grundtonAttenuverter } from './grundton/grundton-attenuverter.js';
 export { grundtonMixer } from './grundton/grundton-mixer.js';
