@@ -7,7 +7,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(1.75rem, 5vw, 4rem);
+  gap: 4rem;
   position: relative;
   /* The rack asks how much room the hero has, rather than the window. */
   container: hero / inline-size;
@@ -59,6 +59,21 @@
     color: var(--aurora-text-muted);
     font-size: clamp(1rem, 1.65vw, 1.125rem);
     line-height: 1.65;
+  }
+}
+
+/*
+ * With a row to themselves, the words stand in its middle. They have one as soon
+ * as the rack no longer fits beside them: 24rem, the gap, and the rack's 37rem.
+ */
+@container hero (width < 65rem) {
+  .landing-intro {
+    text-align: center;
+
+    & h1,
+    & p {
+      margin-inline: auto;
+    }
   }
 }
 
