@@ -5,8 +5,42 @@ import { grundtonPanel } from './grundton-panel.js';
 /** What each repeat keeps: it loses what lies above this, in Hz. */
 const TONE = 3500;
 
+/*
+ * How long the delay is: the Time knob, or while a clock is at Sync, the time
+ * between its last two pulses. A change glides, as a tape's speed would.
+ */
+const code = `// @in1 Sync
+// @p1 Time
+// @out1 Seconds
+
+let since = 0;
+let pulses = 0;
+let between;
+let held;
+
+return () => {
+  since += 1;
+
+  if (!patched[0]) {
+    pulses = 0;
+    between = undefined;
+  } else if (rising(0, inputs[0])) {
+    // The first pulse only starts the count.
+    if (pulses > 0) between = since / sampleRate;
+    pulses += 1;
+    since = 0;
+  }
+
+  const target = between ?? p[0];
+  held ??= target;
+  held += (target - held) / (0.02 * sampleRate);
+  return held;
+};
+`;
+
 const parts: PartTexts = {
-  time: ['Time', 'The time between echoes.'],
+  time: ['Time', 'The time between echoes, while nothing is at Sync.'],
+  sync: ['Sync', 'A clock or gate: the echoes come as far apart as its pulses.'],
   feedback: ['Repeat', 'How much of each echo goes round again.'],
   mix: ['Mix', 'From only the dry signal to only the echoes.'],
   in: ['In', 'The sound to echo.'],
@@ -50,6 +84,8 @@ export const grundtonDelay: ModuleSpec = withParts(parts)({
     { ...share, id: 'mix', x: 67.5, max: 1, default: 0.4 },
     { ...name, id: 'feedback_name', x: 22.5, text: 'Repeat' },
     { ...name, id: 'mix_name', x: 67.5, text: 'Mix' },
+    { kind: 'jack', id: 'sync', x: 22.5, y: 278, dir: 'in', gate: true },
+    { kind: 'label', id: 'sync_name', x: 22.5, y: 301, text: 'Sync', ...jack },
     { kind: 'jack', id: 'in', x: 22.5, y: 331, dir: 'in' },
     { kind: 'jack', id: 'out', x: 67.5, y: 331, dir: 'out' },
     { kind: 'label', id: 'in_name', x: 22.5, y: 354, text: 'In', ...jack },
@@ -57,6 +93,7 @@ export const grundtonDelay: ModuleSpec = withParts(parts)({
   ],
   nodes: [
     { id: 'line', type: 'delay' },
+    { id: 'length', type: 'firmware', code },
     { id: 'dull', type: 'biquadFilter', params: { type: 'lowpass', Q: -3, frequency: TONE } },
     { id: 'again', type: 'gain', params: { gain: 0 } },
     { id: 'wet', type: 'gain', params: { gain: 0 } },
@@ -74,7 +111,9 @@ export const grundtonDelay: ModuleSpec = withParts(parts)({
     ['dull.out', 'wet.in'],
     ['wet.out', 'out'],
     ['dry.out', 'out'],
-    ['time', 'line.delayTime'],
+    ['sync', 'length.in1'],
+    ['time', 'length.p1'],
+    ['length.out1', 'line.delayTime'],
     ['feedback', 'again.gain'],
     ['mix', 'wet.gain'],
     ['mix', 'amount.offset'],

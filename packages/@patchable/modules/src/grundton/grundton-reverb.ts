@@ -6,13 +6,18 @@ const parts: PartTexts = {
   decay: ['Size', 'How long the room rings, in seconds.'],
   mix: ['Mix', 'From only the dry signal to only the room.'],
   in: ['In', 'The sound to place in a room.'],
-  out: ['Out', 'The sound in its room.'],
+  out: ['Left', 'The sound in its room, left side.'],
+  out_r: ['Right', 'The right side, which rings a little differently.'],
 };
 
 const knob = { kind: 'knob', cap: 'chalk', x: 45 } as const;
 const jack = { size: 7, color: 'chalk' } as const;
 
-/** A room around whatever comes in, its overtones lit by what comes out. */
+/**
+ * A room around whatever comes in. Each side is a room of its own, and as each
+ * is made up anew they ring differently: that is what makes it wide. The
+ * overtones' two lamps are lit by a side each.
+ */
 export const grundtonReverb: ModuleSpec = withParts(parts)({
   name: 'Grundton Reverb',
   creator: 'Grundton',
@@ -28,18 +33,27 @@ export const grundtonReverb: ModuleSpec = withParts(parts)({
     { kind: 'label', id: 'decay_name', x: 45, y: 144, text: 'Size' },
     { ...knob, id: 'mix', y: 185, min: 0, max: 1, default: 0.35, format: 'percent' },
     { kind: 'label', id: 'mix_name', x: 45, y: 224, text: 'Mix' },
-    { kind: 'jack', id: 'in', x: 22.5, y: 331, dir: 'in' },
-    { kind: 'jack', id: 'out', x: 67.5, y: 331, dir: 'out' },
-    { kind: 'label', id: 'in_name', x: 22.5, y: 354, text: 'In', ...jack },
-    { kind: 'label', id: 'out_name', x: 67.5, y: 354, text: 'Out', plate: true, ...jack },
+    { kind: 'jack', id: 'in', x: 22.5, y: 278, dir: 'in' },
+    { kind: 'jack', id: 'out', x: 22.5, y: 331, dir: 'out' },
+    { kind: 'jack', id: 'out_r', x: 67.5, y: 331, dir: 'out' },
+    { kind: 'label', id: 'in_name', x: 22.5, y: 301, text: 'In', ...jack },
+    { kind: 'label', id: 'out_name', x: 22.5, y: 354, text: 'L', plate: true, ...jack },
+    { kind: 'label', id: 'out_r_name', x: 67.5, y: 354, text: 'R', plate: true, ...jack },
   ],
-  nodes: [{ id: 'room', type: 'reverb' }],
+  nodes: [
+    { id: 'left', type: 'reverb' },
+    { id: 'right', type: 'reverb' },
+  ],
   wires: [
-    ['in', 'room.in'],
-    ['decay', 'room.decay'],
-    ['mix', 'room.mix'],
-    ['room.out', 'out'],
-    ['room.out', 'lamp_left'],
-    ['room.out', 'lamp_right'],
+    ['in', 'left.in'],
+    ['in', 'right.in'],
+    ['decay', 'left.decay'],
+    ['decay', 'right.decay'],
+    ['mix', 'left.mix'],
+    ['mix', 'right.mix'],
+    ['left.out', 'out'],
+    ['right.out', 'out_r'],
+    ['left.out', 'lamp_left'],
+    ['right.out', 'lamp_right'],
   ],
 });
