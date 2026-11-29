@@ -4,6 +4,7 @@ import { defaultClientConditions } from 'vite';
 import '@patchable/ui/theme.css';
 import './src/gallery.css';
 import './src/landing.css';
+import './src/components/module-sidebar.css';
 import { moduleDownloads } from './src/module-downloads.plugin';
 
 export default defineConfig({
@@ -24,7 +25,19 @@ export default defineConfig({
     ],
     footer: false,
   },
-  layouts: [{ name: 'landing', layout: () => import('./src/components/landing.layout') }],
+  layouts: [
+    { name: 'landing', layout: () => import('./src/components/landing.layout') },
+    {
+      name: 'docs',
+      layout: () => import('./src/components/modules.layout'),
+      slots: {
+        sidebar: {
+          client: true,
+          component: () => import('./src/components/module-sidebar.component'),
+        },
+      },
+    },
+  ],
   components: [
     {
       name: 'LandingRack',

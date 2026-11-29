@@ -1,9 +1,14 @@
 import type { AuroraContentLoader } from '@grainular/aurora';
+import { moduleIndex } from '../../../src/module-index';
 import { readModules } from '../../../src/read-modules';
 
-export default (async () =>
-  readModules().map(({ slug, spec, file }) => ({
+export default (async () => {
+  const modules = readModules();
+  const items = moduleIndex(modules);
+
+  return modules.map(({ slug, spec, file }) => ({
     slug,
-    data: { module: spec, filename: file.name },
+    data: { module: spec, filename: file.name, moduleIndex: { items, selected: slug } },
     meta: { title: spec.name, description: spec.description ?? '' },
-  }))) satisfies AuroraContentLoader;
+  }));
+}) satisfies AuroraContentLoader;

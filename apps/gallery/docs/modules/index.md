@@ -1,6 +1,7 @@
 ---
 title: Modules
 description: Modules for Patchable, free to download.
+layout: docs
 loader: ./shelf.loader.ts
 ---
 
