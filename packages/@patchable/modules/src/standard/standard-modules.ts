@@ -21,7 +21,6 @@ import { mkCode } from './mk-code.js';
 import { mkDelay } from './mk-delay.js';
 import { mkDrum } from './mk-drum.js';
 import { grundtonFilter } from '../grundton/grundton-filter.js';
-import { mkLfo } from './mk-lfo.js';
 import { mkKeys } from './mk-keys.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
 import { mkMidi } from './mk-midi.js';
@@ -57,7 +56,6 @@ export const standardModules: readonly ModuleSpec[] = [
   wednesday,
   mkClk,
   grundtonLfo,
-  mkLfo,
   mkSwell,
   mkRnd,
   mkNoise,

@@ -2,8 +2,7 @@ import { instantiate } from '@patchable/runtime';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { mkAtt } from '../../src/standard/mk-att.js';
-import { mkLfo } from '../../src/standard/mk-lfo.js';
-import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
+import { offline } from '../fixtures/offline.js';
 
 type Played = {
   readonly spec: ModuleSpec;
@@ -43,23 +42,4 @@ test.each([
 
 test('the attenuverter gives its offset as a voltage with nothing patched in', async () => {
   expect(await last({ spec: mkAtt, out: 'b_out', set: { b_offset: -0.75 } })).toBe(-0.75);
-});
-
-test.each([
-  ['bi', -1, 1],
-  ['uni', 0, 1],
-])('the lfo swings its %s output from %d to %d', async (out, low, high) => {
-  const samples = await play({ spec: mkLfo, out, set: { rate: 2 } });
-
-  expect(Math.min(...samples)).toBeCloseTo(low, 2);
-  expect(Math.max(...samples)).toBeCloseTo(high, 2);
-});
-
-test('a volt at the rate input doubles the rate of the lfo', async () => {
-  const samples = await play({ spec: mkLfo, out: 'bi', set: { rate: 5 }, feed: { rate_cv: 1 } });
-  const cycles = samples.filter((sample, at) => at > 0 && samples[at - 1]! < 0 && sample >= 0);
-
-  expect(cycles.length).toBeGreaterThanOrEqual(9);
-  expect(cycles.length).toBeLessThanOrEqual(10);
-  expect(samples).toHaveLength(SAMPLE_RATE);
 });

@@ -16,7 +16,6 @@ export { standardModules } from './standard/standard-modules.js';
 export { blank2hp } from './standard/blank-2hp.js';
 export { grundtonAmp } from './grundton/grundton-amp.js';
 export { mkAtt } from './standard/mk-att.js';
-export { mkLfo } from './standard/mk-lfo.js';
 export { grundtonMixer } from './grundton/grundton-mixer.js';
 export { grundtonLfo } from './grundton/grundton-lfo.js';
 export { mkDelay } from './standard/mk-delay.js';

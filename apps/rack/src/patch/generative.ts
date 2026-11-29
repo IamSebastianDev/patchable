@@ -4,7 +4,7 @@ import {
   mkClk,
   mkDelay,
   grundtonFilter,
-  mkLfo,
+  grundtonLfo,
   grundtonOut,
   grundtonMixer,
   mkNoise,
@@ -88,14 +88,15 @@ export const generative: RackPatch = {
       row: 1,
       values: { attack: 0.005, decay: 0.28, sustain: 0, release: 0.3 },
     }),
-    mounted({ id: 'leadAmp', spec: grundtonAmp, x: 20, row: 1 }),
+    // Its second half trims the slow wave for Wednesday.
+    mounted({ id: 'leadAmp', spec: grundtonAmp, x: 20, row: 1, values: { cv_2: 0.175 } }),
     mounted({
       id: 'wednesday',
       spec: wednesday,
       x: 26,
       row: 1,
       values: {
-        x: 0.35,
+        x: 0.525,
         y: 0.2,
         density: 0.55,
         range: 1,
@@ -122,7 +123,7 @@ export const generative: RackPatch = {
     mounted({ id: 'bassAmp', spec: grundtonAmp, x: 76, row: 1 }),
 
     mounted({ id: 'power3', spec: grundtonPower, x: 0, row: 2 }),
-    mounted({ id: 'drift', spec: mkLfo, x: 6, row: 2, values: { rate: 0.03, level: 0.35 } }),
+    mounted({ id: 'drift', spec: grundtonLfo, x: 6, row: 2, values: { rate: 0.03 } }),
     mounted({ id: 'tides', spec: mkNoise, x: 14, row: 2, values: { knoblfofreq: 0.05 } }),
     mounted({
       id: 'hatEnv',
@@ -182,7 +183,8 @@ export const generative: RackPatch = {
     hat('hatEnv.out', 'hatAmp.cv_in_1'),
     hat('hatAmp.out_1', 'mix.in3'),
 
-    wander('drift.uni', 'wednesday.x_in'),
+    wander('drift.slow', 'leadAmp.in_2'),
+    wander('leadAmp.out_2', 'wednesday.x_in'),
     wander('random.smoothed', 'wednesday.y_in'),
     wander('tides.outlfo', 'att.b_in'),
     wander('att.b_out', 'wednesday.density_in'),

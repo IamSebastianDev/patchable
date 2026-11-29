@@ -38,11 +38,11 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(44);
+  expect(panels).toHaveLength(43);
   const titled = panels.find((panel) =>
-    panel.closest('.catalog-card')?.querySelector('[data-pick="MK LFO"]'),
+    panel.closest('.catalog-card')?.querySelector('[data-pick="MK CLK"]'),
   )!;
-  expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK LFO');
+  expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK CLK');
   expect(titled.closest('[inert]')).not.toBeNull();
   const wide = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="Sequencer"]'),
@@ -70,10 +70,10 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   await asked(workshop);
 
   search('oscillator');
-  await expect.poll(() => names()).toEqual(['Grundton Oscillator', 'Mine', 'MK LFO', 'Weaves']);
+  await expect.poll(() => names()).toEqual(['Grundton Oscillator', 'Mine', 'Weaves']);
   view('category');
   await expect.poll(() => inCategory('Sources')).toEqual(['Grundton Oscillator', 'Mine', 'Weaves']);
-  expect(inCategory('Modulation')).toEqual(['MK LFO']);
+  expect(inCategory('Modulation')).toEqual([]);
   chip('category', 'Sources').click();
   await expect.poll(() => names()).toEqual(['Grundton Oscillator', 'Mine', 'Weaves']);
   view('custom');

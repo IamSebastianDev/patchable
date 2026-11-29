@@ -1,7 +1,8 @@
 import {
   mkClk,
   drizzle,
-  mkLfo,
+  grundtonAmp,
+  grundtonLfo,
   grundtonOut,
   grundtonMixer,
   grundtonPower,
@@ -23,7 +24,7 @@ const line = Object.fromEntries(
 );
 
 const wired = {
-  power1: ['clock', 'melody', 'harp', 'drift', 'breath'],
+  power1: ['clock', 'melody', 'harp', 'drift', 'breath', 'trim'],
   power2: ['echoes', 'choir', 'left', 'right', 'out'],
 };
 
@@ -53,8 +54,10 @@ export const clouds: RackPatch = {
       ...mounted({ id: 'harp', spec: mkSample, x: 26, values: { tune: -12, length: 0.6 } }),
       choices: { 'screen.sample': 'builtin:harp' },
     },
-    mounted({ id: 'drift', spec: mkLfo, x: 40, values: { rate: 0.02, level: 0.8 } }),
-    mounted({ id: 'breath', spec: mkLfo, x: 48, values: { rate: 0.07, level: 0.2 } }),
+    mounted({ id: 'drift', spec: grundtonLfo, x: 40, values: { rate: 0.02 } }),
+    mounted({ id: 'breath', spec: grundtonLfo, x: 44, values: { rate: 0.07 } }),
+    // How far each of the two waves reaches.
+    mounted({ id: 'trim', spec: grundtonAmp, x: 48, values: { cv_1: 0.4, cv_2: 0.2 } }),
     mounted({ id: 'power2', spec: grundtonPower, x: 56 }),
 
     mounted({
@@ -76,7 +79,8 @@ export const clouds: RackPatch = {
       x: 18,
       row: 1,
       values: {
-        position: 0.05,
+        // Where the slow wave swings around.
+        position: 0.45,
         size: 0.72,
         // Two down to the harp's key, and an octave below that.
         tune: -10,
@@ -97,8 +101,10 @@ export const clouds: RackPatch = {
     sound('harp.out', 'echoes.in_l'),
     sound('harp.out', 'choir.in_l'),
 
-    motion('drift.uni', 'choir.pos_cv'),
-    motion('breath.bi', 'echoes.size_cv'),
+    motion('drift.slow', 'trim.in_1'),
+    motion('trim.out_1', 'choir.pos_cv'),
+    motion('breath.slow', 'trim.in_2'),
+    motion('trim.out_2', 'echoes.size_cv'),
 
     stereo('echoes.out_l', 'left.in1'),
     stereo('choir.out_l', 'left.in2'),
