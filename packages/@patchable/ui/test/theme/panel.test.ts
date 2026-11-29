@@ -11,3 +11,12 @@ test('has one hole above and one below when narrow, and prints no label it lacks
   await expect.poll(() => all('[data-part="hole"]')).toHaveLength(2);
   expect(find('[data-part="panel-title"]').textContent.trim()).toBe('');
 });
+
+test('draws its edge over what is printed, and under the hardware', () => {
+  const { find } = mountWorkshop();
+  const edge = getComputedStyle(find('[data-module="draft"]'), '::after');
+
+  // Printing lies at -10, and the hardware in the flow.
+  expect(edge.zIndex).toBe('-1');
+  expect(edge.boxShadow).toContain('inset');
+});

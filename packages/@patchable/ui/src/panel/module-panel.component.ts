@@ -36,7 +36,7 @@ export const ModulePanel = ({ module, model, layout, children }: ModulePanelProp
 
   return html`
     <section
-      class="bg-panel text-panel-ink ring-panel-edge relative isolate flex-none overflow-clip ring-1 ring-inset"
+      class="bg-panel text-panel-ink relative isolate flex-none overflow-clip"
       data-module="${module}"
       data-color="${color}"
       data-finish="${finish}"
