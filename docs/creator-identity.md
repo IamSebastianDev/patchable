@@ -1,0 +1,186 @@
+# Giving a creator an identity
+
+A creator is a line of modules that reads as one family across a rack. This guide
+lists what has to be decided, where each decision lives in the code, and how
+Nada Instruments did it, as a worked example for Make Krach Instruments.
+
+## What an identity is made of
+
+Decide these before drawing anything. One sentence each is enough.
+
+| Decision            | The question                                        | Nada Instruments                                  |
+| ------------------- | --------------------------------------------------- | ------------------------------------------------- |
+| Name                | Who made it?                                        | Nada Instruments                                  |
+| Character           | What material or object should a panel feel like?   | Porcelain: fine, light, quiet                     |
+| Panel and ink       | Background, lettering, plates                       | Warm off-white, near black, dark plates           |
+| Hardware            | How do knobs, jacks, buttons and lamps look?        | Fluted black skirts, domed coloured tops          |
+| Colour use          | What is coloured, and what never is?                | Only the knobs that matter most, and lamps        |
+| Type                | Which face for the header, which for small labels?  | Poiret One, Gill Sans                             |
+| Mark                | One small shape that signs a panel                  | A paisley                                         |
+| Header and footer   | What is printed where, on every module              | Mark, name, type; a dotted rule; maker at foot    |
+| Linework and motif  | What ties controls together or decorates?           | Dotted charcoal lines, one motif per module       |
+| Layout grid         | Which rows and columns repeat across the family?    | Jack rows at 280 and 340, outputs on a plate      |
+| Module names        | What kind of words?                                 | Plural nature words: Wakes, Drizzle, Chimes       |
+
+Make Krach today: `creator: 'Make Krach'` on thirty modules, an `MK ` prefix in
+their names, mostly the `machined` finish in assorted colours, and the title taken
+from the module's `label`. That is the starting point, not a decision.
+
+## Where each decision lives
+
+| Decision            | Where                                                                  | Needs code? |
+| ------------------- | ---------------------------------------------------------------------- | ----------- |
+| Creator name        | `creator` in the module (workshop: module settings)                    | No          |
+| Finish, colour      | `finish` and `color` in the module                                     | No          |
+| Header, mark, motif | Labels, decals, lines and images placed on the panel                   | No          |
+| A new finish        | `packages/@patchable/ui/src/theme/finishes/`                           | Yes         |
+| A new typeface      | `packages/@patchable/ui/src/theme/theme.css`                           | Yes         |
+| A new decal shape   | `packages/@patchable/spec/src/look/decal-shapes.ts`                    | Yes         |
+| A new colour name   | `packages/@patchable/spec/src/look/colors.ts`, `ui/src/theme/colors.css` | Yes       |
+
+Try as much as you can in the workshop first. Existing finishes are `machined`,
+`print`, `gilt`, `porcelain` and `lit` (still plain). A custom mark can start as an
+`image` or a `line` before it earns a decal shape of its own.
+
+## Adding a finish
+
+A finish says how a panel and its hardware are drawn. It never moves anything.
+
+1. Add the name to `packages/@patchable/spec/src/look/finishes.ts`.
+2. Write `packages/@patchable/ui/src/theme/finishes/<name>.css`.
+3. Import it in `packages/@patchable/ui/src/theme/theme.css`.
+
+**Panel tokens.** Set them on `section[data-finish='<name>']`. The `section` matters:
+it outweighs the module colour's `[data-color]`, so a finish that sets
+`--color-panel` keeps its panel whatever colour is picked. Leave a token unset to
+let the module colour decide it. `porcelain` leaves lamps to the colour.
+
+The tokens you will reach for: `--color-panel`, `--color-panel-ink`,
+`--color-panel-edge`, `--color-plate`, `--color-plate-ink`, `--color-art` (decals
+and lines without a colour), `--color-knob`, `--color-knob-highlight`,
+`--color-knob-edge`, `--color-knob-pointer`, `--color-glow`.
+
+**Hardware.** Scope each rule to `[data-finish='<name>']`:
+
+| Part          | Selector                                    |
+| ------------- | ------------------------------------------- |
+| Knob          | `.knob-dial`, `.knob-pointer`, `.knob-body` |
+| Jack nut      | `.jack-socket`; its metal in `theme/metal.css` |
+| Button        | `.push`, `.push-cap`                        |
+| Slider        | `.slider-track`, `.slider-cap`              |
+| Toggle        | `.switch`, `.switch-lever`, `.switch-tip`   |
+| Lamp          | `.led-lamp`                                 |
+| Mounting hole | `[data-part='hole']`                        |
+| Lettering     | `.label`, `[data-part='panel-title']`       |
+
+A knob's `cap` colour arrives as the `--color-knob` tokens. `porcelain` keeps its
+skirt in separate variables so that a cap tints only the top.
+
+If the finish ignores the module colour entirely, as `gilt` does, hide the colour
+row in `ui/src/inspector/forms/module-form.component.ts`.
+
+**Keep out of a finish** anything one module wants and another might not. Dotted
+lines, button size and screen lettering all started as finish rules and became
+options or defaults instead.
+
+## Type
+
+Fonts are bundled, so a shared module looks the same everywhere.
+
+1. Check the licence (the SIL Open Font License is what we use).
+2. `npm install -w packages/@patchable/ui @fontsource/<font>`
+3. In `theme.css`, import its Latin file and add a `--font-<role>` token.
+4. Credit it in `ui/src/theme/CREDITS.md`.
+
+To letter single labels in it, add a **label style**: the name in
+`spec/src/look/label-styles.ts` and the rule in `ui/src/label/label.component.css`.
+Write the selector as `.label.label[data-style='<name>']`, or a finish's own
+`.label` rule wins. `deco` is the example.
+
+Judge faces on a real panel, at real size, next to its hardware. A font that is
+lovely in a specimen is often too heavy, too wide or too faint at 9 pixels.
+
+## Marks and motifs
+
+A decal shape is one SVG path inside a square from -50 to 50, with holes cut
+even-odd. Add its name to `spec/src/look/decal-shapes.ts` and its path to
+`ui/src/decal/decal-paths.ts`. Check it at the size it will be used: detail that
+reads at 100 pixels turns into a blob at 12.
+
+Motifs are mostly `line` controls: a `d` path, a `width`, and `dashed` or `dotted`.
+Lines and decals are printed behind everything else, so check they do not run
+through lettering.
+
+## Panel geometry
+
+| Thing           | Panel pixels                                           |
+| --------------- | ------------------------------------------------------ |
+| Width           | 15 per HP                                              |
+| Height          | 380 (1U: 117)                                          |
+| Mounting holes  | 12 × 8, 4 in from each corner                          |
+| Header, footer  | Between the holes: nothing else can go there           |
+| Default sizes   | Knob 44, LED 10, label 9 (`ui/src/layout/control-sizes.ts`) |
+
+Positions are the centre of a part. Labels are centred too, so to set two beside
+each other, measure both and work out each centre.
+
+## The Nada header and grid
+
+For a panel `w` wide, centred at `w / 2`:
+
+| Part        | Settings                                                              |
+| ----------- | --------------------------------------------------------------------- |
+| Name        | label, `deco`, size 15, `y: 10`                                       |
+| Type        | label, `deco`, size 9, `y: 12`, so both sit on one baseline           |
+| Mark        | `paisley` decal, size 12, `turn: -12`, `y: 10`, left of the name      |
+| Rule        | dotted line, `x: 1.5`, `y: 20`, `d: 'M 0 0 L <w - 3> 0'`, width 1.4   |
+| Maker       | label, `deco`, size 9, `y: 372`                                       |
+| Jack rows   | `y: 280` for inputs, `y: 340` for the bottom row                      |
+| Output plate| `square` decal in `coal`, rounded, behind the output jacks            |
+
+Dotted lines repeat every 3 pixels, which divides every panel width. A rule that
+starts and ends 1.5 in from the edges therefore carries on into the module beside
+it. Pebbles needs three jack rows and departs from the grid, which is fine when a
+module has no room to keep it.
+
+The source is the clearest reference: `packages/@patchable/modules/src/standard/`,
+files `wakes.ts`, `drizzle.ts`, `weaves.ts`, `chimes.ts` and `pebbles.ts`.
+
+## A suggested order
+
+1. Fill in the table at the top.
+2. Pick one module as the pilot: a small one with a few kinds of control.
+3. Draw it in the workshop with existing pieces. Note what you cannot do.
+4. Add only those missing pieces: finish, face, shape.
+5. Refine the pilot until you would not change it.
+6. Put a second, very different module beside it. What breaks is what was not yet
+   a rule. Write the rules down here.
+7. Convert the rest.
+
+## Putting a module into the app
+
+1. A file in `modules/src/standard/`, exported from `modules/src/index.ts` and listed
+   in `standard-modules.ts`. Set `creator`.
+2. Give its parts names and descriptions with `withParts`.
+3. Everything listed there is checked to build. Add a test of its own in
+   `modules/test/standard/` for what it does.
+4. A new or removed module changes the count in
+   `ui/test/workshop/catalog.test.ts`.
+5. `npm run check`.
+6. Look at it on the Modules page, and in a rack beside its siblings, powered and
+   not.
+
+Renaming a built-in removes it from saved racks and patches, since they know it by
+name. We do not write migrations for this.
+
+## Things that bit us
+
+- CSS filters (glows, shadows through `filter`) make a full rack slow. Use box
+  shadows and gradients.
+- A finish rule on `section[data-finish]` beats module colour tokens; a rule on
+  `[data-finish] .label` beats a label style written with one class.
+- Screens keep the rack font in every finish, on purpose.
+- A round button is 32 across and a square pad 24. Set `size` to match them.
+- Colours belong in theme tokens and finishes, never in a component.
+- Where a design follows real hardware, take its behaviour from the maker's
+  manual, and keep names and artwork your own.
