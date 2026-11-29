@@ -5,16 +5,21 @@ import { grundtonPanel } from './grundton-panel.js';
 /** Its pulses are sixteenth notes, so that dividing by four gives the beat. */
 const PER_BEAT = 4;
 
-/** The clock and its slower relations, with where each one's jack sits. */
+/** The clock and its slower relations, with how low each one's jack sits. */
 const outputs = [
-  ['one', 'x1', 15, 278],
-  ['half', '/2', 45, 278],
-  ['quarter', '/4', 15, 331],
-  ['eighth', '/8', 45, 331],
+  ['one', 'x1', 212],
+  ['half', '/2', 252],
+  ['quarter', '/4', 292],
+  ['eighth', '/8', 332],
 ] as const;
+
+/** One column of jacks, each with its name under it. */
+const jack = { x: 30 } as const;
+const name = { kind: 'label', x: 30, size: 7, color: 'chalk' } as const;
 
 const parts: PartTexts = {
   tempo: ['Tempo', 'Beats per minute.'],
+  reset: ['Reset', 'Starts the count again at each pulse.'],
   one: ['x1', 'Sixteenth notes: every pulse.'],
   half: ['/2', 'Eighth notes: every second pulse.'],
   quarter: ['/4', 'Every beat.'],
@@ -32,7 +37,7 @@ export const grundtonClock: ModuleSpec = withParts(parts)({
   color: 'graphite',
   finish: 'machined',
   controls: [
-    ...grundtonPanel({ hp: 4, title: 'Clock' }),
+    ...grundtonPanel({ hp: 4, title: 'Clock', ruled: false }),
     {
       kind: 'knob',
       id: 'tempo',
@@ -47,9 +52,11 @@ export const grundtonClock: ModuleSpec = withParts(parts)({
       cap: 'chalk',
     },
     { kind: 'label', id: 'tempo_name', x: 30, y: 144, text: 'Tempo' },
-    ...outputs.flatMap(([id, text, x, y]): Control[] => [
-      { kind: 'jack', id, x, y, dir: 'out', gate: true },
-      { kind: 'label', id: `${id}_name`, x, y: y + 23, text, size: 7, color: 'chalk', plate: true },
+    { kind: 'jack', id: 'reset', y: 168, dir: 'in', gate: true, ...jack },
+    { ...name, id: 'reset_name', y: 187, text: 'Reset' },
+    ...outputs.flatMap(([id, text, y]): Control[] => [
+      { kind: 'jack', id, y, dir: 'out', gate: true, ...jack },
+      { ...name, id: `${id}_name`, y: y + 19, text, plate: true },
     ]),
   ],
   nodes: [
@@ -58,6 +65,8 @@ export const grundtonClock: ModuleSpec = withParts(parts)({
   ],
   wires: [
     ['tempo', 'beat.tempo'],
+    ['reset', 'beat.reset'],
+    ['reset', 'slower.reset'],
     ['beat.gate', 'slower.clock'],
     ['beat.gate', 'one'],
     ['slower.div2', 'half'],

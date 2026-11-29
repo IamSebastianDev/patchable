@@ -213,7 +213,7 @@ Planned, with what each comes from: MIDI (MK MIDI), Sequencer (MK SEQ), Noise
 (MK NOISE), Attenuverter (MK ATT), Delay (MK DELAY) and Reverb (MK VERB).
 
 A panel of 4 HP has its screws in the middle, so the name sits a little lower and
-the maker above the rule.
+no maker is printed.
 
 Neither 1U panels nor a panel too busy for the rule at 250 has been designed.
 
