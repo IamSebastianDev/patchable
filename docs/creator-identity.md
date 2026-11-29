@@ -154,18 +154,18 @@ is German for the fundamental tone.
 | Decision          | Grundton                                                     |
 | ----------------- | ------------------------------------------------------------ |
 | Character         | Machined metal: dark, sturdy, plain to read                  |
-| Panel and ink     | `slate` with pale ink, a `chalk` header and plates           |
+| Panel and ink     | `graphite` with pale ink, a `chalk` header and plates        |
 | Hardware          | The `machined` finish, with `chalk` caps                     |
-| Colour use        | Slate and white only; lamps in `chalk`                       |
+| Colour use        | Graphite and white only; lamps in `chalk`                    |
 | Type              | The finish's own lettering, no face of its own               |
-| Mark              | The overtones themselves                                     |
+| Mark              | The overtones themselves, lit from behind                    |
 | Header and footer | Name on the white header, overtones below; maker at the foot |
 | Linework          | The fundamental and its second and third harmonic; one rule  |
 | Layout grid       | Jack rows at 284 and 332, outputs on plates                  |
 | Module names      | The plain word for what it does: Oscillator, Filter, Amp     |
 
-Left alone, `slate` has cream caps, blue lamps and a blue second ink. So pick
-`chalk` on each knob, switch, button, lamp, output plate and printed shape.
+Left alone, `graphite` has black caps and a second ink too dark to see on it. So
+pick `chalk` on each knob, switch, button, lamp, output plate and printed shape.
 
 Every panel holds exactly one period of the fundamental, so a wider module has a
 longer wave, and the lines carry on into the module beside it.
@@ -173,20 +173,28 @@ longer wave, and the lines carry on into the module beside it.
 ### Blank panels
 
 [`grundton/`](grundton) has a blank panel for 6, 8, 10 and 12 HP. Import one in the
-workshop, name it and add the parts. The header, linework and maker are locked.
+workshop, name it and add the parts. The header, linework, lamps and maker are
+locked.
+
+The overtones are a single filled line, so that both lamps can be behind them. With
+lamps behind it, a shape is faint until they light: wire them to what the module
+should show.
 
 For a panel `w` wide:
 
 | Part        | Settings                                                    |
 | ----------- | ----------------------------------------------------------- |
 | Header      | `square` decal, `chalk`, `size: w`, `height: 30`, `y: 15`   |
-| Name        | label, size 12, `slate`, `y: 17`                            |
-| Fundamental | `chalk` line, one wave across `w` at `y: 56`, 13 high, 3    |
-| Second      | line, two waves, 8 high, width 1.5                          |
-| Third       | line, three waves, 5 high, width 0.75                       |
-| Rule        | line across at `y: 250`, width 0.75                         |
+| Name        | label, size 12, `graphite`, `y: 17`                         |
+| Overtones   | one filled `chalk` line, width 0, around `y: 56`            |
+| Lamps       | two `chalk` LEDs behind it at `w / 4` and `3w / 4`, `w / 6` |
+| Rule        | `chalk` line across at `y: 250`, width 0.75                 |
 | Jacks       | `y: 284` and `y: 332`, labels of size 8 at 22 below         |
 | Maker       | label, size 7, `y: 370`                                     |
+
+The overtones are outlines of three waves: one across `w`, 13 high and 3 thick; two,
+8 high and 1.5 thick; and three, 5 high and 0.75 thick. For another width, draw
+them anew.
 
 Knobs sit between the overtones and the rule: a main one around `y: 106`, small
 ones around `y: 188`.
