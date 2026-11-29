@@ -1,7 +1,6 @@
 import { instantiate } from '@patchable/runtime';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { mkClk } from '../../src/standard/mk-clk.js';
 import { mkQnt } from '../../src/standard/mk-qnt.js';
 import { mkSlew } from '../../src/standard/mk-slew.js';
 import { mkSwitch } from '../../src/standard/mk-switch.js';
@@ -39,17 +38,6 @@ const play = async ({ spec, out, set = {}, feed = {} }: Played, times: readonly 
 };
 
 const constant = (value: number) => () => value;
-
-// Five beats a second: each is on for the first tenth of its fifth.
-test.each([
-  ['one', [1, 1, 1, 1]],
-  ['half', [1, 0, 1, 0]],
-  ['quarter', [1, 0, 0, 0]],
-])('the clock gives its %s output', async (out, expected) => {
-  const set = { tempo: 300 };
-
-  expect(await play({ spec: mkClk, out, set }, [0.07, 0.27, 0.47, 0.67])).toEqual(expected);
-});
 
 test('the quantizer snaps into its scale, after moving by semitones', async () => {
   // C sharp, which major has not, is snapped down to C; two semitones up it is D sharp, down to D.

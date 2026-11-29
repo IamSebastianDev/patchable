@@ -40,9 +40,9 @@ test('shows the actual panels and useful descriptions', async () => {
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
   expect(panels).toHaveLength(43);
   const titled = panels.find((panel) =>
-    panel.closest('.catalog-card')?.querySelector('[data-pick="MK CLK"]'),
+    panel.closest('.catalog-card')?.querySelector('[data-pick="MK RND"]'),
   )!;
-  expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK CLK');
+  expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK RND');
   expect(titled.closest('[inert]')).not.toBeNull();
   const wide = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="Sequencer"]'),

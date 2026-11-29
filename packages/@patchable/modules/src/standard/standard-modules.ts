@@ -11,7 +11,7 @@ import { slew1u } from '../utility/slew-1u.js';
 import { out1u } from '../utility/out-1u.js';
 import { blank2hp } from './blank-2hp.js';
 import { mkAtt } from './mk-att.js';
-import { mkClk } from './mk-clk.js';
+import { grundtonClock } from '../grundton/grundton-clock.js';
 import { chimes } from './chimes.js';
 import { pebbles } from './pebbles.js';
 import { mists } from './mists.js';
@@ -54,7 +54,7 @@ export const standardModules: readonly ModuleSpec[] = [
   sequencer,
   sequoiaMini,
   wednesday,
-  mkClk,
+  grundtonClock,
   grundtonLfo,
   mkSwell,
   mkRnd,

@@ -1,7 +1,7 @@
 import {
   grundtonEnvelope,
   mkAtt,
-  mkClk,
+  grundtonClock,
   mkDelay,
   grundtonFilter,
   grundtonLfo,
@@ -66,16 +66,16 @@ export const generative: RackPatch = {
   wired,
   modules: [
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-    mounted({ id: 'clock', spec: mkClk, x: 6, values: { tempo: TEMPO, ticks: 2 } }),
-    mounted({ id: 'random', spec: mkRnd, x: 14, values: { smooth: 1.5 } }),
-    mounted({ id: 'att', spec: mkAtt, x: 22, values: { a_amount: 0.8, b_amount: 0.3 } }),
-    mounted({ id: 'quantizer', spec: mkQnt, x: 30, values: { scale: QUANTIZER_PENTATONIC } }),
-    mounted({ id: 'glide', spec: mkSlew, x: 36, values: { rise: 0.03, fall: 0.03 } }),
-    mounted({ id: 'lead', spec: grundtonOscillator, x: 42, values: { freq: 261.63 } }),
+    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO, ticks: 2 } }),
+    mounted({ id: 'random', spec: mkRnd, x: 18, values: { smooth: 1.5 } }),
+    mounted({ id: 'att', spec: mkAtt, x: 26, values: { a_amount: 0.8, b_amount: 0.3 } }),
+    mounted({ id: 'quantizer', spec: mkQnt, x: 34, values: { scale: QUANTIZER_PENTATONIC } }),
+    mounted({ id: 'glide', spec: mkSlew, x: 40, values: { rise: 0.03, fall: 0.03 } }),
+    mounted({ id: 'lead', spec: grundtonOscillator, x: 46, values: { freq: 261.63 } }),
     mounted({
       id: 'leadFilter',
       spec: grundtonFilter,
-      x: 52,
+      x: 56,
       values: { cutoff: 700, res: 0.42, amount: 2400 },
     }),
 
