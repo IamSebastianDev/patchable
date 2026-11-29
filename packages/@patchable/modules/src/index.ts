@@ -46,3 +46,7 @@ export { att1u } from './utility/att-1u.js';
 export { rnd1u } from './utility/rnd-1u.js';
 export { slew1u } from './utility/slew-1u.js';
 export { out1u } from './utility/out-1u.js';
+export { tnyMult } from './tny/tny-mult.js';
+export { tnySum } from './tny/tny-sum.js';
+export { tnyAtt } from './tny/tny-att.js';
+export { tnyHold } from './tny/tny-hold.js';

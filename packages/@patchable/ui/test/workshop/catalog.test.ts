@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(46);
+  expect(panels).toHaveLength(50);
   const titled = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="MK RND"]'),
   )!;
@@ -104,6 +104,8 @@ test('finds a whole line by its creator', async () => {
   await expect
     .poll(() => names())
     .toEqual(['Chimes', 'Drizzle', 'Knots', 'Mists', 'Pebbles', 'Wakes', 'Weaves']);
+  search('tny');
+  await expect.poll(() => names()).toEqual(['TNY ATT', 'TNY HOLD', 'TNY MULT', 'TNY SUM']);
 });
 
 test('distinguishes an empty collection from no matching results', async () => {

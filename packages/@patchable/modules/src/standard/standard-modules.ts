@@ -42,6 +42,10 @@ import { mkSwitch } from './mk-switch.js';
 import { mkTape } from './mk-tape.js';
 import { grundtonReverb } from '../grundton/grundton-reverb.js';
 import { grundtonAmp } from '../grundton/grundton-amp.js';
+import { tnyMult } from '../tny/tny-mult.js';
+import { tnySum } from '../tny/tny-sum.js';
+import { tnyAtt } from '../tny/tny-att.js';
+import { tnyHold } from '../tny/tny-hold.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
@@ -81,6 +85,10 @@ export const standardModules: readonly ModuleSpec[] = [
   limiter,
   mkScope,
   grundtonOut,
+  tnyMult,
+  tnySum,
+  tnyAtt,
+  tnyHold,
   mult1u,
   att1u,
   rnd1u,
