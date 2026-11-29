@@ -48,17 +48,17 @@ export const clouds: RackPatch = {
   wired,
   modules: [
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: 72, ticks: 2 } }),
-    mounted({ id: 'melody', spec: mkSeq, x: 18, values: line }),
+    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: 36 } }),
+    mounted({ id: 'melody', spec: mkSeq, x: 10, values: line }),
     {
-      ...mounted({ id: 'harp', spec: mkSample, x: 30, values: { tune: -12, length: 0.6 } }),
+      ...mounted({ id: 'harp', spec: mkSample, x: 22, values: { tune: -12, length: 0.6 } }),
       choices: { 'screen.sample': 'builtin:harp' },
     },
-    mounted({ id: 'drift', spec: grundtonLfo, x: 44, values: { rate: 0.02 } }),
-    mounted({ id: 'breath', spec: grundtonLfo, x: 48, values: { rate: 0.07 } }),
+    mounted({ id: 'drift', spec: grundtonLfo, x: 36, values: { rate: 0.02 } }),
+    mounted({ id: 'breath', spec: grundtonLfo, x: 40, values: { rate: 0.07 } }),
     // How far each of the two waves reaches.
-    mounted({ id: 'trim', spec: grundtonAmp, x: 52, values: { cv_1: 0.4, cv_2: 0.2 } }),
-    mounted({ id: 'power2', spec: grundtonPower, x: 60 }),
+    mounted({ id: 'trim', spec: grundtonAmp, x: 44, values: { cv_1: 0.4, cv_2: 0.2 } }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 52 }),
 
     mounted({
       id: 'echoes',

@@ -65,15 +65,15 @@ export const sampling: RackPatch = {
   wired,
   modules: [
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO, ticks: 4 } }),
-    mounted({ id: 'claps', spec: mkSeq, x: 18, values: backbeat }),
-    mounted({ id: 'hats', spec: mkSeq, x: 30, values: sixteenths }),
-    mounted({ id: 'melody', spec: mkSeq, x: 42, values: melody }),
-    mounted({ id: 'chops', spec: mkSeq, x: 54, values: slices }),
+    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO } }),
+    mounted({ id: 'claps', spec: mkSeq, x: 10, values: backbeat }),
+    mounted({ id: 'hats', spec: mkSeq, x: 22, values: sixteenths }),
+    mounted({ id: 'melody', spec: mkSeq, x: 34, values: melody }),
+    mounted({ id: 'chops', spec: mkSeq, x: 46, values: slices }),
     mounted({
       id: 'echo',
       spec: mkDelay,
-      x: 66,
+      x: 58,
       values: { time: ECHO, feedback: 0.45, mix: 0.35, tone: 3500 },
     }),
 
@@ -84,13 +84,11 @@ export const sampling: RackPatch = {
     // The vocal is in B flat minor, and two semitones up joins the harp in C.
     sampler('voice', 56, 'voice', { length: 0.06, tune: 2 }),
 
-    mounted({ id: 'power2', spec: grundtonPower, x: 74 }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 66 }),
     mounted({
       id: 'drums',
       spec: grundtonMixer,
-      // The wider clock left no room for it on top.
-      x: 70,
-      row: 2,
+      x: 72,
       values: { level1: 0.9, level2: 0.5, level3: 0.3, level4: 0.7, main: 0.8 },
     }),
     mounted({

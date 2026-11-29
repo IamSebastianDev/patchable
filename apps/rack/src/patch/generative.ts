@@ -66,16 +66,16 @@ export const generative: RackPatch = {
   wired,
   modules: [
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO, ticks: 2 } }),
-    mounted({ id: 'random', spec: mkRnd, x: 18, values: { smooth: 1.5 } }),
-    mounted({ id: 'att', spec: mkAtt, x: 26, values: { a_amount: 0.8, b_amount: 0.3 } }),
-    mounted({ id: 'quantizer', spec: mkQnt, x: 34, values: { scale: QUANTIZER_PENTATONIC } }),
-    mounted({ id: 'glide', spec: mkSlew, x: 40, values: { rise: 0.03, fall: 0.03 } }),
-    mounted({ id: 'lead', spec: grundtonOscillator, x: 46, values: { freq: 261.63 } }),
+    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO / 2 } }),
+    mounted({ id: 'random', spec: mkRnd, x: 10, values: { smooth: 1.5 } }),
+    mounted({ id: 'att', spec: mkAtt, x: 18, values: { a_amount: 0.8, b_amount: 0.3 } }),
+    mounted({ id: 'quantizer', spec: mkQnt, x: 26, values: { scale: QUANTIZER_PENTATONIC } }),
+    mounted({ id: 'glide', spec: mkSlew, x: 32, values: { rise: 0.03, fall: 0.03 } }),
+    mounted({ id: 'lead', spec: grundtonOscillator, x: 38, values: { freq: 261.63 } }),
     mounted({
       id: 'leadFilter',
       spec: grundtonFilter,
-      x: 56,
+      x: 48,
       values: { cutoff: 700, res: 0.42, amount: 2400 },
     }),
 
@@ -153,13 +153,13 @@ export const generative: RackPatch = {
   cables: [
     // The rhythm: a division at a time, moved on every eighth pulse.
     time('clock.one', 'turns.in1'),
-    time('clock.third', 'turns.in2'),
+    time('clock.quarter', 'turns.in2'),
     time('clock.half', 'turns.in3'),
     time('clock.eighth', 'turns.step'),
     time('turns.out', 'random.clock'),
     time('turns.out', 'leadEnv.gate'),
     time('clock.half', 'wednesday.clock'),
-    time('clock.third', 'hatEnv.gate'),
+    time('clock.quarter', 'hatEnv.gate'),
 
     lead('random.stepped', 'att.a_in'),
     lead('att.a_out', 'quantizer.in'),
