@@ -1,5 +1,5 @@
 import { combined, derived } from '@grainular/grains';
-import { mkPwr } from '@patchable/modules';
+import { grundtonPower } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
 import type { PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
@@ -46,9 +46,9 @@ const contents = (id: string | undefined) => {
   const found = saved.patches().find((patch) => patch.id === id);
   if (found) return fromKept(found.rack);
 
-  // A new rack comes with the small supply.
-  const source = `builtin:${mkPwr.name}`;
-  const unit = { id: 'psu', spec: mkPwr, source, at: { row: 0, x: 0 } };
+  // A new rack comes with a supply.
+  const source = `builtin:${grundtonPower.name}`;
+  const unit = { id: 'psu', spec: grundtonPower, source, at: { row: 0, x: 0 } };
 
   return { modules: [unit], cables: [], screws: rack.screws(), caseStyle: rack.caseStyle() };
 };

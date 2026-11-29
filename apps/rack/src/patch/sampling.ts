@@ -1,4 +1,12 @@
-import { mkClk, mkDelay, grundtonOut, mkMix, mkPwr, mkSample, mkSeq } from '@patchable/modules';
+import {
+  mkClk,
+  mkDelay,
+  grundtonOut,
+  grundtonMixer,
+  grundtonPower,
+  mkSample,
+  mkSeq,
+} from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
@@ -56,7 +64,7 @@ const chop = (from: string, to: string) => cable(from, to, 'plum');
 export const sampling: RackPatch = {
   wired,
   modules: [
-    mounted({ id: 'power1', spec: mkPwr, x: 0 }),
+    mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
     mounted({ id: 'clock', spec: mkClk, x: 6, values: { tempo: TEMPO, ticks: 4 } }),
     mounted({ id: 'claps', spec: mkSeq, x: 14, values: backbeat }),
     mounted({ id: 'hats', spec: mkSeq, x: 26, values: sixteenths }),
@@ -76,16 +84,16 @@ export const sampling: RackPatch = {
     // The vocal is in B flat minor, and two semitones up joins the harp in C.
     sampler('voice', 56, 'voice', { length: 0.06, tune: 2 }),
 
-    mounted({ id: 'power2', spec: mkPwr, x: 70 }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 70 }),
     mounted({
       id: 'drums',
-      spec: mkMix,
+      spec: grundtonMixer,
       x: 76,
       values: { level1: 0.9, level2: 0.5, level3: 0.3, level4: 0.7, main: 0.8 },
     }),
     mounted({
       id: 'mix',
-      spec: mkMix,
+      spec: grundtonMixer,
       x: 70,
       row: 1,
       values: { level1: 0.8, level2: 0.55, level3: 0, level4: 0, main: 0.8 },

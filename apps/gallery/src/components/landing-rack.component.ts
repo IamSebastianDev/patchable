@@ -1,5 +1,5 @@
 import { html, mounted } from '@grainular/nord';
-import { chimes, grundtonOut, mkPwr, mkSeq } from '@patchable/modules';
+import { chimes, grundtonOut, grundtonPower, mkSeq } from '@patchable/modules';
 import { createRack, openLiveAudio, type RackPatch } from '@patchable/rack';
 import { RackCase } from '@patchable/ui';
 
@@ -22,7 +22,7 @@ const patch: RackPatch = {
   caseStyle: 'minimal',
   size: { hp: 38, rows: 1 },
   modules: [
-    { id: 'power', spec: mkPwr, at: { x: 0, row: 0 } },
+    { id: 'power', spec: grundtonPower, at: { x: 0, row: 0 } },
     { id: 'melody', spec: mkSeq, at: { x: 6, row: 0 }, values: { ...phrase, tempo: 168 } },
     {
       id: 'chimes',
@@ -70,7 +70,7 @@ export default () => {
           onPower: rack.togglePower,
         })}
       </div>
-      <p>Flip MK PWR to hear it play, then turn and repatch.</p>
+      <p>Flip Power to hear it play, then turn and repatch.</p>
     </div>
   `;
 };

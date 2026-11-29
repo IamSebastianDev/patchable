@@ -3,7 +3,6 @@ import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { mkAtt } from '../../src/standard/mk-att.js';
 import { mkLfo } from '../../src/standard/mk-lfo.js';
-import { mkMix } from '../../src/standard/mk-mix.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
 type Played = {
@@ -31,13 +30,6 @@ const play = async ({ spec, out, set = {}, feed = {} }: Played) => {
 };
 
 const last = async (played: Played) => Math.round((await play(played)).at(-1)! * 100) / 100;
-
-test('the mixer adds its channels, each at its level, under the main one', async () => {
-  const given = { spec: mkMix, out: 'out', feed: { in1: 0.2, in2: 0.4 } };
-
-  expect(await last({ ...given, set: { level1: 1, level2: 0.5, main: 1 } })).toBe(0.4);
-  expect(await last({ ...given, set: { level1: 1, level2: 0.5, main: 0.5 } })).toBe(0.2);
-});
 
 test.each([
   [1, 0, 0.5],

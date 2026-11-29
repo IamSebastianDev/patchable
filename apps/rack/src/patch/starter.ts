@@ -3,7 +3,7 @@ import {
   grundtonFilter,
   grundtonOut,
   mkNoise,
-  mkPwr,
+  grundtonPower,
   grundtonOscillator,
   grundtonAmp,
 } from '@patchable/modules';
@@ -21,7 +21,7 @@ export const starter: RackPatch = {
   size: { hp: 50, rows: 1 },
   cableColor: 'signal',
   modules: [
-    mounted({ id: 'psu', spec: mkPwr, x: 0 }),
+    mounted({ id: 'psu', spec: grundtonPower, x: 0 }),
     mounted({ id: 'vco', spec: grundtonOscillator, x: 6, values: { freq: 110, tune: 0, fm: 700 } }),
     mounted({
       id: 'filter',

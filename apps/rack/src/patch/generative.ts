@@ -6,9 +6,9 @@ import {
   grundtonFilter,
   mkLfo,
   grundtonOut,
-  mkMix,
+  grundtonMixer,
   mkNoise,
-  mkPwr,
+  grundtonPower,
   mkQnt,
   mkRnd,
   mkSlew,
@@ -65,7 +65,7 @@ export const generative: RackPatch = {
   autowire: true,
   wired,
   modules: [
-    mounted({ id: 'power1', spec: mkPwr, x: 0 }),
+    mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
     mounted({ id: 'clock', spec: mkClk, x: 6, values: { tempo: TEMPO, ticks: 2 } }),
     mounted({ id: 'random', spec: mkRnd, x: 14, values: { smooth: 1.5 } }),
     mounted({ id: 'att', spec: mkAtt, x: 22, values: { a_amount: 0.8, b_amount: 0.3 } }),
@@ -79,7 +79,7 @@ export const generative: RackPatch = {
       values: { cutoff: 700, res: 0.42, amount: 2400 },
     }),
 
-    mounted({ id: 'power2', spec: mkPwr, x: 0, row: 1 }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 0, row: 1 }),
     mounted({ id: 'turns', spec: mkSwitch, x: 6, row: 1 }),
     mounted({
       id: 'leadEnv',
@@ -121,7 +121,7 @@ export const generative: RackPatch = {
     }),
     mounted({ id: 'bassAmp', spec: grundtonAmp, x: 76, row: 1 }),
 
-    mounted({ id: 'power3', spec: mkPwr, x: 0, row: 2 }),
+    mounted({ id: 'power3', spec: grundtonPower, x: 0, row: 2 }),
     mounted({ id: 'drift', spec: mkLfo, x: 6, row: 2, values: { rate: 0.03, level: 0.35 } }),
     mounted({ id: 'tides', spec: mkNoise, x: 14, row: 2, values: { knoblfofreq: 0.05 } }),
     mounted({
@@ -134,7 +134,7 @@ export const generative: RackPatch = {
     mounted({ id: 'hatAmp', spec: grundtonAmp, x: 28, row: 2 }),
     mounted({
       id: 'mix',
-      spec: mkMix,
+      spec: grundtonMixer,
       x: 34,
       row: 2,
       values: { level1: 0.8, level2: 0.6, level3: 0.45, level4: 0, main: 0.8 },

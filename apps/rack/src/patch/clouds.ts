@@ -3,8 +3,8 @@ import {
   drizzle,
   mkLfo,
   grundtonOut,
-  mkMix,
-  mkPwr,
+  grundtonMixer,
+  grundtonPower,
   mkSample,
   mkSeq,
 } from '@patchable/modules';
@@ -46,7 +46,7 @@ const levels = { level1: 0.8, level2: 0.55, level3: 0, level4: 0, main: 0.8 };
 export const clouds: RackPatch = {
   wired,
   modules: [
-    mounted({ id: 'power1', spec: mkPwr, x: 0 }),
+    mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
     mounted({ id: 'clock', spec: mkClk, x: 6, values: { tempo: 72, ticks: 2 } }),
     mounted({ id: 'melody', spec: mkSeq, x: 14, values: line }),
     {
@@ -55,7 +55,7 @@ export const clouds: RackPatch = {
     },
     mounted({ id: 'drift', spec: mkLfo, x: 40, values: { rate: 0.02, level: 0.8 } }),
     mounted({ id: 'breath', spec: mkLfo, x: 48, values: { rate: 0.07, level: 0.2 } }),
-    mounted({ id: 'power2', spec: mkPwr, x: 56 }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 56 }),
 
     mounted({
       id: 'echoes',
@@ -85,8 +85,8 @@ export const clouds: RackPatch = {
         blend: 1,
       },
     }),
-    mounted({ id: 'left', spec: mkMix, x: 36, row: 1, values: levels }),
-    mounted({ id: 'right', spec: mkMix, x: 44, row: 1, values: levels }),
+    mounted({ id: 'left', spec: grundtonMixer, x: 36, row: 1, values: levels }),
+    mounted({ id: 'right', spec: grundtonMixer, x: 44, row: 1, values: levels }),
     mounted({ id: 'out', spec: grundtonOut, x: 52, row: 1, values: { volume: 0.75 } }),
   ],
   cables: [

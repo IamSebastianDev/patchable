@@ -26,9 +26,10 @@ import { mkKeys } from './mk-keys.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
 import { mkMidi } from './mk-midi.js';
 import { weaves } from './weaves.js';
-import { mkMix } from './mk-mix.js';
+import { grundtonMixer } from '../grundton/grundton-mixer.js';
+import { grundtonLfo } from '../grundton/grundton-lfo.js';
 import { mkNoise } from './mk-noise.js';
-import { mkPwr } from './mk-pwr.js';
+import { grundtonPower } from '../grundton/grundton-power.js';
 import { mkQnt } from './mk-qnt.js';
 import { wakes } from './wakes.js';
 import { mkRnd } from './mk-rnd.js';
@@ -55,6 +56,7 @@ export const standardModules: readonly ModuleSpec[] = [
   sequoiaMini,
   wednesday,
   mkClk,
+  grundtonLfo,
   mkLfo,
   mkSwell,
   mkRnd,
@@ -65,7 +67,7 @@ export const standardModules: readonly ModuleSpec[] = [
   wakes,
   grundtonEnvelope,
   grundtonAmp,
-  mkMix,
+  grundtonMixer,
   mkAtt,
   mkQnt,
   mkSlew,
@@ -86,6 +88,6 @@ export const standardModules: readonly ModuleSpec[] = [
   rnd1u,
   slew1u,
   out1u,
-  mkPwr,
+  grundtonPower,
   blank2hp,
 ];

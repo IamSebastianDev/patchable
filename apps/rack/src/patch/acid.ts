@@ -5,8 +5,8 @@ import {
   mkDrum,
   grundtonFilter,
   grundtonOut,
-  mkMix,
-  mkPwr,
+  grundtonMixer,
+  grundtonPower,
   mkScope,
   mkSeq,
   mkSlew,
@@ -70,7 +70,7 @@ export const acid: RackPatch = {
   modules: [
     mounted({ id: 'sequoia', spec: sequoiaMini, x: 0, values: line }),
 
-    mounted({ id: 'power1', spec: mkPwr, x: 0, row: 1 }),
+    mounted({ id: 'power1', spec: grundtonPower, x: 0, row: 1 }),
     mounted({ id: 'clock', spec: mkClk, x: 6, row: 1, values: { tempo: TEMPO, ticks: 4 } }),
     mounted({ id: 'glide', spec: mkSlew, x: 14, row: 1, values: { rise: 0.04, fall: 0.04 } }),
     mounted({
@@ -104,7 +104,7 @@ export const acid: RackPatch = {
     mounted({ id: 'vca', spec: grundtonAmp, x: 54, row: 1, values: { cv_1: 0 } }),
     mounted({ id: 'scope', spec: mkScope, x: 60, row: 1, values: { time: 0.02, a_scale: 0.8 } }),
 
-    mounted({ id: 'power2', spec: mkPwr, x: 0, row: 2 }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 0, row: 2 }),
     mounted({ id: 'kick', spec: mkDrum, x: 6, row: 2, values: { sound: KICK, decay: 1.5 } }),
     mounted({ id: 'hat', spec: mkDrum, x: 14, row: 2, values: { sound: HAT, decay: 0.8 } }),
     mounted({ id: 'clap', spec: mkDrum, x: 22, row: 2, values: { sound: CLAP } }),
@@ -118,7 +118,7 @@ export const acid: RackPatch = {
     }),
     mounted({
       id: 'mix',
-      spec: mkMix,
+      spec: grundtonMixer,
       x: 50,
       row: 2,
       values: { level1: 0.3, level2: 0.8, level3: 0.18, level4: 0.35, main: 0.8 },
