@@ -5,8 +5,8 @@ import { grundtonPanel } from './grundton-panel.js';
 const widths = [2, 4, 6, 8];
 
 /**
- * A panel with nothing to do: its overtones printed plain white. With no lamp
- * behind them and no circuit, it takes no power and no header.
+ * A panel with nothing to do. With no lamp and no circuit it takes no power and
+ * no header, so its overtones are printed in the cream that the lit ones show.
  */
 const blank = (hp: number): ModuleSpec => ({
   name: `Grundton Blank ${hp}HP`,
@@ -18,9 +18,11 @@ const blank = (hp: number): ModuleSpec => ({
   color: 'graphite',
   finish: 'machined',
   // No name on it, nothing to rule off, and no lamps.
-  controls: grundtonPanel({ hp, title: '', ruled: false }).filter(
-    ({ id, kind }) => id !== 'title' && kind !== 'led',
-  ),
+  controls: grundtonPanel({ hp, title: '', ruled: false })
+    .filter(({ id, kind }) => id !== 'title' && kind !== 'led')
+    .map((control) =>
+      control.id === 'overtones' ? Object.assign({}, control, { color: 'bone' }) : control,
+    ),
   nodes: [],
   wires: [],
 });
