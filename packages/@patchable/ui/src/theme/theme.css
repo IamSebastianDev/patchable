@@ -6,6 +6,9 @@
  * an element around it, as `colors.css` does for each module colour.
  */
 @import 'tailwindcss';
+/* Handwriting for tape, bundled so a shared module looks the same everywhere. */
+@import '@fontsource/permanent-marker/latin-400.css';
+@import '@fontsource/caveat/latin-400.css';
 @import './colors.css';
 @import './screws.css';
 @import './finishes/machined.css';
@@ -22,9 +25,9 @@
 @theme {
   --font-rack: ui-monospace, Menlo, monospace;
 
-  /* Handwriting on tape, from what the system has. */
-  --font-marker: 'Marker Felt', 'Comic Sans MS', cursive;
-  --font-biro: 'Bradley Hand', 'Segoe Print', cursive;
+  /* Handwriting on tape. See `CREDITS.md` beside this file. */
+  --font-marker: 'Permanent Marker', cursive;
+  --font-biro: 'Caveat', cursive;
 
   /* Masking tape and what is written on it, a label maker's strip, a sticker's edge. */
   --color-tape: #e6d6a8;
