@@ -88,3 +88,14 @@ section[data-finish='porcelain'] {
 [data-finish='porcelain'] .display {
   font-family: var(--font-rack);
 }
+
+/* A round button is as large as a square pad, so that the two sit as a pair. */
+section[data-finish='porcelain'] .push[data-shape='round'] {
+  width: 24px;
+  height: 24px;
+
+  & .push-cap {
+    width: 18px;
+    height: 18px;
+  }
+}

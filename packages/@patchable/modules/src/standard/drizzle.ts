@@ -198,7 +198,7 @@ export const drizzle: ModuleSpec = withParts(parts)({
       { id: `${choice}_lamp`, kind: 'led', x: 90 + index * 30, y: 58, size: 7, color: 'moss' },
       label(`${choice}_name`, choice, 90 + index * 30, 72, 8),
     ]),
-    { id: 'select', kind: 'button', shape: 'square', x: 236, y: 60 },
+    { id: 'select', kind: 'button', x: 236, y: 60 },
     label('select_name', 'select', 236, 83),
     ...large.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
       { ...knob, kind: 'knob', y: 134, size: 42 },
