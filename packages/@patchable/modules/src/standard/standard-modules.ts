@@ -10,7 +10,7 @@ import { rnd1u } from '../utility/rnd-1u.js';
 import { slew1u } from '../utility/slew-1u.js';
 import { out1u } from '../utility/out-1u.js';
 import { blank2hp } from './blank-2hp.js';
-import { mkAtt } from './mk-att.js';
+import { grundtonAttenuverter } from '../grundton/grundton-attenuverter.js';
 import { grundtonClock } from '../grundton/grundton-clock.js';
 import { chimes } from './chimes.js';
 import { pebbles } from './pebbles.js';
@@ -27,7 +27,7 @@ import { mkMidi } from './mk-midi.js';
 import { weaves } from './weaves.js';
 import { grundtonMixer } from '../grundton/grundton-mixer.js';
 import { grundtonLfo } from '../grundton/grundton-lfo.js';
-import { mkNoise } from './mk-noise.js';
+import { grundtonNoise } from '../grundton/grundton-noise.js';
 import { grundtonPower } from '../grundton/grundton-power.js';
 import { mkQnt } from './mk-qnt.js';
 import { wakes } from './wakes.js';
@@ -58,7 +58,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonLfo,
   mkSwell,
   mkRnd,
-  mkNoise,
+  grundtonNoise,
   mkSample,
   mkDrum,
   grundtonFilter,
@@ -66,7 +66,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonEnvelope,
   grundtonAmp,
   grundtonMixer,
-  mkAtt,
+  grundtonAttenuverter,
   mkQnt,
   mkSlew,
   mkSwitch,

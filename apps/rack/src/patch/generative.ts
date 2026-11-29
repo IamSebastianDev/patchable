@@ -1,13 +1,13 @@
 import {
   grundtonEnvelope,
-  mkAtt,
+  grundtonAttenuverter,
   grundtonClock,
   mkDelay,
   grundtonFilter,
   grundtonLfo,
   grundtonOut,
   grundtonMixer,
-  mkNoise,
+  grundtonNoise,
   grundtonPower,
   mkQnt,
   mkRnd,
@@ -68,14 +68,19 @@ export const generative: RackPatch = {
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
     mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO / 2 } }),
     mounted({ id: 'random', spec: mkRnd, x: 10, values: { smooth: 1.5 } }),
-    mounted({ id: 'att', spec: mkAtt, x: 18, values: { a_amount: 0.8, b_amount: 0.3 } }),
-    mounted({ id: 'quantizer', spec: mkQnt, x: 26, values: { scale: QUANTIZER_PENTATONIC } }),
-    mounted({ id: 'glide', spec: mkSlew, x: 32, values: { rise: 0.03, fall: 0.03 } }),
-    mounted({ id: 'lead', spec: grundtonOscillator, x: 38, values: { freq: 261.63 } }),
+    mounted({
+      id: 'att',
+      spec: grundtonAttenuverter,
+      x: 18,
+      values: { a_amount: 0.8, b_amount: 0.3 },
+    }),
+    mounted({ id: 'quantizer', spec: mkQnt, x: 22, values: { scale: QUANTIZER_PENTATONIC } }),
+    mounted({ id: 'glide', spec: mkSlew, x: 28, values: { rise: 0.03, fall: 0.03 } }),
+    mounted({ id: 'lead', spec: grundtonOscillator, x: 34, values: { freq: 261.63 } }),
     mounted({
       id: 'leadFilter',
       spec: grundtonFilter,
-      x: 48,
+      x: 44,
       values: { cutoff: 700, res: 0.42, amount: 2400 },
     }),
 
@@ -124,7 +129,7 @@ export const generative: RackPatch = {
 
     mounted({ id: 'power3', spec: grundtonPower, x: 0, row: 2 }),
     mounted({ id: 'drift', spec: grundtonLfo, x: 6, row: 2, values: { rate: 0.03 } }),
-    mounted({ id: 'tides', spec: mkNoise, x: 14, row: 2, values: { knoblfofreq: 0.05 } }),
+    mounted({ id: 'tides', spec: grundtonNoise, x: 14, row: 2 }),
     mounted({
       id: 'hatEnv',
       spec: grundtonEnvelope,
@@ -179,14 +184,14 @@ export const generative: RackPatch = {
     bass('bassEnv.out', 'bassAmp.cv_in_1'),
     bass('bassAmp.out_1', 'mix.in2'),
 
-    hat('tides.outnoise', 'hatAmp.in_1'),
+    hat('tides.out', 'hatAmp.in_1'),
     hat('hatEnv.out', 'hatAmp.cv_in_1'),
     hat('hatAmp.out_1', 'mix.in3'),
 
     wander('drift.slow', 'leadAmp.in_2'),
     wander('leadAmp.out_2', 'wednesday.x_in'),
     wander('random.smoothed', 'wednesday.y_in'),
-    wander('tides.outlfo', 'att.b_in'),
+    wander('drift.fast', 'att.b_in'),
     wander('att.b_out', 'wednesday.density_in'),
 
     cable('mix.out', 'echo.in', 'rose'),
