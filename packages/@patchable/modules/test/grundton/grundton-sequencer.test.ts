@@ -56,3 +56,27 @@ test('keeps its own time at Tempo with nothing at Clock', async () => {
     0, 0.25, 0.58, 0.83, 1,
   ]);
 });
+
+/** How lit the two overtone lamps are part way into one of the steps. */
+const lamps = async (step: number) => {
+  // Five steps a second, listened to a moment into the one asked for.
+  const context = new OfflineAudioContext(
+    2,
+    Math.round(SAMPLE_RATE * (0.2 * step - 0.12)),
+    SAMPLE_RATE,
+  );
+  const module = instantiate(grundtonSequencer, context);
+  module.set('tempo', 75);
+  module.connect('gate', context.destination);
+  await module.ready;
+  await context.startRendering();
+
+  return ['lamp_left', 'lamp_right'].map((lamp) => Number(module.level(lamp).toFixed(2)));
+};
+
+test('moves the light of its overtones from left to right over the steps', async () => {
+  expect(await lamps(1)).toEqual([1, 0]);
+  expect(await lamps(2)).toEqual([0.86, 0.14]);
+  expect(await lamps(5)).toEqual([0.43, 0.57]);
+  expect(await lamps(8)).toEqual([0, 1]);
+});

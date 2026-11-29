@@ -32,7 +32,10 @@ const parts: PartTexts = {
 const name = { kind: 'label', size: 7, color: 'chalk' } as const;
 const turned = { kind: 'knob', x: 135, size: 28, format: 'whole', cap: 'chalk' } as const;
 
-/** Eight faders for a melody, the one playing lit, its overtones lit by the gate. */
+/**
+ * Eight faders for a melody, the one playing lit. Its overtones are lit by the
+ * gate, the light moving from the left lamp to the right over the eight steps.
+ */
 export const grundtonSequencer: ModuleSpec = withParts(parts)({
   name: 'Grundton Sequencer',
   creator: 'Grundton',
@@ -46,7 +49,7 @@ export const grundtonSequencer: ModuleSpec = withParts(parts)({
     ...grundtonPanel({ hp: 12, title: 'Sequencer' }),
     ...steps.flatMap(({ step, note, x }): Control[] => [
       // Drawn in the cap of its fader, which it lights while its step plays.
-      { kind: 'led', id: `lamp${step}`, x, y: 80, behaviour: 'gate', color: 'moss' },
+      { kind: 'led', id: `lamp${step}`, x, y: 80, behaviour: 'gate', color: 'chalk' },
       {
         kind: 'slider',
         id: `step${step}`,
@@ -93,19 +96,29 @@ export const grundtonSequencer: ModuleSpec = withParts(parts)({
     { id: 'seq', type: 'sequencer' },
     { id: 'low', type: 'steps', params: { from: 1 } },
     { id: 'high', type: 'steps', params: { from: 5 } },
+    // How far along the eight the playing step is, from 0 at the first to 1.
+    { id: 'where', type: 'gain', params: { gain: 1 / 7 } },
+    // The right lamp's share of the gate; what it takes, the left one loses.
+    { id: 'rightward', type: 'gain', params: { gain: 0 } },
+    { id: 'taken', type: 'gain', params: { gain: -1 } },
   ],
   wires: [
     ['clock', 'seq.clock'],
     ['tempo', 'seq.tempo'],
     ['reset', 'seq.reset'],
     ['length', 'seq.length'],
+    ['seq.position', 'where.in'],
+    ['where.out', 'rightward.gain'],
+    ['rightward.out', 'lamp_right'],
+    ['rightward.out', 'taken.in'],
+    ['taken.out', 'lamp_left'],
     ...['low', 'high'].flatMap((block): [string, string][] => [
       ['seq.position', `${block}.position`],
       ['seq.gate', `${block}.pulse`],
       [`${block}.cv`, 'cv'],
       [`${block}.gate`, 'gate'],
+      [`${block}.gate`, 'rightward.in'],
       [`${block}.gate`, 'lamp_left'],
-      [`${block}.gate`, 'lamp_right'],
     ]),
     ...steps.flatMap(({ step, block, own }): [string, string][] => [
       [`step${step}`, `${block}.step${own}`],

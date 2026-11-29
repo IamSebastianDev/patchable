@@ -68,6 +68,12 @@
     }
   }
 
+  /* A dark lens for the light to sit in, so that a pale one shows on a pale cap. */
+  & .slider-cap:has(.slider-light)::before {
+    @apply bg-jack-hole absolute top-1/4 left-1/2 size-1.75 -translate-1/2 rounded-full;
+    content: '';
+  }
+
   & .slider-light {
     @apply top-1/4 size-1.25;
   }
