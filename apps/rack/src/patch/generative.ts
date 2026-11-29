@@ -184,7 +184,7 @@ export const generative: RackPatch = {
     bass('bassEnv.out', 'bassAmp.cv_in_1'),
     bass('bassAmp.out_1', 'mix.in2'),
 
-    hat('tides.out', 'hatAmp.in_1'),
+    hat('tides.white', 'hatAmp.in_1'),
     hat('hatEnv.out', 'hatAmp.cv_in_1'),
     hat('hatAmp.out_1', 'mix.in3'),
 

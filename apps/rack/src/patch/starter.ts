@@ -43,6 +43,6 @@ export const starter: RackPatch = {
     cable('filter.out', 'vca.in_1'),
     cable('vca.out_1', 'out.in_l'),
     cable('clock.slow', 'vca.cv_in_1'),
-    cable('hiss.out', 'filter.cv'),
+    cable('hiss.white', 'filter.cv'),
   ],
 };
