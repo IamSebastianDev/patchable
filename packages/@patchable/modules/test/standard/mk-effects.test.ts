@@ -1,9 +1,7 @@
 import { instantiate } from '@patchable/runtime';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { mkDelay } from '../../src/standard/mk-delay.js';
 import { mkRnd } from '../../src/standard/mk-rnd.js';
-import { mkVerb } from '../../src/standard/mk-verb.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
 type Played = {
@@ -43,35 +41,6 @@ const play = async ({ spec, out, set = {}, feed = {} }: Played) => {
         .reduce((max, sample) => Math.max(max, Math.abs(sample)), 0),
   };
 };
-
-/** On for the first hundredth of a second. */
-const blip = (time: number) => Number(time < 0.01);
-
-test('the delay repeats a sound, each time more quietly', async () => {
-  const set = { time: 0.2, feedback: 0.5, mix: 1, tone: 12000 };
-
-  const heard = await play({ spec: mkDelay, out: 'out', set, feed: { in: blip } });
-
-  expect(heard.peak(0, 0.1)).toBeLessThan(0.01);
-  expect(heard.peak(0.19, 0.25)).toBeGreaterThan(0.8);
-  expect(heard.peak(0.39, 0.46)).toBeGreaterThan(0.3);
-  expect(heard.peak(0.39, 0.46)).toBeLessThan(0.7);
-});
-
-test('the delay with no mix passes only what comes in', async () => {
-  const heard = await play({ spec: mkDelay, out: 'out', set: { mix: 0 }, feed: { in: blip } });
-
-  expect(heard.at(0.005)).toBeCloseTo(1, 2);
-  expect(heard.peak(0.1, 1)).toBeLessThan(0.01);
-});
-
-test('the reverb rings on after the sound is over', async () => {
-  const set = { mix: 1, decay: 2 };
-
-  const heard = await play({ spec: mkVerb, out: 'out', set, feed: { in: blip } });
-
-  expect(heard.peak(0.3, 0.5)).toBeGreaterThan(0.001);
-});
 
 test('random takes a new voltage at each beat and holds it', async () => {
   // Five beats a second.

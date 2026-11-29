@@ -1,6 +1,6 @@
 import {
   grundtonClock,
-  mkDelay,
+  grundtonDelay,
   grundtonOut,
   grundtonMixer,
   grundtonPower,
@@ -72,9 +72,9 @@ export const sampling: RackPatch = {
     mounted({ id: 'chops', spec: grundtonSequencer, x: 46, values: slices }),
     mounted({
       id: 'echo',
-      spec: mkDelay,
+      spec: grundtonDelay,
       x: 58,
-      values: { time: ECHO, feedback: 0.45, mix: 0.35, tone: 3500 },
+      values: { time: ECHO, feedback: 0.45, mix: 0.35 },
     }),
 
     sampler('kick', 0, 'kick', { length: 0.4 }),
@@ -84,11 +84,11 @@ export const sampling: RackPatch = {
     // The vocal is in B flat minor, and two semitones up joins the harp in C.
     sampler('voice', 56, 'voice', { length: 0.06, tune: 2 }),
 
-    mounted({ id: 'power2', spec: grundtonPower, x: 66 }),
+    mounted({ id: 'power2', spec: grundtonPower, x: 64 }),
     mounted({
       id: 'drums',
       spec: grundtonMixer,
-      x: 72,
+      x: 70,
       values: { level1: 0.9, level2: 0.5, level3: 0.3, level4: 0.7, main: 0.8 },
     }),
     mounted({

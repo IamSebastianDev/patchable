@@ -2,7 +2,7 @@ import {
   grundtonEnvelope,
   grundtonAttenuverter,
   grundtonClock,
-  mkDelay,
+  grundtonDelay,
   grundtonFilter,
   grundtonLfo,
   grundtonOut,
@@ -14,7 +14,7 @@ import {
   mkSlew,
   grundtonOscillator,
   mkSwitch,
-  mkVerb,
+  grundtonReverb,
   grundtonAmp,
   wednesday,
 } from '@patchable/modules';
@@ -147,13 +147,13 @@ export const generative: RackPatch = {
     }),
     mounted({
       id: 'echo',
-      spec: mkDelay,
+      spec: grundtonDelay,
       x: 42,
       row: 2,
-      values: { time: ECHO, feedback: 0.45, mix: 0.35, tone: 2800 },
+      values: { time: ECHO, feedback: 0.45, mix: 0.35 },
     }),
-    mounted({ id: 'room', spec: mkVerb, x: 50, row: 2, values: { decay: 3.5, mix: 0.35 } }),
-    mounted({ id: 'out', spec: grundtonOut, x: 56, row: 2, values: { volume: 0.35 } }),
+    mounted({ id: 'room', spec: grundtonReverb, x: 48, row: 2, values: { decay: 3.5, mix: 0.35 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 54, row: 2, values: { volume: 0.35 } }),
   ],
   cables: [
     // The rhythm: a division at a time, moved on every eighth pulse.

@@ -1,7 +1,7 @@
 import {
   grundtonEnvelope,
   grundtonClock,
-  mkDelay,
+  grundtonDelay,
   mkDrum,
   grundtonFilter,
   grundtonOut,
@@ -111,19 +111,19 @@ export const acid: RackPatch = {
     mounted({ id: 'backbeat', spec: grundtonSequencer, x: 30, row: 2, values: backbeat }),
     mounted({
       id: 'echo',
-      spec: mkDelay,
+      spec: grundtonDelay,
       x: 42,
       row: 2,
-      values: { time: ECHO, feedback: 0.4, mix: 0.25, tone: 3000 },
+      values: { time: ECHO, feedback: 0.4, mix: 0.25 },
     }),
     mounted({
       id: 'mix',
       spec: grundtonMixer,
-      x: 50,
+      x: 48,
       row: 2,
       values: { level1: 0.3, level2: 0.8, level3: 0.18, level4: 0.35, main: 0.8 },
     }),
-    mounted({ id: 'out', spec: grundtonOut, x: 58, row: 2, values: { volume: 0.3 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 56, row: 2, values: { volume: 0.3 } }),
   ],
   cables: [
     time('clock.one', 'sequoia.clock'),

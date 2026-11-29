@@ -18,7 +18,7 @@ import { mists } from './mists.js';
 import { knots } from './knots.js';
 import { drizzle } from './drizzle.js';
 import { mkCode } from './mk-code.js';
-import { mkDelay } from './mk-delay.js';
+import { grundtonDelay } from '../grundton/grundton-delay.js';
 import { mkDrum } from './mk-drum.js';
 import { grundtonFilter } from '../grundton/grundton-filter.js';
 import { mkKeys } from './mk-keys.js';
@@ -40,7 +40,7 @@ import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { mkSwell } from './mk-swell.js';
 import { mkSwitch } from './mk-switch.js';
 import { mkTape } from './mk-tape.js';
-import { mkVerb } from './mk-verb.js';
+import { grundtonReverb } from '../grundton/grundton-reverb.js';
 import { grundtonAmp } from '../grundton/grundton-amp.js';
 
 /** The library there is to build a rack from, sources first and power last. */
@@ -70,9 +70,9 @@ export const standardModules: readonly ModuleSpec[] = [
   mkQnt,
   mkSlew,
   mkSwitch,
-  mkDelay,
+  grundtonDelay,
   mkTape,
-  mkVerb,
+  grundtonReverb,
   chimes,
   pebbles,
   mists,

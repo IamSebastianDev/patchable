@@ -1,0 +1,53 @@
+import { instantiate } from '@patchable/runtime';
+import type { ModuleSpec } from '@patchable/spec';
+import { expect, test } from 'vitest';
+import { grundtonDelay } from '../../src/grundton/grundton-delay.js';
+import { grundtonReverb } from '../../src/grundton/grundton-reverb.js';
+import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
+
+/** A second of what an effect makes of a hundredth of a second of 1. */
+const blipped = async (spec: ModuleSpec, set: Readonly<Record<string, number>>) => {
+  const context = offline();
+  const module = instantiate(spec, context);
+  Object.entries(set).forEach(([control, value]) => module.set(control, value));
+  const inlet = module.inlet('in');
+  inlet.occupy();
+  const source = new ConstantSourceNode(context, { offset: 1 });
+  source.connect(inlet.node);
+  source.start();
+  source.stop(0.01);
+  module.connect('out', context.destination);
+  await module.ready;
+  const samples = (await context.startRendering()).getChannelData(0);
+
+  return {
+    at: (time: number) => samples[Math.round(time * SAMPLE_RATE)]!,
+    /** The loudest between two times. */
+    peak: (from: number, to: number) =>
+      samples
+        .subarray(from * SAMPLE_RATE, to * SAMPLE_RATE)
+        .reduce((max, sample) => Math.max(max, Math.abs(sample)), 0),
+  };
+};
+
+test('the delay repeats a sound, each time more quietly', async () => {
+  const heard = await blipped(grundtonDelay, { time: 0.2, feedback: 0.5, mix: 1 });
+
+  expect(heard.peak(0, 0.1)).toBeLessThan(0.01);
+  expect(heard.peak(0.19, 0.25)).toBeGreaterThan(0.8);
+  expect(heard.peak(0.39, 0.46)).toBeGreaterThan(0.3);
+  expect(heard.peak(0.39, 0.46)).toBeLessThan(0.7);
+});
+
+test('the delay with no mix passes only what comes in', async () => {
+  const heard = await blipped(grundtonDelay, { mix: 0 });
+
+  expect(heard.at(0.005)).toBeCloseTo(1, 2);
+  expect(heard.peak(0.1, 1)).toBeLessThan(0.01);
+});
+
+test('the reverb rings on after the sound is over', async () => {
+  const heard = await blipped(grundtonReverb, { mix: 1, decay: 2 });
+
+  expect(heard.peak(0.3, 0.5)).toBeGreaterThan(0.001);
+});
