@@ -177,8 +177,10 @@ export const drizzle: ModuleSpec = withParts(parts)({
     ...printing,
     // Across the whole panel, half a space in from each side: beside another, one line.
     { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 267 0', width: 1.4 },
-    { id: 'mark', kind: 'decal', shape: 'paisley', x: 81, y: 9, size: 12, turn: -12 },
-    { ...label('title', 'drizzle - granular texture', 141, 8, 9), style: 'deco' },
+    { id: 'mark', kind: 'decal', shape: 'paisley', x: 76, y: 8, size: 12, turn: -12 },
+    // The name stands as tall as the paisley, and what it is sits on the same line.
+    { ...label('title', 'drizzle', 106, 8, 15), style: 'deco' },
+    { ...label('kind', 'granular texture', 164, 10, 9), style: 'deco' },
     { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 34, y: 60 },
     label('freeze_name', 'freeze', 34, 83),
     ...levels.map((lamp, index): ModuleSpec['controls'][number] => ({

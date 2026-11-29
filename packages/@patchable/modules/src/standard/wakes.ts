@@ -147,8 +147,10 @@ export const wakes: ModuleSpec = withParts(parts)({
     ...printing,
     // Across the whole panel, half a space in from each side: beside another, one line.
     { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 117 0', width: 1.4 },
-    { id: 'mark', kind: 'decal', shape: 'paisley', x: 31, y: 9, size: 12, turn: -12 },
-    { ...label('title', 'wakes - filter', 66, 8, 9), style: 'deco' },
+    { id: 'mark', kind: 'decal', shape: 'paisley', x: 28, y: 8, size: 12, turn: -12 },
+    // The name stands as tall as the paisley, and what it is sits on the same line.
+    { ...label('title', 'wakes', 55, 8, 15), style: 'deco' },
+    { ...label('kind', 'filter', 88, 10, 9), style: 'deco' },
     {
       id: 'freq',
       kind: 'knob',
