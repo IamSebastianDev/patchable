@@ -160,8 +160,11 @@ export const chimes: ModuleSpec = withParts(parts)({
       rounding: 30,
       color: 'coal',
     },
-    { ...label('title', 'chimes', 105, 15, 17), color: 'coal' },
-    label('maker', 'Nada Instruments', 105, 370, 7),
+    // Across the whole panel, half a space in from each side: beside another, one line.
+    { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 207 0', width: 1.4 },
+    { id: 'mark', kind: 'decal', shape: 'paisley', x: 64, y: 9, size: 12, turn: -12 },
+    { ...label('title', 'chimes - resonator', 111, 8, 9), style: 'deco' },
+    { ...label('maker', 'Nada Instruments', 105, 372, 9), style: 'deco' },
     ...choosers.flatMap(({ id, names, button, lamp, name }): ModuleSpec['controls'] => [
       { id: `${id}_button`, kind: 'button', size: 24, x: button, y: 52 },
       label(`${id}_title`, id, button, 76, 8),

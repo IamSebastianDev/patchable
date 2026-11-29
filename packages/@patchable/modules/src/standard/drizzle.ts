@@ -158,7 +158,7 @@ const printing: ModuleSpec['controls'] = [
     rounding: 30,
     color: 'coal',
   },
-  label('maker', 'Nada Instruments', 135, 370, 7),
+  { ...label('maker', 'Nada Instruments', 135, 372, 9), style: 'deco' },
 ];
 
 const sides = ['l', 'r'] as const;
@@ -175,7 +175,10 @@ export const drizzle: ModuleSpec = withParts(parts)({
   finish: 'porcelain',
   controls: [
     ...printing,
-    { ...label('title', 'drizzle', 135, 15, 17), color: 'coal' },
+    // Across the whole panel, half a space in from each side: beside another, one line.
+    { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 267 0', width: 1.4 },
+    { id: 'mark', kind: 'decal', shape: 'paisley', x: 81, y: 9, size: 12, turn: -12 },
+    { ...label('title', 'drizzle - granular texture', 141, 8, 9), style: 'deco' },
     { id: 'freeze', kind: 'button', shape: 'square', mode: 'toggle', x: 34, y: 60 },
     label('freeze_name', 'freeze', 34, 83),
     ...levels.map((lamp, index): ModuleSpec['controls'][number] => ({

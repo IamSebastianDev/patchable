@@ -130,7 +130,7 @@ const printing: ModuleSpec['controls'] = [
     rounding: 22,
     color: 'coal',
   },
-  label('maker', 'Nada Instruments', 60, 370, 7),
+  { ...label('maker', 'Nada Instruments', 60, 372, 9), style: 'deco' },
 ];
 
 /** After the first Ripples by Mutable Instruments: a resonant filter with an amplifier. */
@@ -145,7 +145,10 @@ export const wakes: ModuleSpec = withParts(parts)({
   finish: 'porcelain',
   controls: [
     ...printing,
-    { ...label('title', 'wakes', 60, 17, 17), color: 'coal' },
+    // Across the whole panel, half a space in from each side: beside another, one line.
+    { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 117 0', width: 1.4 },
+    { id: 'mark', kind: 'decal', shape: 'paisley', x: 31, y: 9, size: 12, turn: -12 },
+    { ...label('title', 'wakes - filter', 66, 8, 9), style: 'deco' },
     {
       id: 'freq',
       kind: 'knob',

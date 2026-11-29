@@ -148,8 +148,11 @@ export const weaves: ModuleSpec = withParts(parts)({
       rounding: 30,
       color: 'coal',
     },
-    { ...label('title', 'weaves', 90, 15, 17), color: 'coal' },
-    label('maker', 'Nada Instruments', 90, 370, 7),
+    // Across the whole panel, half a space in from each side: beside another, one line.
+    { id: 'rule', kind: 'line', dotted: true, x: 1.5, y: 20, d: 'M 0 0 L 177 0', width: 1.4 },
+    { id: 'mark', kind: 'decal', shape: 'paisley', x: 48, y: 9, size: 12, turn: -12 },
+    { ...label('title', 'weaves - oscillator', 96, 8, 9), style: 'deco' },
+    { ...label('maker', 'Nada Instruments', 90, 372, 9), style: 'deco' },
     ...rows.flatMap(({ model, other, y }, index): ModuleSpec['controls'] => [
       {
         id: `lamp${index + 1}`,

@@ -19,9 +19,12 @@
     stroke-dasharray: 3 3.5;
   }
 
-  /* Dots as large as the line is wide. */
+  /*
+   * Dots as large as the line is wide, 3 apart: that goes evenly into any panel's
+   * width, so that a line across one carries on into the next.
+   */
   &[data-dotted='true'] path {
-    stroke-dasharray: 0.1 3.2;
+    stroke-dasharray: 0.1 2.9;
     opacity: 0.85;
   }
 

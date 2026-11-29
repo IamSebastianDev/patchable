@@ -22,6 +22,7 @@ export const decalShapes = [
   'burst',
   'arrow',
   'skull',
+  'paisley',
   // Wear: what use leaves on a panel.
   'scratches',
   'scuff',

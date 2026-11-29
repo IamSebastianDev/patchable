@@ -61,3 +61,12 @@
   background-color: var(--color-panel);
   color: var(--color-panel-ink);
 }
+
+/*
+ * Printed fine and thin. Twice the class, to be heeded over the face a finish
+ * letters its labels in.
+ */
+.label.label[data-style='deco'] {
+  @apply font-deco normal-case;
+  letter-spacing: 0.04em;
+}

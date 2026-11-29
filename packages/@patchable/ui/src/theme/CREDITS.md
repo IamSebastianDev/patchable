@@ -5,3 +5,4 @@ Bundled from the `@fontsource` packages, each of which carries its licence.
 - **Permanent Marker**, by Font Diner: Apache License 2.0.
 - **Caveat**, copyright 2014 The Caveat Project Authors
   (https://github.com/googlefonts/caveat): SIL Open Font License 1.1.
+- **Poiret One**, by Denis Masharov: SIL Open Font License 1.1.

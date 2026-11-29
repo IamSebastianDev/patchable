@@ -35,7 +35,7 @@ const shapes: {
       combined([at, d, width, dashed, dotted, filled]),
       ([{ x, y }, path, weight, broken, specked, solid]) => {
         const stroke = `stroke="#fff" stroke-width="${weight ?? 1}" stroke-linecap="round" stroke-linejoin="round"`;
-        const dashes = specked ? '0.1 3.2' : broken ? '3 3.5' : '';
+        const dashes = specked ? '0.1 2.9' : broken ? '3 3.5' : '';
         const rest = `fill="${solid ? '#fff' : 'none'}" ${dashes && `stroke-dasharray="${dashes}"`}`;
 
         return `<path ${stroke} ${rest} transform="translate(${x} ${y})" d="${path}"/>`;
