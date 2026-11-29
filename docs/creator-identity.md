@@ -154,15 +154,18 @@ is German for the fundamental tone.
 | Decision          | Grundton                                                     |
 | ----------------- | ------------------------------------------------------------ |
 | Character         | Machined metal: dark, sturdy, plain to read                  |
-| Panel and ink     | `anthracite` with white ink, a white header, white plates    |
-| Hardware          | The `machined` finish, with the white caps of `anthracite`   |
-| Colour use        | Anthracite and white only; lamps glow warm white             |
+| Panel and ink     | `slate` with pale ink, a `chalk` header and plates           |
+| Hardware          | The `machined` finish, with `chalk` caps                     |
+| Colour use        | Slate and white only; lamps in `chalk`                       |
 | Type              | The finish's own lettering, no face of its own               |
 | Mark              | The overtones themselves                                     |
 | Header and footer | Name on the white header, overtones below; maker at the foot |
 | Linework          | The fundamental and its second and third harmonic; one rule  |
 | Layout grid       | Jack rows at 284 and 332, outputs on plates                  |
 | Module names      | The plain word for what it does: Oscillator, Filter, Amp     |
+
+Left alone, `slate` has cream caps, blue lamps and a blue second ink. So pick
+`chalk` on each knob, switch, button, lamp, output plate and printed shape.
 
 Every panel holds exactly one period of the fundamental, so a wider module has a
 longer wave, and the lines carry on into the module beside it.
@@ -176,9 +179,9 @@ For a panel `w` wide:
 
 | Part        | Settings                                                    |
 | ----------- | ----------------------------------------------------------- |
-| Header      | `square` decal, `size: w`, `height: 30`, `y: 15`            |
-| Name        | label, size 12, `anthracite`, `y: 17`                       |
-| Fundamental | line, one wave across `w` at `y: 56`, 13 high, width 3      |
+| Header      | `square` decal, `chalk`, `size: w`, `height: 30`, `y: 15`   |
+| Name        | label, size 12, `slate`, `y: 17`                            |
+| Fundamental | `chalk` line, one wave across `w` at `y: 56`, 13 high, 3    |
 | Second      | line, two waves, 8 high, width 1.5                          |
 | Third       | line, three waves, 5 high, width 0.75                       |
 | Rule        | line across at `y: 250`, width 0.75                         |

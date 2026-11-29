@@ -3,7 +3,7 @@
   "creator": "Grundton",
   "category": "Utility",
   "hp": 10,
-  "color": "anthracite",
+  "color": "slate",
   "finish": "machined",
   "controls": [
     {
@@ -14,7 +14,8 @@
       "y": 15,
       "size": 150,
       "height": 30,
-      "locked": true
+      "locked": true,
+      "color": "chalk"
     },
     {
       "kind": "label",
@@ -23,7 +24,7 @@
       "x": 75,
       "y": 17,
       "size": 12,
-      "color": "anthracite"
+      "color": "slate"
     },
     {
       "kind": "line",
@@ -32,7 +33,8 @@
       "y": 0,
       "d": "M 0 56 C 25 38.67 50 38.67 75 56 C 100 73.33 125 73.33 150 56",
       "width": 3,
-      "locked": true
+      "locked": true,
+      "color": "chalk"
     },
     {
       "kind": "line",
@@ -41,7 +43,8 @@
       "y": 0,
       "d": "M 0 56 C 12.5 45.33 25 45.33 37.5 56 C 50 66.67 62.5 66.67 75 56 C 87.5 45.33 100 45.33 112.5 56 C 125 66.67 137.5 66.67 150 56",
       "width": 1.5,
-      "locked": true
+      "locked": true,
+      "color": "chalk"
     },
     {
       "kind": "line",
@@ -50,7 +53,8 @@
       "y": 0,
       "d": "M 0 56 C 8.33 49.33 16.67 49.33 25 56 C 33.33 62.67 41.67 62.67 50 56 C 58.33 49.33 66.67 49.33 75 56 C 83.33 62.67 91.67 62.67 100 56 C 108.33 49.33 116.67 49.33 125 56 C 133.33 62.67 141.67 62.67 150 56",
       "width": 0.75,
-      "locked": true
+      "locked": true,
+      "color": "chalk"
     },
     {
       "kind": "line",
@@ -59,7 +63,8 @@
       "y": 0,
       "d": "M 0 250 L 150 250",
       "width": 0.75,
-      "locked": true
+      "locked": true,
+      "color": "chalk"
     },
     {
       "kind": "label",

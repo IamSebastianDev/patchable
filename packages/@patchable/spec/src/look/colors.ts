@@ -1,4 +1,4 @@
-/** The panel colours: eight from light to dark, eight with more to say, then anthracite. */
+/** The panel colours: eight from light to dark, then eight with more to say. */
 export const colors = [
   'chalk',
   'bone',
@@ -16,7 +16,6 @@ export const colors = [
   'cobalt',
   'plum',
   'rose',
-  'anthracite',
 ] as const;
 
 export type Color = (typeof colors)[number];

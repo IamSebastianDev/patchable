@@ -166,7 +166,7 @@ Tailwind utilities inline; a CSS file with `@apply` beside a component where tha
 gets unreadable. An app runs Tailwind and imports `@patchable/ui/theme.css`, which
 holds the theme tokens.
 
-A module names one of seventeen colours, picked in its properties. `theme/colors.css`
+A module names one of sixteen colours, picked in its properties. `theme/colors.css`
 sets the panel tokens for each on `[data-color]`.
 
 A finish says how a panel and its hardware are drawn: a style sheet in
