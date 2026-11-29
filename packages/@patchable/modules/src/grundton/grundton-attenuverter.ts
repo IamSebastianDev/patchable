@@ -2,10 +2,10 @@ import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
 import { grundtonPanel } from './grundton-panel.js';
 
-/** The two channels, one above the other: where its knob and its jacks sit. */
+/** The two channels: how high its knob is, and the row its jacks share. */
 const channels = [
-  { side: 'a', name: 'A', knob: 92, input: 136, output: 184 },
-  { side: 'b', name: 'B', knob: 236, input: 282, output: 331 },
+  { side: 'a', name: 'A', knob: 105, row: 278 },
+  { side: 'b', name: 'B', knob: 185, row: 331 },
 ] as const;
 
 const parts: PartTexts = Object.fromEntries(
@@ -19,8 +19,7 @@ const parts: PartTexts = Object.fromEntries(
   ]),
 );
 
-const jack = { x: 30 } as const;
-const name = { kind: 'label', x: 30, size: 7, color: 'chalk' } as const;
+const label = { kind: 'label', size: 7, color: 'chalk' } as const;
 
 /** Twice over, a signal made smaller or turned upside down. A lamp each. */
 export const grundtonAttenuverter: ModuleSpec = withParts(parts)({
@@ -33,23 +32,25 @@ export const grundtonAttenuverter: ModuleSpec = withParts(parts)({
   color: 'graphite',
   finish: 'machined',
   controls: [
-    ...grundtonPanel({ hp: 4, title: 'Att', ruled: false }),
-    ...channels.flatMap(({ side, knob, input, output }): Control[] => [
+    ...grundtonPanel({ hp: 4, title: 'Att' }),
+    // Knobs above the rule, then a row to a channel: in on the left, out on the right.
+    ...channels.flatMap(({ side, name, knob, row }): Control[] => [
       {
         kind: 'knob',
         id: `${side}_amount`,
         x: 30,
         y: knob,
-        size: 28,
+        size: 36,
         min: -1,
         max: 1,
         default: 1,
         cap: 'chalk',
       },
-      { kind: 'jack', id: `${side}_in`, y: input, dir: 'in', ...jack },
-      { ...name, id: `${side}_in_name`, y: input + 23, text: 'In' },
-      { kind: 'jack', id: `${side}_out`, y: output, dir: 'out', ...jack },
-      { ...name, id: `${side}_out_name`, y: output + 23, text: 'Out', plate: true },
+      { kind: 'label', id: `${side}_name`, x: 30, y: knob + 39, text: name },
+      { kind: 'jack', id: `${side}_in`, x: 15, y: row, dir: 'in' },
+      { ...label, id: `${side}_in_name`, x: 15, y: row + 23, text: name },
+      { kind: 'jack', id: `${side}_out`, x: 45, y: row, dir: 'out' },
+      { ...label, id: `${side}_out_name`, x: 45, y: row + 23, text: name, plate: true },
     ]),
   ],
   nodes: channels.map(({ side }) => ({ id: `${side}_scale`, type: 'gain', params: { gain: 0 } })),
