@@ -41,7 +41,7 @@ import { mkSwell } from './mk-swell.js';
 import { mkSwitch } from './mk-switch.js';
 import { mkTape } from './mk-tape.js';
 import { mkVerb } from './mk-verb.js';
-import { mkVlt } from './mk-vlt.js';
+import { grundtonAmp } from '../grundton/grundton-amp.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
@@ -64,7 +64,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkFltr,
   wakes,
   envelope,
-  mkVlt,
+  grundtonAmp,
   mkMix,
   mkAtt,
   mkQnt,

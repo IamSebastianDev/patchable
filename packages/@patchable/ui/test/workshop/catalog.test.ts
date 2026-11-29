@@ -92,7 +92,7 @@ test('finds modules by their tags', async () => {
   await asked();
 
   search('vca');
-  await expect.poll(() => names()).toEqual(['Mists', 'MK VLT']);
+  await expect.poll(() => names()).toEqual(['Grundton Amp', 'Mists']);
   search('vco');
   await expect.poll(() => names()).toEqual(['MK SND', 'Weaves']);
 });

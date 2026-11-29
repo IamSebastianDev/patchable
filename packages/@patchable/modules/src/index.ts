@@ -14,7 +14,7 @@ export { mkPwr } from './standard/mk-pwr.js';
 export { mkSnd } from './standard/mk-snd.js';
 export { standardModules } from './standard/standard-modules.js';
 export { blank2hp } from './standard/blank-2hp.js';
-export { mkVlt } from './standard/mk-vlt.js';
+export { grundtonAmp } from './grundton/grundton-amp.js';
 export { mkAtt } from './standard/mk-att.js';
 export { mkLfo } from './standard/mk-lfo.js';
 export { mkMix } from './standard/mk-mix.js';

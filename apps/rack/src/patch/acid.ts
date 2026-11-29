@@ -11,7 +11,7 @@ import {
   mkSeq,
   mkSlew,
   mkSnd,
-  mkVlt,
+  grundtonAmp,
   sequoiaMini,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
@@ -101,7 +101,7 @@ export const acid: RackPatch = {
       row: 1,
       values: { attack: 0.003, decay: 0.4, sustain: 0.6, release: 0.05 },
     }),
-    mounted({ id: 'vca', spec: mkVlt, x: 54, row: 1, values: { level: 0 } }),
+    mounted({ id: 'vca', spec: grundtonAmp, x: 54, row: 1, values: { cv_1: 0 } }),
     mounted({ id: 'scope', spec: mkScope, x: 60, row: 1, values: { time: 0.02, a_scale: 0.8 } }),
 
     mounted({ id: 'power2', spec: mkPwr, x: 0, row: 2 }),
@@ -135,15 +135,15 @@ export const acid: RackPatch = {
     acidLine('sequoia.out_pitch', 'glide.in'),
     acidLine('glide.out', 'vco.incv'),
     acidLine('vco.outsaw', 'filter.in1'),
-    acidLine('filter.out1', 'vca.in'),
-    acidLine('vca.out', 'scope.a_in'),
+    acidLine('filter.out1', 'vca.in_1'),
+    acidLine('vca.out_1', 'scope.a_in'),
     acidLine('scope.a_thru', 'echo.in'),
     acidLine('echo.out', 'mix.in1'),
 
     shaping('sequoia.out_gate', 'sweep.gate'),
     shaping('sequoia.out_gate', 'shape.gate'),
     shaping('sweep.out', 'filter.in2'),
-    shaping('shape.out', 'vca.cv'),
+    shaping('shape.out', 'vca.cv_in_1'),
 
     drums('kick.out', 'mix.in2'),
     drums('hat.out', 'mix.in3'),

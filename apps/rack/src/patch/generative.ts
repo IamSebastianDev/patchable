@@ -15,7 +15,7 @@ import {
   mkSnd,
   mkSwitch,
   mkVerb,
-  mkVlt,
+  grundtonAmp,
   wednesday,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
@@ -88,7 +88,7 @@ export const generative: RackPatch = {
       row: 1,
       values: { attack: 0.005, decay: 0.28, sustain: 0, release: 0.3 },
     }),
-    mounted({ id: 'leadAmp', spec: mkVlt, x: 20, row: 1 }),
+    mounted({ id: 'leadAmp', spec: grundtonAmp, x: 20, row: 1 }),
     mounted({
       id: 'wednesday',
       spec: wednesday,
@@ -119,7 +119,7 @@ export const generative: RackPatch = {
       row: 1,
       values: { attack: 0.003, decay: 0.2, sustain: 0.2, release: 0.12 },
     }),
-    mounted({ id: 'bassAmp', spec: mkVlt, x: 76, row: 1 }),
+    mounted({ id: 'bassAmp', spec: grundtonAmp, x: 76, row: 1 }),
 
     mounted({ id: 'power3', spec: mkPwr, x: 0, row: 2 }),
     mounted({ id: 'drift', spec: mkLfo, x: 6, row: 2, values: { rate: 0.03, level: 0.35 } }),
@@ -131,7 +131,7 @@ export const generative: RackPatch = {
       row: 2,
       values: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.04 },
     }),
-    mounted({ id: 'hatAmp', spec: mkVlt, x: 28, row: 2 }),
+    mounted({ id: 'hatAmp', spec: grundtonAmp, x: 28, row: 2 }),
     mounted({
       id: 'mix',
       spec: mkMix,
@@ -166,21 +166,21 @@ export const generative: RackPatch = {
     lead('glide.out', 'lead.incv'),
     lead('lead.outtri', 'leadFilter.in1'),
     lead('leadEnv.out', 'leadFilter.in2'),
-    lead('leadFilter.out1', 'leadAmp.in'),
-    lead('leadEnv.out', 'leadAmp.cv'),
-    lead('leadAmp.out', 'mix.in1'),
+    lead('leadFilter.out1', 'leadAmp.in_1'),
+    lead('leadEnv.out', 'leadAmp.cv_in_1'),
+    lead('leadAmp.out_1', 'mix.in1'),
 
     bass('wednesday.note', 'bass.incv'),
     bass('wednesday.gate', 'bassEnv.gate'),
     bass('bass.outsaw', 'bassFilter.in1'),
     bass('bassEnv.out', 'bassFilter.in2'),
-    bass('bassFilter.out1', 'bassAmp.in'),
-    bass('bassEnv.out', 'bassAmp.cv'),
-    bass('bassAmp.out', 'mix.in2'),
+    bass('bassFilter.out1', 'bassAmp.in_1'),
+    bass('bassEnv.out', 'bassAmp.cv_in_1'),
+    bass('bassAmp.out_1', 'mix.in2'),
 
-    hat('tides.outnoise', 'hatAmp.in'),
-    hat('hatEnv.out', 'hatAmp.cv'),
-    hat('hatAmp.out', 'mix.in3'),
+    hat('tides.outnoise', 'hatAmp.in_1'),
+    hat('hatEnv.out', 'hatAmp.cv_in_1'),
+    hat('hatAmp.out_1', 'mix.in3'),
 
     wander('drift.uni', 'wednesday.x_in'),
     wander('random.smoothed', 'wednesday.y_in'),
