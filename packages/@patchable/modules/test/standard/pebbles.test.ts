@@ -4,9 +4,14 @@ import { pebbles } from '../../src/standard/pebbles.js';
 
 const RATE = 48_000;
 
-/** Two seconds of one of the outputs. */
+/*
+ * Four seconds of one of the outputs, 32 beats of the clock. The dice are not
+ * seeded, so it is heard long enough to leave chance nothing to decide: in half
+ * the time, X1 or X3 stayed on two notes or fewer about 3 times in 1000, and here
+ * about once in a million.
+ */
 const heard = async (out: string, settings: Readonly<Record<string, number>> = {}) => {
-  const context = new OfflineAudioContext(1, RATE * 2, RATE);
+  const context = new OfflineAudioContext(1, RATE * 4, RATE);
   const module = instantiate(pebbles, context);
   Object.entries({ rate: 480, ...settings }).forEach(([control, value]) =>
     module.set(control, value),
@@ -23,18 +28,19 @@ const beats = (samples: Float32Array) =>
 test('keeps a clock on T2, and shares its beats between T1 and T3', async () => {
   const [one, two, three] = [await heard('t1'), await heard('t2'), await heard('t3')];
 
-  expect(beats(two)).toBeGreaterThan(14);
+  expect(beats(two)).toBeGreaterThan(30);
   expect(beats(one)).toBeGreaterThan(0);
   expect(beats(three)).toBeGreaterThan(0);
 });
 
 test.each(['x1', 'x2', 'x3'])('moves %s within two octaves, on notes', async (out) => {
-  const samples = await heard(out, { spread: 0.67 });
+  // Each voltage it passed through, once: too many samples to spread into `min`.
+  const voltages = [...new Set(await heard(out, { spread: 0.67 }))];
 
-  expect(new Set(samples).size).toBeGreaterThan(2);
-  expect(Math.min(...samples)).toBeGreaterThanOrEqual(0);
-  expect(Math.max(...samples)).toBeLessThanOrEqual(2);
-  expect(samples.every((value) => Math.abs(value * 12 - Math.round(value * 12)) < 0.001)).toBe(
+  expect(voltages.length).toBeGreaterThan(2);
+  expect(Math.min(...voltages)).toBeGreaterThanOrEqual(0);
+  expect(Math.max(...voltages)).toBeLessThanOrEqual(2);
+  expect(voltages.every((value) => Math.abs(value * 12 - Math.round(value * 12)) < 0.001)).toBe(
     true,
   );
 });
