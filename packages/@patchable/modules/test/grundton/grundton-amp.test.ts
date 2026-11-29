@@ -48,8 +48,9 @@ test('adds CV to its level, each side on its own', async () => {
   expect(await settled({ into, levels: { cv_1: 0.25, cv_2: 0.5 } })).toEqual([0.38, 0.4]);
 });
 
-test('gives In 1 what is at In 2 while it is unpatched', async () => {
-  const levels = { cv_1: 1, cv_2: 0.5 };
+test('keeps the two signals apart', async () => {
+  const levels = { cv_1: 1, cv_2: 1 };
 
-  expect(await settled({ into: { in_2: 0.6 }, levels })).toEqual([0.6, 0.3]);
+  expect(await settled({ into: { in_1: 0.6 }, levels })).toEqual([0.6, 0]);
+  expect(await settled({ into: { in_2: 0.6 }, levels })).toEqual([0, 0.6]);
 });

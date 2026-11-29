@@ -3,7 +3,7 @@ import { type PartTexts, withParts } from '../parts/with-parts.js';
 import { overtones } from './overtones.js';
 
 const parts: PartTexts = {
-  in_1: ['In 1', 'The first signal. Takes what is at In 2 while unpatched.'],
+  in_1: ['In 1', 'The first signal.'],
   cv_in_1: ['CV 1', 'Added to Level 1: an envelope here shapes a note.'],
   cv_1: ['Level 1', 'How much of In 1 gets through with nothing at CV 1.'],
   out_1: ['Out 1', 'In 1 at its new level.'],
@@ -79,7 +79,7 @@ export const grundtonAmp: ModuleSpec = withParts(parts)({
     },
     { kind: 'label', id: 'maker', x: 45, y: 370, locked: true, text: 'Grundton', size: 7 },
     { kind: 'jack', id: 'in_2', x: 22.5, y: 331, dir: 'in' },
-    { kind: 'jack', id: 'in_1', x: 22.5, y: 280, dir: 'in', normal: 'in_2' },
+    { kind: 'jack', id: 'in_1', x: 22.5, y: 280, dir: 'in' },
     // Closed unless turned up, so that an envelope at CV shuts it all the way.
     {
       kind: 'knob',
