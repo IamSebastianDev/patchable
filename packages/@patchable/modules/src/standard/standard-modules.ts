@@ -14,6 +14,7 @@ import { mkAtt } from './mk-att.js';
 import { mkClk } from './mk-clk.js';
 import { chimes } from './chimes.js';
 import { pebbles } from './pebbles.js';
+import { mists } from './mists.js';
 import { drizzle } from './drizzle.js';
 import { mkCode } from './mk-code.js';
 import { mkDelay } from './mk-delay.js';
@@ -73,6 +74,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkVerb,
   chimes,
   pebbles,
+  mists,
   drizzle,
   limiter,
   mkScope,
