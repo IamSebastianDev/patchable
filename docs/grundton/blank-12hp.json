@@ -1,0 +1,76 @@
+{
+  "name": "Grundton 12HP",
+  "creator": "Grundton",
+  "category": "Utility",
+  "hp": 12,
+  "color": "anthracite",
+  "finish": "machined",
+  "controls": [
+    {
+      "kind": "decal",
+      "id": "header",
+      "shape": "square",
+      "x": 90,
+      "y": 15,
+      "size": 180,
+      "height": 30,
+      "locked": true
+    },
+    {
+      "kind": "label",
+      "id": "title",
+      "text": "Name",
+      "x": 90,
+      "y": 17,
+      "size": 12,
+      "color": "anthracite"
+    },
+    {
+      "kind": "line",
+      "id": "fundamental",
+      "x": 0,
+      "y": 0,
+      "d": "M 0 56 C 30 38.67 60 38.67 90 56 C 120 73.33 150 73.33 180 56",
+      "width": 3,
+      "locked": true
+    },
+    {
+      "kind": "line",
+      "id": "second",
+      "x": 0,
+      "y": 0,
+      "d": "M 0 56 C 15 45.33 30 45.33 45 56 C 60 66.67 75 66.67 90 56 C 105 45.33 120 45.33 135 56 C 150 66.67 165 66.67 180 56",
+      "width": 1.5,
+      "locked": true
+    },
+    {
+      "kind": "line",
+      "id": "third",
+      "x": 0,
+      "y": 0,
+      "d": "M 0 56 C 10 49.33 20 49.33 30 56 C 40 62.67 50 62.67 60 56 C 70 49.33 80 49.33 90 56 C 100 62.67 110 62.67 120 56 C 130 49.33 140 49.33 150 56 C 160 62.67 170 62.67 180 56",
+      "width": 0.75,
+      "locked": true
+    },
+    {
+      "kind": "line",
+      "id": "rule",
+      "x": 0,
+      "y": 0,
+      "d": "M 0 250 L 180 250",
+      "width": 0.75,
+      "locked": true
+    },
+    {
+      "kind": "label",
+      "id": "maker",
+      "text": "Grundton",
+      "x": 90,
+      "y": 370,
+      "size": 7,
+      "locked": true
+    }
+  ],
+  "nodes": [],
+  "wires": []
+}

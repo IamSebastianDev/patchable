@@ -1,8 +1,8 @@
 # Giving a creator an identity
 
 A creator is a line of modules that reads as one family across a rack. This guide
-lists what has to be decided, where each decision lives in the code, and how
-Nada Instruments did it, as a worked example for Make Krach Instruments.
+lists what has to be decided, where each decision lives in the code, and how the
+two lines there are did it: Nada Instruments and [Grundton](#grundton).
 
 ## What an identity is made of
 
@@ -22,9 +22,9 @@ Decide these before drawing anything. One sentence each is enough.
 | Layout grid         | Which rows and columns repeat across the family?    | Jack rows at 280 and 340, outputs on a plate      |
 | Module names        | What kind of words?                                 | Plural nature words: Wakes, Drizzle, Chimes       |
 
-Make Krach today: `creator: 'Make Krach'` on thirty modules, an `MK ` prefix in
-their names, mostly the `machined` finish in assorted colours, and the title taken
-from the module's `label`. That is the starting point, not a decision.
+Make Krach is parked until it gets an identity of its own. Its modules keep
+`creator: 'Make Krach'` and their `MK ` names until then, apart from those that
+move to Grundton.
 
 ## Where each decision lives
 
@@ -145,6 +145,58 @@ module has no room to keep it.
 
 The source is the clearest reference: `packages/@patchable/modules/src/standard/`,
 files `wakes.ts`, `drizzle.ts`, `weaves.ts`, `chimes.ts` and `pebbles.ts`.
+
+## Grundton
+
+The base line: about fifteen plain modules to learn and build a patch on. The name
+is German for the fundamental tone.
+
+| Decision          | Grundton                                                     |
+| ----------------- | ------------------------------------------------------------ |
+| Character         | Machined metal: dark, sturdy, plain to read                  |
+| Panel and ink     | `anthracite` with white ink, a white header, white plates    |
+| Hardware          | The `machined` finish, with the white caps of `anthracite`   |
+| Colour use        | Anthracite and white only; lamps glow warm white             |
+| Type              | The finish's own lettering, no face of its own               |
+| Mark              | The overtones themselves                                     |
+| Header and footer | Name on the white header, overtones below; maker at the foot |
+| Linework          | The fundamental and its second and third harmonic; one rule  |
+| Layout grid       | Jack rows at 284 and 332, outputs on plates                  |
+| Module names      | The plain word for what it does: Oscillator, Filter, Amp     |
+
+Every panel holds exactly one period of the fundamental, so a wider module has a
+longer wave, and the lines carry on into the module beside it.
+
+### Blank panels
+
+[`grundton/`](grundton) has a blank panel for 6, 8, 10 and 12 HP. Import one in the
+workshop, name it and add the parts. The header, linework and maker are locked.
+
+For a panel `w` wide:
+
+| Part        | Settings                                                    |
+| ----------- | ----------------------------------------------------------- |
+| Header      | `square` decal, `size: w`, `height: 30`, `y: 15`            |
+| Name        | label, size 12, `anthracite`, `y: 17`                       |
+| Fundamental | line, one wave across `w` at `y: 56`, 13 high, width 3      |
+| Second      | line, two waves, 8 high, width 1.5                          |
+| Third       | line, three waves, 5 high, width 0.75                       |
+| Rule        | line across at `y: 250`, width 0.75                         |
+| Jacks       | `y: 284` and `y: 332`, labels of size 8 at 22 below         |
+| Maker       | label, size 7, `y: 370`                                     |
+
+Knobs sit between the overtones and the rule: a main one around `y: 106`, small
+ones around `y: 188`.
+
+### The modules
+
+Planned, with what each comes from: MIDI (MK MIDI), Clock (MK CLK), Sequencer
+(MK SEQ), Oscillator (MK SND), Noise (MK NOISE), Filter (MK FLTR), Amp (MK VLT),
+Envelope, LFO (MK LFO), Mixer (MK MIX), Attenuverter (MK ATT), Delay (MK DELAY),
+Reverb (MK VERB), Output (MK LOUD) and Power (MK PWR).
+
+Names have to be unique, and there is a `Sequencer` already. Neither 1U panels nor
+a panel too busy for the rule at 250 has been designed.
 
 ## A suggested order
 

@@ -2,7 +2,7 @@ import { colors } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
-test('gives each of the sixteen colours a panel of its own', async () => {
+test('gives each colour a panel of its own', async () => {
   const { all } = mountWorkshop();
   await expect.poll(() => all('[data-colors="color"] [data-swatch]')).toHaveLength(colors.length);
 

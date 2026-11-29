@@ -75,6 +75,10 @@
   --cap: #d59a9a;
 }
 
+[data-cap='anthracite'] {
+  --cap: #383e43;
+}
+
 [data-cap]:is(
   [data-cap='chalk'],
   [data-cap='bone'],

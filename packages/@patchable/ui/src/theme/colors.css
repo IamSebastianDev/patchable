@@ -148,6 +148,20 @@
   --color-glow: #ff6fa5;
 }
 
+/* Dark grey that is printed on in white, and moulds its knobs in white too. */
+[data-color='anthracite'] {
+  --color-panel: #383e43;
+  --color-panel-ink: #efede8;
+  --color-plate: #efede8;
+  --color-plate-ink: #383e43;
+  --color-art: #efede8;
+  --color-glow: #fff6e0;
+  --color-knob: #efede8;
+  --color-knob-highlight: #ffffff;
+  --color-knob-edge: #8f8e8b;
+  --color-knob-pointer: #1c1b18;
+}
+
 /*
  * Knob caps that stand out against the panel. The theme's own cap is black,
  * which the colours not named here keep.

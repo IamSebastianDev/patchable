@@ -7,8 +7,8 @@ import { ModuleSpecSchema } from '../../src/module/module-schema.js';
 const bare = { name: 'Bare', controls: [], nodes: [], wires: [] };
 const passes = (looks: object) => v.safeParse(ModuleSpecSchema, { ...bare, ...looks }).success;
 
-test('takes any of the sixteen colours and three finishes, or none', () => {
-  expect(colors).toHaveLength(16);
+test('takes any colour and finish, or none', () => {
+  expect(colors).toHaveLength(17);
   expect(colors.every((color) => passes({ color }))).toBe(true);
   expect(finishes.every((finish) => passes({ finish }))).toBe(true);
   expect(passes({})).toBe(true);
