@@ -12,6 +12,7 @@ import {
   crossfade,
   chooser,
   resonator,
+  chance,
   contour,
   keys,
   macro,
@@ -78,6 +79,7 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   crossfade: settingsForm(crossfade),
   chooser: settingsForm(chooser),
   resonator: settingsForm(resonator),
+  chance: settingsForm(chance),
   contour: settingsForm(contour),
   keys: settingsForm(keys),
 };

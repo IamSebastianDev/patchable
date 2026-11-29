@@ -23,6 +23,7 @@ export { scatter } from './scatter/scatter.manifest.js';
 export { waveform } from './waveform/waveform.manifest.js';
 export { chooser } from './chooser/chooser.manifest.js';
 export { resonator } from './resonator/resonator.manifest.js';
+export { chance } from './chance/chance.manifest.js';
 export { contour } from './contour/contour.manifest.js';
 export { crossfade } from './crossfade/crossfade.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';

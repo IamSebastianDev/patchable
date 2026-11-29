@@ -13,6 +13,7 @@ import { blank2hp } from './blank-2hp.js';
 import { mkAtt } from './mk-att.js';
 import { mkClk } from './mk-clk.js';
 import { chimes } from './chimes.js';
+import { pebbles } from './pebbles.js';
 import { drizzle } from './drizzle.js';
 import { mkCode } from './mk-code.js';
 import { mkDelay } from './mk-delay.js';
@@ -71,6 +72,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkTape,
   mkVerb,
   chimes,
+  pebbles,
   drizzle,
   limiter,
   mkScope,

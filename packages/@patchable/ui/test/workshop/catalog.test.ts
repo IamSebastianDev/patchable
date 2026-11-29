@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(40);
+  expect(panels).toHaveLength(41);
   const oscillator = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="MK SND"]'),
   )!;

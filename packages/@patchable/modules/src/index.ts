@@ -32,6 +32,7 @@ export { mkCode } from './standard/mk-code.js';
 export { mkTape } from './standard/mk-tape.js';
 export { mkSwell } from './standard/mk-swell.js';
 export { chimes } from './standard/chimes.js';
+export { pebbles } from './standard/pebbles.js';
 export { drizzle } from './standard/drizzle.js';
 export { mkSample } from './standard/mk-sample.js';
 export { mkMidi } from './standard/mk-midi.js';

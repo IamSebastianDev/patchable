@@ -135,6 +135,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Sources',
     description: 'A bar, a bell or strings that ring when plucked or fed with sound.',
   },
+  chance: {
+    title: 'Looping chance',
+    group: 'Modulation',
+    description: 'New random values at each clock, or the same loop of them again, as you like.',
+  },
   contour: {
     title: 'Staged envelope',
     group: 'Modulation',
