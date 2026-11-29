@@ -7,6 +7,11 @@
   --metal-light: var(--color-light);
   --metal: var(--color-jack);
   --metal-dark: var(--color-jack-shade);
+  /*
+   * Where hardware meets the panel, close under it: set any further off, it
+   * seems to float.
+   */
+  --contact-shadow: 0 0.5px 1.5px 0.5px color-mix(in srgb, var(--color-shade) 45%, transparent);
 }
 
 /* Brass. */

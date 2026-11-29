@@ -74,11 +74,8 @@ section[data-finish='machined'] {
 [data-finish='machined'] .jack-socket {
   position: relative;
   background: none;
-  /*
-   * Where the nut meets the panel, close under it: set any further off, it seems
-   * to float. A box shadow, as a filter on every jack made a full rack slow.
-   */
-  box-shadow: 0 0.5px 1.5px 0.5px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  /* A box shadow: a filter on every jack made a full rack slow. */
+  box-shadow: var(--contact-shadow);
 
   &::before,
   &::after {

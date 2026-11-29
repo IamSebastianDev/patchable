@@ -6,7 +6,7 @@
 
 .socket {
   @apply pointer-events-none absolute block -translate-x-1/2 -translate-y-1/2;
-  --shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  --shadow: var(--contact-shadow);
   --face: linear-gradient(135deg, var(--metal-light), var(--metal) 45%, var(--metal-dark));
 
   & > span {
@@ -132,8 +132,8 @@
   &::before {
     content: '';
     position: absolute;
-    inset: 0;
-    translate: 2px 3px;
+    inset: -0.5px;
+    translate: 0 0.5px;
     clip-path: var(--outline);
     background: color-mix(in srgb, var(--color-shade) 40%, transparent);
   }
