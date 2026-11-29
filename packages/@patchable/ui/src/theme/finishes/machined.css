@@ -75,7 +75,7 @@ section[data-finish='machined'] {
   position: relative;
   background: none;
   /* A box shadow: a filter on every jack made a full rack slow. */
-  box-shadow: 2px 3px 3px 1px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  box-shadow: 1px 2px 4px color-mix(in srgb, var(--color-shade) 35%, transparent);
 
   &::before,
   &::after {

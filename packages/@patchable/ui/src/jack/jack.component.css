@@ -116,7 +116,6 @@
       ),
       radial-gradient(circle closest-side, var(--metal) 79%, transparent 81%),
       repeating-conic-gradient(var(--metal-light) 0 7deg, var(--metal-dark) 7deg 15deg);
-    box-shadow: 2px 3px 3px color-mix(in srgb, var(--color-shade) 45%, transparent);
   }
 
   &::after {
@@ -128,6 +127,7 @@
       var(--color-jack) 72%,
       var(--color-jack-shade)
     );
+    /* Not the finish's edge, which would cover the face. */
     box-shadow: none;
   }
 }
@@ -139,11 +139,7 @@
   --metal-dark: var(--color-jack-hole);
 }
 
-/* Printed: no shadow, and the teeth are cut out of the ink to the panel. */
+/* Printed: the teeth are cut out of the ink to the panel. */
 [data-finish='print'] .jack[data-style='knurled'] .jack-socket.jack-socket {
   --metal-dark: var(--color-panel);
-}
-
-[data-finish='print'] .jack:is([data-style='knurled'], [data-style='black']) .jack-socket::before {
-  box-shadow: none;
 }
