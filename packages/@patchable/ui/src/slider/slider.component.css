@@ -68,7 +68,9 @@
     }
   }
 
+  /* A fifth wider a glow, which has a pale cap to show against. */
   & .slider-light {
     @apply top-1/4 size-1.25;
+    box-shadow: 0 0 7.2px 2.4px var(--color-glow);
   }
 }
