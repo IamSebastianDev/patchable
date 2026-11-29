@@ -42,3 +42,17 @@ test('goes back to the first step after as many as it is set to', async () => {
 test('leaves out the gate of a step that rests', async () => {
   expect(await play('gate', { on2: 0 }, early)).toEqual([1, 0, 1, 1, 1]);
 });
+
+test('keeps its own time at Tempo with nothing at Clock', async () => {
+  const context = offline();
+  const module = instantiate(grundtonSequencer, context);
+  // Five steps a second: 75 beats a minute, four steps to a beat.
+  module.set('tempo', 75);
+  module.connect('cv', context.destination);
+  await module.ready;
+  const samples = (await context.startRendering()).getChannelData(0);
+
+  expect(early.map((time) => Math.round(samples[time * SAMPLE_RATE]! * 100) / 100)).toEqual([
+    0, 0.25, 0.58, 0.83, 1,
+  ]);
+});

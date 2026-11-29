@@ -21,14 +21,16 @@ const parts: PartTexts = {
       [`on${step}`, [`Step ${step} on`, `Step ${step} rests while off.`] as const],
     ]),
   ),
+  tempo: ['Tempo', 'Beats per minute, at four steps to a beat, while nothing is at Clock.'],
   length: ['Length', 'How many steps the loop has.'],
-  clock: ['Clock', 'Each pulse is a step. Unpatched, it runs at 120 beats a minute.'],
+  clock: ['Clock', 'An outside clock: each pulse is a step.'],
   reset: ['Reset', 'Goes back to the first step.'],
   cv: ['CV', 'The pitch of the step, 1 per octave.'],
   gate: ['Gate', 'On while a step sounds.'],
 };
 
 const name = { kind: 'label', size: 7, color: 'chalk' } as const;
+const turned = { kind: 'knob', x: 135, size: 28, format: 'whole', cap: 'chalk' } as const;
 
 /** Eight faders for a melody, the one playing lit, its overtones lit by the gate. */
 export const grundtonSequencer: ModuleSpec = withParts(parts)({
@@ -72,27 +74,19 @@ export const grundtonSequencer: ModuleSpec = withParts(parts)({
         color: 'chalk',
       },
     ]),
+    // Jacks to the left, in on the upper row and out below; knobs to the right.
     { kind: 'jack', id: 'clock', x: 22.5, y: 278, dir: 'in', gate: true },
     { kind: 'jack', id: 'reset', x: 67.5, y: 278, dir: 'in', gate: true },
-    {
-      kind: 'knob',
-      id: 'length',
-      x: 135,
-      y: 280,
-      size: 28,
-      min: 1,
-      max: 8,
-      default: 8,
-      format: 'whole',
-      cap: 'chalk',
-    },
-    { kind: 'jack', id: 'cv', x: 112.5, y: 331, dir: 'out' },
-    { kind: 'jack', id: 'gate', x: 157.5, y: 331, dir: 'out', gate: true },
+    { kind: 'jack', id: 'cv', x: 22.5, y: 331, dir: 'out' },
+    { kind: 'jack', id: 'gate', x: 67.5, y: 331, dir: 'out', gate: true },
+    { ...turned, id: 'tempo', y: 278, min: 40, max: 240, default: 120 },
+    { ...turned, id: 'length', y: 330, min: 1, max: 8, default: 8 },
     { ...name, id: 'clock_name', x: 22.5, y: 301, text: 'Clock' },
     { ...name, id: 'reset_name', x: 67.5, y: 301, text: 'Reset' },
-    { ...name, id: 'length_name', x: 135, y: 304, text: 'Length' },
-    { ...name, id: 'cv_name', x: 112.5, y: 354, text: 'CV', plate: true },
-    { ...name, id: 'gate_name', x: 157.5, y: 354, text: 'Gate', plate: true },
+    { ...name, id: 'cv_name', x: 22.5, y: 354, text: 'CV', plate: true },
+    { ...name, id: 'gate_name', x: 67.5, y: 354, text: 'Gate', plate: true },
+    { ...name, id: 'tempo_name', x: 135, y: 301, text: 'Tempo' },
+    { ...name, id: 'length_name', x: 135, y: 354, text: 'Length' },
   ],
   // A core that counts and two blocks of four steps, which give the notes.
   nodes: [
@@ -102,6 +96,7 @@ export const grundtonSequencer: ModuleSpec = withParts(parts)({
   ],
   wires: [
     ['clock', 'seq.clock'],
+    ['tempo', 'seq.tempo'],
     ['reset', 'seq.reset'],
     ['length', 'seq.length'],
     ...['low', 'high'].flatMap((block): [string, string][] => [

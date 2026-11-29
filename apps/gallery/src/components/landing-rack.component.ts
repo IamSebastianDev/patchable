@@ -23,7 +23,12 @@ const patch: RackPatch = {
   size: { hp: 38, rows: 1 },
   modules: [
     { id: 'power', spec: grundtonPower, at: { x: 0, row: 0 } },
-    { id: 'melody', spec: grundtonSequencer, at: { x: 6, row: 0 }, values: phrase },
+    {
+      id: 'melody',
+      spec: grundtonSequencer,
+      at: { x: 6, row: 0 },
+      values: { ...phrase, tempo: 168 },
+    },
     {
       id: 'chimes',
       spec: chimes,
