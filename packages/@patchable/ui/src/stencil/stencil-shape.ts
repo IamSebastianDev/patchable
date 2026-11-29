@@ -30,13 +30,17 @@ const shapes: {
 
       return `<image href="${href}" ${box} transform="rotate(${angle || 0} ${x} ${y})"/>`;
     }),
-  line: ({ d, width, dashed, filled }, at) =>
-    derived(combined([at, d, width, dashed, filled]), ([{ x, y }, path, weight, broken, solid]) => {
-      const stroke = `stroke="#fff" stroke-width="${weight ?? 1}" stroke-linecap="round" stroke-linejoin="round"`;
-      const rest = `fill="${solid ? '#fff' : 'none'}" ${broken ? 'stroke-dasharray="0.1 2.6"' : ''}`;
+  line: ({ d, width, dashed, dotted, filled }, at) =>
+    derived(
+      combined([at, d, width, dashed, dotted, filled]),
+      ([{ x, y }, path, weight, broken, specked, solid]) => {
+        const stroke = `stroke="#fff" stroke-width="${weight ?? 1}" stroke-linecap="round" stroke-linejoin="round"`;
+        const dashes = specked ? '0.1 3.2' : broken ? '3 3.5' : '';
+        const rest = `fill="${solid ? '#fff' : 'none'}" ${dashes && `stroke-dasharray="${dashes}"`}`;
 
-      return `<path ${stroke} ${rest} transform="translate(${x} ${y})" d="${path}"/>`;
-    }),
+        return `<path ${stroke} ${rest} transform="translate(${x} ${y})" d="${path}"/>`;
+      },
+    ),
 };
 
 export const stencilShape = <K extends StencilModel['kind']>(

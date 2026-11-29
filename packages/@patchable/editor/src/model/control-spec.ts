@@ -72,6 +72,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
       mode: model.mode(),
       lamp: model.lamp() || undefined,
       shape: model.shape() || undefined,
+      size: model.size(),
       color: model.color(),
       cap: model.cap(),
       default: model.default(),
@@ -151,6 +152,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...present({
       width: model.width(),
       dashed: model.dashed() || undefined,
+      dotted: model.dotted() || undefined,
       filled: model.filled() || undefined,
       color: model.color(),
     }),

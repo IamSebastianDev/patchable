@@ -7,6 +7,7 @@ export type PortModel = {
   readonly name: string;
   readonly role: 'source' | 'target';
   readonly type: PortType;
+  readonly cv?: boolean | undefined;
 };
 
 export type NodeModel = {

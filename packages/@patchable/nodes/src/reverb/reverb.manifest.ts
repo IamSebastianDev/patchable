@@ -7,7 +7,7 @@ export const reverb = {
   inputs: {
     in: { type: 'sig' },
     decay: { type: 'value', default: 2, min: 0.1, max: 8 },
-    mix: { type: 'value', default: 0.35, min: 0, max: 1 },
+    mix: { type: 'value', cv: true, default: 0.35, min: 0, max: 1 },
   },
   outputs: { out: { type: 'sig' } },
 } as const satisfies NodeManifest;

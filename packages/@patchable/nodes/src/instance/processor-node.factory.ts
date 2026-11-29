@@ -71,6 +71,9 @@ export const processorNode = (options: Processor) => {
   const sounded = Object.entries(manifest.outputs).flatMap(([port, { type }]) =>
     type === 'sig' ? [port] : [],
   );
+  const ranges = ports.flatMap(([port, input]) =>
+    'cv' in input && input.cv ? [[port, input.min, input.max]] : [],
+  );
   const held = Object.entries(manifest.outputs).flatMap(([port, { type }]) =>
     type === 'sound' ? [port] : [],
   );
@@ -83,6 +86,8 @@ export const processorNode = (options: Processor) => {
       (port) => [port, new GainNode(context)] as const,
     );
     const wired = new Set<string>();
+    // What the signals added to a value gather in, until there is a processor.
+    const added = new Map<string, GainNode>();
     const settings = new Map<string, number>();
     let node: AudioWorkletNode | undefined;
     let disposed = false;
@@ -156,8 +161,17 @@ export const processorNode = (options: Processor) => {
         return [port, { set: (value) => apply(port, input.options.indexOf(String(value))) }];
       }
 
-      // A wire from a knob carries no signal, as its setter does the work.
-      return [port, { set: (value) => apply(port, Number(value)), connect: () => undefined }];
+      // A wire from a knob carries no signal, as its setter does the work. A signal
+      // wired to a value that takes CV is added to it.
+      const connect = (from: AudioNode) => {
+        if (!('cv' in input) || !input.cv) return;
+
+        const gathered = added.get(port) ?? new GainNode(context);
+        added.set(port, gathered);
+        from.connect(gathered);
+      };
+
+      return [port, { set: (value) => apply(port, Number(value)), connect }];
     });
     const inputs = Object.fromEntries(bindings);
 
@@ -194,7 +208,7 @@ export const processorNode = (options: Processor) => {
         numberOfOutputs: outputCount,
         outputChannelCount: Array.from({ length: outputCount }, () => 1),
         // Goes along, so that it is there from the first sample.
-        processorOptions: { ...compiled, patched, soundId, linked, keep: kept },
+        processorOptions: { ...compiled, patched, soundId, linked, keep: kept, ranges },
       });
       node.port.addEventListener('message', hear);
       // A port listened to this way holds its messages back until it is started.
@@ -205,6 +219,7 @@ export const processorNode = (options: Processor) => {
       signals.forEach((port, index) => {
         if (wired.has(port)) gates.get(port)!.connect(node!, 0, index);
       });
+      added.forEach((gathered, port) => gathered.connect(node!.parameters.get(port)!));
       sounded.forEach((port, index) => node!.connect(new Map(ends).get(port)!, index));
       if (unheard) node.connect(unheard);
     };
@@ -216,8 +231,8 @@ export const processorNode = (options: Processor) => {
       // A port to the audio thread has no origin to name.
       // oxlint-disable-next-line unicorn/require-post-message-target-origin
       node?.port.postMessage('stop');
-      [...gates.values(), ...ends.map(([, end]) => end), node, unheard].forEach((part) =>
-        part?.disconnect(),
+      [...gates.values(), ...added.values(), ...ends.map(([, end]) => end), node, unheard].forEach(
+        (part) => part?.disconnect(),
       );
     };
 

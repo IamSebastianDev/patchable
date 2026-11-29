@@ -8,6 +8,7 @@ type LineProps = {
   readonly d: Grain<string>;
   readonly width: Grain<number | undefined>;
   readonly dashed: Grain<boolean | undefined>;
+  readonly dotted: Grain<boolean | undefined>;
   readonly filled: Grain<boolean | undefined>;
   readonly color: Grain<Color | undefined>;
   /** Where on the panel it starts from, as `left` and `top`. */
@@ -15,7 +16,7 @@ type LineProps = {
 };
 
 /** A line printed behind everything else on the panel, and not there to the pointer. */
-export const Line = ({ d, width, dashed, filled, color, style }: LineProps) => html`
+export const Line = ({ d, width, dashed, dotted, filled, color, style }: LineProps) => html`
   <svg
     class="line"
     width="1"
@@ -24,6 +25,7 @@ export const Line = ({ d, width, dashed, filled, color, style }: LineProps) => h
     data-color="${derived(color, (chosen) => chosen || 'art')}"
     data-tinted="${derived(color, (chosen) => Boolean(chosen))}"
     data-dashed="${derived(dashed, Boolean)}"
+    data-dotted="${derived(dotted, Boolean)}"
     data-filled="${derived(filled, Boolean)}"
     data-part="line"
   >

@@ -65,12 +65,12 @@ const source = processorSource({
       this.version = sound.version;
       for (const piece of this.pieces) piece.left = 0;
     }
-    const [trigger, pitch, positionCv, sizeCv, textureCv, spreadCv] = inputs.map((port) => port[0]);
+    const [trigger, pitch, positionCv, sizeCv, textureCv] = inputs.map((port) => port[0]);
     const within = (value) => Math.min(1, Math.max(0, value));
     const knob = (name) => parameters[name][0];
     const total = sound.length;
     const rate = sound.rate / sampleRate;
-    const spread = within(knob('spread') + (spreadCv?.[0] ?? 0));
+    const spread = knob('spread');
     const texture = within(knob('texture') + (textureCv?.[0] ?? 0));
     // Where the edges of a piece end: hard, then a triangle, then rounded.
     const ramp = 0.02 + Math.min(0.5, texture) * 0.96;

@@ -95,7 +95,7 @@ const pale = (id: string, text: string, x: number, y: number) =>
   ({ ...label(id, text, x, y), color: 'chalk' }) as const;
 
 const line = (id: string, x: number, y: number, d: string, width = 1.2) =>
-  ({ id, kind: 'line', x, y, d, width }) as const;
+  ({ id, kind: 'line', dotted: true, x, y, d, width }) as const;
 
 /**
  * The panel's printing, all of it behind the knobs and jacks: a wake spreading

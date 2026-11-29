@@ -31,13 +31,17 @@ export const createEndpointResolver = ({ spec, manifests }: Context) => {
     if (!manifest) return undefined;
 
     const input = getOwn(manifest.inputs, name);
-    if (input) return { role: 'target', type: input.type } satisfies Endpoint;
+    if (input) {
+      const cv = 'cv' in input ? input.cv : undefined;
+
+      return { role: 'target', type: input.type, cv } satisfies Endpoint;
+    }
 
     const output = getOwn(manifest.outputs, name);
     return output && ({ role: 'source', type: output.type } satisfies Endpoint);
   };
 
-  return (endpoint: string) => {
+  return (endpoint: string): Endpoint | undefined => {
     const [id = '', name] = endpoint.split('.', 2);
 
     return name === undefined ? control(id) : port(id, name);

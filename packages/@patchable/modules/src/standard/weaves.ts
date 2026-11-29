@@ -42,6 +42,7 @@ const strand = (id: string, y: number, reach: number, width: number) =>
   ({
     id,
     kind: 'line',
+    dotted: true,
     x: 6,
     y,
     d: `M 0 0 C 14 ${-reach} 28 ${-reach} 42 0 S 70 ${reach} 84 0 S 112 ${-reach} 126 0 S 154 ${reach} 168 0`,
@@ -161,8 +162,8 @@ export const weaves: ModuleSpec = withParts(parts)({
       { ...label(`${model}_name`, model, 63, y + 1, 8), color: 'moss' },
       { ...label(`${other}_name`, other, 117, y + 1, 8), color: 'signal' },
     ]),
-    { id: 'pitched', kind: 'button', x: 24, y: 70 },
-    { id: 'noisy', kind: 'button', x: 156, y: 70 },
+    { id: 'pitched', kind: 'button', size: 24, x: 24, y: 70 },
+    { id: 'noisy', kind: 'button', size: 24, x: 156, y: 70 },
     ...knobs.flatMap(({ text, ...knob }): ModuleSpec['controls'] => [
       { ...knob, kind: 'knob' },
       label(`${knob.id}_name`, text, knob.x, knob.y + knob.size / 2 + 12),

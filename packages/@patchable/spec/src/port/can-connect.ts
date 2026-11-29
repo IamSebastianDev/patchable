@@ -13,4 +13,5 @@ const CONNECTIONS: Readonly<Record<PortType, readonly PortType[]>> = {
   sound: ['sound'],
 };
 
-export const canConnect = (from: PortType, to: PortType) => CONNECTIONS[from].includes(to);
+export const canConnect = (from: PortType, to: PortType, takesCv = false) =>
+  CONNECTIONS[from].includes(to) || (takesCv && from === 'sig' && to === 'value');

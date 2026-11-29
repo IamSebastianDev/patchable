@@ -1,4 +1,4 @@
-import { derived, type Grain } from '@grainular/grains';
+import { combined, derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ButtonHandling } from './button-handling.js';
 import { pushable } from './pushable.directive.js';
@@ -9,13 +9,22 @@ type ButtonProps = ButtonHandling & {
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
   readonly shape: Grain<'round' | 'square' | undefined>;
+  /** Across, in panel pixels, where not as its shape comes. */
+  readonly size: Grain<number | undefined>;
   /** A light inside it, which makes its cap clear. */
   readonly lamp?: Lamp | undefined;
 };
 
+/** How large each shape comes, in panel pixels. */
+const comes = { round: 32, square: 24 };
+
 /** A round cap in a collar, or a square pad, centred on its place. */
 export const Button = (props: ButtonProps) => {
-  const { down, style, shape, lamp } = props;
+  const { down, style, shape, size, lamp } = props;
+  // Scaled as a whole, so that it keeps the proportions each finish gives it.
+  const placed = derived(combined([style, shape, size]), ([at, chosen, across]) =>
+    across ? `${at}; scale: ${across / comes[chosen || 'round']}` : at,
+  );
 
   return html`
     <button
@@ -25,7 +34,7 @@ export const Button = (props: ButtonProps) => {
       data-down="${down}"
       data-clear="${Boolean(lamp)}"
       data-shape="${derived(shape, (chosen) => chosen || 'round')}"
-      style="${style}"
+      style="${placed}"
       ${pushable(props)}
     >
       <span class="push-cap">

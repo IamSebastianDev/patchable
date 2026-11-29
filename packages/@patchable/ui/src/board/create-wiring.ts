@@ -24,7 +24,9 @@ const wireBetween = (a: EndModel, b: EndModel) => {
   const source = endRole(from);
   const target = endRole(to);
   const fits =
-    source.role === 'source' && target.role === 'target' && canConnect(source.type, target.type);
+    source.role === 'source' &&
+    target.role === 'target' &&
+    canConnect(source.type, target.type, target.cv);
 
   return fits ? { from, to } : undefined;
 };

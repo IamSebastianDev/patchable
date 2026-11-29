@@ -1,7 +1,7 @@
 /*
  * Porcelain: a warm off-white panel printed in near black, with outputs on dark
  * plates and chunky black knobs. Its linework is whatever lines and decals a
- * module is given: lines are dotted, and both are charcoal unless coloured. The
+ * module is given: both lines and decals are charcoal unless coloured. The
  * panel stays white whatever the module's colour, which only says what the lamps
  * shine in.
  */
@@ -75,27 +75,5 @@ section[data-finish='porcelain'] {
     width: calc(var(--knob) * 0.08);
     height: calc(var(--knob) * 0.3);
     border-radius: var(--knob);
-  }
-}
-
-/* Fine round dots, a little faded, as large as the line is wide. */
-[data-finish='porcelain'] [data-part='line'] path {
-  stroke-dasharray: 0.1 3.2;
-  opacity: 0.85;
-}
-
-/* Screens keep the lettering their rows are measured for. */
-[data-finish='porcelain'] .display {
-  font-family: var(--font-rack);
-}
-
-/* A round button is as large as a square pad, so that the two sit as a pair. */
-section[data-finish='porcelain'] .push[data-shape='round'] {
-  width: 24px;
-  height: 24px;
-
-  & .push-cap {
-    width: 18px;
-    height: 18px;
   }
 }

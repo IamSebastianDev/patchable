@@ -127,8 +127,11 @@ const label = ({ control, at }: ViewProps<'label'>) => {
   });
 };
 
-const line = ({ control: { d, width, dashed, filled, color }, at }: ViewProps<'line'>) =>
-  Line({ d, width, dashed, filled, color, style: positionStyle(at) });
+const line = ({ control, at }: ViewProps<'line'>) => {
+  const { d, width, dashed, dotted, filled, color } = control;
+
+  return Line({ d, width, dashed, dotted, filled, color, style: positionStyle(at) });
+};
 
 const socket = ({ control: { type, turn, color }, at }: ViewProps<'socket'>) =>
   Socket({
@@ -161,6 +164,7 @@ const button = ({ control, at, host }: ViewProps<'button'>) =>
     ...host.push(control),
     lamp: host.lamp?.(control),
     shape: control.shape,
+    size: control.size,
     style: positionStyle(at),
   });
 

@@ -40,22 +40,35 @@ export const createReverb: NodeFactory = (context, params = {}) => {
     room = new ConvolverNode(context, { buffer: tail(context, seconds) });
     input.connect(room).connect(wet);
   };
+  // How wet it is: what is set and what is added, held from none to all, opens the
+  // wet side and shuts the dry one as far.
+  const amount = new ConstantSourceNode(context);
+  const within = new WaveShaperNode(context, { curve: new Float32Array([0, 0, 1]) });
+  const against = new GainNode(context, { gain: -1 });
+  wet.gain.value = 0;
+  dry.gain.value = 1;
+  amount.connect(within).connect(wet.gain);
+  within.connect(against).connect(dry.gain);
+  amount.start();
+
   const mix = (value: number | string) => {
-    wet.gain.value = Number(value);
-    dry.gain.value = 1 - Number(value);
+    amount.offset.value = Number(value);
   };
 
   decay(params['decay'] ?? reverb.inputs.decay.default);
   mix(params['mix'] ?? reverb.inputs.mix.default);
 
-  const dispose = () => [input, dry, wet, out, room!].forEach((part) => part.disconnect());
+  const dispose = () => {
+    amount.disconnect();
+    [input, dry, wet, out, room!, within, against].forEach((part) => part.disconnect());
+  };
 
   return {
     inputs: {
       in: signalInput(input),
       // Wires from knobs carry no signal, as their setters do the work.
       decay: { set: decay, connect: () => undefined },
-      mix: { set: mix, connect: () => undefined },
+      mix: { set: mix, connect: (source) => void source.connect(within) },
     },
     outputs: { out },
     dispose,

@@ -30,6 +30,8 @@ registerProcessor('${name}', class extends AudioWorkletProcessor {
   constructor(options) {
     super();
     this.done = false;
+    // Parameters a signal is added to, held within what each may be.
+    this.ranges = options?.processorOptions?.ranges ?? [];
     this.port.onmessage = ({ data }) => {
       if (data === 'stop') {
         this.done = true;
@@ -41,6 +43,9 @@ registerProcessor('${name}', class extends AudioWorkletProcessor {
   }
 
   process(inputs, outputs, parameters) {
+    for (const [name, min, max] of this.ranges) {
+      parameters[name][0] = Math.min(max, Math.max(min, parameters[name][0]));
+    }
     ${block}
     return !this.done;
   }

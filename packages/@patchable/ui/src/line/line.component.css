@@ -16,7 +16,13 @@
   }
 
   &[data-dashed='true'] path {
-    stroke-dasharray: 0.1 2.6;
+    stroke-dasharray: 3 3.5;
+  }
+
+  /* Dots as large as the line is wide. */
+  &[data-dotted='true'] path {
+    stroke-dasharray: 0.1 3.2;
+    opacity: 0.85;
   }
 
   &[data-filled='true'] path {

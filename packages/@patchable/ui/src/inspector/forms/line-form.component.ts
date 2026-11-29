@@ -7,12 +7,13 @@ import type { ControlFormProps } from './control-form-props.js';
 
 /** A line is its path, written as SVG writes one, from where the line stands. */
 export const LineForm = ({ model, control }: ControlFormProps<'line'>) => {
-  const { d, width, dashed, filled, color } = control;
+  const { d, width, dashed, dotted, filled, color } = control;
 
   return html`
     ${TextRow({ name: 'd', value: d })}
     ${NumberRow({ name: 'width', value: width, placeholder: 1 })}
-    ${CheckRow({ name: 'dashed', value: dashed })} ${CheckRow({ name: 'filled', value: filled })}
+    ${CheckRow({ name: 'dashed', value: dashed })} ${CheckRow({ name: 'dotted', value: dotted })}
+    ${CheckRow({ name: 'filled', value: filled })}
     ${ColorRow({
       value: color,
       unset: { title: "the module's ink", fill: 'bg-art', of: model.color },

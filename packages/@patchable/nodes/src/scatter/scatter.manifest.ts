@@ -12,8 +12,8 @@ export const scatter = {
   inputs: {
     densityCv: { type: 'sig' },
     spanCv: { type: 'sig' },
-    density: { type: 'value', default: 0.5, min: -1, max: 1 },
-    span: { type: 'value', default: 0.5, min: 0, max: 1 },
+    density: { type: 'value', cv: true, default: 0.5, min: -1, max: 1 },
+    span: { type: 'value', cv: true, default: 0.5, min: 0, max: 1 },
   },
   outputs: { out: { type: 'sig', gate: true } },
 } as const satisfies NodeManifest;

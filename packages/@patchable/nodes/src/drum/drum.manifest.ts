@@ -18,9 +18,9 @@ export const drum = {
     attackCv: { type: 'sig' },
     decayCv: { type: 'sig' },
     sound: { type: 'enum', options: sounds, default: 'kick' },
-    attack: { type: 'value', default: 0, min: 0, max: 0.5 },
-    decay: { type: 'value', default: 1, min: 0.1, max: 5 },
-    tune: { type: 'value', default: 0, min: -24, max: 24 },
+    attack: { type: 'value', cv: true, default: 0, min: 0, max: 0.5 },
+    decay: { type: 'value', cv: true, default: 1, min: 0.1, max: 5 },
+    tune: { type: 'value', cv: true, default: 0, min: -24, max: 24 },
   },
   outputs: { out: { type: 'sig' } },
 } as const satisfies NodeManifest;

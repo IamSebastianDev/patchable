@@ -121,6 +121,8 @@ export const ControlSchema = v.variant('kind', [
     shape: v.optional(v.picklist(['round', 'square'])),
     color: light,
     cap,
+    // Across, in panel pixels: left out, 32 for a round one and 24 for a pad.
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
     default: v.optional(v.boolean()),
   }),
   v.strictObject({
@@ -194,6 +196,8 @@ export const ControlSchema = v.variant('kind', [
     d: geometry,
     width: v.optional(v.pipe(NumberSchema, v.minValue(0))),
     dashed: v.optional(v.boolean()),
+    // Fine round dots, a little faded.
+    dotted: v.optional(v.boolean()),
     filled: v.optional(v.boolean()),
     // Left out, it takes the second ink of the module's colour.
     color: v.optional(v.picklist(colors)),

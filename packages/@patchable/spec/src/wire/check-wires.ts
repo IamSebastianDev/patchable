@@ -40,7 +40,7 @@ export const checkWires = (manifests: ManifestRegistry) => (spec: ModuleSpec) =>
       return [error('wrong-direction', path, `${name}: wires run from a source to a target.`)];
     }
 
-    if (!canConnect(source.type, target.type)) {
+    if (!canConnect(source.type, target.type, target.cv)) {
       const message = `${name}: ${source.type} cannot drive ${target.type}.`;
       return [error('incompatible-types', path, message)];
     }

@@ -33,7 +33,8 @@ export const createNodeModel = ({ spec, manifest, create = grain }: Options) => 
 
   // Ports point back at their node, so they can only be made once it exists.
   inputs.forEach(([name, port]) => {
-    ports[name] = { node, name, role: 'target', type: port.type };
+    const cv = 'cv' in port ? port.cv : undefined;
+    ports[name] = { node, name, role: 'target', type: port.type, cv };
   });
   Object.entries(manifest.outputs).forEach(([name, port]) => {
     ports[name] = { node, name, role: 'source', type: port.type };

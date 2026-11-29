@@ -22,7 +22,7 @@ const models = [
   'hat',
 ] as const;
 
-const macroKnob = { type: 'value', default: 0.5, min: 0, max: 1 } as const;
+const macroKnob = { type: 'value', cv: true, default: 0.5, min: 0, max: 1 } as const;
 
 /**
  * One voice that can be several instruments. `model` picks how the sound is made,
@@ -45,11 +45,11 @@ export const macro = {
     morphCv: { type: 'sig' },
     modelCv: { type: 'sig' },
     model: { type: 'enum', options: models, default: 'analog' },
-    tune: { type: 'value', default: 0, min: -36, max: 36 },
+    tune: { type: 'value', cv: true, default: 0, min: -36, max: 36 },
     harmonics: macroKnob,
     timbre: macroKnob,
     morph: macroKnob,
-    decay: { type: 'value', default: 0.5, min: 0.02, max: 4 },
+    decay: { type: 'value', cv: true, default: 0.5, min: 0.02, max: 4 },
   },
   outputs: { out: { type: 'sig' }, aux: { type: 'sig' } },
 } as const satisfies NodeManifest;
