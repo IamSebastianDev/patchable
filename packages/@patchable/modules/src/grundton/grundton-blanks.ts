@@ -2,7 +2,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import { grundtonPanel } from './grundton-panel.js';
 
 /** The widths there are, in HP. */
-const widths = [2, 4, 6, 8];
+const widths = [4, 6, 8];
 
 /**
  * A panel with nothing to do. With no lamp and no circuit it takes no power and
