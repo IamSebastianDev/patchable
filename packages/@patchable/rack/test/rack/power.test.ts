@@ -12,9 +12,13 @@ const unit = (rack: Rack, supply = 'psu') => rack.power()[supply]!;
 const headers = (rack: Rack, supply = 'psu') => rack.wired()[supply] ?? [];
 const plugged = (rack: Rack, supply = 'psu') => headers(rack, supply).filter(Boolean).length;
 
-/** Three oscillators to a module, one of them heard: 30 mA each. */
+/** Three oscillators to a module, one of them heard, and a row of lamps: 30 mA each. */
 const heavy = {
   ...oscillator,
+  controls: [
+    ...oscillator.controls,
+    ...Array.from({ length: 13 }, (_, at) => ({ id: `lamp${at}`, kind: 'led' as const })),
+  ],
   nodes: [
     ...oscillator.nodes,
     { id: 'second', type: 'oscillator' },
@@ -28,7 +32,7 @@ test('draws what its modules do, all plugged in to begin with', () => {
   const { rack } = offlineRack();
 
   // An oscillator; and a merger, a gain and the way out. The supply takes none.
-  expect([unit(rack).load, plugged(rack)]).toEqual([32, 2]);
+  expect([unit(rack).load, plugged(rack)]).toEqual([37, 2]);
 });
 
 test('is silent without a supply, and cannot be switched on', async () => {
@@ -47,7 +51,7 @@ test('is powered again by a supply added later', () => {
 
   const added = rack.add({ spec: small });
 
-  expect([unit(rack, added).load, plugged(rack, added)]).toEqual([32, 2]);
+  expect([unit(rack, added).load, plugged(rack, added)]).toEqual([37, 2]);
 });
 
 test('feeds new modules from the supply with the most to spare', () => {
@@ -160,15 +164,15 @@ test('strains from over capacity up to where it trips', () => {
 
 test('browns out only while powered and over capacity', () => {
   const { rack } = offlineRack();
-  // 242 mA on a supply of 200.
+  // 247 mA on a supply of 200.
   addHeavy(rack, 7);
   expect(unit(rack).brownout).toBe(0);
 
   rack.togglePower('psu');
-  expect(unit(rack).brownout).toBeCloseTo(0.7);
+  expect(unit(rack).brownout).toBeCloseTo(47 / 60);
 
   rack.remove(rack.modules().at(-1)!.id);
-  expect(unit(rack).brownout).toBeCloseTo(0.2);
+  expect(unit(rack).brownout).toBeCloseTo(17 / 60);
 });
 
 test('sounds flat while browning out', async () => {
