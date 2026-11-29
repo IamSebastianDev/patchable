@@ -16,6 +16,7 @@ import { carried } from './carried.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import { powerOf } from './power-state.js';
 import type { ProbeShown } from '../probe/probe-shown.js';
+import { noDirective } from '../shared/no-directive.js';
 
 type SlotProps = {
   readonly module: RackModule;
@@ -27,7 +28,7 @@ type SlotProps = {
   readonly onPower: (supply: string) => void;
   /** Whether it is the one picked out in the list. */
   readonly focused: Grain<boolean>;
-  readonly onMove: (id: string, place: Place) => void;
+  readonly onMove?: ((id: string, place: Place) => void) | undefined;
   /** The case it sits in. */
   readonly size: Grain<CaseSize>;
   /** Whether another module is being pointed at, which this one gives way to. */
@@ -56,7 +57,7 @@ export const Slot = (props: SlotProps) => {
 
   return html`
     <div
-      class="absolute cursor-grab touch-none active:cursor-grabbing"
+      class="absolute ${onMove ? 'cursor-grab touch-none active:cursor-grabbing' : ''}"
       data-slot="${id}"
       data-focused="${focused}"
       data-dimmed="${dimmed}"
@@ -64,7 +65,7 @@ export const Slot = (props: SlotProps) => {
       data-powered="${powered}"
       data-unplugged="${derived(feeder, (supply) => supply === undefined && needsPower(spec))}"
       style="${style}"
-      ${carried({ at, size, onMove: (place) => onMove(id, place) })}
+      ${onMove ? carried({ at, size, onMove: (place) => onMove(id, place) }) : noDirective()}
     >
       ${Panel({ module, patching, probe, power: powerOf({ supply: id, power, onPower }) })}
       <span class="slot-unplugged">no power</span>

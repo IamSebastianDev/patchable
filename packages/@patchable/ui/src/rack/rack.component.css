@@ -1,6 +1,10 @@
 /* The case, its rails and the things that sit around them. */
 @reference '../theme/theme.css';
 
+[data-rack-case] [data-jack] {
+  touch-action: none;
+}
+
 /*
  * Where there is power, lights flicker: each gets a layer of its own, so that the
  * panel under it is not painted again each time. Only there, as layers make

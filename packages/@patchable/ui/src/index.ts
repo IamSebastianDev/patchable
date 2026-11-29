@@ -1,5 +1,6 @@
 export type { RackModule } from './panel/rack-module.js';
 export { Rack } from './rack/rack.component.js';
+export { RackCase } from './rack/rack-case.component.js';
 export { legendOpen } from './shared/shortcut-legend.component.js';
 export { TopBar } from './top-bar/top-bar.component.js';
 export { saveBlob } from './shared/save-blob.js';
