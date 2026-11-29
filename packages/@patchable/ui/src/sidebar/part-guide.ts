@@ -33,7 +33,7 @@ export const partGuide: Readonly<Record<Part, Guide>> = {
     title: 'Switch',
     group: 'Controls',
     description:
-      'Stands on one of several options, as a toggle, dial or lamps. Picks a mode, or numbers one for firmware.',
+      'Stands on one of several options, as a toggle, rocker, dial or lamps. Picks a mode, or numbers one for firmware.',
     sample: { id: 'sample', kind: 'switch', options: ['off', 'on'], default: 'on' },
   },
   button: {

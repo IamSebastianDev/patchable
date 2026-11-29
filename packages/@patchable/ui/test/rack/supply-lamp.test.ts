@@ -26,3 +26,23 @@ test('lights an LED on a supply load while there is power', async () => {
 
   expect(glow()).toBe('1');
 });
+
+test('lights a rail light, a gate at 0, even with nothing drawing', async () => {
+  const { find, modules, cables, powered, load } = mountRack();
+  const rail: ModuleSpec = {
+    ...supplies[0],
+    controls: [
+      ...supplies[0].controls,
+      { id: 'rail', kind: 'led', behaviour: 'gate', threshold: 0, x: 60, y: 280 },
+    ],
+    wires: [...supplies[0].wires, ['psu.load', 'rail']],
+  };
+  load.set(0);
+  cables.set([]);
+  modules.set([{ id: 'psu', spec: rail, at: grain({ row: 0, x: 0 }), values: {}, levels: {} }]);
+  await expect.poll(() => find('[data-slot="psu"] [data-part="led"]')).toBeTruthy();
+
+  powered.set(true);
+
+  expect(find('[data-slot="psu"] .led .led-lamp').style.getPropertyValue('--glow')).toBe('1');
+});

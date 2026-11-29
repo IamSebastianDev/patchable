@@ -1,0 +1,40 @@
+/*
+ * Black plastic in a bezel, lit from above: the half that stands out catches the
+ * light and the half pushed in is in shadow. A cap colour moulds it in that.
+ */
+@reference '../theme/theme.css';
+
+.rocker {
+  --rocker: color-mix(in srgb, var(--color-shade) 86%, var(--color-light));
+  @apply absolute h-11 w-8 -translate-1/2 cursor-pointer rounded-sm border-0 p-0.75;
+  background: color-mix(in srgb, var(--rocker) 75%, var(--color-shade));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-light) 18%, transparent),
+    1px 2px 4px color-mix(in srgb, var(--color-shade) 55%, transparent);
+}
+
+.rocker-key {
+  --up: color-mix(in srgb, var(--rocker) 78%, var(--color-light));
+  --down: color-mix(in srgb, var(--rocker) 80%, var(--color-shade));
+  @apply grid size-full grid-rows-2 place-items-center rounded-xs;
+  /* Off: the O half is in, the I half stands out. */
+  background: linear-gradient(var(--down), var(--rocker) 48%, var(--up) 52%, var(--rocker));
+}
+
+.rocker[data-on='true'] .rocker-key {
+  background: linear-gradient(var(--up), var(--rocker) 48%, var(--down) 52%, var(--rocker));
+}
+
+.rocker-o {
+  @apply size-2 rounded-full border;
+  border-color: var(--color-light);
+}
+
+.rocker-i {
+  @apply h-2 w-px;
+  background: var(--color-light);
+}
+
+[data-cap]:not([data-cap='']) .rocker {
+  --rocker: var(--cap);
+}

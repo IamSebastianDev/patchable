@@ -50,7 +50,9 @@ export const rackHost = ({ module, patching, power, probe }: Options): ControlHo
       if (supply?.readouts.includes(id())) {
         return distinct(
           derived(combined([power.load, power.powered]), ([drawn, on]) =>
-            lit(on ? Math.min(1, drawn / supply.capacity) : 0),
+            // Switched on is more than nothing, even before anything draws: a rail
+            // light, a gate at 0, shows that there is power.
+            lit(on ? Math.max(Number.EPSILON, Math.min(1, drawn / supply.capacity)) : 0),
           ),
         );
       }

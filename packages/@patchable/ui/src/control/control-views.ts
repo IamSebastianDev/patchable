@@ -23,6 +23,7 @@ import { Slider } from '../slider/slider.component.js';
 import { Socket } from '../socket/socket.component.js';
 import { Switch } from '../switch/switch.component.js';
 import { Rotary } from '../switch/rotary.component.js';
+import { Rocker } from '../switch/rocker.component.js';
 import type { ControlHost, ModelBy } from './control-host.js';
 import { Stencil } from '../stencil/stencil.component.js';
 import type { StencilModel } from '../stencil/is-stencil.js';
@@ -150,6 +151,7 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   // What each appearance is drawn as; a toggle is what a switch is anyway.
   const drawn = {
     toggle: () => Switch({ ...handling, style }),
+    rocker: () => Rocker({ ...handling, style }),
     rotary: () => Rotary({ ...named, look: control.style }),
     leds: () => LedGroup(named),
   };
