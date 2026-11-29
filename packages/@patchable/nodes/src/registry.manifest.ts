@@ -21,6 +21,9 @@ import { crossfade } from './crossfade/crossfade.manifest.js';
 import { chooser } from './chooser/chooser.manifest.js';
 import { resonator } from './resonator/resonator.manifest.js';
 import { chance } from './chance/chance.manifest.js';
+import { rhythm } from './rhythm/rhythm.manifest.js';
+import { distribution } from './distribution/distribution.manifest.js';
+import { terrace } from './terrace/terrace.manifest.js';
 import { contour } from './contour/contour.manifest.js';
 import { noise } from './noise/noise.manifest.js';
 import { oscillator } from './oscillator/oscillator.manifest.js';
@@ -87,6 +90,9 @@ export const manifests = {
   chooser,
   resonator,
   chance,
+  rhythm,
+  distribution,
+  terrace,
   contour,
 } as const satisfies ManifestRegistry;
 

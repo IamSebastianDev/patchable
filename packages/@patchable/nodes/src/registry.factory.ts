@@ -16,6 +16,9 @@ import { createWaveform } from './waveform/waveform.factory.js';
 import { createChooser } from './chooser/chooser.factory.js';
 import { createResonator } from './resonator/resonator.factory.js';
 import { createChance } from './chance/chance.factory.js';
+import { createRhythm } from './rhythm/rhythm.factory.js';
+import { createDistribution } from './distribution/distribution.factory.js';
+import { createTerrace } from './terrace/terrace.factory.js';
 import { createContour } from './contour/contour.factory.js';
 import { createCrossfade } from './crossfade/crossfade.factory.js';
 import { createKeys } from './keys/keys.factory.js';
@@ -78,5 +81,8 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   chooser: createChooser,
   resonator: createResonator,
   chance: createChance,
+  rhythm: createRhythm,
+  distribution: createDistribution,
+  terrace: createTerrace,
   contour: createContour,
 };

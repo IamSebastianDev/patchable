@@ -13,7 +13,7 @@ const gate = { type: 'sig', gate: true } as const;
  */
 export const chooser = {
   type: 'chooser',
-  draw: 8,
+  draw: 2,
   inputs: {
     a: gate,
     b: gate,

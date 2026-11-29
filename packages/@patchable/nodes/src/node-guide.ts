@@ -140,6 +140,21 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Modulation',
     description: 'New random values at each clock, or the same loop of them again, as you like.',
   },
+  rhythm: {
+    title: 'Rhythms of chance',
+    group: 'Sequencing',
+    description: 'A clock with jitter, and two rhythms of chance around it.',
+  },
+  distribution: {
+    title: 'Distribution',
+    group: 'Modulation',
+    description: 'Gives random values a shape: bell, even or only the ends, leaning low or high.',
+  },
+  terrace: {
+    title: 'Terrace',
+    group: 'Modulation',
+    description: 'Takes a jumping voltage from smooth curves to a few notes of a scale.',
+  },
   contour: {
     title: 'Staged envelope',
     group: 'Modulation',
