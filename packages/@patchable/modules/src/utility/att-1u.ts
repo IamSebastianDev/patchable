@@ -14,6 +14,7 @@ export const att1u: ModuleSpec = withParts(parts)({
   description: 'Attenuates or inverts a signal.',
   label: 'ATT',
   category: 'Utility',
+  tags: ['attenuverter', 'attenuator'],
   hp: 6,
   height: '1u',
   color: 'bone',

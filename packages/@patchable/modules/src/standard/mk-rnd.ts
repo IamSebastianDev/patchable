@@ -23,6 +23,7 @@ export const mkRnd: ModuleSpec = withParts(parts)({
   description: 'Clocked random voltages and sample and hold.',
   label: 'MK RND',
   category: 'Modulation',
+  tags: ['random', 'sample and hold', 's&h'],
   hp: 8,
   color: 'rust',
   controls: [

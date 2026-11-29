@@ -41,6 +41,7 @@ export const mkKeys: ModuleSpec = withParts(parts)({
   description: 'An octave of keys to play by hand, with pitch, gate and trigger.',
   label: 'MK KEYS',
   category: 'Sources',
+  tags: ['keyboard', 'keys', 'cv', 'gate'],
   hp: 14,
   color: 'graphite',
   finish: 'machined',

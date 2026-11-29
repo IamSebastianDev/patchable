@@ -66,6 +66,9 @@ export const ModuleDetails = (props: ModuleDetailsProps) => {
             · ${power} · ${origin}
           </p>
           <p class="text-sm leading-relaxed">${spec.description ?? ''}</p>
+          <p class="text-muted text-xs" data-part="tags" hidden="${!spec.tags?.length}">
+            Tags: ${spec.tags?.join(', ') ?? ''}
+          </p>
         </header>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" class="tool" data-action="add" ${on('click', () => onAdd(choice))}>

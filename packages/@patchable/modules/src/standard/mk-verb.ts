@@ -17,6 +17,7 @@ export const mkVerb: ModuleSpec = withParts(parts)({
   description: 'Reverb effect for adding space.',
   label: 'MK VERB',
   category: 'Effects',
+  tags: ['reverb'],
   hp: 6,
   color: 'plum',
   controls: [

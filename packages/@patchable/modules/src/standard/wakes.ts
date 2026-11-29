@@ -140,6 +140,7 @@ export const wakes: ModuleSpec = withParts(parts)({
   description: 'A resonant filter: band pass, low pass and an amplified low pass.',
   label: '',
   category: 'Filters',
+  tags: ['vcf', 'filter', 'low pass', 'band pass'],
   hp: 8,
   color: 'chalk',
   finish: 'porcelain',

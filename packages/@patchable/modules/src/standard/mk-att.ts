@@ -22,6 +22,7 @@ export const mkAtt: ModuleSpec = withParts(parts)({
   description: 'Two attenuverters with voltage offsets.',
   label: 'MK ATT',
   category: 'Utility',
+  tags: ['attenuverter', 'attenuator', 'offset'],
   hp: 8,
   color: 'bone',
   controls: [

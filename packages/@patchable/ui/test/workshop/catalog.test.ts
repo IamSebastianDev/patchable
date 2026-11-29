@@ -88,6 +88,15 @@ test('browses alphabetically, by category, or among saved modules', async () => 
     .toEqual(['MK ATT 1U', 'MK MULT 1U', 'MK OUT 1U', 'MK RND 1U', 'MK SLEW 1U', 'Sequoia Mini']);
 });
 
+test('finds modules by their tags', async () => {
+  await asked();
+
+  search('vca');
+  await expect.poll(() => names()).toEqual(['Mists', 'MK VLT']);
+  search('vco');
+  await expect.poll(() => names()).toEqual(['MK SND', 'Weaves']);
+});
+
 test('distinguishes an empty collection from no matching results', async () => {
   await asked();
   view('custom');

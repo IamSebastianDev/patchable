@@ -14,6 +14,7 @@ export const rnd1u: ModuleSpec = withParts(parts)({
   description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',
   category: 'Utility',
+  tags: ['noise', 'random', 'sample and hold', 's&h'],
   hp: 10,
   height: '1u',
   color: 'rust',

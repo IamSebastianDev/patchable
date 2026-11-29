@@ -17,6 +17,7 @@ export const mkSlew: ModuleSpec = withParts(parts)({
   description: 'Smooths changes in voltage.',
   label: 'MK SLEW',
   category: 'Utility',
+  tags: ['slew', 'glide', 'portamento'],
   hp: 6,
   color: 'pewter',
   controls: [

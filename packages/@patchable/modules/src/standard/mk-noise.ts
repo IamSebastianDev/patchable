@@ -13,6 +13,7 @@ export const mkNoise: ModuleSpec = withParts(parts)({
   creator: 'Make Krach',
   description: 'White noise and a slow sine for modulation.',
   category: 'Sources',
+  tags: ['noise', 'lfo'],
   label: 'MK NOISE',
   hp: 6,
   controls: [

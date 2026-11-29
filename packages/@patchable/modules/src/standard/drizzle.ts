@@ -170,6 +170,7 @@ export const drizzle: ModuleSpec = withParts(parts)({
   description: 'A granular texture maker for what is played into it, with freeze and reverb.',
   label: '',
   category: 'Effects',
+  tags: ['granular', 'reverb', 'freeze'],
   hp: 18,
   color: 'chalk',
   finish: 'porcelain',

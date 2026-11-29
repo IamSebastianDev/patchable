@@ -156,6 +156,7 @@ export const wednesday: ModuleSpec = withParts(parts)({
   description: 'Procedural sequencer for repeating melodies and gates.',
   label: 'WEDNESDAY',
   category: 'Sources',
+  tags: ['sequencer', 'generative', 'melody'],
   hp: 24,
   color: 'graphite',
   finish: 'lit',

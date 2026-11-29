@@ -5,6 +5,7 @@ export const blank2hp: ModuleSpec = {
   name: '2Hp Blank',
   description: 'A narrow blank panel to fill a gap.',
   category: 'Utility',
+  tags: ['blank', 'panel'],
   hp: 2,
   color: 'graphite',
   finish: 'machined',

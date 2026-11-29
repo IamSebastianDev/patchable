@@ -64,6 +64,7 @@ export const mists: ModuleSpec = withParts(parts)({
   description: 'Four amplifiers for audio and CV, with a mix of all of them at the last output.',
   label: '',
   category: 'Utility',
+  tags: ['vca', 'amp', 'mixer'],
   hp: 12,
   color: 'chalk',
   finish: 'porcelain',

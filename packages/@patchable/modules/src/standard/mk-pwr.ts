@@ -7,6 +7,7 @@ export const mkPwr: ModuleSpec = {
   description: 'Power supply for modules in the rack.',
   label: 'MK PWR',
   category: 'Power',
+  tags: ['power', 'supply', 'psu'],
   hp: 6,
   color: 'graphite',
   finish: 'machined',

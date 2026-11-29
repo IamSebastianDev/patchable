@@ -156,6 +156,10 @@ app that is about to switch away.
 Both plus dialogs show modules as small panels, yours and the built-in ones on
 two shelves behind a switch.
 
+Wherever modules are searched, the words are looked for in their names,
+descriptions, categories and tags. Tags are typed into the module's properties,
+with commas between them.
+
 Layers, on the rail, lists what the module is made of: the panel's parts and what
 is printed behind them, or the nodes on the back. A click selects; dragging a row
 restacks. The properties of the selection follow, as they do under Design.

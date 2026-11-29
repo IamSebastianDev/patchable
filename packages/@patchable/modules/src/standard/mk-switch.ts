@@ -21,6 +21,7 @@ export const mkSwitch: ModuleSpec = withParts(parts)({
   description: 'Steps through four inputs with each pulse.',
   label: 'MK SW',
   category: 'Utility',
+  tags: ['sequential switch', 'router'],
   hp: 6,
   color: 'linen',
   controls: [

@@ -15,6 +15,7 @@ export const mkVlt: ModuleSpec = withParts(parts)({
   description: 'Voltage-controlled amplifier with a CV indicator.',
   label: 'MK VLT',
   category: 'Utility',
+  tags: ['vca', 'amp'],
   hp: 6,
   controls: [
     {

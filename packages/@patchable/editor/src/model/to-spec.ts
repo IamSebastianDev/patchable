@@ -11,7 +11,7 @@ const endName = (end: EndModel) => ('node' in end ? `${end.node.id()}.${end.name
 export const toSpec = (model: ModuleModel): ModuleSpec => {
   const { name, label, description, category, creator, hp, color, finish, controls, nodes, wires } =
     model;
-  const { height } = model;
+  const { height, tags } = model;
 
   return {
     name: name(),
@@ -19,6 +19,8 @@ export const toSpec = (model: ModuleModel): ModuleSpec => {
       label: label(),
       description: description(),
       category: category(),
+      // With the last tag gone, there is no list of them.
+      tags: tags()?.length ? tags() : undefined,
       creator: creator(),
       hp: hp(),
       // An emptied choice is a full module again.

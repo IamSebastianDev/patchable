@@ -170,6 +170,7 @@ export const pebbles: ModuleSpec = withParts(parts)({
   description: 'Random rhythms and voltages, shaped, and caught in a loop or shuffled.',
   label: '',
   category: 'Modulation',
+  tags: ['random', 'rhythm', 'gate'],
   hp: 18,
   color: 'chalk',
   finish: 'porcelain',

@@ -14,6 +14,7 @@ export const out1u: ModuleSpec = withParts(parts)({
   description: 'Stereo output to the speakers.',
   label: 'OUT',
   category: 'Utility',
+  tags: ['output', 'speakers'],
   hp: 8,
   height: '1u',
   color: 'graphite',

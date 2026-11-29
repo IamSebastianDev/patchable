@@ -32,6 +32,7 @@ export const mkMidi: ModuleSpec = withParts(parts)({
   description: 'Plays the rack from a MIDI device or the computer’s keys.',
   label: 'MK MIDI',
   category: 'Sources',
+  tags: ['midi', 'keyboard', 'cv', 'gate'],
   hp: 8,
   color: 'coal',
   finish: 'machined',

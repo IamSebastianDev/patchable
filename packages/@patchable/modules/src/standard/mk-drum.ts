@@ -34,6 +34,7 @@ export const mkDrum: ModuleSpec = withParts(parts)({
   description: 'One drum voice with eight sounds, attack and decay.',
   label: 'MK DRUM',
   category: 'Drums',
+  tags: ['drum', 'percussion'],
   hp: 8,
   color: 'coal',
   finish: 'machined',

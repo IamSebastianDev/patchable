@@ -27,13 +27,14 @@ const within = <T>(list: Grain<T[]>, of: (item: T) => Grain[]) =>
 export const watchSpec = (model: ModuleModel) => {
   const { name, label, description, category, creator, hp, color, finish, controls, nodes, wires } =
     model;
-  const { height } = model;
+  const { height, tags } = model;
 
   const changes = combined([
     name,
     label,
     description,
     category,
+    tags,
     creator,
     hp,
     color,

@@ -15,6 +15,7 @@ export const grundtonOut: ModuleSpec = withParts(parts)({
   creator: 'Grundton',
   description: 'Stereo speaker output with pan and limiting.',
   category: 'Utility',
+  tags: ['output', 'speakers', 'limiter', 'pan'],
   hp: 6,
   color: 'graphite',
   finish: 'machined',

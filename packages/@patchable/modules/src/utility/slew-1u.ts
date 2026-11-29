@@ -14,6 +14,7 @@ export const slew1u: ModuleSpec = withParts(parts)({
   description: 'Smooths rising and falling voltages.',
   label: 'SLEW',
   category: 'Utility',
+  tags: ['slew', 'glide', 'portamento'],
   hp: 6,
   height: '1u',
   color: 'pewter',

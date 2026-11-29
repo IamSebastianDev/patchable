@@ -16,6 +16,7 @@ export const mkFltr: ModuleSpec = withParts(parts)({
   creator: 'Make Krach',
   description: 'Resonant low-pass filter with cutoff modulation.',
   category: 'Filters',
+  tags: ['vcf', 'filter', 'low pass'],
   label: 'MK FLTR',
   hp: 8,
   color: 'graphite',

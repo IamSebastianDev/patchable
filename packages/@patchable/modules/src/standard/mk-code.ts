@@ -61,6 +61,7 @@ export const mkCode: ModuleSpec = withParts(parts)({
   description: 'A voice you write: its sound is code, edited in the workshop.',
   label: 'MK CODE',
   category: 'Sources',
+  tags: ['dsp', 'code'],
   hp: 8,
   color: 'coal',
   finish: 'machined',

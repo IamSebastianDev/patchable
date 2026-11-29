@@ -15,6 +15,7 @@ export const mult1u: ModuleSpec = withParts(parts)({
   description: 'Splits one signal into three passive outputs.',
   label: 'MULT',
   category: 'Utility',
+  tags: ['mult', 'multiple'],
   hp: 6,
   height: '1u',
   color: 'slate',

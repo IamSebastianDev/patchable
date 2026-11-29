@@ -121,6 +121,7 @@ export const mkSwell: ModuleSpec = withParts(parts)({
   description: 'A slow sine LFO in four phases, with a wave lit from behind.',
   label: 'swell',
   category: 'Modulation',
+  tags: ['lfo', 'quadrature', 'modulation'],
   hp: 8,
   color: 'coal',
   finish: 'gilt',

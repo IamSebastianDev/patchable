@@ -56,6 +56,7 @@ export const mkSeq: ModuleSpec = withParts(parts)({
   description: 'Eight-step pitch sequencer with an internal or external clock.',
   label: 'MK SEQ',
   category: 'Sources',
+  tags: ['sequencer'],
   hp: 12,
   controls: [
     ...steps.map(({ step, x, y }) => ({

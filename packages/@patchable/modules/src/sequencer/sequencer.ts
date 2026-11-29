@@ -71,6 +71,7 @@ export const sequencer: ModuleSpec = withParts(parts)({
   description: 'Eight-step sequencer for pitch and gate patterns.',
   label: 'SEQ·8',
   category: 'Sources',
+  tags: ['sequencer', 'gate'],
   hp: 28,
   color: 'graphite',
   finish: 'lit',

@@ -129,6 +129,7 @@ export const weaves: ModuleSpec = withParts(parts)({
   description: 'A macro oscillator with sixteen ways of making a sound.',
   label: '',
   category: 'Sources',
+  tags: ['vco', 'oscillator', 'macro', 'drum', 'noise'],
   hp: 12,
   color: 'chalk',
   finish: 'porcelain',

@@ -20,6 +20,7 @@ export const mkLfo: ModuleSpec = withParts(parts)({
   description: 'Low-frequency oscillator with four shapes and bipolar and unipolar outputs.',
   label: 'MK LFO',
   category: 'Modulation',
+  tags: ['lfo', 'modulation'],
   hp: 8,
   color: 'teal',
   controls: [

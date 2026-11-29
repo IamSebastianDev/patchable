@@ -136,6 +136,7 @@ export const chimes: ModuleSpec = withParts(parts)({
   description: 'A resonator: a bar, a bell or strings that ring when plucked or fed with sound.',
   label: '',
   category: 'Sources',
+  tags: ['resonator', 'physical modelling', 'pluck'],
   hp: 14,
   color: 'chalk',
   finish: 'porcelain',

@@ -36,6 +36,7 @@ export const mkSample: ModuleSpec = withParts(parts)({
   description: 'Sampler: load or record a sound, and play it once, looped or backwards.',
   label: 'MK SAMPLE',
   category: 'Sources',
+  tags: ['sampler', 'sample'],
   hp: 14,
   color: 'coal',
   finish: 'machined',

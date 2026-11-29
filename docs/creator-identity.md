@@ -225,7 +225,8 @@ Neither 1U panels nor a panel too busy for the rule at 250 has been designed.
 ## Putting a module into the app
 
 1. A file in `modules/src/standard/`, exported from `modules/src/index.ts` and listed
-   in `standard-modules.ts`. Set `creator`.
+   in `standard-modules.ts`. Set `creator`, `category` and `tags`: the other words
+   it is searched by.
 2. Give its parts names and descriptions with `withParts`.
 3. Everything listed there is checked to build. Add a test of its own in
    `modules/test/standard/` for what it does.

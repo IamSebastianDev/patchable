@@ -55,6 +55,7 @@ export const knots: ModuleSpec = withParts(parts)({
   description: 'Copies one signal to three, adds two, and averages three.',
   label: '',
   category: 'Utility',
+  tags: ['mult', 'multiple', 'mixer'],
   hp: 4,
   color: 'chalk',
   finish: 'porcelain',

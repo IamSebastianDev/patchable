@@ -13,6 +13,7 @@ export const limiter: ModuleSpec = withParts(parts)({
   description: 'Limits loud signals before the output.',
   label: 'LIM',
   category: 'Utility',
+  tags: ['limiter', 'dynamics'],
   hp: 6,
   controls: [
     { id: 'threshold', kind: 'knob', min: -60, max: 0, default: -12 },

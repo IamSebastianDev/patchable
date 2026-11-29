@@ -18,6 +18,7 @@ export const mkSnd: ModuleSpec = withParts(parts)({
   creator: 'Make Krach',
   description: 'Oscillator with sine, triangle, saw and square outputs.',
   category: 'Sources',
+  tags: ['vco', 'oscillator'],
   label: 'MK SND',
   hp: 10,
   color: 'graphite',

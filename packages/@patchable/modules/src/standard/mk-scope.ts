@@ -28,6 +28,7 @@ export const mkScope: ModuleSpec = withParts(parts)({
   description: 'Two channel oscilloscope for seeing what a patch is doing.',
   label: 'MK SCOPE',
   category: 'Utility',
+  tags: ['scope', 'oscilloscope'],
   hp: 14,
   color: 'graphite',
   finish: 'machined',

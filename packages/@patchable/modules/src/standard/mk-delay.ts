@@ -21,6 +21,7 @@ export const mkDelay: ModuleSpec = withParts(parts)({
   description: 'Delay effect with time and feedback controls.',
   label: 'MK DELAY',
   category: 'Effects',
+  tags: ['delay', 'echo'],
   hp: 8,
   color: 'cobalt',
   controls: [

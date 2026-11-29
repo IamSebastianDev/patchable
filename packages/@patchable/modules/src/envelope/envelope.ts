@@ -20,6 +20,7 @@ export const envelope: ModuleSpec = withParts(parts)({
   description: 'Envelope generator for shaping a signal over time.',
   label: 'ENV',
   category: 'Modulation',
+  tags: ['envelope', 'adsr', 'eg'],
   hp: 8,
   controls: [
     { id: 'play', kind: 'button', x: 30, y: 72 },

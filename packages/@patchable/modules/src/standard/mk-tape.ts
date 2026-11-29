@@ -142,6 +142,7 @@ export const mkTape: ModuleSpec = withParts(parts)({
   description: 'Tape delay with one to three heads, wobble and saturation, written in code.',
   label: 'MK TAPE',
   category: 'Effects',
+  tags: ['delay', 'echo', 'tape'],
   hp: 12,
   color: 'coal',
   finish: 'machined',

@@ -25,6 +25,7 @@ export const mkClk: ModuleSpec = withParts(parts)({
   description: 'Clock generator with divisions and reset.',
   label: 'MK CLK',
   category: 'Clock',
+  tags: ['clock', 'divider', 'gate'],
   hp: 8,
   color: 'mustard',
   controls: [

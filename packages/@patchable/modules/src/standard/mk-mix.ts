@@ -21,6 +21,7 @@ export const mkMix: ModuleSpec = withParts(parts)({
   description: 'Mixes four signals, each with its own level.',
   label: 'MK MIX',
   category: 'Utility',
+  tags: ['mixer'],
   hp: 8,
   color: 'slate',
   controls: [

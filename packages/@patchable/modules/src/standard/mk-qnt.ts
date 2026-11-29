@@ -18,6 +18,7 @@ export const mkQnt: ModuleSpec = withParts(parts)({
   description: 'Quantizes pitch voltages to a musical scale.',
   label: 'MK QNT',
   category: 'Pitch',
+  tags: ['quantizer', 'scale'],
   hp: 6,
   color: 'moss',
   controls: [

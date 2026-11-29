@@ -33,6 +33,7 @@ export const sequoiaMini: ModuleSpec = withParts(parts)({
   label: 'SEQUOIA Mini',
   description: 'Minimal 1u 8 step sequencer',
   category: 'Sources',
+  tags: ['sequencer', 'gate'],
   hp: 32,
   height: '1u',
   color: 'chalk',
