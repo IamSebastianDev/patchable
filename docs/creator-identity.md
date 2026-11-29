@@ -210,8 +210,8 @@ Envelope can bounce: both are firmware, to be read in the workshop.
 
 Most Grundton modules are to stay basic: one job and few knobs.
 
-Besides them there are blank panels of 2, 4, 6 and 8 HP, whose light drifts from
-side to side. Planned: MIDI, from MK MIDI.
+Besides them there are blank panels of 2, 4, 6 and 8 HP, printed plain, which take
+no power. Planned: MIDI, from MK MIDI.
 
 A panel of 4 HP has its screws in the middle, so the name sits a little lower and
 no maker is printed.
