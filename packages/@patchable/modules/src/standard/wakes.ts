@@ -94,7 +94,7 @@ const label = (id: string, text: string, x: number, y: number, size = 9) =>
 const pale = (id: string, text: string, x: number, y: number) =>
   ({ ...label(id, text, x, y), color: 'chalk' }) as const;
 
-const line = (id: string, x: number, y: number, d: string, width = 1) =>
+const line = (id: string, x: number, y: number, d: string, width = 1.8) =>
   ({ id, kind: 'line', x, y, d, width }) as const;
 
 /**
@@ -103,9 +103,9 @@ const line = (id: string, x: number, y: number, d: string, width = 1) =>
  */
 const printing: ModuleSpec['controls'] = [
   ...[
-    [34, 1.8],
-    [42, 1.2],
-    [50, 0.7],
+    [34, 2.4],
+    [42, 1.9],
+    [50, 1.4],
   ].map(([reach = 0, width = 1]) =>
     line(
       `wake${reach}`,
@@ -115,9 +115,9 @@ const printing: ModuleSpec['controls'] = [
       width,
     ),
   ),
-  { ...line('res_thread', 28, 190, 'M 0 0 C 0 16 -5 22 -4 40'), color: 'graphite' },
-  { ...line('freq_thread', 60, 130, 'M 0 0 C -7 30 7 70 0 100'), color: 'graphite' },
-  { ...line('fm_thread', 92, 190, 'M 0 0 C 0 16 5 22 4 40'), color: 'graphite' },
+  line('res_thread', 28, 190, 'M 0 0 C 0 16 -5 22 -4 40'),
+  line('freq_thread', 60, 130, 'M 0 0 C -7 30 7 70 0 100'),
+  line('fm_thread', 92, 190, 'M 0 0 C 0 16 5 22 4 40'),
   // Behind the outputs.
   {
     id: 'outputs',
