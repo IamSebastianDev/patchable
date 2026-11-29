@@ -14,6 +14,7 @@ import { createGrains } from './grains/grains.factory.js';
 import { createScatter } from './scatter/scatter.factory.js';
 import { createWaveform } from './waveform/waveform.factory.js';
 import { createChooser } from './chooser/chooser.factory.js';
+import { createResonator } from './resonator/resonator.factory.js';
 import { createContour } from './contour/contour.factory.js';
 import { createCrossfade } from './crossfade/crossfade.factory.js';
 import { createKeys } from './keys/keys.factory.js';
@@ -74,5 +75,6 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   waveform: createWaveform,
   crossfade: createCrossfade,
   chooser: createChooser,
+  resonator: createResonator,
   contour: createContour,
 };

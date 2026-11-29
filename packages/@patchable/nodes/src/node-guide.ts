@@ -130,6 +130,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Levels and routing',
     description: 'Steps through a list or two by button, lights where it is, and remembers it.',
   },
+  resonator: {
+    title: 'Resonator',
+    group: 'Sources',
+    description: 'A bar, a bell or strings that ring when plucked or fed with sound.',
+  },
   contour: {
     title: 'Staged envelope',
     group: 'Modulation',
