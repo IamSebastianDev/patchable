@@ -7,4 +7,6 @@ export type ModuleChoice = {
   readonly spec: ModuleSpec;
   /** One of the user's own, rather than built in. */
   readonly custom: boolean;
+  /** Read from a folder, which is where it is changed and deleted. */
+  readonly linked?: boolean;
 };

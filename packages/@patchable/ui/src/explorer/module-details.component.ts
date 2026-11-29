@@ -40,7 +40,10 @@ const section = (title: string, parts: readonly Part[]) => html`
 /** Everything about one module, and what can be done with it. */
 export const ModuleDetails = (props: ModuleDetailsProps) => {
   const { choice, draw, racked, onAdd, onOpen, onExport, onDelete } = props;
-  const { spec, custom } = choice;
+  const { spec, custom, linked = false } = choice;
+  // One of the library, which can be opened as itself and deleted.
+  const saved = custom && !linked;
+  const origin = linked ? 'from your folder' : custom ? 'yours' : 'built in';
   const { inputs, outputs, controls } = describeModule(spec);
   const supply = supplyIn(spec);
   const size = `${spec.hp ?? DEFAULT_HP} HP · ${(spec.height ?? '3u').toUpperCase()}`;
@@ -59,8 +62,7 @@ export const ModuleDetails = (props: ModuleDetailsProps) => {
         <header class="grid gap-1.5">
           <h2 class="text-base font-bold">${spec.name}</h2>
           <p class="text-muted text-xs">
-            ${spec.category || 'Uncategorized'} · ${size} · ${power} ·
-            ${custom ? 'yours' : 'built in'}
+            ${spec.category || 'Uncategorized'} · ${size} · ${power} · ${origin}
           </p>
           <p class="text-sm leading-relaxed">${spec.description ?? ''}</p>
         </header>
@@ -74,7 +76,7 @@ export const ModuleDetails = (props: ModuleDetailsProps) => {
             data-action="open"
             ${on('click', () => onOpen(choice))}
           >
-            ${custom ? 'Open in workshop' : 'Open a copy in workshop'}
+            ${saved ? 'Open in workshop' : 'Open a copy in workshop'}
           </button>
           <button
             type="button"
@@ -89,7 +91,7 @@ export const ModuleDetails = (props: ModuleDetailsProps) => {
             class="tool"
             data-action="delete"
             data-danger="true"
-            hidden="${!custom}"
+            hidden="${!saved}"
             ${on('click', () => onDelete(choice))}
           >
             Delete

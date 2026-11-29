@@ -108,3 +108,46 @@ test("goes by a part's name and description where it has them", () => {
     description: 'How high it sounds.',
   });
 });
+
+test('a module from a folder is only ever copied, and unlinking asks first', async () => {
+  const asked: string[] = [];
+  const host = document.createElement('div');
+  document.body.replaceChildren(host);
+  mount(
+    () =>
+      ModuleExplorer({
+        choices: grain([{ source: 'folder:a.json', spec: output, custom: true, linked: true }]),
+        racked: grain([]),
+        draw: () => 30,
+        usedBy: () => [],
+        folder: {
+          name: grain<string | undefined>('private'),
+          note: grain(''),
+          usedBy: () => ['the rack'],
+          onLink: () => void asked.push('link'),
+          onRefresh: () => void asked.push('refresh'),
+          onUnlink: () => void asked.push('unlink'),
+        },
+        onAdd: () => {},
+        onOpen: () => {},
+        onExport: () => {},
+        onDelete: () => {},
+      }),
+    { to: host },
+  );
+  await vi.waitUntil(() => find('[data-action="open"]'));
+
+  expect(find('[data-part="details"]').textContent).toContain('from your folder');
+  expect(find('[data-action="delete"]').hidden).toBe(true);
+  expect(find('[data-action="open"]').textContent.trim()).toBe('Open a copy in workshop');
+  expect(find('[data-folder="link"]').hidden).toBe(true);
+
+  find('[data-folder="refresh"]').click();
+  find('[data-folder="unlink"]').click();
+  await vi.waitUntil(() => find('[data-answer="confirm"]'));
+  expect(document.querySelector('dialog')?.textContent).toContain('used by the rack');
+  expect(asked).toEqual(['refresh']);
+  find('[data-answer="confirm"]').click();
+
+  await expect.poll(() => asked).toEqual(['refresh', 'unlink']);
+});

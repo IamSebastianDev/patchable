@@ -15,6 +15,10 @@ you are working on and which module is open are kept as they change. A rack name
 library modules rather than copying them, and says so when one has changed.
 Nothing leaves the machine; export a module to move it elsewhere.
 
+The Modules page can link a folder of module files, such as a checked out
+repository. The `.json` files directly in it are offered beside your own, each
+known by its file name, and are never written to. Refresh reads it again.
+
 ## Development
 
 ```sh

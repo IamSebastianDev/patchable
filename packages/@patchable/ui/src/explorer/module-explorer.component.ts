@@ -8,6 +8,8 @@ import { openDialog } from '../dialog/open-dialog.js';
 import type { ModuleChoice } from '../rack/module-choice.js';
 import { ModuleDetails, type ModuleActions } from './module-details.component.js';
 import './explorer.css';
+import { FolderBar } from './folder-bar.component.js';
+import type { ModuleFolder } from './module-folder.js';
 
 /** As the catalog sorts. */
 const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
@@ -19,11 +21,12 @@ type ModuleExplorerProps = ModuleActions & {
   readonly draw: (spec: ModuleSpec) => number;
   /** Names what would be missing a module if it were deleted. */
   readonly usedBy: (source: string) => readonly string[];
+  readonly folder?: ModuleFolder;
 };
 
 /** Every module there is, to look through at length: a shelf, and one up close. */
 export const ModuleExplorer = (props: ModuleExplorerProps) => {
-  const { choices, racked, draw, usedBy, onDelete } = props;
+  const { choices, racked, draw, usedBy, onDelete, folder } = props;
   const picked = grain('');
   // The first on the shelf, which goes by name, until one is picked, and again
   // once the picked one is gone.
@@ -58,14 +61,17 @@ export const ModuleExplorer = (props: ModuleExplorerProps) => {
 
   return html`
     <main class="explorer font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row">
-      <div class="min-h-0 min-w-0 flex-1">
-        ${Catalog<ModuleChoice>({
-          builtin: derived(choices, (all) => all.filter(({ custom }) => !custom)),
-          custom: derived(choices, (all) => all.filter(({ custom }) => custom)),
-          onPick: ({ source }) => picked.set(source),
-          preview: (spec) => ModulePreview({ spec, most: 0.55, within: 170 }),
-          selected: ({ source }) => derived(shown, (choice) => choice?.source === source),
-        })}
+      <div class="flex min-h-0 min-w-0 flex-1 flex-col">
+        ${folder ? FolderBar(folder) : ''}
+        <div class="min-h-0 flex-1">
+          ${Catalog<ModuleChoice>({
+            builtin: derived(choices, (all) => all.filter(({ custom }) => !custom)),
+            custom: derived(choices, (all) => all.filter(({ custom }) => custom)),
+            onPick: ({ source }) => picked.set(source),
+            preview: (spec) => ModulePreview({ spec, most: 0.55, within: 170 }),
+            selected: ({ source }) => derived(shown, (choice) => choice?.source === source),
+          })}
+        </div>
       </div>
       <aside
         class="border-line bg-surface max-h-1/2 shrink-0 overflow-y-auto border-t p-4 lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l"

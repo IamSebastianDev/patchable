@@ -19,4 +19,5 @@ export type { PatchFiles, SavedPatch } from './rack/patch-files.js';
 export { manageSounds } from './sounds/manage-sounds.js';
 export type { SoundFiles } from './sounds/sound-files.js';
 export { ModulePreview } from './catalog/module-preview.component.js';
+export type { ModuleFolder } from './explorer/module-folder.js';
 export { describeModule } from './explorer/describe-module.js';

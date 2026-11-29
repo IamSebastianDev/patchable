@@ -99,7 +99,8 @@ const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sound
 const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
   if (specOf(source)) return [source, source] as const;
 
-  const id = source.startsWith('builtin:') ? undefined : source;
+  // What a built-in or a folder goes by is not to be taken in the library.
+  const id = /^(builtin|folder):/.test(source) ? undefined : source;
   return [source, await library.save({ id, spec })] as const;
 };
 
