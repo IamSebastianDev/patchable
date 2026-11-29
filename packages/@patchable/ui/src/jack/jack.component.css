@@ -111,7 +111,7 @@
       radial-gradient(
         circle closest-side,
         transparent 76%,
-        color-mix(in srgb, var(--color-shade) 35%, transparent) 78% 80%,
+        var(--groove, color-mix(in srgb, var(--color-shade) 35%, transparent)) 78% 80%,
         transparent 81%
       ),
       radial-gradient(circle closest-side, var(--metal) 79%, transparent 81%),
@@ -132,11 +132,16 @@
   }
 }
 
-/* Its metal goes dark, whatever the finish's is. */
+/*
+ * Its metal goes dark, whatever the finish's is. It is one moulding: its ridges
+ * stay close to the face and no groove parts them, or on a dark panel the rim
+ * would seem to stand off by itself.
+ */
 .jack[data-style='black'] .jack-socket.jack-socket {
-  --metal-light: color-mix(in srgb, var(--color-jack-shade) 70%, var(--color-jack-ring));
+  --metal-light: color-mix(in srgb, var(--color-jack-shade) 45%, var(--color-jack-ring));
   --metal: var(--color-jack-ring);
-  --metal-dark: var(--color-jack-hole);
+  --metal-dark: var(--color-jack-ring);
+  --groove: transparent;
 }
 
 /* Printed: the teeth are cut out of the ink to the panel. */
