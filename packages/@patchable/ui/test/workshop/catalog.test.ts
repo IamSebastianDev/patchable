@@ -70,12 +70,12 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   await asked(workshop);
 
   search('oscillator');
-  await expect.poll(() => names()).toEqual(['Mine', 'MK LFO', 'MK MACRO', 'MK SND']);
+  await expect.poll(() => names()).toEqual(['Mine', 'MK LFO', 'MK SND', 'Weaves']);
   view('category');
-  await expect.poll(() => inCategory('Sources')).toEqual(['Mine', 'MK MACRO', 'MK SND']);
+  await expect.poll(() => inCategory('Sources')).toEqual(['Mine', 'MK SND', 'Weaves']);
   expect(inCategory('Modulation')).toEqual(['MK LFO']);
   chip('category', 'Sources').click();
-  await expect.poll(() => names()).toEqual(['Mine', 'MK MACRO', 'MK SND']);
+  await expect.poll(() => names()).toEqual(['Mine', 'MK SND', 'Weaves']);
   view('custom');
   await expect.poll(() => names()).toEqual(['Mine']);
   view('name');

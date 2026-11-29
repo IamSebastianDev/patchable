@@ -49,9 +49,11 @@ const source = processorSource({
     };
   `,
   block: `
-    const [[pitch], [trigger], [drone], [harmonicsCv], [timbreCv], [morphCv]] = inputs;
+    const [[pitch], [trigger], [drone], [harmonicsCv], [timbreCv], [morphCv], [modelCv]] = inputs;
     const [[out], [aux]] = outputs;
-    const model = Math.round(parameters.model[0]);
+    const count = this.models.length;
+    const picked = Math.round(parameters.model[0] + (modelCv?.[0] ?? 0));
+    const model = ((picked % count) + count) % count;
     const make = this.models[model] ?? this.models[0];
     const raise = this.levels[model] ?? 1;
     const within = (value, cv, i) =>

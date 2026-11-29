@@ -27,7 +27,7 @@ export { mkSlew } from './standard/mk-slew.js';
 export { mkSwitch } from './standard/mk-switch.js';
 export { mkScope } from './standard/mk-scope.js';
 export { mkDrum } from './standard/mk-drum.js';
-export { mkMacro } from './standard/mk-macro.js';
+export { weaves } from './standard/weaves.js';
 export { mkCode } from './standard/mk-code.js';
 export { mkTape } from './standard/mk-tape.js';
 export { mkSwell } from './standard/mk-swell.js';

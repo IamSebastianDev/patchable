@@ -21,7 +21,7 @@ import { mkLfo } from './mk-lfo.js';
 import { mkKeys } from './mk-keys.js';
 import { mkLoud } from './mk-loud.js';
 import { mkMidi } from './mk-midi.js';
-import { mkMacro } from './mk-macro.js';
+import { weaves } from './weaves.js';
 import { mkMix } from './mk-mix.js';
 import { mkNoise } from './mk-noise.js';
 import { mkPwr } from './mk-pwr.js';
@@ -44,7 +44,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkMidi,
   mkKeys,
   mkSnd,
-  mkMacro,
+  weaves,
   mkCode,
   mkSeq,
   sequencer,
