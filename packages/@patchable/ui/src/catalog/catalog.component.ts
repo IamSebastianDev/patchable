@@ -78,9 +78,9 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
     ([items, query, kind, size]) => {
       const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
       return items.filter(({ spec }) => {
-        const { name, label, description, tags = [], height: moduleHeight } = spec;
+        const { name, label, description, creator, tags = [], height: moduleHeight } = spec;
         const moduleCategory = categoryOf(spec);
-        const words = [name, label, description, moduleCategory, ...tags];
+        const words = [name, label, description, creator, moduleCategory, ...tags];
         const text = words.join(' ').toLocaleLowerCase();
         return (
           terms.every((term) => text.includes(term)) &&

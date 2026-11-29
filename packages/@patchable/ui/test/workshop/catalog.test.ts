@@ -97,6 +97,15 @@ test('finds modules by their tags', async () => {
   await expect.poll(() => names()).toEqual(['MK SND', 'Weaves']);
 });
 
+test('finds a whole line by its creator', async () => {
+  await asked();
+
+  search('nada');
+  await expect
+    .poll(() => names())
+    .toEqual(['Chimes', 'Drizzle', 'Knots', 'Mists', 'Pebbles', 'Wakes', 'Weaves']);
+});
+
 test('distinguishes an empty collection from no matching results', async () => {
   await asked();
   view('custom');
