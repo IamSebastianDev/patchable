@@ -136,3 +136,17 @@ test('turns night mode on and off by its button and by N', async () => {
 
   expect(night()).toBe(false);
 });
+
+test('moves the volume slider on mute, also after it was moved by hand', async () => {
+  const { volume } = bar();
+  await expect.poll(() => part('volume')).toBeTruthy();
+  const slider = part('volume');
+  if (!(slider instanceof HTMLInputElement)) throw new Error('No volume slider.');
+  slider.value = '0.5';
+  slider.dispatchEvent(new Event('input', { bubbles: true }));
+  expect(volume()).toBe(0.5);
+
+  part('mute').click();
+
+  await expect.poll(() => slider.value).toBe('0');
+});

@@ -3,6 +3,7 @@ import { html, on } from '@grainular/nord';
 import { Circle, Moon, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
+import { valueFrom } from '../shared/value-from.directive.js';
 import { letterShortcut } from './letter-shortcut.directive.js';
 import { type Settings, settingsDialog } from './settings.dialog.js';
 import '../sidebar/sidebar.component.css';
@@ -140,7 +141,7 @@ export const TopBar = (props: TopBarProps) => {
           min="0"
           max="1"
           step="0.01"
-          value="${volume}"
+          ${valueFrom(volume)}
           data-part="volume"
           ${on('input', turn)}
         />
