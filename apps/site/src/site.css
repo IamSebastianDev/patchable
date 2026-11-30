@@ -54,18 +54,11 @@
   display: none;
 }
 
-.aurora-sidebar .aurora-brand-mark {
-  background: none;
-  font-size: 0;
-}
-
-.aurora-sidebar .aurora-brand-mark::before,
 .aurora-top-navigation a:first-child::before {
   content: '';
-  width: 0.9rem;
+  width: 1.25rem;
   aspect-ratio: 1;
-  border: 0.24rem solid var(--color-accent);
-  border-radius: 50%;
+  background: url('/favicon.png') center / contain no-repeat;
 }
 
 .aurora-app:not(:has(.aurora-sidebar)) .aurora-top-navigation {

@@ -39,6 +39,7 @@ const bar = () => {
         onPerformanceMode: (on) => performanceMode.set(on),
         onReset: () => void asked.push('reset'),
         version: '1.2.3',
+        docsUrl: 'https://patchable.test/docs',
       }),
     { to: host },
   );

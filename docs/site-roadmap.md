@@ -12,7 +12,7 @@ instruments, and a cohesive, carefully designed experience.
 
 ## 1. Get online and into the studio
 
-- [ ] **Studio link** — Link to the studio from the header, the landing page, and
+- [x] **Studio link** — Link to the studio from the header, the landing page, and
   Getting started.
 - [ ] **Hosting** — Put the site and the studio on one domain, with the studio
   under `/studio`. Pick the domain before anyone saves work, since browser

@@ -1,6 +1,7 @@
 import type { AuroraLayoutProps } from '@grainular/aurora';
 import { context } from '@grainular/aurora/runtime';
 import { html } from '@grainular/nord';
+import { studioUrl } from '../studio-url';
 
 export default ({ content }: AuroraLayoutProps) => {
   const { base = '/' } = context();
@@ -15,7 +16,10 @@ export default ({ content }: AuroraLayoutProps) => {
             your own in the workshop.
           </p>
           <div class="landing-actions">
-            <a class="landing-action" href="${base}modules">Browse modules <span>↗</span></a>
+            <a class="landing-action" href="${studioUrl}">Open Studio <span>↗</span></a>
+            <a class="landing-action landing-action-secondary" href="${base}modules">
+              Browse modules
+            </a>
             <a class="landing-action landing-action-secondary" href="${base}docs">Read the docs</a>
           </div>
         </div>

@@ -6,20 +6,26 @@ import './src/site.css';
 import './src/landing.css';
 import './src/components/module-sidebar.css';
 import { moduleDownloads } from './src/module-downloads.plugin';
+import { studioUrl } from './src/studio-url';
 
 export default defineConfig({
   content: 'docs/**/*.md',
+  page: {
+    head: '<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />',
+  },
   navigation: [
     { root: '/docs', path: '/docs', label: 'Getting started' },
     { root: '/modules', path: '/modules', label: 'All modules' },
   ],
   site: {
     title: 'Patchable',
+    logo: '/favicon.png',
     description: 'A modular synth and module workshop in your browser.',
     navigation: [
       { text: 'Patchable', link: '/' },
       { text: 'Modules', link: '/modules' },
       { text: 'Docs', link: '/docs' },
+      { text: 'Studio', link: studioUrl },
     ],
     social: [
       {

@@ -14,11 +14,12 @@ export type Settings = {
   readonly onReset: () => void;
   /** The version of the app that is running, to trace a problem by. */
   readonly version: string;
+  readonly docsUrl: string;
 };
 
 /** How hard the app works, and what it keeps. */
 export const settingsDialog = createDialog<Settings, true>((props) => {
-  const { performanceMode, onPerformanceMode, onReset, version } = props;
+  const { performanceMode, onPerformanceMode, onReset, version, docsUrl } = props;
   const check = ({ target }: Event) => {
     if (target instanceof HTMLInputElement) onPerformanceMode(target.checked);
   };
@@ -62,7 +63,17 @@ export const settingsDialog = createDialog<Settings, true>((props) => {
       >
         Reset data…
       </button>
-      <span class="text-muted text-center text-xs" data-part="version">Version ${version}</span>
+      <footer class="text-muted flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
+        <a
+          class="text-panel-ink hover:text-accent underline underline-offset-2"
+          href="${docsUrl}"
+          target="_blank"
+          rel="noopener"
+          title="Open the docs in a new tab"
+          >Docs</a
+        >
+        <span data-part="version">Version ${version}</span>
+      </footer>
     </div>
   `;
 });
