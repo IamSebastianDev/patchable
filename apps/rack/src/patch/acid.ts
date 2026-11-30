@@ -7,7 +7,7 @@ import {
   grundtonOut,
   grundtonMixer,
   grundtonPower,
-  mkScope,
+  grundtonScope,
   grundtonSequencer,
   tnySlew,
   grundtonOscillator,
@@ -102,7 +102,13 @@ export const acid: RackPatch = {
       values: { attack: 0.003, decay: 0.4, sustain: 0.6, release: 0.05 },
     }),
     mounted({ id: 'vca', spec: grundtonAmp, x: 46, row: 1, values: { cv_1: 0 } }),
-    mounted({ id: 'scope', spec: mkScope, x: 52, row: 1, values: { time: 0.02, a_scale: 0.8 } }),
+    mounted({
+      id: 'scope',
+      spec: grundtonScope,
+      x: 52,
+      row: 1,
+      values: { time: 0.02, a_scale: 0.8 },
+    }),
 
     mounted({ id: 'power2', spec: grundtonPower, x: 0, row: 2 }),
     mounted({ id: 'kick', spec: mkDrum, x: 6, row: 2, values: { sound: KICK, decay: 1.5 } }),

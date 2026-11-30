@@ -19,15 +19,15 @@ import { grundtonDelay } from '../grundton/grundton-delay.js';
 import { mkDrum } from './mk-drum.js';
 import { grundtonFilter } from '../grundton/grundton-filter.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
-import { mkMidi } from './mk-midi.js';
+import { grundtonMidi } from '../grundton/grundton-midi.js';
 import { weaves } from './weaves.js';
 import { grundtonMixer } from '../grundton/grundton-mixer.js';
 import { grundtonLfo } from '../grundton/grundton-lfo.js';
 import { grundtonNoise } from '../grundton/grundton-noise.js';
 import { grundtonPower } from '../grundton/grundton-power.js';
 import { wakes } from './wakes.js';
-import { mkSample } from './mk-sample.js';
-import { mkScope } from './mk-scope.js';
+import { grundtonSampler } from '../grundton/grundton-sampler.js';
+import { grundtonScope } from '../grundton/grundton-scope.js';
 import { grundtonSequencer } from '../grundton/grundton-sequencer.js';
 import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { mkSwell } from './mk-swell.js';
@@ -45,7 +45,7 @@ import { tnyRnd } from '../tny/tny-rnd.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
-  mkMidi,
+  grundtonMidi,
   grundtonOscillator,
   weaves,
   mkCode,
@@ -55,7 +55,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonLfo,
   mkSwell,
   grundtonNoise,
-  mkSample,
+  grundtonSampler,
   mkDrum,
   grundtonFilter,
   wakes,
@@ -71,7 +71,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mists,
   knots,
   drizzle,
-  mkScope,
+  grundtonScope,
   grundtonOut,
   tnyMult,
   tnySum,

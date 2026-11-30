@@ -1,7 +1,7 @@
 import { setSampleStore, type Sample, type SampleStore } from '@patchable/nodes/factories';
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkSample } from '../../src/standard/mk-sample.js';
+import { grundtonSampler } from '../../src/grundton/grundton-sampler.js';
 
 const RATE = 48_000;
 
@@ -38,7 +38,7 @@ type Options = {
 const played = async ({ settings = {}, seconds = 0.2 }: Options = {}) => {
   const context = new OfflineAudioContext(1, Math.round(RATE * seconds), RATE);
   setSampleStore(context, memory().store);
-  const module = instantiate(mkSample, context);
+  const module = instantiate(grundtonSampler, context);
   Object.entries(settings).forEach(([control, value]) => module.set(control, value));
   module.connect('out', context.destination);
   module.choose('screen', 'sample', 'ramp');
@@ -75,7 +75,7 @@ test('records what is on In while Rec is down, and takes it as its sound', async
   const context = new OfflineAudioContext(1, RATE / 2, RATE);
   const { store, added } = memory();
   setSampleStore(context, store);
-  const module = instantiate(mkSample, context);
+  const module = instantiate(grundtonSampler, context);
   const inlet = module.inlet('in');
   inlet.occupy();
   const source = new ConstantSourceNode(context, { offset: 0.5 });
@@ -102,7 +102,7 @@ test('records what is on In while Rec is down, and takes it as its sound', async
 test('shows the waveform with its part marked, and the sounds to pick', async () => {
   const context = new OfflineAudioContext(1, RATE / 5, RATE);
   setSampleStore(context, memory().store);
-  const module = instantiate(mkSample, context);
+  const module = instantiate(grundtonSampler, context);
   module.set('start', 0.25);
   module.set('length', 0.5);
   module.choose('screen', 'sample', 'ramp');
@@ -118,7 +118,7 @@ test('shows the waveform with its part marked, and the sounds to pick', async ()
 test('starts where Start CV stands at the instant it is triggered', async () => {
   const context = new OfflineAudioContext(1, RATE / 5, RATE);
   setSampleStore(context, memory().store);
-  const module = instantiate(mkSample, context);
+  const module = instantiate(grundtonSampler, context);
   // Both change together, part of the way into a block of 128, as from a sequencer.
   const at = 1000 / RATE;
   const feed = (jack: string, level: number) => {

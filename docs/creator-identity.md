@@ -202,16 +202,17 @@ ones around `y: 188`. A volume knob has `square` travel and starts at 0.2.
 ### The modules
 
 In so far: Grundton Out, Amp, Oscillator, Filter, Envelope, Mixer, LFO, Power,
-Clock, Noise, Attenuverter, Sequencer, Delay and Reverb, which took the places of
-MK LOUD, MK VLT, MK SND, MK FLTR, Envelope, MK MIX, MK LFO, MK PWR, MK CLK,
-MK NOISE, MK ATT, MK SEQ, MK DELAY and MK VERB. Their sources are in
-`modules/src/grundton/`. The Filter can sing by itself and be pinged, and the
-Envelope can bounce: both are firmware, to be read in the workshop.
+Clock, Noise, Attenuverter, Sequencer, Delay, Reverb, MIDI, Scope and Sampler,
+which took the places of MK LOUD, MK VLT, MK SND, MK FLTR, Envelope, MK MIX,
+MK LFO, MK PWR, MK CLK, MK NOISE, MK ATT, MK SEQ, MK DELAY, MK VERB, MK MIDI,
+MK SCOPE and MK SAMPLE. Their sources are in `modules/src/grundton/`. The Filter
+can sing by itself and be pinged, and the Envelope can bounce: both are firmware,
+to be read in the workshop.
 
 Most Grundton modules are to stay basic: one job and few knobs.
 
-Besides them there are blank panels of 2, 4, 6 and 8 HP, printed plain, which take
-no power. Planned: MIDI, from MK MIDI.
+Besides them there are blank panels of 4, 6 and 8 HP, printed plain, which take no
+power.
 
 A panel of 4 HP has its screws in the middle, so the name sits a little lower and
 no maker is printed.

@@ -4,7 +4,7 @@ import {
   grundtonOut,
   grundtonMixer,
   grundtonPower,
-  mkSample,
+  grundtonSampler,
   grundtonSequencer,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
@@ -39,7 +39,7 @@ const slices = pattern([0, 3, 6, 5, 8, 2, 11, 6], [1, 0, 0, 1, 0, 1, 0, 0]);
 
 /** A sampler with a sound already picked on its screen. */
 const sampler = (id: string, x: number, sound: string, values: Record<string, number> = {}) => ({
-  ...mounted({ id, spec: mkSample, x, row: 1, values }),
+  ...mounted({ id, spec: grundtonSampler, x, row: 1, values }),
   choices: { 'screen.sample': `builtin:${sound}` },
 });
 

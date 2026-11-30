@@ -6,7 +6,7 @@ import {
   grundtonOut,
   grundtonMixer,
   grundtonPower,
-  mkSample,
+  grundtonSampler,
   grundtonSequencer,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
@@ -51,7 +51,7 @@ export const clouds: RackPatch = {
     mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: 36 } }),
     mounted({ id: 'melody', spec: grundtonSequencer, x: 10, values: line }),
     {
-      ...mounted({ id: 'harp', spec: mkSample, x: 22, values: { tune: -12, length: 0.6 } }),
+      ...mounted({ id: 'harp', spec: grundtonSampler, x: 22, values: { tune: -12, length: 0.6 } }),
       choices: { 'screen.sample': 'builtin:harp' },
     },
     mounted({ id: 'drift', spec: grundtonLfo, x: 36, values: { rate: 0.02 } }),
