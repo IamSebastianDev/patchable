@@ -37,9 +37,10 @@ in the Patch panel.
 Both rules are met. Without performance mode 100 modules have little to spare:
 0.24 ms of audio, and no frame rate at all.
 
-Known costs, for whoever takes this up: lamp signals are about 1 ms of audio work
-on an 81 module patch, and when powered the page spends most of its time on the
-layers the lamps have.
+Performance mode saves about 0.3 ms of audio work on the 100 module patch, and
+most of its gain is in frame rate. Known costs, for whoever takes this up: when
+powered, the page spends most of its time on the layers the lamps have (profiled
+on an 81 module patch, before there was a performance mode).
 
 Reading `sampleRate` from the audio thread's global scope is slow, so the shared
 processor wrapper reads it once for all. A processor that registers itself must
