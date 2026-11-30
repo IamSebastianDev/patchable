@@ -1,7 +1,7 @@
 import { type MidiSource, setMidiSource } from '@patchable/nodes/factories';
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { grundtonMidi } from '../../src/grundton/grundton-midi.js';
+import { ioMidi } from '../../src/io-systems/io-midi.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
 /** A device that says what it is told to. */
@@ -25,7 +25,7 @@ const played = async (out: string) => {
   const context = offline();
   const { source, send } = fake();
   setMidiSource(context, source);
-  const midi = instantiate(grundtonMidi, context);
+  const midi = instantiate(ioMidi, context);
   midi.connect(out, context.destination);
   await midi.ready;
   send(0x90, 72, 127);

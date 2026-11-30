@@ -16,11 +16,11 @@ import { mists } from './mists.js';
 import { knots } from './knots.js';
 import { drizzle } from './drizzle.js';
 import { ioCode } from '../io-systems/io-code.js';
+import { ioMidi } from '../io-systems/io-midi.js';
 import { grundtonDelay } from '../grundton/grundton-delay.js';
 import { grundtonDrum } from '../grundton/grundton-drum.js';
 import { grundtonFilter } from '../grundton/grundton-filter.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
-import { grundtonMidi } from '../grundton/grundton-midi.js';
 import { weaves } from './weaves.js';
 import { grundtonMixer } from '../grundton/grundton-mixer.js';
 import { grundtonLfo } from '../grundton/grundton-lfo.js';
@@ -45,7 +45,7 @@ import { tnyRnd } from '../tny/tny-rnd.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
-  grundtonMidi,
+  ioMidi,
   grundtonOscillator,
   weaves,
   ioCode,

@@ -26,7 +26,7 @@ export { mists } from './standard/mists.js';
 export { knots } from './standard/knots.js';
 export { drizzle } from './standard/drizzle.js';
 export { grundtonSampler } from './grundton/grundton-sampler.js';
-export { grundtonMidi } from './grundton/grundton-midi.js';
+export { ioMidi } from './io-systems/io-midi.js';
 export { wakes } from './standard/wakes.js';
 export { grundtonSequencer } from './grundton/grundton-sequencer.js';
 export { oneUMult } from './one-u/one-u-mult.js';
