@@ -14,6 +14,7 @@ const bar = () => {
   const unsaved = grain(false);
   const powered = grain(false);
   const recording = grain(false);
+  const night = grain(false);
   const asked: string[] = [];
   const host = document.createElement('div');
   document.body.replaceChildren(host);
@@ -33,10 +34,12 @@ const bar = () => {
         theme,
         onTheme: (next) => theme.set(next),
         onReset: () => void asked.push('reset'),
+        night,
+        onNight: () => night.update((dark) => !dark),
       }),
     { to: host },
   );
-  return { volume, theme, unsaved, powered, recording, asked };
+  return { volume, theme, unsaved, powered, recording, night, asked };
 };
 
 test('names the patch, and marks it while it is not saved', async () => {
@@ -121,4 +124,15 @@ test('mutes and unmutes with M, but not while typing or with Cmd', async () => {
   pressM(part('mute'), { key: 'M' });
 
   expect(volume()).toBe(0.8);
+});
+
+test('turns night mode on and off by its button and by N', async () => {
+  const { night } = bar();
+  await expect.poll(() => part('night')).toBeTruthy();
+
+  part('night').click();
+  await expect.poll(() => part('night').dataset['shown']).toBe('true');
+  document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'n', bubbles: true }));
+
+  expect(night()).toBe(false);
 });

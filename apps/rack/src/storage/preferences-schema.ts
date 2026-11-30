@@ -7,6 +7,7 @@ export const PreferencesSchema = v.object({
   /** The library module open in the workshop. */
   editing: v.optional(v.string()),
   theme: v.optional(v.picklist(['dark', 'light'])),
+  night: v.optional(v.boolean()),
   /** How loud the rack is, from 0 to 1. */
   volume: v.optional(v.number()),
   /** Whether the shortcut legend is open. */

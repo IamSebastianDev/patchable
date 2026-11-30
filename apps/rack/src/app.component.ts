@@ -24,6 +24,12 @@ const title = derived(
   combined([inWorkshop, patchFiles.title, editor.spec]),
   ([workshop, patch, { name }]) => (workshop ? name : patch),
 );
+const night = derived(preferences, (liked) => liked.night ?? false);
+// Only the rack goes dark: the workshop is for seeing what is drawn.
+const darkened = derived(
+  combined([night, router.state]),
+  ([dark, { path }]) => dark && path === '/',
+);
 const unsaved = derived(
   combined([inWorkshop, patchFiles.unsaved, editor.unsaved]),
   ([workshop, patch, module]) => (workshop ? module : patch),
@@ -31,8 +37,9 @@ const unsaved = derived(
 
 /** The frame around every view: a way to switch between them, and what holds in each. */
 export const App = () => html`
-  <div class="flex h-dvh flex-col">
+  <div class="flex h-dvh flex-col" data-night="${darkened}">
     <nav
+      data-chrome
       class="font-rack text-panel-ink border-line flex items-center gap-4 border-b py-1.5 pr-1.5 pl-6 text-xs tracking-widest uppercase"
     >
       ${views.map(([href, name]) => html`<a href="${href}" ${active('text-accent')}>${name}</a>`)}
@@ -56,6 +63,8 @@ export const App = () => html`
         theme: derived(preferences, ({ theme }) => theme ?? 'dark'),
         onTheme: (theme) => prefer({ theme }),
         onReset: () => void resetData(),
+        night,
+        onNight: () => prefer({ night: !night() }),
       })}
     </nav>
     <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>

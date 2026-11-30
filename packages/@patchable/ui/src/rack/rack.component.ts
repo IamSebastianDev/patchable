@@ -30,6 +30,7 @@ import {
   type SidebarSection,
 } from './rack-sidebar.component.js';
 import '../workshop/workshop.component.css';
+import './night.css';
 
 type RackProps = RackSidebarProps &
   CaseFrontProps & {
@@ -321,7 +322,7 @@ export const Rack = (props: RackProps) => {
           </div>
         </div>
         ${ShortcutLegend({ shortcuts: rackShortcutList })}
-        <div class="absolute right-3 bottom-3 flex gap-2">
+        <div class="absolute right-3 bottom-3 flex gap-2" data-chrome>
           <button
             type="button"
             class="tool"

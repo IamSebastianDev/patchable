@@ -11,14 +11,17 @@
  */
 .rack[data-case='wood'] {
   --lid: 14px;
+  --cheek: 22px;
 }
 
 .rack[data-case='metallic'] {
   --lid: 12px;
+  --cheek: 18px;
 }
 
 .rack[data-case='minimal'] {
   --lid: 1px;
+  --cheek: 1px;
 }
 
 .case {
@@ -49,7 +52,7 @@
 .case[data-case='wood'] {
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.00625 0.1875' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.12 0 0 0 0 0.05 0 0 0 0 0.02 2.4 0 0 0 -0.85'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url%28%23n%29'/%3E%3C/svg%3E");
   border: solid transparent;
-  border-width: var(--lid) 22px;
+  border-width: var(--lid) var(--cheek);
   border-radius: 10px;
   background:
     linear-gradient(var(--color-rail), var(--color-rail)) padding-box,
@@ -73,7 +76,7 @@
 .case[data-case='metallic'] {
   --brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0041667 0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url%28%23n%29' opacity='0.7'/%3E%3C/svg%3E");
   border: solid transparent;
-  border-width: var(--lid) 18px;
+  border-width: var(--lid) var(--cheek);
   border-radius: 8px;
   background:
     linear-gradient(var(--color-rail), var(--color-rail)) padding-box,

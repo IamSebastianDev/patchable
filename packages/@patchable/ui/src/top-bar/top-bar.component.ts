@@ -1,9 +1,9 @@
 import { derived, grain, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
+import { Circle, Moon, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
-import { muteShortcut } from './mute-shortcut.directive.js';
+import { letterShortcut } from './letter-shortcut.directive.js';
 import { type Settings, settingsDialog } from './settings.dialog.js';
 import '../sidebar/sidebar.component.css';
 import './top-bar.css';
@@ -24,12 +24,15 @@ type TopBarProps = Settings & {
   readonly onRecord: () => void;
   /** Whether to say that nothing sounds yet. */
   readonly hint: Grain<boolean>;
+  /** Whether the room is dark, but for what lights it. */
+  readonly night: Grain<boolean>;
+  readonly onNight: () => void;
 };
 
 /** What holds wherever you are: what is open, the power, how loud, and the settings. */
 export const TopBar = (props: TopBarProps) => {
   const { title, unsaved, powered, hasSupply, onPower, volume, onVolume, hint } = props;
-  const { recording, onRecord } = props;
+  const { recording, onRecord, night, onNight } = props;
   // What the volume was before it was muted.
   const before = grain(1);
 
@@ -46,7 +49,8 @@ export const TopBar = (props: TopBarProps) => {
   return html`
     <div
       class="flex min-w-0 flex-1 items-center justify-end gap-3 tracking-normal normal-case"
-      ${muteShortcut(mute)}
+      ${letterShortcut('m', mute)}
+      ${letterShortcut('n', onNight)}
     >
       <span class="text-panel-ink mr-auto min-w-0 truncate pl-4" data-part="bar-title">
         ${title}
@@ -106,6 +110,16 @@ export const TopBar = (props: TopBarProps) => {
           popovertarget="volume"
         >
           ${Icon({ src: Volume2 })}
+        </button>
+        <button
+          type="button"
+          class="rail-button"
+          title="Night mode (N)"
+          data-part="night"
+          data-shown="${night}"
+          ${on('click', onNight)}
+        >
+          ${Icon({ src: Moon })}
         </button>
         <button
           type="button"

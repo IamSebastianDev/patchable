@@ -34,7 +34,7 @@ const toggled = ({ currentTarget }: Event) => {
 
 /** The ways of working the canvas that nothing else shows, in its bottom corner. */
 export const ShortcutLegend = ({ shortcuts }: { readonly shortcuts: readonly Shortcut[] }) => html`
-  <details class="legend" open="${legendOpen}" ${on('toggle', toggled)} ${asked}>
+  <details class="legend" data-chrome open="${legendOpen}" ${on('toggle', toggled)} ${asked}>
     <summary class="tool" title="Shortcuts (?)" data-part="legend-toggle">?</summary>
     <dl class="m-0" data-part="legend">
       ${shortcuts.map(

@@ -33,6 +33,7 @@ export const Button = (props: ButtonProps) => {
       data-part="button"
       data-down="${down}"
       data-clear="${Boolean(lamp)}"
+      data-lit="${lamp ? derived(lamp.glow, (glow) => glow > 0.1) : false}"
       data-shape="${derived(shape, (chosen) => chosen || 'round')}"
       style="${placed}"
       ${pushable(props)}

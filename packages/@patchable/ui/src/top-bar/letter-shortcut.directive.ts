@@ -4,14 +4,17 @@ import { createDirective } from '@grainular/nord';
 const claims =
   'input:not([type=checkbox], [type=radio], [type=range]), textarea, select, dialog, [popover]';
 
-/** M mutes, and unmutes. With Cmd or Ctrl it is the browser's or the system's. */
-export const muteShortcut = (onMute: () => void) => {
+/**
+ * A letter pressed anywhere acts, but for where it is typed. With Cmd or Ctrl it
+ * is the browser's or the system's.
+ */
+export const letterShortcut = (letter: string, act: () => void) => {
   const press = ({ key, metaKey, ctrlKey, altKey, repeat, target }: KeyboardEvent) => {
-    if (key.toLowerCase() !== 'm' || metaKey || ctrlKey || altKey || repeat) return;
+    if (key.toLowerCase() !== letter || metaKey || ctrlKey || altKey || repeat) return;
     if (target instanceof Element && target.closest(claims)) return;
     if (document.querySelector('dialog[open]')) return;
 
-    onMute();
+    act();
   };
 
   return createDirective(() => {

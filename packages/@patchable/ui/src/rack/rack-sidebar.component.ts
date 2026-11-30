@@ -76,6 +76,7 @@ export const RackSidebar = (
     <aside
       class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-80 lg:border-t-0 lg:border-l"
       data-part="aside"
+      data-chrome
     >
       <div class="min-h-0 min-w-0 flex-1 overflow-y-auto">
         <div data-panel="modules" hidden="${unless('modules')}">

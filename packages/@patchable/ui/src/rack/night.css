@@ -1,0 +1,110 @@
+/*
+ * Night in the rack, under whatever carries `data-night="true"`: the room and the
+ * panels are in shade, and what lights up lies over it. Shades and gradients
+ * only: a filter or a blend would cost frames with every flicker.
+ */
+@reference '../theme/theme.css';
+
+[data-night='true'] {
+  --night: color-mix(in srgb, var(--color-shade) 78%, transparent);
+
+  & [data-part='stage'] {
+    --color-canvas: #050506;
+    --color-canvas-dot: #101114;
+  }
+
+  /* Over everything printed and fitted on a panel... */
+  & [data-slot] > section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: var(--night);
+  }
+
+  /*
+   * ...and under what shines: lamps, lit printing, screens with power, and the
+   * parts with a lamp in them while it is lit.
+   */
+  & [data-slot] > section :is(.led, .led-group, .meter, .stencil),
+  & [data-slot][data-powered='true'] > section .display,
+  & [data-slot] > section :is(.slider, .push)[data-lit='true'],
+  & [data-slot] > section .push[data-shape='square'][data-down='true'] {
+    z-index: 6;
+  }
+
+  /* The pale stuff light comes through is only seen while some does. */
+  & [data-slot] .stencil {
+    background: color-mix(in srgb, var(--color-light) 4%, transparent);
+  }
+
+  /* A lamp casts a soft pool on the panel around it, as bright as it is. */
+  & .led > .led-lamp {
+    &::before,
+    & > .led-below::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: -1;
+      width: calc(var(--lamp) * 8);
+      height: calc(var(--lamp) * 8);
+      translate: -50% -50%;
+      pointer-events: none;
+    }
+
+    &::before {
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--led) 45%, transparent),
+        transparent
+      );
+      opacity: var(--glow);
+    }
+
+    & > .led-below::before {
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--color-glow) 45%, transparent),
+        transparent
+      );
+    }
+  }
+
+  /* Where lights flicker, their pools have layers of their own as well. */
+  & [data-powered='true'] .led > .led-lamp::before {
+    will-change: opacity;
+  }
+
+  /* The case around the panels, its strips and the cables, which are no lights. */
+  & .case {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(var(--lid) * -1) calc(var(--cheek) * -1);
+      border: solid var(--night);
+      border-width: var(--lid) var(--cheek);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+  }
+
+  & .case-rail {
+    opacity: 0.2;
+  }
+
+  & .cable[data-faded='false'] {
+    opacity: 0.35;
+  }
+
+  /*
+   * The controls around the rack step back until they are wanted: pointed at, or
+   * reached by keyboard. A button just clicked is no reason to stay.
+   */
+  & [data-chrome]:not(:hover, :has(:focus-visible)) {
+    opacity: 0.3;
+  }
+}

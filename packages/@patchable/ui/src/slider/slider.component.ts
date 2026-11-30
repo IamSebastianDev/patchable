@@ -48,6 +48,7 @@ export const Slider = (props: SliderProps) => {
     <div
       class="slider absolute grid justify-items-center gap-1"
       data-style="${derived(look, (chosen) => chosen || 'standard')}"
+      data-lit="${lamp ? derived(lamp.glow, (glow) => glow > 0.1) : false}"
       style="${placed}"
     >
       <button

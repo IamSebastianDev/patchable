@@ -2,7 +2,11 @@ import { legendOpen } from '@patchable/ui';
 import { prefer, preferences } from './preferences.js';
 import { rack } from './rack.js';
 
-const showTheme = () => (document.documentElement.dataset['theme'] = preferences().theme ?? 'dark');
+/** At night the room is dark, whatever the theme. */
+const showTheme = () => {
+  const { night, theme = 'dark' } = preferences();
+  document.documentElement.dataset['theme'] = night ? 'dark' : theme;
+};
 
 /**
  * Puts what is liked to work: the theme on the page, the volume on the rack, the
