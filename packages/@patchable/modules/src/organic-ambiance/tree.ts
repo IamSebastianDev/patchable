@@ -126,16 +126,16 @@ const leaves = [...limbs, ...twigs].flatMap(leavesOf).reduce<readonly Leaf[]>((g
   return room && clear(centre) ? grown.concat(leaf) : grown;
 }, []);
 
-/* The trunk runs off the foot of the panel, spreading as it gets there. */
+/* The trunk runs off the panel's bottom edge, at 380, spreading as it gets there. */
 const trunk: Limb = {
-  from: point(120, 364),
-  bend: point(117, 334),
+  from: point(120, 381),
+  bend: point(117, 340),
   to: point(120, 298),
   thick: 19,
   thin: 12,
 };
 // Wound the way the wood is, or the two would cancel where they overlap.
-const roots = 'M 145 364 Q 128 361 128 336 L 112 336 Q 112 361 96 364 Z';
+const roots = 'M 145 381 Q 128 377 128 350 L 112 350 Q 112 377 96 381 Z';
 
 const blades = leaves.map(blade).join(' ');
 
