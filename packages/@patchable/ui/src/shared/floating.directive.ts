@@ -1,4 +1,4 @@
-import { createDirective } from '@grainular/nord';
+import { mounted } from '@grainular/nord';
 
 /** Long enough to cross from the control to its popover. */
 const LINGER = 200;
@@ -55,16 +55,18 @@ const placings: Readonly<Record<string, typeof block>> = { inline, aside };
  * the parent where it says `data-axis="inline"`, or beside the whole palette
  * where it says `aside`.
  */
-export const floating = createDirective<HTMLElement>((box) => {
+export const floating = mounted<HTMLElement>((box) => {
   const lifetime = new AbortController();
   const { signal } = lifetime;
   let pointed = false;
   let frame = 0;
   let leaving: ReturnType<typeof setTimeout> | undefined;
 
+  // The control it belongs to, which it has once it is in the page.
+  const anchor = box.parentElement!;
+
   // Followed from frame to frame, as the control can be carried or zoomed away.
   const follow = () => {
-    const anchor = box.parentElement!;
     if (!anchor.checkVisibility()) return box.hidePopover();
 
     const place = placings[box.dataset['axis'] ?? ''] ?? block;
@@ -90,28 +92,22 @@ export const floating = createDirective<HTMLElement>((box) => {
   const leave = () => {
     clearTimeout(leaving);
     leaving = setTimeout(() => {
-      if (!pointed && !box.parentElement?.matches(':focus-within')) hide();
+      if (!pointed && !anchor.matches(':focus-within')) hide();
     }, LINGER);
   };
 
-  // Only once it is in the page does it have a parent to listen to.
-  queueMicrotask(() => {
-    const anchor = box.parentElement;
-    if (!anchor || signal.aborted) return;
-
-    const enter = () => {
-      pointed = true;
-      show();
-    };
-    const left = () => {
-      pointed = false;
-      leave();
-    };
-    anchor.addEventListener('pointerenter', enter, { signal });
-    anchor.addEventListener('pointerleave', left, { signal });
-    anchor.addEventListener('focusin', show, { signal });
-    anchor.addEventListener('focusout', leave, { signal });
-  });
+  const enter = () => {
+    pointed = true;
+    show();
+  };
+  const left = () => {
+    pointed = false;
+    leave();
+  };
+  anchor.addEventListener('pointerenter', enter, { signal });
+  anchor.addEventListener('pointerleave', left, { signal });
+  anchor.addEventListener('focusin', show, { signal });
+  anchor.addEventListener('focusout', leave, { signal });
 
   return () => {
     clearTimeout(leaving);

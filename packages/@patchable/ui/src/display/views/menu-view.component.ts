@@ -1,5 +1,5 @@
 import { derived, type Grain } from '@grainular/grains';
-import { $each, createDirective, html, on } from '@grainular/nord';
+import { $each, createDirective, html, mounted, on } from '@grainular/nord';
 import type { MenuItem, MenuView } from '@patchable/spec';
 import { MANAGE } from '../../sounds/manage-event.js';
 import './menu-view.component.css';
@@ -54,7 +54,8 @@ const takes = (item: Grain<MenuItem>, offer: Offer) => {
     give(event.dataTransfer?.files[0]);
   };
 
-  return createDirective<HTMLInputElement>((input) => {
+  // Only once it is in the page is there a screen around it.
+  return mounted<HTMLInputElement>((input) => {
     const pick = () => {
       give(input.files?.[0]);
       // Emptied, so that the same file can be picked again.
@@ -64,12 +65,9 @@ const takes = (item: Grain<MenuItem>, offer: Offer) => {
     const lifetime = new AbortController();
     const { signal } = lifetime;
     input.addEventListener('change', pick, { signal });
-    // Only once it is in the page is there a screen around it.
-    queueMicrotask(() => {
-      const screen = input.closest('.screen-menu');
-      screen?.addEventListener('dragover', allow, { signal });
-      screen?.addEventListener('drop', drop, { signal });
-    });
+    const screen = input.closest('.screen-menu');
+    screen?.addEventListener('dragover', allow, { signal });
+    screen?.addEventListener('drop', drop, { signal });
 
     return () => lifetime.abort();
   });

@@ -1,4 +1,4 @@
-import { createDirective } from '@grainular/nord';
+import { mounted } from '@grainular/nord';
 
 /**
  * Opens a popover as soon as it is in the page, and says once it has been closed:
@@ -6,18 +6,15 @@ import { createDirective } from '@grainular/nord';
  * is under it was scrolled or zoomed away.
  */
 export const opensAsPopover = (closed: () => void, pointerId?: number) =>
-  createDirective<HTMLElement>((box) => {
+  mounted<HTMLElement>((box) => {
     const lifetime = new AbortController();
     const { signal } = lifetime;
     const scrolled = ({ target }: Event) => {
       if (!(target instanceof Node && box.contains(target))) box.hidePopover();
     };
 
-    queueMicrotask(() => {
-      if (!box.isConnected) return;
-      box.showPopover();
-      if (pointerId !== undefined) box.setPointerCapture(pointerId);
-    });
+    box.showPopover();
+    if (pointerId !== undefined) box.setPointerCapture(pointerId);
     box.addEventListener(
       'toggle',
       (event) => {
