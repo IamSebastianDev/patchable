@@ -49,6 +49,7 @@ These apply to all code in this repository, including tests and configuration.
 
 ## Nørd
 
+- Keep state as close to its consumer as possible, and only as high up as necessary; this differs from other frameworks. Singleton state lives at module level, component state in the component, and instance state comes from a factory.
 - Don't add `$withKey` when items already have stable identities; returning the item itself only repeats what `$each` does.
 - Pick between components with a dictionary lookup rather than a `switch`.
 - Skip ARIA attributes.
