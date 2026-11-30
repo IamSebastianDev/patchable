@@ -217,7 +217,28 @@ power.
 A panel of 4 HP has its screws in the middle, so the name sits a little lower and
 no maker is printed.
 
-Neither 1U panels nor a panel too busy for the rule at 250 has been designed.
+A panel too busy for the rule at 250 has not been designed. Grundton has no 1U
+panels: that height is a line of its own.
+
+## 1U
+
+The line for the utility rows, taken from Sequoia Mini.
+
+| Decision          | 1U                                                          |
+| ----------------- | ----------------------------------------------------------- |
+| Character         | White metal with one bright ribbon: light and quick to read |
+| Panel and ink     | `chalk` with near black ink                                 |
+| Hardware          | The `machined` finish, with black caps                      |
+| Colour use        | Only the ribbon is coloured, and lamps                      |
+| Type              | The finish's own lettering                                   |
+| Mark              | The ribbon, one wave across each panel                      |
+| Header and footer | The panel's own title at the top; no maker, for lack of room |
+| Linework          | The ribbon meets both edges halfway, so neighbours join     |
+| Layout grid       | Rows at 42 and 80, names at 102, outputs on a shaded plate  |
+| Module names      | 1U and a short word: 1U ATT                                 |
+
+The ribbon, the plate and the jacks with their names come from
+`modules/src/one-u/`.
 
 ## A suggested order
 

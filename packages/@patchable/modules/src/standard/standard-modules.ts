@@ -1,11 +1,11 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
-import { sequoiaMini } from '../sequencer/sequoia-mini.js';
-import { mult1u } from '../utility/mult-1u.js';
-import { att1u } from '../utility/att-1u.js';
-import { rnd1u } from '../utility/rnd-1u.js';
-import { slew1u } from '../utility/slew-1u.js';
-import { out1u } from '../utility/out-1u.js';
+import { sequoiaMini } from '../one-u/sequoia-mini.js';
+import { oneUMult } from '../one-u/one-u-mult.js';
+import { oneUAtt } from '../one-u/one-u-att.js';
+import { oneURnd } from '../one-u/one-u-rnd.js';
+import { oneUSlew } from '../one-u/one-u-slew.js';
+import { oneUOut } from '../one-u/one-u-out.js';
 import { grundtonBlanks } from '../grundton/grundton-blanks.js';
 import { grundtonAttenuverter } from '../grundton/grundton-attenuverter.js';
 import { grundtonClock } from '../grundton/grundton-clock.js';
@@ -81,11 +81,11 @@ export const standardModules: readonly ModuleSpec[] = [
   tnySlew,
   tnySwitch,
   tnyRnd,
-  mult1u,
-  att1u,
-  rnd1u,
-  slew1u,
-  out1u,
+  oneUMult,
+  oneUAtt,
+  oneURnd,
+  oneUSlew,
+  oneUOut,
   grundtonPower,
   ...grundtonBlanks,
 ];

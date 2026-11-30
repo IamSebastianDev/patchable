@@ -85,7 +85,7 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   chip('category', 'Sources').click();
   await expect
     .poll(() => names())
-    .toEqual(['MK ATT 1U', 'MK MULT 1U', 'MK OUT 1U', 'MK RND 1U', 'MK SLEW 1U', 'Sequoia Mini']);
+    .toEqual(['1U ATT', '1U MULT', '1U OUT', '1U RND', '1U SLEW', 'Sequoia Mini']);
 });
 
 test('finds modules by their tags', async () => {

@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
+import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
 
 const parts: PartTexts = {
   amount: ['Amount', 'Scales the signal. Below zero it is turned upside down.'],
@@ -8,23 +9,26 @@ const parts: PartTexts = {
 };
 
 /** A signal scaled down, or turned upside down. */
-export const att1u: ModuleSpec = withParts(parts)({
-  name: 'MK ATT 1U',
-  creator: 'Make Klang',
+export const oneUAtt: ModuleSpec = withParts(parts)({
+  name: '1U ATT',
+  creator: '1U',
   description: 'Attenuates or inverts a signal.',
   label: 'ATT',
   category: 'Utility',
   tags: ['attenuverter', 'attenuator'],
   hp: 6,
   height: '1u',
-  color: 'bone',
+  color: 'chalk',
+  finish: 'machined',
   controls: [
-    { id: 'amount', kind: 'knob', x: 45, y: 36, min: -1, max: 1, default: 1, size: 28 },
-    { id: 'amount_name', kind: 'label', text: 'Amount', x: 45, y: 56 },
-    { id: 'in', kind: 'jack', dir: 'in', x: 24, y: 78 },
-    { id: 'in_name', kind: 'label', text: 'In', x: 24, y: 101 },
-    { id: 'out', kind: 'jack', dir: 'out', x: 66, y: 78 },
-    { id: 'out_name', kind: 'label', text: 'Out', x: 66, y: 101, plate: true },
+    ...oneUPanel({ hp: 6, plate: { x: 66, width: 40 } }),
+    { kind: 'knob', id: 'amount', x: 45, y: rows.top, min: -1, max: 1, default: 1, size: 28 },
+    { kind: 'label', id: 'less', x: 20, y: rows.top, text: '−', size: 9 },
+    { kind: 'label', id: 'more', x: 70, y: rows.top, text: '+', size: 9 },
+    ...oneUJacks([
+      { id: 'in', dir: 'in', text: 'In', x: 24 },
+      { id: 'out', dir: 'out', text: 'Out', x: 66 },
+    ]),
   ],
   nodes: [{ id: 'scale', type: 'gain', params: { gain: 0 } }],
   wires: [

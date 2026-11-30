@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
+import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
 
 const parts: PartTexts = {
   volume: ['Level', 'How loud it reaches the speakers.'],
@@ -8,33 +9,34 @@ const parts: PartTexts = {
 };
 
 /** To the speakers, in stereo: a lone left input is heard on both sides. */
-export const out1u: ModuleSpec = withParts(parts)({
-  name: 'MK OUT 1U',
-  creator: 'Make Klang',
+export const oneUOut: ModuleSpec = withParts(parts)({
+  name: '1U OUT',
+  creator: '1U',
   description: 'Stereo output to the speakers.',
   label: 'OUT',
   category: 'Utility',
   tags: ['output', 'speakers'],
   hp: 8,
   height: '1u',
-  color: 'graphite',
+  color: 'chalk',
+  finish: 'machined',
   controls: [
+    ...oneUPanel({ hp: 8 }),
     {
-      id: 'volume',
       kind: 'knob',
+      id: 'volume',
       x: 60,
-      y: 36,
+      y: rows.top,
       min: 0,
       max: 1,
       default: 0.3,
       size: 28,
       curve: 'square',
     },
-    { id: 'volume_name', kind: 'label', text: 'Level', x: 60, y: 56 },
-    { id: 'l', kind: 'jack', dir: 'in', x: 24, y: 78 },
-    { id: 'l_name', kind: 'label', text: 'L', x: 24, y: 101 },
-    { id: 'r', kind: 'jack', dir: 'in', x: 96, y: 78, normal: 'l' },
-    { id: 'r_name', kind: 'label', text: 'R', x: 96, y: 101 },
+    ...oneUJacks([
+      { id: 'l', dir: 'in', text: 'L', x: 28 },
+      { id: 'r', dir: 'in', text: 'R', x: 92, normal: 'l' },
+    ]),
   ],
   nodes: [
     { id: 'stereo', type: 'channelMerger' },

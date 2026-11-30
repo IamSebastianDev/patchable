@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
+import { ribbon } from './ribbon.js';
 
 const parts: PartTexts = {
   knob1: ['Note 1', 'The pitch of step 1.'],
@@ -30,6 +31,7 @@ const parts: PartTexts = {
  */
 export const sequoiaMini: ModuleSpec = withParts(parts)({
   name: 'Sequoia Mini',
+  creator: '1U',
   label: 'SEQUOIA Mini',
   description: 'Minimal 1u 8 step sequencer',
   category: 'Sources',
@@ -198,13 +200,14 @@ export const sequoiaMini: ModuleSpec = withParts(parts)({
       format: 'note',
     },
     {
-      kind: 'decal',
-      id: 'decal1',
+      kind: 'line',
+      id: 'ribbon',
+      x: 0,
+      y: 0,
       locked: true,
-      shape: 'wave',
-      size: 513,
-      height: 83,
-      blend: 'multiply',
+      d: ribbon(480),
+      width: 0,
+      filled: true,
     },
     {
       kind: 'decal',
@@ -216,8 +219,8 @@ export const sequoiaMini: ModuleSpec = withParts(parts)({
       size: 47,
       height: 97,
       rounding: 27,
-      color: 'graphite',
-      blend: 'overlay',
+      color: 'pewter',
+      blend: 'multiply',
     },
     { kind: 'jack', id: 'out_gate', x: 450, y: 80, locked: true, dir: 'out' },
     { kind: 'jack', id: 'out_pitch', x: 450, y: 40, locked: true, dir: 'out' },

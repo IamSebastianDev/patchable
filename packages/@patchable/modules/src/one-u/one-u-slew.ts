@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
+import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
 
 const parts: PartTexts = {
   time: ['Time', 'Seconds it takes to move by 1, up or down.'],
@@ -8,33 +9,34 @@ const parts: PartTexts = {
 };
 
 /** Slows a voltage down, as much up as down. */
-export const slew1u: ModuleSpec = withParts(parts)({
-  name: 'MK SLEW 1U',
-  creator: 'Make Klang',
+export const oneUSlew: ModuleSpec = withParts(parts)({
+  name: '1U SLEW',
+  creator: '1U',
   description: 'Smooths rising and falling voltages.',
   label: 'SLEW',
   category: 'Utility',
   tags: ['slew', 'glide', 'portamento'],
   hp: 6,
   height: '1u',
-  color: 'pewter',
+  color: 'chalk',
+  finish: 'machined',
   controls: [
+    ...oneUPanel({ hp: 6, plate: { x: 66, width: 40 } }),
     {
-      id: 'time',
       kind: 'knob',
+      id: 'time',
       x: 45,
-      y: 36,
+      y: rows.top,
       min: 0,
       max: 5,
       default: 0.2,
       size: 28,
       curve: 'square',
     },
-    { id: 'time_name', kind: 'label', text: 'Time', x: 45, y: 56 },
-    { id: 'in', kind: 'jack', dir: 'in', x: 24, y: 78 },
-    { id: 'in_name', kind: 'label', text: 'In', x: 24, y: 101 },
-    { id: 'out', kind: 'jack', dir: 'out', x: 66, y: 78 },
-    { id: 'out_name', kind: 'label', text: 'Out', x: 66, y: 101, plate: true },
+    ...oneUJacks([
+      { id: 'in', dir: 'in', text: 'In', x: 24 },
+      { id: 'out', dir: 'out', text: 'Out', x: 66 },
+    ]),
   ],
   nodes: [{ id: 'glide', type: 'slew' }],
   wires: [

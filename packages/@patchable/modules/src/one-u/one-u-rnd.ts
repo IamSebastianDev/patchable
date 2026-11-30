@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
+import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
 
 const parts: PartTexts = {
   noise: ['Noise', 'White noise.'],
@@ -8,24 +9,25 @@ const parts: PartTexts = {
 };
 
 /** Noise, and a random voltage taken from it at each trigger. */
-export const rnd1u: ModuleSpec = withParts(parts)({
-  name: 'MK RND 1U',
-  creator: 'Make Klang',
+export const oneURnd: ModuleSpec = withParts(parts)({
+  name: '1U RND',
+  creator: '1U',
   description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',
   category: 'Utility',
   tags: ['noise', 'random', 'sample and hold', 's&h'],
-  hp: 10,
+  hp: 8,
   height: '1u',
-  color: 'rust',
+  color: 'chalk',
+  finish: 'machined',
   controls: [
-    { id: 'lamp', kind: 'led', x: 75, y: 36 },
-    { id: 'noise', kind: 'jack', dir: 'out', x: 26, y: 78 },
-    { id: 'noise_name', kind: 'label', text: 'Noise', x: 26, y: 101, plate: true },
-    { id: 'trig', kind: 'jack', dir: 'in', x: 75, y: 78 },
-    { id: 'trig_name', kind: 'label', text: 'Trig', x: 75, y: 101 },
-    { id: 'step', kind: 'jack', dir: 'out', x: 124, y: 78 },
-    { id: 'step_name', kind: 'label', text: 'Step', x: 124, y: 101, plate: true },
+    ...oneUPanel({ hp: 8, plate: { x: 76, width: 76 } }),
+    { kind: 'led', id: 'lamp', x: 60, y: rows.top, size: 12, color: 'signal' },
+    ...oneUJacks([
+      { id: 'trig', dir: 'in', text: 'Trig', x: 20, gate: true },
+      { id: 'noise', dir: 'out', text: 'Noise', x: 58 },
+      { id: 'step', dir: 'out', text: 'Step', x: 94 },
+    ]),
   ],
   nodes: [
     { id: 'hiss', type: 'noise' },
