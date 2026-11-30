@@ -1,6 +1,9 @@
-import { derived, type Grain } from '@grainular/grains';
+import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { Color } from '@patchable/spec';
+import type { Point } from '../layout/point.js';
+import { noDirective } from '../shared/no-directive.js';
+import type { createSwing } from './create-swing.js';
 import type { Ends } from './ends.js';
 import { hang } from './hang.js';
 import './cable.component.css';
@@ -10,7 +13,9 @@ type CableProps = {
   readonly ends: Grain<Ends | undefined>;
   readonly color: Grain<Color>;
   /** How it runs between its ends; left out, it hangs. */
-  readonly route?: (a: Ends['a'], b: Ends['b']) => string;
+  readonly route?: (a: Ends['a'], b: Ends['b'], off: Point) => string;
+  /** Lets it swing as its ends move; without it, it follows them stiffly. */
+  readonly swing?: ReturnType<typeof createSwing>;
   readonly selected?: Grain<boolean>;
   /** Whether it steps back for what is pointed at. */
   readonly faded?: Grain<boolean>;
@@ -28,8 +33,12 @@ const plugAt = (ends: Grain<Ends | undefined>, end: keyof Ends) =>
  * A line with a dot at either end. Each is a whole `<svg>`: everything in it has
  * to be written inside the same template to be parsed as SVG.
  */
-export const Cable = ({ ends, color, selected, faded, input, route = hang }: CableProps) => {
-  const path = derived(ends, (current) => (current ? route(current.a, current.b) : ''));
+export const Cable = (props: CableProps) => {
+  const { ends, color, selected, faded, input, route = hang, swing } = props;
+  const { drift = grain<Point>({ x: 0, y: 0 }), swings = noDirective() } = swing ?? {};
+  const path = derived(combined([ends, drift]), ([current, off]) =>
+    current ? route(current.a, current.b, off) : '',
+  );
 
   return html`
     <svg
@@ -37,6 +46,7 @@ export const Cable = ({ ends, color, selected, faded, input, route = hang }: Cab
       data-color="${color}"
       data-selected="${selected ?? false}"
       data-faded="${faded ?? false}"
+      ${swings}
     >
       <path class="cable-hit" d="${path}" data-cable="${input ?? ''}"></path>
       <path class="cable-body" d="${path}" data-part="cable"></path>

@@ -13,6 +13,7 @@ import type {
 import { cableAt } from '../cable/cable-at.js';
 import { Cable } from '../cable/cable.component.js';
 import { createPatching } from '../cable/create-patching.js';
+import { createSwing } from '../cable/create-swing.js';
 import { locateJacks } from '../jack/locate-jacks.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { createProbing } from '../probe/create-probing.js';
@@ -120,20 +121,6 @@ export const createCaseFront = (props: CaseFrontProps & Around) => {
       ({ id, spec }) => id === module && spec.controls.some((control) => control.id === jack),
     );
 
-  const drawn = (cable: CablePatch) => {
-    const { from, to } = cable;
-
-    return Cable({
-      ends: derived(combined([moved]), () =>
-        there(from) && there(to) ? { a: locate(from), b: locate(to) } : undefined,
-      ),
-      color: derived(cableColor, (usual) => cable.color ?? usual),
-      selected: derived(picked, (current) => current === cable),
-      faded: derived(spot, (current) => !isLit(current, cable)),
-      input: cableName(to),
-    });
-  };
-
   // The cable in the hand is one more, which is nowhere while there is none.
   const held = derived(patching.drag, (drag) => {
     if (!drag) return undefined;
@@ -142,6 +129,24 @@ export const createCaseFront = (props: CaseFrontProps & Around) => {
     const { anchor, over, pointer } = drag;
     return { a: locate(anchor), b: over ? locate(over) : pointer };
   });
+  const loose = createSwing(held);
+
+  const drawn = (cable: CablePatch) => {
+    const { from, to } = cable;
+    const ends = derived(combined([moved]), () =>
+      there(from) && there(to) ? { a: locate(from), b: locate(to) } : undefined,
+    );
+
+    return Cable({
+      ends,
+      // One just let go of onto its jacks swings on from the hand.
+      swing: createSwing(ends, loose.handOn(ends())),
+      color: derived(cableColor, (usual) => cable.color ?? usual),
+      selected: derived(picked, (current) => current === cable),
+      faded: derived(spot, (current) => !isLit(current, cable)),
+      input: cableName(to),
+    });
+  };
 
   /** The modules and the cables, to lie in a case. */
   const front = () => html`
@@ -163,7 +168,7 @@ export const createCaseFront = (props: CaseFrontProps & Around) => {
       }),
     )}
     ${$each(derived(cables, (all) => [...all])).$as(drawn)}
-    ${Cable({ ends: held, color: cableColor })}
+    ${Cable({ ends: held, color: cableColor, swing: loose })}
   `;
 
   return { front, follows, spot, probing };
