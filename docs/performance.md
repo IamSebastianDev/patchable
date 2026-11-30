@@ -25,19 +25,20 @@ in the Patch panel.
 
 ## Where it stands
 
-2026-11-30, commit `dd38064`, Chrome 158, on battery, two runs.
+2026-11-30, commit `c9df399`, Chrome 158, on mains power, two runs.
 
-| Patch | Audio work per block | Audio     | In view   | At 100%     |
-| ----- | -------------------- | --------- | --------- | ----------- |
-| 50    | 1.4 ms               | clean     | 75–84 fps | 101–118 fps |
-| 100   | 2.75 ms              | drops out | 30 fps    | 45–54 fps   |
+| Patch | Audio work per block | Audio               | In view   | At 100%     |
+| ----- | -------------------- | ------------------- | --------- | ----------- |
+| 50    | 1.25 ms              | clean               | 77–84 fps | 100–119 fps |
+| 100   | 2.5 ms               | occasional dropouts | 30–31 fps | 43–50 fps   |
 
-50 modules pass. 100 modules still fail on audio, by a little, and only just make
-their frame rate.
+50 modules pass. 100 modules keep real time but are not quite clean, with little
+to spare, and only just make their frame rate.
 
 Known costs, for whoever takes this up: lamp signals are about 1 ms of audio work
 on an 81 module patch, and when powered the page spends most of its time on the
 layers the lamps have.
 
-Reading `sampleRate` is slow inside an audio processor, so a processor reads it
-once a block, not once a sample.
+Reading `sampleRate` from the audio thread's global scope is slow, so the shared
+processor wrapper reads it once for all. A processor that registers itself must
+not read it sample by sample.
