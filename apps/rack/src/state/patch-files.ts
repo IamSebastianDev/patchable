@@ -1,24 +1,22 @@
 import { combined, derived } from '@grainular/grains';
 import { grundtonPower } from '@patchable/modules';
-import type { ModuleSpec } from '@patchable/spec';
-import type { PatchFiles } from '@patchable/ui';
+import { announce, type PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
 import { clouds } from '../patch/clouds.js';
 import { generative } from '../patch/generative.js';
 import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
+import { foundHere } from '../share/found-here.js';
 import { patchLink } from '../share/patch-link.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
 import { fromKept } from './from-kept.js';
 import { incoming } from './incoming.js';
-import { library } from './library.js';
-import { mayRun } from './may-run.js';
+import { choices as offered } from './choices.js';
 import { rack } from './rack.js';
 import { samples } from './samples.js';
 import { session, unsaved } from './session.js';
-import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
 /**
@@ -67,7 +65,9 @@ const onOpen: PatchFiles['onOpen'] = (id) => {
 const written = () => {
   const current = saved.patches().find((patch) => patch.id === session().patch);
   const patch = rack.patch();
-  const modules = Object.fromEntries(patch.modules.map(({ source = '', spec }) => [source, spec]));
+  const modules = Object.fromEntries(
+    patch.modules.map(({ source = '', spec }) => [source, spec.name]),
+  );
 
   return { name: current?.name ?? 'Patch', rack: toKept(patch), modules };
 };
@@ -104,26 +104,17 @@ const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sound
       .map(([id, sound]) => samples.add(soundFromText(sound), id)),
   );
 
-/**
- * Where an imported module is to be had from here. One that is not known goes
- * into the library, so that it is still there after a reload.
- */
-const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
-  if (specOf(source)) return [source, source] as const;
-
-  // What a built-in or a folder goes by is not to be taken in the library.
-  const id = /^(builtin|folder):/.test(source) ? undefined : source;
-  return [source, await library.save({ id, spec })] as const;
-};
+/** Says which modules a patch asked for that are not here. */
+const sayMissing = (missing: readonly string[]) =>
+  void announce({
+    caption: 'Modules missing',
+    message: `Not here, so left out: ${missing.join(', ')}. Add them to your modules, then open the patch again.`,
+  });
 
 /** Puts the patch in a file into the rack, or says why not. */
 const onImport: PatchFiles['onImport'] = async (text) => {
   const read = readPatchFile(text);
-  if (!read) return 'That is not a patch, or holds a module that is broken.';
-
-  // Only what is not to be had here is taken, and so only that can bring code.
-  const brought = [...read.modules].flatMap(([source, spec]) => (specOf(source) ? [] : [spec]));
-  if (!(await mayRun(brought))) return 'Not opened, as its code was not allowed to run.';
+  if (!read) return 'That is not a patch.';
 
   try {
     await takeSounds(read.sounds);
@@ -131,15 +122,15 @@ const onImport: PatchFiles['onImport'] = async (text) => {
     return 'A sound in that file is broken.';
   }
 
-  const sources = new Map(await Promise.all([...read.modules].map(adopt)));
-  const modules = read.rack.modules.map((module) => ({
-    ...module,
-    source: sources.get(module.source) ?? module.source,
-  }));
-
-  rack.replace(fromKept({ ...read.rack, modules }));
+  const { rack: kept, missing } = foundHere({
+    rack: read.rack,
+    names: read.modules,
+    here: offered(),
+  });
+  rack.replace(fromKept(kept));
   // Not saved anywhere here yet, which it says.
   session.set({ patch: undefined, saved: '' });
+  if (missing.length > 0) sayMissing(missing);
   return undefined;
 };
 

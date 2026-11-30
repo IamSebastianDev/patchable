@@ -1,5 +1,3 @@
-import { manifests } from '@patchable/nodes';
-import { createValidator, type ModuleSpec, upgradeSpec } from '@patchable/spec';
 import * as v from 'valibot';
 import type { SoundText } from '@patchable/rack';
 import { type KeptRack, RackSchema } from './rack-schema.js';
@@ -7,25 +5,24 @@ import { type KeptRack, RackSchema } from './rack-schema.js';
 const SoundSchema = v.object({ name: v.string(), rate: v.number(), data: v.string() });
 
 /**
- * A patch as a file. It carries the specs of its modules, by source, and the
- * sounds they play, so that it opens where some of them are not to be had.
+ * A patch as a file. It names its modules and does not carry them: whoever opens
+ * it has them or goes without. It does carry the sounds they play.
  */
 const PatchFileSchema = v.object({
   patchable: v.literal('patch'),
-  version: v.literal(1),
+  version: v.literal(2),
   name: v.string(),
   rack: RackSchema,
-  modules: v.record(v.string(), v.unknown()),
+  // What each module of the rack is called, by its source.
+  modules: v.record(v.string(), v.string()),
   // The sounds its samplers play, by what the rack knows them by.
   sounds: v.optional(v.record(v.string(), SoundSchema)),
 });
 
-const validate = createValidator(manifests);
-
 type Written = {
   readonly name: string;
   readonly rack: KeptRack;
-  readonly modules: Readonly<Record<string, ModuleSpec>>;
+  readonly modules: Readonly<Record<string, string>>;
   readonly sounds?: Readonly<Record<string, SoundText>>;
 };
 
@@ -38,7 +35,7 @@ const slug = (name: string) =>
 
 export const patchFile = ({ name, rack, modules, sounds = {} }: Written) => {
   const carried = Object.keys(sounds).length > 0 ? { sounds } : {};
-  const file = { patchable: 'patch', version: 1, name, rack, modules, ...carried };
+  const file = { patchable: 'patch', version: 2, name, rack, modules, ...carried };
 
   return { name: `${slug(name)}.patch.json`, text: `${JSON.stringify(file, null, 2)}\n` };
 };
@@ -53,20 +50,13 @@ const parse = (text: string) => {
 
 /**
  * The boundary for patch files: what comes back can be trusted, and nothing comes
- * back for a file that is not a patch or holds a module that is not one.
+ * back for a file that is not a patch.
  */
 export const readPatchFile = (text: string) => {
   const read = parse(text);
   if (!read?.success) return undefined;
 
-  const checked = Object.entries(read.output.modules).map(
-    ([source, spec]) => [source, validate(upgradeSpec(spec))] as const,
-  );
-  const modules = new Map(
-    checked.flatMap(([source, result]) => (result.ok ? [[source, result.spec] as const] : [])),
-  );
+  const { rack, modules, sounds = {} } = read.output;
 
-  const { rack, sounds = {} } = read.output;
-
-  return modules.size === checked.length ? { rack, modules, sounds } : undefined;
+  return { rack, modules, sounds };
 };

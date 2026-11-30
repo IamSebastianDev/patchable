@@ -9,13 +9,9 @@ type Linked = Parameters<typeof patchFile>[0] & {
   readonly origin: string;
 };
 
-/**
- * A link that holds a patch, as its file would be but for the sounds. Built-in
- * modules go by name, as whoever opens it has them; only the others are carried.
- */
+/** A link that holds a patch, as its file would be but for the sounds. */
 export const patchLink = async ({ origin, name, rack, modules }: Linked) => {
-  const carried = Object.entries(modules).filter(([source]) => !source.startsWith('builtin:'));
-  const { text } = patchFile({ name, rack, modules: Object.fromEntries(carried) });
+  const { text } = patchFile({ name, rack, modules });
 
   return `${origin}/${LINK}${await packText(text)}`;
 };
