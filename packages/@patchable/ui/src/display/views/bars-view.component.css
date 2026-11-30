@@ -9,8 +9,3 @@
 [data-style='lcd'] .bars {
   fill: var(--color-lcd-ink);
 }
-
-/* Print has no light: its glass is a block of ink. */
-[data-finish='print'] [data-style='glass'] .bars {
-  fill: var(--color-panel);
-}

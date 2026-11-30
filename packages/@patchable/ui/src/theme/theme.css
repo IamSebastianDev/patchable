@@ -14,8 +14,6 @@
 @import './colors.css';
 @import './screws.css';
 @import './finishes/machined.css';
-@import './finishes/print.css';
-@import './finishes/lit.css';
 @import './finishes/gilt.css';
 @import './finishes/porcelain.css';
 @import './lights.css';
@@ -49,10 +47,6 @@
   /* Panel lettering is smaller than anything on Tailwind's own scale. */
   --text-label: 9px;
   --text-title: 13px;
-
-  /* The big title of a printed panel. */
-  --font-poster: 'Helvetica Neue', Arial, sans-serif;
-  --text-poster: 18px;
 
   /* What a finish lights things with, and what it shadows them with. */
   --color-light: #ffffff;

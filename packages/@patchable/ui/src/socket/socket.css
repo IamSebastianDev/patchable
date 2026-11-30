@@ -366,17 +366,3 @@
     );
   }
 }
-
-/* Printed rather than fitted: no shadows, and the metal is one flat ink. */
-[data-finish='print'] .socket {
-  --shadow: none;
-  --face: linear-gradient(currentColor, currentColor);
-
-  &::before {
-    display: none;
-  }
-}
-
-[data-finish='print'] .socket[data-socket='audio'] .socket-body {
-  background: var(--color-panel);
-}

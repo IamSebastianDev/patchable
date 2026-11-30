@@ -10,7 +10,7 @@ import { memoryPatches } from '../fixtures/patch-files.js';
 const spec: ModuleSpec = {
   name: 'Poster',
   color: 'bone',
-  finish: 'print',
+  finish: 'porcelain',
   controls: [
     { id: 'level', kind: 'slider', min: 0, max: 1, default: 0.25, size: 90 },
     { id: 'sun', kind: 'decal', shape: 'circle', x: 30, y: 200, size: 40, color: 'signal' },
@@ -80,7 +80,7 @@ test('draws a module in a rack as it was designed', () => {
   const find = (selector: string) => host.querySelector<HTMLElement>(selector)!;
   const panel = find('[data-module="one"]');
 
-  expect([panel.dataset['color'], panel.dataset['finish']]).toEqual(['bone', 'print']);
+  expect([panel.dataset['color'], panel.dataset['finish']]).toEqual(['bone', 'porcelain']);
   expect(find('[data-part="slider-track"]').offsetHeight).toBe(90);
   expect(find('[data-part="decal"]').style.width).toBe('40px');
   expect(find('[data-part="picture"]').style.rotate).toBe('15deg');

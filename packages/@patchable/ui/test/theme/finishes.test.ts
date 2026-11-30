@@ -19,25 +19,16 @@ test('leaves a panel plain without that finish', () => {
   expect(getComputedStyle(panel).backgroundImage).toBe('none');
 });
 
-test('lights up a lit jack once a cable is in it', () => {
-  const { find, jack } = mountRack();
-  find('[data-module="vco"]').dataset['finish'] = 'lit';
-  find('[data-module="out"]').dataset['finish'] = 'lit';
-  const glow = (module: string, id: string) =>
-    getComputedStyle(jack(module, id).querySelector('.jack-socket')!).boxShadow;
-
-  expect([glow('out', 'l') === 'none', glow('out', 'r')]).toEqual([false, 'none']);
-});
-
-test('prints a panel picked as print, which undo takes back', async () => {
+test('draws a panel picked as porcelain in white, which undo takes back', async () => {
   const { editor, find } = mountWorkshop();
-  await expect.poll(() => find('[data-finish-pick="print"]')).toBeTruthy();
-  const title = () => getComputedStyle(find('[data-part="panel-title"]'));
+  await expect.poll(() => find('[data-finish-pick="porcelain"]')).toBeTruthy();
+  const panel = () => getComputedStyle(find('section[data-module]')).backgroundColor;
+  const before = panel();
 
-  find('[data-finish-pick="print"]').click();
+  find('[data-finish-pick="porcelain"]').click();
 
-  expect(editor.spec().finish).toBe('print');
-  expect([title().textAlign, title().fontSize]).toEqual(['left', '18px']);
+  expect(editor.spec().finish).toBe('porcelain');
+  await expect.poll(panel).toBe('rgb(238, 235, 228)');
   editor.undo();
-  expect(title().textAlign).toBe('center');
+  await expect.poll(panel).toBe(before);
 });

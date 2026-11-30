@@ -29,8 +29,3 @@
     @apply stroke-screen-b;
   }
 }
-
-/* Print has no light: its glass is a block of ink. */
-[data-finish='print'] .traces .traces-a {
-  stroke: var(--color-panel);
-}

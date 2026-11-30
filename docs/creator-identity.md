@@ -39,7 +39,7 @@ move to Grundton or TNY.
 | A new colour name   | `packages/@patchable/spec/src/look/colors.ts`, `ui/src/theme/colors.css` | Yes       |
 
 Try as much as you can in the workshop first. Existing finishes are `machined`,
-`print`, `gilt`, `porcelain` and `lit` (still plain). A custom mark can start as an
+`gilt` and `porcelain`. A custom mark can start as an
 `image` or a `line` before it earns a decal shape of its own.
 
 ## Adding a finish

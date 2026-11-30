@@ -88,13 +88,9 @@
 }
 
 /*
- * A switch's lever is bare metal or ink in some finishes, so a picked colour has
- * to be put on its tip. Lit still shines when it is on.
+ * A switch's lever is bare metal in some finishes, so a picked colour has to be
+ * put on its tip.
  */
 [data-finish] [data-cap]:not([data-cap='']) .switch .switch-tip {
   background: radial-gradient(circle at 35% 30%, var(--color-knob-highlight), var(--color-knob));
-}
-
-[data-finish='lit'] [data-cap]:not([data-cap='']) .switch[data-on='true'] .switch-tip {
-  background: var(--color-glow);
 }

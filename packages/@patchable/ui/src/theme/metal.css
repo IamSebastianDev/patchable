@@ -20,17 +20,3 @@
   --metal: #c3a262;
   --metal-dark: #7d6537;
 }
-
-/* Flat ink. */
-[data-finish='print'] :is(.jack-socket, .socket) {
-  --metal-light: currentColor;
-  --metal: currentColor;
-  --metal-dark: currentColor;
-}
-
-/* Dark, to leave the light to what is lit. */
-[data-finish='lit'] :is(.jack-socket, .socket) {
-  --metal-light: var(--color-jack-shade);
-  --metal: var(--color-jack-ring);
-  --metal-dark: var(--color-knob-edge);
-}

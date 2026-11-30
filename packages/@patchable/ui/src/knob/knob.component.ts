@@ -8,7 +8,6 @@ import { turnable } from './turnable.directive.js';
 import type { Lamp } from '../control/lamp.js';
 import './knob.component.css';
 import './knob-styles.css';
-import { KnobRing } from './knob-ring.component.js';
 import { controlSizes } from '../layout/control-sizes.js';
 
 type KnobProps = {
@@ -60,7 +59,6 @@ export const Knob = (props: KnobProps) => {
         ${turnable(turning)}
         ${on('dblclick', () => value.set(initial()))}
       >
-        ${KnobRing()}
         <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>

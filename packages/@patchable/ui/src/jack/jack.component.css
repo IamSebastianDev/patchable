@@ -143,8 +143,3 @@
   --metal-dark: var(--color-jack-ring);
   --groove: transparent;
 }
-
-/* Printed: the teeth are cut out of the ink to the panel. */
-[data-finish='print'] .jack[data-style='knurled'] .jack-socket.jack-socket {
-  --metal-dark: var(--color-panel);
-}

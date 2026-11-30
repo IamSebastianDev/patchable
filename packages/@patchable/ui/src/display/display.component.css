@@ -12,13 +12,6 @@
     0 0 0 1px color-mix(in srgb, var(--color-light) 18%, transparent);
 }
 
-/* Print has no light: ink on a block of the lettering's colour. */
-[data-finish='print'] .display {
-  background: var(--color-panel-ink);
-  color: var(--color-panel);
-  box-shadow: 3px 3px 0 var(--color-art);
-}
-
 /*
  * A liquid crystal panel takes no light of the module's: dark ink on its own
  * ground, in every finish.

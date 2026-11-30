@@ -187,7 +187,7 @@
   }
 }
 
-/* The insert: brushed metal when machined, the second ink in print, a lamp when lit. */
+/* The insert: brushed metal when machined. */
 [data-finish='machined'] .knob[data-style='cap'] .knob-body {
   background: linear-gradient(
     135deg,
@@ -195,57 +195,4 @@
     var(--color-jack) 45%,
     var(--color-jack-shade)
   );
-}
-
-[data-finish='print'] .knob[data-style='cap'] {
-  & .knob-dial {
-    border: 0;
-    background: var(--color-knob);
-  }
-
-  & .knob-body {
-    background: var(--color-art);
-    box-shadow: none;
-  }
-}
-
-[data-finish='lit'] .knob[data-style='cap'] .knob-body {
-  background: var(--color-glow);
-}
-
-/* Print is flat ink, off its second colour. */
-[data-finish='print'] .knob[data-style='skirted'] {
-  & .knob-dial {
-    border: calc(var(--knob) * 0.06) solid var(--color-knob);
-    background: var(--color-panel);
-  }
-
-  & .knob-body {
-    inset: 11%;
-    background: var(--color-knob);
-  }
-
-  & .knob-pointer {
-    inset: 11%;
-
-    &::after {
-      height: 44%;
-    }
-  }
-}
-
-[data-finish='print'] .knob[data-style='pointer'] {
-  & .knob-dial {
-    box-shadow: none;
-
-    &::before {
-      background: var(--color-art);
-      box-shadow: none;
-      translate: calc(var(--knob) * 0.09) calc(var(--knob) * 0.09);
-    }
-  }
-
-  & .knob-body {
-    background: var(--color-knob);
-  }
 }

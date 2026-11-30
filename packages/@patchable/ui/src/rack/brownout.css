@@ -4,9 +4,7 @@
  */
 @reference '../theme/theme.css';
 
-[data-brownout='true'] .led-lamp::after,
-[data-brownout='true'] [data-finish='lit'] .knob-ring-light,
-[data-brownout='true'] [data-finish='lit'] .slider-track::after {
+[data-brownout='true'] .led-lamp::after {
   animation: brownout 1.3s linear infinite;
 }
 

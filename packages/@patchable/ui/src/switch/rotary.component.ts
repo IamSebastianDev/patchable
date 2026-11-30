@@ -6,7 +6,6 @@ import { sizedStyle } from '../shared/sized-style.js';
 import '../knob/knob.component.css';
 import '../knob/knob-styles.css';
 import type { KnobStyle } from '@patchable/spec';
-import { KnobRing } from '../knob/knob-ring.component.js';
 import { OptionPopover } from './option-popover.component.js';
 
 type Props = {
@@ -75,7 +74,6 @@ export const Rotary = (props: Props) => {
         style="${rotation}"
         ${turn}
       >
-        ${KnobRing()}
         <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>

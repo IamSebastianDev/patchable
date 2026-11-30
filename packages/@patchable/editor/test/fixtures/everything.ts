@@ -9,7 +9,7 @@ export const everything: ModuleSpec = {
   tags: ['vca', 'low pass'],
   hp: 12,
   color: 'moss',
-  finish: 'print',
+  finish: 'porcelain',
   controls: [
     {
       id: 'tune',
