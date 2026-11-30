@@ -13,6 +13,10 @@ type Source = {
 /**
  * Writes the source of a processor: what they all share, around what one does.
  * It runs until it is told to stop.
+ *
+ * The audio thread's `sampleRate` is slow to ask for, and processors ask sample
+ * by sample. It never changes, so it is asked once here, and the name stands for
+ * that in all that follows.
  */
 export const processorSource = ({
   name,
@@ -21,6 +25,8 @@ export const processorSource = ({
   block,
   hear = '',
 }: Source) => `
+const sampleRate = globalThis.sampleRate;
+
 registerProcessor('${name}', class extends AudioWorkletProcessor {
   static get parameterDescriptors() {
     return Object.entries(${JSON.stringify(parameters)}).map(([name, defaultValue]) =>

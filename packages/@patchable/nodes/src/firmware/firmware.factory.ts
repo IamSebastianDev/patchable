@@ -27,8 +27,8 @@ const BARS = 64;
  * The loop over the samples is most of what a small program costs, so what stays
  * the same for a block is looked up ahead of it: the channel each input reads,
  * silence for one with nothing on it, the channel each output writes, and the
- * sample rate, which is slow to ask the audio thread for. A rack runs dozens of
- * these on that one thread.
+ * sample rate, which handed on from outside the block costs a little each time.
+ * A rack runs dozens of these on the one audio thread.
  */
 const source = processorSource({
   name: NAME,
