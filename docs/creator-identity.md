@@ -24,7 +24,7 @@ Decide these before drawing anything. One sentence each is enough.
 
 Make Klang is parked until it gets an identity of its own. Its modules keep
 `creator: 'Make Klang'` and their `MK ` names until then, apart from those that
-move to Grundton.
+move to Grundton or TNY.
 
 ## Where each decision lives
 
