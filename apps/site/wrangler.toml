@@ -1,0 +1,13 @@
+name = "patchable-site"
+compatibility_date = "2026-11-30"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "patchable.cv"
+custom_domain = true
+
+[assets]
+directory = "./dist"
+html_handling = "drop-trailing-slash"
+not_found_handling = "404-page"
