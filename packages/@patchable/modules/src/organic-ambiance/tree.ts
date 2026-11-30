@@ -74,8 +74,8 @@ const twigs = limbs.flatMap(twigsOf).filter(({ to }) => clear(to));
 /** The wood of a limb: up one side of it and back down the other. */
 const wood = (limb: Limb) => {
   const sides = [1, -1].map((side) =>
-    Array.from({ length: 9 }, (_, index) => {
-      const t = index / 8;
+    Array.from({ length: 17 }, (_, index) => {
+      const t = index / 16;
       const { at, heading } = along(limb, t);
 
       return off(at, heading + (side * Math.PI) / 2, mix(limb.thick, limb.thin, t) / 2);
@@ -126,26 +126,29 @@ const leaves = [...limbs, ...twigs].flatMap(leavesOf).reduce<readonly Leaf[]>((g
   return room && clear(centre) ? grown.concat(leaf) : grown;
 }, []);
 
-/* The trunk runs off the panel's bottom edge, at 380, spreading as it gets there. */
-const trunk: Limb = {
-  from: point(120, 381),
-  bend: point(117, 340),
-  to: point(120, 298),
-  thick: 19,
-  thin: 12,
-};
-// Wound the way the wood is, or the two would cancel where they overlap.
-const roots = 'M 145 381 Q 128 377 128 350 L 112 350 Q 112 377 96 381 Z';
+/*
+ * The trunk is one outline, so that it is smooth: it runs off the panel's bottom
+ * edge, at 380, and ends where the sides of the outer limbs carry on from it. It is
+ * wound the way the limbs are, or the two would cancel where they overlap.
+ */
+const trunk = [
+  'M 147 381 C 133 376 128 364 128 348 C 128 336 126.5 324 126.7 313.6',
+  'L 120 300 L 113.3 313.4 C 113.5 324 111.5 336 111.5 348 C 111.5 364 106 376 92 381 Z',
+].join(' ');
+
+/** The line up the heart of the trunk. */
+const heart = 'M 120 381 Q 117 340 120 300';
 
 const blades = leaves.map(blade).join(' ');
 
 export const tree = {
   /** All of it, to be filled. */
-  shape: [roots, ...[trunk, ...limbs, ...twigs].map(wood), blades].join(' '),
+  shape: [trunk, ...[...limbs, ...twigs].map(wood), blades].join(' '),
   /** The leaves alone, to be outlined. */
   leaves: blades,
   /** A line up the heart of the trunk and each limb. */
-  grain: [trunk, ...limbs]
-    .map(({ from, bend, to }) => `M ${write(from)} Q ${write(bend)} ${write(to)}`)
-    .join(' '),
+  grain: [
+    heart,
+    ...limbs.map(({ from, bend, to }) => `M ${write(from)} Q ${write(bend)} ${write(to)}`),
+  ].join(' '),
 };
