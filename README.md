@@ -65,3 +65,9 @@ each file with the same reader the workshop uses.
 npm run build
 npm run dev -w apps/gallery   # http://localhost:5180
 ```
+
+## Licence
+
+Patchable is [MIT licensed](LICENSE). The bundled sounds and fonts keep their own terms, listed in
+[the sound credits](apps/rack/src/sounds/CREDITS.md) and
+[the font credits](packages/@patchable/ui/src/theme/CREDITS.md).
