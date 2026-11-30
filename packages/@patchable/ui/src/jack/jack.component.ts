@@ -5,6 +5,7 @@ import { floating } from '../shared/floating.directive.js';
 import './jack.component.css';
 
 type JackProps = {
+  readonly name: Grain<string>;
   readonly dir: 'in' | 'out';
   /** Which jack of which module this is, for whoever drops a cable on it. */
   readonly module: string;
@@ -30,6 +31,7 @@ const plain = grain<JackStyle | undefined>(undefined);
 export const Jack = (props: JackProps) => {
   const {
     dir,
+    name,
     module,
     jack,
     style,
@@ -54,6 +56,7 @@ export const Jack = (props: JackProps) => {
       style="${style}"
       ${behaviour}
     >
+      <span class="sr-only">${name} ${dir === 'in' ? 'input' : 'output'}</span>
       <span class="jack-socket"></span>
       <span class="jack-tip" popover="manual" data-part="jack-tip" data-axis="inline" ${floating}>
         <span class="jack-tip-text">${tip}</span>

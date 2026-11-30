@@ -6,6 +6,7 @@ import type { Lamp } from '../control/lamp.js';
 import './button.component.css';
 
 type ButtonProps = ButtonHandling & {
+  readonly name: Grain<string>;
   /** Where on the panel it sits, as `left` and `top`. */
   readonly style: Grain<string>;
   readonly shape: Grain<'round' | 'square' | undefined>;
@@ -20,7 +21,7 @@ const comes = { round: 32, square: 24 };
 
 /** A round cap in a collar, or a square pad, centred on its place. */
 export const Button = (props: ButtonProps) => {
-  const { down, style, shape, size, lamp } = props;
+  const { name, down, style, shape, size, lamp } = props;
   // Scaled as a whole, so that it keeps the proportions each finish gives it.
   const placed = derived(combined([style, shape, size]), ([at, chosen, across]) =>
     across ? `${at}; scale: ${across / comes[chosen || 'round']}` : at,
@@ -38,6 +39,7 @@ export const Button = (props: ButtonProps) => {
       style="${placed}"
       ${pushable(props)}
     >
+      <span class="sr-only">${name}</span>
       <span class="push-cap">
         ${
           lamp

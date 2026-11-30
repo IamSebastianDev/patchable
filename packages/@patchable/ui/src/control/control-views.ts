@@ -38,11 +38,18 @@ export type ViewProps<K extends Kind = Kind> = {
   readonly host: ControlHost;
 };
 
+const controlName = ({ name, id }: Pick<ModelBy['knob'], 'name' | 'id'>) =>
+  derived(
+    combined([name, id]),
+    ([label, fallback]) => label?.trim() || fallback.replaceAll(/[_-]+/g, ' '),
+  );
+
 /** Knobs and sliders hold the same kind of value, and differ in how it is drawn. */
 const ranged = ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
   const { min, max, curve, size, format } = control;
 
   return {
+    name: controlName(control),
     value: host.value(control),
     range: derived(combined([min, max, curve, format]), ([low, high, bend, shown]) => ({
       min: low,
@@ -66,6 +73,7 @@ const slider = (props: ViewProps<'slider'>) =>
 const jack = ({ control, at, host }: ViewProps<'jack'>) =>
   Jack({
     dir: control.dir(),
+    name: controlName(control),
     module: host.module,
     jack: control.id,
     style: positionStyle(at),
@@ -147,12 +155,13 @@ const socket = ({ control: { type, turn, color }, at }: ViewProps<'socket'>) =>
 const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   const handling = host.toggle(control);
   const style = positionStyle(at);
+  const name = controlName(control);
   const named = { ...handling, options: control.options, labels: control.labels, style };
   // What each appearance is drawn as; a toggle is what a switch is anyway.
   const drawn = {
-    toggle: () => Switch({ ...handling, style }),
-    rocker: () => Rocker({ ...handling, style }),
-    rotary: () => Rotary({ ...named, look: control.style, size: control.size }),
+    toggle: () => Switch({ ...handling, style, name }),
+    rocker: () => Rocker({ ...handling, style, name }),
+    rotary: () => Rotary({ ...named, name, look: control.style, size: control.size }),
     leds: () => LedGroup(named),
   };
 
@@ -164,6 +173,7 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
 const button = ({ control, at, host }: ViewProps<'button'>) =>
   Button({
     ...host.push(control),
+    name: controlName(control),
     lamp: host.lamp?.(control),
     shape: control.shape,
     size: control.size,

@@ -12,6 +12,7 @@ test('turns through discrete options with keys and a drag, or picks one', async 
   mount(
     () =>
       Rotary({
+        name: grain('Waveform'),
         throwAt: position,
         options,
         labels: grain<string[] | undefined>(undefined),

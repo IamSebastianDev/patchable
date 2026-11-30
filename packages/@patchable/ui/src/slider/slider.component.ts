@@ -14,6 +14,7 @@ const capHeights: Readonly<Record<SliderStyle, number>> = { standard: 12, uprigh
 import { controlSizes } from '../layout/control-sizes.js';
 
 type SliderProps = {
+  readonly name: Grain<string>;
   readonly value: WritableGrain<number>;
   readonly range: Grain<Range>;
   /** Where a double click puts it back to. */
@@ -31,7 +32,7 @@ type SliderProps = {
 
 /** A knob laid out straight: the same turning, shown and dragged along a track. */
 export const Slider = (props: SliderProps) => {
-  const { value, range, initial, style, size, format, look, lamp } = props;
+  const { name, value, range, initial, style, size, format, look, lamp } = props;
   const turning = createTurning({ value, range });
   const length = () => size() || controlSizes.slider;
   const shape = () => look() || 'standard';
@@ -59,6 +60,7 @@ export const Slider = (props: SliderProps) => {
         ${turnable(turning, (track) => (length() - capHeights[shape()]) * scaleOf(track))}
         ${on('dblclick', () => value.set(initial()))}
       >
+        <span class="sr-only">${name}</span>
         <span class="slider-cap" style="${position}" data-part="slider-cap">
           ${
             lamp
@@ -72,7 +74,7 @@ export const Slider = (props: SliderProps) => {
           }
         </span>
       </button>
-      ${ValuePopover({ value, range, format, part: 'slider-value' })}
+      ${ValuePopover({ name, value, range, format, part: 'slider-value' })}
     </div>
   `;
 };

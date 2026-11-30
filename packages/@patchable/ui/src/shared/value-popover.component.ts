@@ -7,6 +7,7 @@ import { typedValue } from './typed-value.directive.js';
 import './value-popover.css';
 
 type ValuePopoverProps = {
+  readonly name: Grain<string>;
   readonly value: WritableGrain<number>;
   readonly range: Grain<Range>;
   readonly format: Grain<ValueFormat | undefined>;
@@ -17,8 +18,9 @@ type ValuePopoverProps = {
  * The value of a control, floating by it while it is pointed at or in use, and
  * typed over to set it. It goes inside what it belongs to.
  */
-export const ValuePopover = ({ value, range, format, part }: ValuePopoverProps) => html`
+export const ValuePopover = ({ name, value, range, format, part }: ValuePopoverProps) => html`
   <label class="value-popover" popover="manual" ${floating}>
+    <span class="sr-only">${name}</span>
     <input
       class="value-input"
       type="text"

@@ -9,6 +9,7 @@ import type { KnobStyle } from '@patchable/spec';
 import { OptionPopover } from './option-popover.component.js';
 
 type Props = {
+  readonly name: Grain<string>;
   readonly throwAt: Grain<number>;
   readonly options: Grain<string[]>;
   readonly labels: Grain<string[] | undefined>;
@@ -25,7 +26,7 @@ const unsized = grain<number | undefined>(undefined);
 
 /** A switch with a detent for each option, turned by dragging or arrow keys. */
 export const Rotary = (props: Props) => {
-  const { throwAt, options, labels, select, style, look = plain, size = unsized } = props;
+  const { name, throwAt, options, labels, select, style, look = plain, size = unsized } = props;
   const placed = sizedStyle({ style, size, property: '--knob', fallback: controlSizes.knob });
 
   const index = () => Math.round(throwAt() * Math.max(0, options().length - 1));
@@ -74,10 +75,11 @@ export const Rotary = (props: Props) => {
         style="${rotation}"
         ${turn}
       >
+        <span class="sr-only">${name}</span>
         <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
-      ${OptionPopover({ options, labels, chosen: standing, select, part: 'rotary-value' })}
+      ${OptionPopover({ name, options, labels, chosen: standing, select, part: 'rotary-value' })}
     </div>
   `;
 };
