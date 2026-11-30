@@ -1,5 +1,6 @@
 export { grundtonEnvelope } from './grundton/grundton-envelope.js';
 export { sequencer8x } from './one-u/sequencer-8x.js';
+export { wednesdayRedux } from './wednesday-redux/wednesday-redux.js';
 export { grundtonFilter } from './grundton/grundton-filter.js';
 export { grundtonOut } from './grundton/grundton-out.js';
 export { grundtonNoise } from './grundton/grundton-noise.js';

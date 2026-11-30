@@ -74,6 +74,10 @@ npm run dev -w apps/gallery   # http://localhost:5180
 Copyright (c) 2026 Sebastian Heinz. Patchable is free software under the
 [GNU Affero General Public License](LICENSE), version 3 or later. It comes without any warranty.
 
+Wednesday Redux is a tribute to Tuesday by This is Not Rocket Science, and adapts
+algorithms from its firmware, Copyright (c) 2017 This is not Rocket Science, under
+the MIT licence. The notice is kept in the module's code.
+
 The bundled sounds and fonts keep their own terms, listed in
 [the sound credits](apps/rack/src/sounds/CREDITS.md) and
 [the font credits](packages/@patchable/ui/src/theme/CREDITS.md).

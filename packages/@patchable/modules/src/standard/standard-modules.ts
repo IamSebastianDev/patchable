@@ -1,6 +1,7 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
 import { sequencer8x } from '../one-u/sequencer-8x.js';
+import { wednesdayRedux } from '../wednesday-redux/wednesday-redux.js';
 import { oneUMult } from '../one-u/one-u-mult.js';
 import { oneUAtt } from '../one-u/one-u-att.js';
 import { oneURnd } from '../one-u/one-u-rnd.js';
@@ -50,6 +51,7 @@ export const standardModules: readonly ModuleSpec[] = [
   weaves,
   mkCode,
   grundtonSequencer,
+  wednesdayRedux,
   sequencer8x,
   grundtonClock,
   grundtonLfo,
