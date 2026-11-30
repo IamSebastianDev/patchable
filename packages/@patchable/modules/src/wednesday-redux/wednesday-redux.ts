@@ -223,7 +223,7 @@ const values = ['x', 'y', 'density', 'tempo', 'way', 'scale', 'ticks', 'beats'];
  */
 export const wednesdayRedux: ModuleSpec = withParts(parts)({
   name: 'Wednesday Redux',
-  creator: 'Patchable',
+  creator: 'Rocket to the Moon',
   description:
     'Generative sequencer, a tribute to Tuesday by This is Not Rocket Science, with algorithms adapted from its open firmware.',
   label: '',
