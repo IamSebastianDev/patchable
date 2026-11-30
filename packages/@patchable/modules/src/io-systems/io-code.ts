@@ -55,11 +55,11 @@ const jacks = [
 ] as const;
 
 /** A module to write: open it in the workshop, where its code is under the stage. */
-export const mkCode: ModuleSpec = withParts(parts)({
-  name: 'MK CODE',
-  creator: 'Make Klang',
+export const ioCode: ModuleSpec = withParts(parts)({
+  name: 'IO Code',
+  creator: 'IO Systems',
   description: 'A voice you write: its sound is code, edited in the workshop.',
-  label: 'MK CODE',
+  label: 'IO CODE',
   category: 'Sources',
   tags: ['dsp', 'code'],
   hp: 8,

@@ -15,9 +15,9 @@ import { pebbles } from './pebbles.js';
 import { mists } from './mists.js';
 import { knots } from './knots.js';
 import { drizzle } from './drizzle.js';
-import { mkCode } from './mk-code.js';
+import { ioCode } from '../io-systems/io-code.js';
 import { grundtonDelay } from '../grundton/grundton-delay.js';
-import { mkDrum } from './mk-drum.js';
+import { grundtonDrum } from '../grundton/grundton-drum.js';
 import { grundtonFilter } from '../grundton/grundton-filter.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
 import { grundtonMidi } from '../grundton/grundton-midi.js';
@@ -32,7 +32,6 @@ import { grundtonScope } from '../grundton/grundton-scope.js';
 import { grundtonSequencer } from '../grundton/grundton-sequencer.js';
 import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { mkSwell } from './mk-swell.js';
-import { mkTape } from './mk-tape.js';
 import { grundtonReverb } from '../grundton/grundton-reverb.js';
 import { grundtonAmp } from '../grundton/grundton-amp.js';
 import { tnyMult } from '../tny/tny-mult.js';
@@ -49,7 +48,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonMidi,
   grundtonOscillator,
   weaves,
-  mkCode,
+  ioCode,
   grundtonSequencer,
   wednesdayRedux,
   sequencer8x,
@@ -58,7 +57,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mkSwell,
   grundtonNoise,
   grundtonSampler,
-  mkDrum,
+  grundtonDrum,
   grundtonFilter,
   wakes,
   grundtonEnvelope,
@@ -66,7 +65,6 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonMixer,
   grundtonAttenuverter,
   grundtonDelay,
-  mkTape,
   grundtonReverb,
   chimes,
   pebbles,

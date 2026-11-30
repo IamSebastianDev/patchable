@@ -1,11 +1,11 @@
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkDrum } from '../../src/standard/mk-drum.js';
+import { grundtonDrum } from '../../src/grundton/grundton-drum.js';
 
 /** A quarter of a second of the module, with its trigger held from the start. */
 const hit = async (sound: number, pressed = true) => {
   const context = new OfflineAudioContext(1, 12_000, 48_000);
-  const module = instantiate(mkDrum, context);
+  const module = instantiate(grundtonDrum, context);
   module.connect('out', context.destination);
   module.set('sound', sound);
   module.set('hit', Number(pressed));

@@ -2,7 +2,7 @@ import {
   grundtonEnvelope,
   grundtonClock,
   grundtonDelay,
-  mkDrum,
+  grundtonDrum,
   grundtonFilter,
   grundtonOut,
   grundtonMixer,
@@ -37,7 +37,7 @@ const backbeat = Object.fromEntries(
   notes.map((_, index) => [`on${index + 1}`, index === 2 || index === 6 ? 1 : 0]),
 );
 
-/** Which of MK DRUM's sounds is which. */
+/** Which of Grundton Drum's sounds is which. */
 const KICK = 0;
 const HAT = 2;
 const CLAP = 4;
@@ -111,9 +111,9 @@ export const acid: RackPatch = {
     }),
 
     mounted({ id: 'power2', spec: grundtonPower, x: 0, row: 2 }),
-    mounted({ id: 'kick', spec: mkDrum, x: 6, row: 2, values: { sound: KICK, decay: 1.5 } }),
-    mounted({ id: 'hat', spec: mkDrum, x: 14, row: 2, values: { sound: HAT, decay: 0.8 } }),
-    mounted({ id: 'clap', spec: mkDrum, x: 22, row: 2, values: { sound: CLAP } }),
+    mounted({ id: 'kick', spec: grundtonDrum, x: 6, row: 2, values: { sound: KICK, decay: 1.5 } }),
+    mounted({ id: 'hat', spec: grundtonDrum, x: 14, row: 2, values: { sound: HAT, decay: 0.8 } }),
+    mounted({ id: 'clap', spec: grundtonDrum, x: 22, row: 2, values: { sound: CLAP } }),
     mounted({ id: 'backbeat', spec: grundtonSequencer, x: 30, row: 2, values: backbeat }),
     mounted({
       id: 'echo',

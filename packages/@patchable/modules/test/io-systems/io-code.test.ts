@@ -1,12 +1,12 @@
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkCode } from '../../src/standard/mk-code.js';
+import { ioCode } from '../../src/io-systems/io-code.js';
 import { offline } from '../fixtures/offline.js';
 
 /** The loudest the first output gets, struck or left alone. */
 const peak = async (strike: boolean) => {
   const context = offline();
-  const module = instantiate(mkCode, context);
+  const module = instantiate(ioCode, context);
   module.connect('out1', context.destination);
   if (strike) module.set('hit', 1);
   await module.ready;
