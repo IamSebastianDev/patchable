@@ -1,7 +1,7 @@
 import { combined, derived } from '@grainular/grains';
 import { grundtonPower } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
-import { approveCode, type PatchFiles } from '@patchable/ui';
+import type { PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
 import { clouds } from '../patch/clouds.js';
@@ -9,16 +9,16 @@ import { generative } from '../patch/generative.js';
 import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
 import { patchLink } from '../share/patch-link.js';
-import { unknownCode } from '../share/unknown-code.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
 import { fromKept } from './from-kept.js';
 import { incoming } from './incoming.js';
 import { library } from './library.js';
+import { mayRun } from './may-run.js';
 import { rack } from './rack.js';
 import { samples } from './samples.js';
 import { session, unsaved } from './session.js';
-import { knownSpecs, specOf } from './spec-of.js';
+import { specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
 /**
@@ -123,10 +123,7 @@ const onImport: PatchFiles['onImport'] = async (text) => {
 
   // Only what is not to be had here is taken, and so only that can bring code.
   const brought = [...read.modules].flatMap(([source, spec]) => (specOf(source) ? [] : [spec]));
-  const code = unknownCode(brought, knownSpecs());
-  if (code.length > 0 && !(await approveCode(code))) {
-    return 'Not opened, as its code was not allowed to run.';
-  }
+  if (!(await mayRun(brought))) return 'Not opened, as its code was not allowed to run.';
 
   try {
     await takeSounds(read.sounds);

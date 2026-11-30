@@ -15,4 +15,6 @@ export type WorkshopProps = {
   readonly onDeleteModule: (id: string) => Promise<void>;
   /** What else holds on to a saved module: patches, or the rack as it is. */
   readonly usedBy: (id: string) => readonly string[];
+  /** Whether the module in a file may be taken in; without it, any is. */
+  readonly mayImport?: (text: string) => Promise<boolean>;
 };

@@ -52,6 +52,21 @@ test('imports a module file and draws it', async () => {
   expect(all('[data-part="panel-title"]')[0]?.textContent?.trim()).toBe('IN');
 });
 
+test('takes in nothing that is not allowed, and keeps what is open', async () => {
+  const asked: string[] = [];
+  const mayImport = async (text: string) => {
+    asked.push(text);
+    return false;
+  };
+  const { part, editor } = mountWorkshop(undefined, { mayImport });
+  const before = editor.model();
+
+  choose(part('import'), JSON.stringify({ ...editor.spec(), name: 'Stranger' }));
+
+  await expect.poll(() => asked).toHaveLength(1);
+  expect(editor.model()).toBe(before);
+});
+
 test('says why a file was refused, and keeps what is open', async () => {
   const { part, editor, all } = mountWorkshop();
   const before = editor.model();

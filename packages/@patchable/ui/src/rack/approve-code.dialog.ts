@@ -12,8 +12,8 @@ export const approveCodeDialog = createDialog<ApproveProps, true>(
   ({ modules }, close) => html`
     <div class="grid min-w-0 gap-4">
       <p class="text-muted text-xs">
-        This patch brings modules with code of their own, which runs in your browser once it is
-        opened. Only allow it if you trust who it is from.
+        What you are opening brings code of its own, which runs in your browser. Only allow it if
+        you trust who it is from.
       </p>
       <div class="grid min-w-0 gap-2">
         ${modules.map(

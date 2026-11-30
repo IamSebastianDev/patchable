@@ -11,7 +11,7 @@ const Refusal = ({ path, message }: Issue) => html`
 `;
 
 /** Modules are kept as files: there is nowhere else for them to live. */
-export const Files = ({ editor, onSave }: WorkshopProps) => {
+export const Files = ({ editor, onSave, mayImport = async () => true }: WorkshopProps) => {
   /** Why the last file was not taken. */
   const refused = grain<Issue[]>([]);
   const broken = derived(editor.issues, (issues) =>
@@ -27,6 +27,8 @@ export const Files = ({ editor, onSave }: WorkshopProps) => {
     const text = await file.text();
     // So that choosing the same file again is a change again.
     target.value = '';
+    // Asked before anything about what is open, which a no leaves untouched.
+    if (!(await mayImport(text))) return;
     if (!(await mayLeave({ editor, onSave }))) return;
 
     const issues = editor.importModule(text);
