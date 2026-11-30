@@ -1,10 +1,11 @@
-import { combined, derived, flattened, type Grain } from '@grainular/grains';
+import { combined, derived, flattened } from '@grainular/grains';
 import { $each, html } from '@grainular/nord';
-import { supplyIn, type CaseSize, type Wiring } from '@patchable/spec';
+import { supplyIn, type CaseSize } from '@patchable/spec';
 import { HP, panelHeight, panelWidth } from '../layout/panel-size.js';
 import type { Point } from '../layout/point.js';
 import type { RackModule } from '../panel/rack-module.js';
 import { caseGeometry } from '../rack/case-geometry.js';
+import type { EditedRack } from '../rack/edited-rack.js';
 import { createPowering } from './create-powering.js';
 import { headerPlaces, inletPlace } from './header-places.js';
 import { ModuleBoard } from './module-board.component.js';
@@ -13,12 +14,10 @@ import { Ribbon } from './ribbon.component.js';
 import { SupplyBoard } from './supply-board.component.js';
 
 type BackViewProps = {
-  readonly modules: Grain<readonly RackModule[]>;
-  /** What is in each header of each supply. */
-  readonly wired: Grain<Wiring>;
-  readonly size: Grain<CaseSize>;
-  readonly onConnect: (module: string, supply: string, header: number) => void;
-  readonly onDisconnect: (module: string) => void;
+  readonly rack: Pick<
+    EditedRack,
+    'modules' | 'wired' | 'size' | 'connectPower' | 'disconnectPower'
+  >;
 };
 
 /** A place on the back of a module, as a place in the case. */
@@ -33,8 +32,9 @@ const inCase = ({ at }: RackModule, { x, y }: Point, size: CaseSize) => {
  * cables from the supplies to what they feed. Modules are not mirrored, so each stays
  * where it is known to be.
  */
-export const BackView = ({ modules, wired, size, onConnect, onDisconnect }: BackViewProps) => {
-  const powering = createPowering({ wired, onConnect, onDisconnect });
+export const BackView = ({ rack }: BackViewProps) => {
+  const { modules, wired, size } = rack;
+  const powering = createPowering(rack);
   /** The header a module's cable is in, if it is in one. */
   const headerOf = (module: string) =>
     Object.entries(wired()).flatMap(([supply, headers]) => {

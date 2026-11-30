@@ -5,6 +5,7 @@ import { expect, test } from 'vitest';
 import { Rack } from '../../src/rack/rack.component.js';
 import { memoryPatches } from '../fixtures/patch-files.js';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
+import { stillRack } from '../fixtures/still-rack.js';
 
 const corner = () => getComputedStyle(lamp()).borderTopLeftRadius;
 
@@ -19,8 +20,6 @@ const slide = (slider: HTMLInputElement, { type, to }: Slide) => {
 const lamp = () => document.querySelector<HTMLElement>('[data-part="led"]')!;
 const glow = () => lamp().style.getPropertyValue('--glow');
 const light = () => getComputedStyle(lamp(), '::after');
-
-const nothing = () => undefined;
 
 type Settings = Omit<Extract<Control, { kind: 'led' }>, 'id' | 'kind'>;
 
@@ -39,50 +38,16 @@ const mountLamp = (settings: Settings) => {
   mount(
     () =>
       Rack({
-        modules: grain([
-          { id: 'one', spec, at: grain({ row: 0, x: 0 }), values: {}, levels: { lamp: level } },
-        ]),
         choices: grain([]),
         files: memoryPatches().files,
-        onAdd: nothing,
-        onRemove: nothing,
-        cables: grain([]),
-        power: grain({ psu: { powered: true, tripped: false, load: 0, brownout: 0 } }),
-        autowire: grain(true),
-        history: {
-          canUndo: grain(false),
-          canRedo: grain(false),
-          undo: () => undefined,
-          redo: () => undefined,
-        },
-        onDuplicate: () => undefined,
         onEdit: () => undefined,
-        onReset: () => undefined,
-        onUnpatch: () => undefined,
-        onAutowire: () => undefined,
-        onConnectPower: () => undefined,
-        onDisconnectPower: () => undefined,
-        wired: grain({ psu: ['one'] }),
-        screws: grain('slit'),
-        caseStyle: grain('wood'),
-        onCaseStyle: nothing,
-        size: grain({ hp: 30, rows: 1 }),
-        onResize: nothing,
-        onRowKind: nothing,
-        onMove: nothing,
-        cableColor: grain('rust'),
-        cableOpacity: grain(1),
-        onCableOpacity: nothing,
-        onDim: nothing,
-        onCableColor: nothing,
-        onRecolor: nothing,
-        onPower: nothing,
-        onPowerAll: () => undefined,
-        onPlug: nothing,
-        onUnplug: nothing,
-        onProbe: nothing,
-        reading: grain(undefined),
-        onScrews: nothing,
+        rack: stillRack({
+          modules: grain([
+            { id: 'one', spec, at: grain({ row: 0, x: 0 }), values: {}, levels: { lamp: level } },
+          ]),
+          power: grain({ psu: { powered: true, tripped: false, load: 0, brownout: 0 } }),
+          wired: grain({ psu: ['one'] }),
+        }),
       }),
     { to: host },
   );

@@ -1,29 +1,30 @@
 import { combined, derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import type { Cable, Color, Plug } from '@patchable/spec';
+import type { Cable } from '@patchable/spec';
 import { CableColorPicker } from '../cable/cable-color-picker.component.js';
 import { CableOpacitySlider } from '../cable/cable-opacity-slider.component.js';
+import type { EditedRack } from './edited-rack.js';
 import '../workshop/workshop.component.css';
 
 type CableSettingsProps = {
-  /** The usual colour of the rack's cables. */
-  readonly cableColor: Grain<Color>;
-  /** How much is seen of the rack's cables. */
-  readonly cableOpacity: Grain<number>;
+  readonly rack: Pick<
+    EditedRack,
+    | 'cableColor'
+    | 'cableOpacity'
+    | 'setCableColor'
+    | 'setCableOpacity'
+    | 'recolor'
+    | 'dim'
+    | 'unplug'
+  >;
   /** The cable that was clicked, if one is. */
   readonly picked: Grain<Cable | undefined>;
-  readonly onCableColor: (color: Color) => void;
-  readonly onRecolor: (cable: Cable, color: Color) => void;
-  readonly onCableOpacity: (opacity: number) => void;
-  /** Gives one cable an opacity of its own, or none. */
-  readonly onDim: (cable: Cable, opacity?: number) => void;
-  readonly onUnplug: (input: Plug) => void;
 };
 
 /** The usual colour and opacity, and below them those of whichever cable is picked. */
-export const CableSettings = (props: CableSettingsProps) => {
-  const { cableColor, picked, onCableColor, onRecolor, onUnplug } = props;
-  const { cableOpacity, onCableOpacity, onDim } = props;
+export const CableSettings = ({ rack, picked }: CableSettingsProps) => {
+  const { cableColor, setCableColor, recolor, unplug } = rack;
+  const { cableOpacity, setCableOpacity, dim } = rack;
   const seen = derived(
     combined([picked, cableOpacity]),
     ([cable, usual]) => cable?.opacity ?? usual,
@@ -38,11 +39,11 @@ export const CableSettings = (props: CableSettingsProps) => {
     <div class="grid gap-3">
       <div class="grid gap-2" data-part="usual-cable">
         <span class="text-muted text-xs">Every cable, unless it says otherwise</span>
-        ${CableColorPicker({ value: cableColor, onPick: onCableColor })}
+        ${CableColorPicker({ value: cableColor, onPick: setCableColor })}
         ${CableOpacitySlider({
           value: cableOpacity,
-          onSet: onCableOpacity,
-          onReset: () => onCableOpacity(1),
+          onSet: setCableOpacity,
+          onReset: () => setCableOpacity(1),
           part: 'usual-opacity',
           back: 'see them whole',
         })}
@@ -55,12 +56,12 @@ export const CableSettings = (props: CableSettingsProps) => {
         <span class="text-muted text-xs">The cable you picked</span>
         ${CableColorPicker({
           value: own,
-          onPick: (color) => withPicked((cable) => onRecolor(cable, color)),
+          onPick: (color) => withPicked((cable) => recolor(cable, color)),
         })}
         ${CableOpacitySlider({
           value: seen,
-          onSet: (opacity) => withPicked((cable) => onDim(cable, opacity)),
-          onReset: () => withPicked((cable) => onDim(cable)),
+          onSet: (opacity) => withPicked((cable) => dim(cable, opacity)),
+          onReset: () => withPicked((cable) => dim(cable)),
           part: 'picked-opacity',
           back: 'be as the others',
         })}
@@ -68,7 +69,7 @@ export const CableSettings = (props: CableSettingsProps) => {
           type="button"
           class="tool"
           data-part="unplug"
-          ${on('click', () => withPicked(({ to }) => onUnplug(to)))}
+          ${on('click', () => withPicked(({ to }) => unplug(to)))}
         >
           Unplug
         </button>

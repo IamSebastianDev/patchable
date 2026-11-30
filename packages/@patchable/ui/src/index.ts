@@ -1,6 +1,8 @@
 export type { RackModule } from './panel/rack-module.js';
 export { Rack } from './rack/rack.component.js';
 export { RackCase } from './rack/rack-case.component.js';
+export type { PlayedRack } from './rack/played-rack.js';
+export type { EditedRack } from './rack/edited-rack.js';
 export { legendOpen } from './shared/shortcut-legend.component.js';
 export { sidebarFolded } from './sidebar/sidebar-folded.js';
 export { TopBar } from './top-bar/top-bar.component.js';

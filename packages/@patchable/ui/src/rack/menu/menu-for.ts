@@ -1,42 +1,18 @@
-import { derived, type Grain } from '@grainular/grains';
-import {
-  isSamePlug,
-  type CaseSize,
-  needsPower,
-  supplyIn,
-  type Cable,
-  type Color,
-  type Place,
-  type Plug,
-  type SupplyPower,
-  type Wiring,
-} from '@patchable/spec';
+import { derived } from '@grainular/grains';
+import { isSamePlug, needsPower, supplyIn, type Cable, type Place } from '@patchable/spec';
 import type { RackModule } from '../../panel/rack-module.js';
-import type { History } from '../../sidebar/history-buttons.component.js';
+import type { EditedRack } from '../edited-rack.js';
 import type { Menu } from '../../menu/menu.js';
 
-type Rack = {
-  readonly modules: Grain<readonly RackModule[]>;
-  readonly cables: Grain<readonly Cable[]>;
-  readonly wired: Grain<Wiring>;
-  readonly power: Grain<Readonly<Record<string, SupplyPower>>>;
-  readonly cableColor: Grain<Color>;
-  readonly size: Grain<CaseSize>;
-  /** Turns a row into the other kind. */
+/** The rack, and what only the view of it can do. */
+type Options = {
+  readonly rack: EditedRack;
+  /** Turns a row into the other kind, which may ask first. */
   readonly onRowKind: (row: number) => void;
-  readonly history: History;
   /** Whether the back of the case is looked at. */
   readonly behind: () => boolean;
   readonly addModule: (at?: Place) => void;
-  readonly onDuplicate: (id: string) => void;
   readonly onEdit: (id: string) => void;
-  readonly onReset: (id?: string) => void;
-  readonly onRemove: (id: string) => void;
-  readonly onUnplug: (input: Plug) => void;
-  readonly onUnpatch: () => void;
-  readonly onRecolor: (cable: Cable, color: Color) => void;
-  readonly onPower: (supply: string) => void;
-  readonly onDisconnectPower: (module: string) => void;
   readonly onShow: (id: string) => void;
   readonly turnOver: () => void;
   readonly fitView: () => void;
@@ -55,16 +31,18 @@ export type MenuTarget = {
 };
 
 /** Binds the rack once, and answers each right click with the menu for it. */
-export const menuFor = (rack: Rack) => {
+export const menuFor = (options: Options) => {
+  const { rack } = options;
+
   const cableMenu = (cable: Cable, { x, y }: MenuTarget): Menu => ({
     x,
     y,
     title: 'Cable',
     swatches: {
       value: derived(rack.cableColor, (usual) => cable.color ?? usual),
-      onPick: (color) => rack.onRecolor(cable, color),
+      onPick: (color) => rack.recolor(cable, color),
     },
-    groups: [[{ label: 'Remove cable', danger: true, run: () => rack.onUnplug(cable.to) }]],
+    groups: [[{ label: 'Remove cable', danger: true, run: () => rack.unplug(cable.to) }]],
   });
 
   const moduleMenu = ({ id, spec }: RackModule, { x, y }: MenuTarget): Menu => {
@@ -79,25 +57,25 @@ export const menuFor = (rack: Rack) => {
       title: spec.name,
       groups: [
         [
-          { label: 'Duplicate', run: () => rack.onDuplicate(id) },
-          { label: 'Reset knobs', run: () => rack.onReset(id) },
-          { label: 'Show in list', run: () => rack.onShow(id) },
-          { label: 'Open in workshop', run: () => rack.onEdit(id) },
+          { label: 'Duplicate', run: () => rack.duplicate(id) },
+          { label: 'Reset knobs', run: () => rack.reset(id) },
+          { label: 'Show in list', run: () => options.onShow(id) },
+          { label: 'Open in workshop', run: () => options.onEdit(id) },
         ],
         [
           ...(supply
-            ? [{ label: on ? 'Switch off' : 'Switch on', run: () => rack.onPower(id) }]
+            ? [{ label: on ? 'Switch off' : 'Switch on', run: () => rack.togglePower(id) }]
             : []),
           ...(!supply && needsPower(spec) && plugged
-            ? [{ label: 'Unplug power', run: () => rack.onDisconnectPower(id) }]
+            ? [{ label: 'Unplug power', run: () => rack.disconnectPower(id) }]
             : []),
           {
             label: 'Pull its cables',
             disabled: own.length === 0,
-            run: () => own.forEach(({ to }) => rack.onUnplug(to)),
+            run: () => own.forEach(({ to }) => rack.unplug(to)),
           },
         ],
-        [{ label: 'Remove', keys: 'Del', danger: true, run: () => rack.onRemove(id) }],
+        [{ label: 'Remove', keys: 'Del', danger: true, run: () => rack.remove(id) }],
       ],
     };
   };
@@ -109,7 +87,7 @@ export const menuFor = (rack: Rack) => {
     return [
       {
         label: utility ? 'Make this a full row' : 'Make this a 1U row',
-        run: () => rack.onRowKind(row),
+        run: () => options.onRowKind(row),
       },
     ];
   };
@@ -119,20 +97,20 @@ export const menuFor = (rack: Rack) => {
     y,
     title: 'Rack',
     groups: [
-      [{ label: place ? 'Add module here…' : 'Add module…', run: () => rack.addModule(place) }],
+      [{ label: place ? 'Add module here…' : 'Add module…', run: () => options.addModule(place) }],
       place ? rowItems(place.row) : [],
       [
-        { label: 'Undo', keys: '⌘Z', disabled: !rack.history.canUndo(), run: rack.history.undo },
-        { label: 'Redo', keys: '⇧⌘Z', disabled: !rack.history.canRedo(), run: rack.history.redo },
+        { label: 'Undo', keys: '⌘Z', disabled: !rack.canUndo(), run: rack.undo },
+        { label: 'Redo', keys: '⇧⌘Z', disabled: !rack.canRedo(), run: rack.redo },
       ],
       [
-        { label: 'Reset all knobs', run: () => rack.onReset() },
-        { label: 'Pull all cables', disabled: rack.cables().length === 0, run: rack.onUnpatch },
+        { label: 'Reset all knobs', run: () => rack.reset() },
+        { label: 'Pull all cables', disabled: rack.cables().length === 0, run: rack.unpatch },
       ],
       [
-        { label: rack.behind() ? 'Look at front' : 'Look behind', run: rack.turnOver },
-        { label: 'Fit to view', keys: 'F', run: rack.fitView },
-        { label: 'Actual size', run: rack.resetView },
+        { label: options.behind() ? 'Look at front' : 'Look behind', run: options.turnOver },
+        { label: 'Fit to view', keys: 'F', run: options.fitView },
+        { label: 'Actual size', run: options.resetView },
       ],
     ],
   });
@@ -152,7 +130,7 @@ export const menuFor = (rack: Rack) => {
     if (plugged.length === 1) return cableMenu(plugged[0]!, target);
     if (plugged.length > 1) {
       const { x, y } = target;
-      const run = () => plugged.forEach(({ to }) => rack.onUnplug(to));
+      const run = () => plugged.forEach(({ to }) => rack.unplug(to));
 
       return {
         x,

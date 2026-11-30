@@ -1,16 +1,16 @@
-import type { Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { checkedWhen } from '../shared/checked-when.directive.js';
+import type { EditedRack } from './edited-rack.js';
 
 type PowerSettingsProps = {
-  readonly autowire: Grain<boolean>;
-  readonly onAutowire: (on: boolean) => void;
+  readonly rack: Pick<EditedRack, 'autowire' | 'setAutowire'>;
 };
 
 /** Whether the rack plugs its modules in by itself. */
-export const PowerSettings = ({ autowire, onAutowire }: PowerSettingsProps) => {
+export const PowerSettings = ({ rack }: PowerSettingsProps) => {
+  const { autowire, setAutowire } = rack;
   const change = ({ target }: Event) => {
-    if (target instanceof HTMLInputElement) onAutowire(target.checked);
+    if (target instanceof HTMLInputElement) setAutowire(target.checked);
   };
 
   return html`

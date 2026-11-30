@@ -1,4 +1,4 @@
-import { combined, derived, grain } from '@grainular/grains';
+import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { $each, $if, createDirective, html, on } from '@grainular/nord';
 import type { Place } from '@patchable/spec';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
@@ -6,7 +6,7 @@ import { scaleOf } from '../shared/scale-of.js';
 import { RowButtons } from './row-buttons.component.js';
 import { cableAt } from '../cable/cable-at.js';
 import { CaseFrame } from './case-frame.component.js';
-import { cableName, type CaseFrontProps, createCaseFront } from './create-case-front.js';
+import { cableName, createCaseFront } from './create-case-front.js';
 import { ContextMenu } from '../menu/context-menu.component.js';
 import { menuFor } from './menu/menu-for.js';
 import type { Menu } from '../menu/menu.js';
@@ -27,34 +27,28 @@ import { takesIncoming } from './takes-incoming.directive.js';
 import { sectionPicking } from '../sidebar/section-picking.js';
 import { rackShortcuts } from './rack-shortcuts.directive.js';
 import { caseGeometry } from './case-geometry.js';
-import {
-  RackSidebar,
-  type RackSidebarProps,
-  type SidebarSection,
-} from './rack-sidebar.component.js';
+import { RackSidebar, type SidebarSection } from './rack-sidebar.component.js';
+import type { EditedRack } from './edited-rack.js';
+import type { ModuleChoice } from './module-choice.js';
+import type { PatchFiles } from './patch-files.js';
 import '../workshop/workshop.component.css';
 import './night.css';
 
-type RackProps = RackSidebarProps &
-  CaseFrontProps & {
-    readonly onMove: (id: string, place: Place) => void;
-    readonly onRemove: (id: string) => void;
-    readonly onConnectPower: (module: string, supply: string, header: number) => void;
-    readonly onDisconnectPower: (module: string) => void;
-    /** One switch for every supply. */
-    readonly onPowerAll: () => void;
-    /** Makes a row one for 1U modules, or for full ones, taking out what is in it. */
-    readonly onRowKind: (row: number, utility: boolean) => void;
-    /** Takes a module to the workshop. */
-    readonly onEdit: (module: string) => void;
-  };
+type RackProps = {
+  readonly rack: EditedRack;
+  /** What can be added to it. */
+  readonly choices: Grain<readonly ModuleChoice[]>;
+  readonly files: PatchFiles;
+  /** Takes a module to the workshop. */
+  readonly onEdit: (module: string) => void;
+};
 
 /**
  * The rack: the case on a canvas, and what is set up about it beside it. It only
  * shows state and reports what the user does; it knows nothing about audio.
  */
-export const Rack = (props: RackProps) => {
-  const { modules, cables, size, screws, onUnplug, onMove, onRemove, wired } = props;
+export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
+  const { modules, cables, size, screws, caseStyle } = rack;
   const camera = createCamera();
   // What the sidebar shows.
   const shown = grain<SidebarSection>('setup');
@@ -78,7 +72,6 @@ export const Rack = (props: RackProps) => {
   // Which side of the case is looked at, which is nothing to keep. Neither until
   // it is first turned, so that it does not come on screen turning.
   const side = grain<'front' | 'back' | ''>('');
-  const { onConnectPower, onDisconnectPower } = props;
 
   // The cable clicked on.
   const clicked = grain<string | undefined>(undefined);
@@ -87,10 +80,10 @@ export const Rack = (props: RackProps) => {
   );
 
   const { front, follows, spot, probing } = createCaseFront({
-    ...props,
+    rack,
     focused,
     picked,
-    onMove,
+    onMove: rack.move,
   });
   const turnOver = () => {
     // The jacks and cables go out of sight, and what was heard on them.
@@ -128,7 +121,7 @@ export const Rack = (props: RackProps) => {
     const module = focused();
     if (module) {
       focused.set(undefined);
-      onRemove(module);
+      rack.remove(module);
       return;
     }
 
@@ -136,12 +129,11 @@ export const Rack = (props: RackProps) => {
     if (!cable) return;
 
     clicked.set(undefined);
-    onUnplug(cable.to);
+    rack.unplug(cable.to);
   };
 
   // A patch that is loaded is shown whole, though never larger than it is.
   const fitSoon = () => requestAnimationFrame(() => fitView(1));
-  const { history, files } = props;
   const loading = {
     ...files,
     onOpen: (id: string | undefined) => {
@@ -165,9 +157,9 @@ export const Rack = (props: RackProps) => {
   });
 
   const keys = rackShortcuts({
-    onPlay: props.onPowerAll,
-    onUndo: history.undo,
-    onRedo: history.redo,
+    onPlay: rack.toggleAll,
+    onUndo: rack.undo,
+    onRedo: rack.redo,
     onSave: () => void patchActions(files).save(),
     onDelete: discard,
     onFit: () => fitView(),
@@ -177,11 +169,11 @@ export const Rack = (props: RackProps) => {
     const chosen = await openDialog(addModuleDialog, {
       caption: 'Add a module',
       props: {
-        choices: props.choices,
+        choices,
         initialHeight: at ? (size().utility?.includes(at.row) ? '1u' : '3u') : undefined,
       },
     });
-    if (chosen) props.onAdd(at ? { ...chosen, at } : chosen);
+    if (chosen) rack.add(at ? { ...chosen, at } : chosen);
   };
 
   /** Turns a row into the other kind, asking first if that takes modules out. */
@@ -197,7 +189,7 @@ export const Rack = (props: RackProps) => {
           action: 'Remove and convert',
         },
       }));
-    if (sure) props.onRowKind(row, utility);
+    if (sure) rack.setRowUtility(row, utility);
   };
 
   // Which row the pointer is level with, over the case or just left of it.
@@ -219,7 +211,8 @@ export const Rack = (props: RackProps) => {
 
   const menu = grain<Menu | undefined>(undefined);
   const openFor = menuFor({
-    ...props,
+    rack,
+    onEdit,
     onRowKind: (row) => void convertRow(row),
     behind: () => side() === 'back',
     addModule: (at) => void addModule(at),
@@ -270,15 +263,7 @@ export const Rack = (props: RackProps) => {
   /** The case's front, or its back with the power cables. */
   const inside = $if(derived(side, (current) => current !== 'back'))
     .$then(front)
-    .$else(() =>
-      BackView({
-        modules,
-        wired,
-        size,
-        onConnect: onConnectPower,
-        onDisconnect: onDisconnectPower,
-      }),
-    );
+    .$else(() => BackView({ rack }));
 
   return html`
     <main class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row" ${keys}>
@@ -305,7 +290,7 @@ export const Rack = (props: RackProps) => {
           <div
             class="rack absolute top-6 left-4 flex origin-top-left items-start gap-3"
             style="${world}"
-            data-case="${props.caseStyle}"
+            data-case="${caseStyle}"
             data-world
             ${redrawsAfterZoom(camera)}
           >
@@ -324,7 +309,7 @@ export const Rack = (props: RackProps) => {
                 }),
               )}
             </div>
-            ${CaseFrame({ size, screws, caseStyle: props.caseStyle, side, children: html`${inside}` })}
+            ${CaseFrame({ size, screws, caseStyle, side, children: html`${inside}` })}
           </div>
         </div>
         ${ShortcutLegend({ shortcuts: rackShortcutList })}
@@ -340,8 +325,8 @@ export const Rack = (props: RackProps) => {
           </button>
         </div>
       </div>
-      ${CableProbe({ at: probing.cable, reading: props.reading })}
-      ${RackSidebar({ ...props, files: loading, picked, focused, onFocus, onHover, shown })}
+      ${CableProbe({ at: probing.cable, reading: rack.reading })}
+      ${RackSidebar({ rack, files: loading, picked, focused, onFocus, onHover, shown })}
       ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
         // Only its own closing counts: another may have been asked for meanwhile.
         ContextMenu({

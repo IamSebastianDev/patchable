@@ -56,75 +56,77 @@ export const mountRack = (also: Partial<PatchFiles> = {}) => {
   mount(
     () =>
       Rack({
-        modules,
         choices,
         files: { ...memory.files, ...also },
-        onAdd: ({ spec }) =>
-          modules.update((all) => [
-            ...all,
-            {
-              id: `added${all.length}`,
-              spec,
-              at: grain({ row: 1, x: 0 }),
-              values: { tune: grain(440) },
-              levels: {},
-            },
-          ]),
-        onRemove: (id) => {
-          cables.update((all) =>
-            all.filter(({ from, to }) => from.module !== id && to.module !== id),
-          );
-          modules.update((all) => all.filter((module) => module.id !== id));
-        },
-        cables,
-        power,
-        onProbe: (plug) => void probes.push(plug && `${plug.module}.${plug.jack}`),
-        reading,
-        wired: derived(wired, (ids) => ({ psu: ids })),
-        screws,
-        caseStyle,
-        onCaseStyle: (style) => caseStyle.set(style),
-        size,
-        cableColor,
-        cableOpacity,
-        onCableOpacity: (opacity) => cableOpacity.set(opacity),
-        onDim: (cable, opacity) =>
-          cables.update((all) =>
-            all.map((other) => {
-              if (other !== cable) return other;
-
-              const { opacity: _, ...plain } = other;
-              return opacity === undefined ? plain : { ...plain, opacity };
-            }),
-          ),
-        onCableColor: (color) => cableColor.set(color),
-        onRecolor: (cable, color) =>
-          cables.update((all) =>
-            all.map((other) => (other === cable ? { ...cable, color } : other)),
-          ),
-        onResize: (next) => size.set(next),
-        onRowKind: (row, utility) =>
-          size.update((current) => ({ ...current, utility: utility ? [row] : [] })),
-        onMove: (id, place) => built.find((module) => module.id === id)?.at.set(place),
-        onScrews: (head) => screws.set(head),
-        onPower: () => void presses.push(true),
-        onPowerAll: () => void asked.push('power all'),
-        history,
-        onDuplicate: (id) => void asked.push(`duplicate ${id}`),
         onEdit: (id) => void asked.push(`edit ${id}`),
-        onReset: (id) => void asked.push(`reset ${id ?? 'all'}`),
-        onUnpatch: () => void asked.push('unpatch'),
-        autowire,
-        onAutowire: (on) => autowire.set(on),
-        onConnectPower: (module, _supply, header) => void rewired.push([module, header]),
-        onDisconnectPower: (module) => void rewired.push([module]),
-        onPlug: (cable) =>
-          cables.update((current) => [
-            ...current.filter(({ to }) => to.jack !== cable.to.jack),
-            cable,
-          ]),
-        onUnplug: (input) =>
-          cables.update((current) => current.filter(({ to }) => to.jack !== input.jack)),
+        rack: {
+          modules,
+          add: ({ spec }) =>
+            modules.update((all) => [
+              ...all,
+              {
+                id: `added${all.length}`,
+                spec,
+                at: grain({ row: 1, x: 0 }),
+                values: { tune: grain(440) },
+                levels: {},
+              },
+            ]),
+          remove: (id) => {
+            cables.update((all) =>
+              all.filter(({ from, to }) => from.module !== id && to.module !== id),
+            );
+            modules.update((all) => all.filter((module) => module.id !== id));
+          },
+          cables,
+          power,
+          probe: (plug) => void probes.push(plug && `${plug.module}.${plug.jack}`),
+          reading,
+          wired: derived(wired, (ids) => ({ psu: ids })),
+          screws,
+          caseStyle,
+          setCaseStyle: (style) => caseStyle.set(style),
+          size,
+          cableColor,
+          cableOpacity,
+          setCableOpacity: (opacity) => cableOpacity.set(opacity),
+          dim: (cable, opacity) =>
+            cables.update((all) =>
+              all.map((other) => {
+                if (other !== cable) return other;
+
+                const { opacity: _, ...plain } = other;
+                return opacity === undefined ? plain : { ...plain, opacity };
+              }),
+            ),
+          setCableColor: (color) => cableColor.set(color),
+          recolor: (cable, color) =>
+            cables.update((all) =>
+              all.map((other) => (other === cable ? { ...cable, color } : other)),
+            ),
+          resize: (next) => size.set(next),
+          setRowUtility: (row, utility) =>
+            size.update((current) => ({ ...current, utility: utility ? [row] : [] })),
+          move: (id, place) => built.find((module) => module.id === id)?.at.set(place),
+          setScrews: (head) => screws.set(head),
+          togglePower: () => void presses.push(true),
+          toggleAll: () => void asked.push('power all'),
+          ...history,
+          duplicate: (id) => void asked.push(`duplicate ${id}`),
+          reset: (id) => void asked.push(`reset ${id ?? 'all'}`),
+          unpatch: () => void asked.push('unpatch'),
+          autowire,
+          setAutowire: (on) => autowire.set(on),
+          connectPower: (module, _supply, header) => void rewired.push([module, header]),
+          disconnectPower: (module) => void rewired.push([module]),
+          plug: (cable) =>
+            cables.update((current) => [
+              ...current.filter(({ to }) => to.jack !== cable.to.jack),
+              cable,
+            ]),
+          unplug: (input) =>
+            cables.update((current) => current.filter(({ to }) => to.jack !== input.jack)),
+        },
       }),
     { to: host },
   );

@@ -1,46 +1,16 @@
 import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
 import { $each, createDirective, html } from '@grainular/nord';
-import type {
-  Cable as CablePatch,
-  CaseSize,
-  Color,
-  Place,
-  Plug,
-  ProbeReading,
-  SupplyPower,
-  Wiring,
-} from '@patchable/spec';
+import type { Cable as CablePatch, Place, Plug } from '@patchable/spec';
 import { cableAt } from '../cable/cable-at.js';
 import { Cable } from '../cable/cable.component.js';
 import { createPatching } from '../cable/create-patching.js';
 import { createSwing } from '../cable/create-swing.js';
 import { locateJacks } from '../jack/locate-jacks.js';
-import type { RackModule } from '../panel/rack-module.js';
 import { createProbing } from '../probe/create-probing.js';
 import { probedAt } from '../probe/probed-at.js';
+import type { PlayedRack } from './played-rack.js';
 import { Slot } from './slot.component.js';
 import { isLit, type Spot } from './spotlight.js';
-
-/** What it takes to show the front of a rack, and to play it. */
-export type CaseFrontProps = {
-  readonly modules: Grain<readonly RackModule[]>;
-  readonly cables: Grain<readonly CablePatch[]>;
-  readonly size: Grain<CaseSize>;
-  readonly cableColor: Grain<Color>;
-  /** How much is seen of a cable that does not say. */
-  readonly cableOpacity: Grain<number>;
-  readonly onPlug: (cable: CablePatch) => void;
-  readonly onUnplug: (input: Plug) => void;
-  /** Listens in on a jack, or on none. */
-  readonly onProbe: (plug?: Plug) => void;
-  /** What is heard there, while anything is. */
-  readonly reading: Grain<ProbeReading | undefined>;
-  /** How each supply stands, by its id. */
-  readonly power: Grain<Readonly<Record<string, SupplyPower>>>;
-  /** What is in each header of each supply. */
-  readonly wired: Grain<Wiring>;
-  readonly onPower: (supply: string) => void;
-};
 
 /** What something around the front may pick out or do, and nothing without it. */
 type Around = {
@@ -59,13 +29,13 @@ export const cableName = ({ module, jack }: Plug) => `${module}.${jack}`;
  * The front of a rack: its modules and cables, which can be patched, powered and
  * listened in on. It is what a rack is, with nothing around it.
  */
-export const createCaseFront = (props: CaseFrontProps & Around) => {
-  const { modules, cables, size, cableColor, onPlug, onUnplug, power, wired, onPower } = props;
-  const { cableOpacity } = props;
+export const createCaseFront = (props: Around & { readonly rack: PlayedRack }) => {
+  const { rack } = props;
+  const { modules, cables, size, cableColor, cableOpacity } = rack;
   const { focused = grain<string | undefined>(undefined), onMove } = props;
   const { picked = grain<CablePatch | undefined>(undefined) } = props;
-  const probing = createProbing(props.onProbe);
-  const probe = { jack: probing.jack, reading: props.reading };
+  const probing = createProbing(rack.probe);
+  const probe = { jack: probing.jack, reading: rack.reading };
 
   // Where the jacks are, in whichever modules the rack holds, wherever they sit.
   const jacks = derived(combined([modules, size]), ([all, current]) => locateJacks(all, current));
@@ -73,7 +43,7 @@ export const createCaseFront = (props: CaseFrontProps & Around) => {
   const moved = flattened(
     derived(modules, (all) => combined([modules, size, ...all.map(({ at }) => at)])),
   );
-  const patching = createPatching({ cables, locate, onPlug, onUnplug });
+  const patching = createPatching({ cables, locate, onPlug: rack.plug, onUnplug: rack.unplug });
 
   // What the pointer is on, here or beside, which the rest gives way to.
   const spot = grain<Spot>('');
@@ -158,12 +128,9 @@ export const createCaseFront = (props: CaseFrontProps & Around) => {
     ${$each(derived(modules, (all) => [...all])).$as((module) =>
       Slot({
         module,
+        rack,
         patching,
         probe,
-        power,
-        wired,
-        size,
-        onPower,
         focused: derived(focused, (current) => current === module.id),
         onMove,
         dimmed: derived(

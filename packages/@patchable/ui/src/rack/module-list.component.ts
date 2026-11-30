@@ -4,22 +4,19 @@ import { needsPower, supplyIn, type Wiring } from '@patchable/spec';
 import { Box, Cable, Copy, RotateCcw, X, Zap } from 'lucide';
 import type { RackModule } from '../panel/rack-module.js';
 import { Icon } from '../shared/icon.component.js';
+import type { EditedRack } from './edited-rack.js';
 import '../layers/layer-list.component.css';
 
 export type ModuleListProps = {
-  readonly modules: Grain<readonly RackModule[]>;
-  /** What is in each header of each supply. */
-  readonly wired: Grain<Wiring>;
+  readonly rack: Pick<
+    EditedRack,
+    'modules' | 'wired' | 'remove' | 'duplicate' | 'reset' | 'unpatch'
+  >;
   /** The module picked out in the list. */
   readonly focused: Grain<string | undefined>;
   readonly onFocus: (id: string, from: HTMLElement) => void;
   /** Which module's entry the pointer is on, or none. */
   readonly onHover: (id?: string) => void;
-  readonly onRemove: (id: string) => void;
-  readonly onDuplicate: (id: string) => void;
-  /** Puts the knobs of a module, or of all, back to their defaults. */
-  readonly onReset: (id?: string) => void;
-  readonly onUnpatch: () => void;
 };
 
 /** A supply, something fed by one, or something that needs no feeding. */
@@ -36,9 +33,8 @@ const inPlace = (modules: readonly RackModule[]) =>
   modules.toSorted((a, b) => a.at().row - b.at().row || a.at().x - b.at().x);
 
 /** Everything in the rack. A click picks a module out and brings it into view. */
-export const ModuleList = (props: ModuleListProps) => {
-  const { modules, wired, focused, onFocus, onHover, onRemove, onDuplicate, onReset, onUnpatch } =
-    props;
+export const ModuleList = ({ rack, focused, onFocus, onHover }: ModuleListProps) => {
+  const { modules, wired, remove, duplicate, reset, unpatch } = rack;
   // Follows where they are, so the order stays that of the case.
   const placed = flattened(
     derived(modules, (all) => combined([modules, ...all.map(({ at }) => at)])),
@@ -75,7 +71,7 @@ export const ModuleList = (props: ModuleListProps) => {
           class="tool px-1!"
           title="Duplicate ${spec.name}"
           data-duplicate="${id}"
-          ${on('click', () => onDuplicate(id))}
+          ${on('click', () => duplicate(id))}
         >
           ${Icon({ src: Copy, size: 16 })}
         </button>
@@ -84,7 +80,7 @@ export const ModuleList = (props: ModuleListProps) => {
           class="tool px-1!"
           title="Reset the knobs of ${spec.name}"
           data-reset="${id}"
-          ${on('click', () => onReset(id))}
+          ${on('click', () => reset(id))}
         >
           ${Icon({ src: RotateCcw, size: 16 })}
         </button>
@@ -93,7 +89,7 @@ export const ModuleList = (props: ModuleListProps) => {
           class="tool px-1!"
           title="Take ${spec.name} out"
           data-remove="${id}"
-          ${on('click', () => onRemove(id))}
+          ${on('click', () => remove(id))}
         >
           ${Icon({ src: X, size: 16 })}
         </button>
@@ -104,10 +100,10 @@ export const ModuleList = (props: ModuleListProps) => {
   return html`
     <div class="grid gap-1" data-part="module-list">
       <div class="mb-2 grid grid-cols-2 gap-2">
-        <button type="button" class="tool" data-part="reset-all" ${on('click', () => onReset())}>
+        <button type="button" class="tool" data-part="reset-all" ${on('click', () => reset())}>
           Reset knobs
         </button>
-        <button type="button" class="tool" data-part="unpatch" ${on('click', onUnpatch)}>
+        <button type="button" class="tool" data-part="unpatch" ${on('click', unpatch)}>
           Pull cables
         </button>
       </div>
