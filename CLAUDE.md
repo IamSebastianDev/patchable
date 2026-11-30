@@ -1,3 +1,7 @@
+# Product principles
+
+Patchable is free, open source, flexible, extendible and beautiful. Weigh every decision on a feature against the five principles in `README.md`, and say so when an idea or a request works against one.
+
 # Coding principles
 
 These apply to all code in this repository, including tests and configuration.
