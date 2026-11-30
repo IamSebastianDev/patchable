@@ -28,7 +28,7 @@ Resting the pointer on a jack or a cable in the rack probes it: a small live tra
 there, with its pitch or level.
 
 The app keeps your modules, patches and preferences in the browser's IndexedDB
-(`apps/rack/src/storage`). Modules and patches are saved when you say; the rack
+(`apps/studio/src/storage`). Modules and patches are saved when you say; the rack
 you are working on and which module is open are kept as they change. A rack names
 library modules rather than copying them, and says so when one has changed.
 Nothing leaves the machine; export a module to move it elsewhere.
@@ -48,7 +48,7 @@ short guide to building one.
 
 ```sh
 npm install
-npm run dev     # the rack at http://localhost:5173
+npm run dev     # the studio at http://localhost:5173
 npm run check   # format check, lint, build (type check), test; needs Google Chrome
 ```
 
@@ -79,5 +79,5 @@ algorithms from its firmware, Copyright (c) 2017 This is not Rocket Science, und
 the MIT licence. The notice is kept in the module's code.
 
 The bundled sounds and fonts keep their own terms, listed in
-[the sound credits](apps/rack/src/sounds/CREDITS.md) and
+[the sound credits](apps/studio/src/sounds/CREDITS.md) and
 [the font credits](packages/@patchable/ui/src/theme/CREDITS.md).

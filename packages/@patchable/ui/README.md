@@ -47,7 +47,7 @@ buttons into pitch, gate and trigger.
 Sampling is wired from parts. A `buffer` node holds a sound, either the last
 eight seconds of its inputs ("Live input", held still by `freeze`) or one from a
 library the app keeps in the browser, which starts with the app's built-in ones
-(`apps/rack/src/sounds`, credited there). Its menu picks one, a file can be loaded
+(`apps/studio/src/sounds`, credited there). Its menu picks one, a file can be loaded
 there or dropped on it, and "Edit" opens the library, where a sound can be renamed
 or deleted (the app answers that with `manageSounds`). While `record` is up it
 records a "Take". An exported patch carries the sounds picked in it.
