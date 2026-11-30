@@ -5,6 +5,8 @@ import { Braces, FolderOpen, Layers, PencilRuler, Plus, Save, SaveAll } from 'lu
 import { Icon } from '../shared/icon.component.js';
 import { Collapsible } from '../sidebar/collapsible.component.js';
 import { type History, HistoryButtons } from '../sidebar/history-buttons.component.js';
+import { sectionPicking } from '../sidebar/section-picking.js';
+import { sidebarFolded } from '../sidebar/sidebar-folded.js';
 import { CableSettings } from './cable-settings.component.js';
 import { CaseSizeFields } from './case-size.component.js';
 import type { ModuleChoice } from './module-choice.js';
@@ -66,6 +68,7 @@ export const RackSidebar = (
 ) => {
   const { screws, size, files, history, onScrews, onResize, shown } = props;
   const { caseStyle, onCaseStyle } = props;
+  const { pick, lit } = sectionPicking(shown);
   const unless = (name: SidebarSection) => derived(shown, (current) => current !== name);
   const { startNew, save, saveAs, open, mayReplace } = patchActions(files);
   const actions = [
@@ -79,6 +82,7 @@ export const RackSidebar = (
     <aside
       class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-80 lg:border-t-0 lg:border-l"
       data-part="aside"
+      data-folded="${sidebarFolded}"
       data-chrome
     >
       <div class="min-h-0 min-w-0 flex-1 overflow-y-auto">
@@ -125,8 +129,8 @@ export const RackSidebar = (
               class="rail-button"
               title="${title}"
               data-section="${name}"
-              data-shown="${derived(shown, (current) => current === name)}"
-              ${on('click', () => shown.set(name))}
+              data-shown="${lit(name)}"
+              ${on('click', () => pick(name))}
             >
               ${Icon({ src: icon })}
             </button>

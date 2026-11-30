@@ -10,6 +10,8 @@ import { openModuleDialog } from '../workshop/open-module.dialog.js';
 import type { WorkshopProps } from '../workshop/workshop-props.js';
 import { Collapsible } from './collapsible.component.js';
 import { HistoryButtons } from './history-buttons.component.js';
+import { sectionPicking } from './section-picking.js';
+import { sidebarFolded } from './sidebar-folded.js';
 import { sections } from './sections.js';
 import './sidebar.component.css';
 
@@ -19,11 +21,13 @@ type SidebarProps = WorkshopProps & {
 };
 
 /**
- * A section, and a rail on the window's edge to pick it. Every section is kept and
- * only hidden, so that what is folded, scrolled or typed in stays as it was.
+ * A section, and a rail on the window's edge to pick it, or to fold it away.
+ * Every section is kept and only hidden, so that what is folded, scrolled or typed
+ * in stays as it was.
  */
 export const Sidebar = (props: SidebarProps) => {
   const { editor, library, onSave, onDeleteModule, usedBy, shown } = props;
+  const { pick, lit } = sectionPicking(shown);
   // Problems are counted on the rail, as their section may be out of sight.
   const problems = derived(editor.issues, ({ length }) => (length > 0 ? String(length) : ''));
 
@@ -63,6 +67,7 @@ export const Sidebar = (props: SidebarProps) => {
     <aside
       class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l"
       data-part="aside"
+      data-folded="${sidebarFolded}"
     >
       <div class="flex min-w-0 flex-1 flex-col">
         <div class="min-h-0 flex-1 overflow-y-auto">
@@ -126,8 +131,8 @@ export const Sidebar = (props: SidebarProps) => {
               class="rail-button"
               title="${title}"
               data-section="${name}"
-              data-shown="${derived(shown, (current) => current === name)}"
-              ${on('click', () => shown.set(name))}
+              data-shown="${lit(name)}"
+              ${on('click', () => pick(name))}
             >
               ${Icon({ src: icon })}
               <span class="text-danger absolute top-0 right-0.5 text-label">

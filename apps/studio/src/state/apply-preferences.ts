@@ -1,4 +1,4 @@
-import { legendOpen } from '@patchable/ui';
+import { legendOpen, sidebarFolded } from '@patchable/ui';
 import { prefer, preferences } from './preferences.js';
 import { rack } from './rack.js';
 
@@ -16,7 +16,7 @@ const showSpeed = () => {
 
 /**
  * Puts what is liked to work: the theme on the page, the volume on the rack, the
- * legend as it was left, and notes once that the rack has been switched on.
+ * legend and sidebars as they were left, and notes once that the rack has been switched on.
  */
 export const applyPreferences = () => {
   showTheme();
@@ -27,6 +27,8 @@ export const applyPreferences = () => {
   // As it was left, and from then on as it is left again.
   legendOpen.set(preferences().legend ?? true);
   legendOpen.subscribe((legend) => prefer({ legend }));
+  sidebarFolded.set(preferences().folded ?? false);
+  sidebarFolded.subscribe((folded) => prefer({ folded }));
 
   rack.setVolume(preferences().volume ?? 1);
   rack.powered.subscribe((on) => {

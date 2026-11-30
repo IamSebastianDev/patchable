@@ -24,6 +24,7 @@ import { redrawsAfterZoom } from '../canvas/redraws-after-zoom.directive.js';
 import { addModuleDialog } from './add-module.dialog.js';
 import { patchActions } from './patch-actions.js';
 import { takesIncoming } from './takes-incoming.directive.js';
+import { sectionPicking } from '../sidebar/section-picking.js';
 import { rackShortcuts } from './rack-shortcuts.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import {
@@ -223,7 +224,7 @@ export const Rack = (props: RackProps) => {
     behind: () => side() === 'back',
     addModule: (at) => void addModule(at),
     onShow: (id) => {
-      shown.set('modules');
+      sectionPicking(shown).show('modules');
       focused.set(id);
     },
     turnOver,

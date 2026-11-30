@@ -14,6 +14,8 @@ export const PreferencesSchema = v.object({
   volume: v.optional(v.number()),
   /** Whether the shortcut legend is open. */
   legend: v.optional(v.boolean()),
+  /** Whether the sidebars are folded into their rails. */
+  folded: v.optional(v.boolean()),
   /** Whether the rack has ever been switched on here. */
   heard: v.optional(v.boolean()),
   /** Whether the notice that Chrome is recommended has been closed. */

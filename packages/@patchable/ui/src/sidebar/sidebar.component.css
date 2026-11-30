@@ -30,3 +30,17 @@
     @apply text-muted cursor-default opacity-30;
   }
 }
+
+/* Folded, only the rail is left, still on its side of the window. */
+[data-part='aside'][data-folded='true'] {
+  @apply w-auto justify-end;
+
+  & > :not(nav) {
+    @apply hidden;
+  }
+
+  /* The sidebar's own edge is enough. */
+  & > nav {
+    @apply border-l-0;
+  }
+}

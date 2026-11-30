@@ -1,5 +1,6 @@
 import { grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
+import { sectionPicking } from '../sidebar/section-picking.js';
 import { Sidebar } from '../sidebar/sidebar.component.js';
 import { keepPage } from './keep-page.directive.js';
 import { opensProperties } from './opens-properties.directive.js';
@@ -14,13 +15,14 @@ import type { WorkshopProps } from './workshop-props.js';
 export const Workshop = (props: WorkshopProps) => {
   // Which section the sidebar shows, which the stage has a say in too.
   const shown = grain('properties');
+  const { show } = sectionPicking(shown);
 
   return html`
     <main
       class="font-rack text-panel-ink flex h-full min-h-0 flex-col lg:flex-row"
       ${shortcuts(props)}
       ${keepPage}
-      ${opensProperties(() => shown.set('properties'))}
+      ${opensProperties(() => show('properties'))}
     >
       ${Stage({ editor: props.editor, bench: props.bench })} ${Sidebar({ ...props, shown })}
     </main>
