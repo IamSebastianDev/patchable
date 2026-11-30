@@ -25,15 +25,17 @@ in the Patch panel.
 
 ## Where it stands
 
-2026-11-30, commit `c9df399`, Chrome 158, on mains power, two runs.
+2026-11-30, commit `66e0377`, Chrome 158, on mains power, two runs.
 
-| Patch | Audio work per block | Audio               | In view   | At 100%     |
-| ----- | -------------------- | ------------------- | --------- | ----------- |
-| 50    | 1.25 ms              | clean               | 77–84 fps | 100–119 fps |
-| 100   | 2.5 ms               | occasional dropouts | 30–31 fps | 43–50 fps   |
+| Patch | Performance mode | Audio work per block | Audio | In view     | At 100%     |
+| ----- | ---------------- | -------------------- | ----- | ----------- | ----------- |
+| 50    | off              | 1.24 ms              | clean | 79–83 fps   | 101–119 fps |
+| 50    | on               | 0.86 ms              | clean | 110–120 fps | 117–120 fps |
+| 100   | off              | 2.43 ms              | clean | 30–31 fps   | 45–53 fps   |
+| 100   | on               | 2.15 ms              | clean | 73–107 fps  | 81–101 fps  |
 
-50 modules pass. 100 modules keep real time but are not quite clean, with little
-to spare, and only just make their frame rate.
+Both rules are met. Without performance mode 100 modules have little to spare:
+0.24 ms of audio, and no frame rate at all.
 
 Known costs, for whoever takes this up: lamp signals are about 1 ms of audio work
 on an 81 module patch, and when powered the page spends most of its time on the
