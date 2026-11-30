@@ -1,14 +1,38 @@
 @reference '@patchable/ui/theme.css';
 
-/*
- * Aurora's `page` layout leaves its content to the site: a column with room for
- * the fixed header. These rules are in no layer on purpose: Tailwind's reset
- * comes in a layer declared after Aurora's, and so wins over `aurora.overrides`.
- */
+/* The rack theme adds Preflight after Aurora. Let Aurora style the docs and the
+ * header and sidebar brand shared by both sections. */
+@layer base {
+  :root:has(.aurora-sidebar .aurora-navigation),
+  .aurora-app:has(.aurora-sidebar) :is(.aurora-header, .aurora-brand) {
+    &,
+    & *,
+    & ::before,
+    & ::after,
+    & ::backdrop,
+    & ::file-selector-button,
+    & ::placeholder {
+      all: revert-layer;
+    }
+  }
+
+  .aurora-app:has(.gallery-module-sidebar) :is(.application-shell, .gallery-module-sidebar) {
+    all: revert-layer;
+  }
+}
+
 :root {
   --aurora-accent: var(--color-accent);
   --gallery-content-width: 78rem;
   --gallery-gutter: clamp(1.25rem, 5vw, 4rem);
+}
+
+.aurora-header {
+  gap: clamp(0.25rem, 1.75vw, 1rem);
+}
+
+.aurora-app:has(.aurora-sidebar) :is(.aurora-header, .aurora-brand) {
+  line-height: normal;
 }
 
 .aurora-app:not(:has(.aurora-sidebar)) .aurora-header {
@@ -20,6 +44,31 @@
 
 .aurora-header .aurora-top-navigation {
   display: flex;
+
+  & a {
+    padding-inline: clamp(0.25rem, 1.25vw, 0.65rem);
+  }
+}
+
+.aurora-app:has(.aurora-sidebar) .aurora-top-navigation a:first-child {
+  display: none;
+}
+
+.aurora-sidebar .aurora-brand-mark {
+  background: none;
+  font-size: 0;
+}
+
+.aurora-sidebar .aurora-brand-mark::before,
+.aurora-top-navigation a:first-child::before {
+  content: '';
+  width: 0.9rem;
+  aspect-ratio: 1;
+  border: 0.24rem solid var(--color-accent);
+  border-radius: 50%;
+}
+
+.aurora-app:not(:has(.aurora-sidebar)) .aurora-top-navigation {
   flex: 1;
   margin-inline-start: 0;
 
@@ -32,18 +81,10 @@
     color: var(--aurora-text);
     font-size: 1rem;
     font-weight: 750;
-
-    &::before {
-      content: '';
-      width: 0.9rem;
-      aspect-ratio: 1;
-      border: 0.24rem solid var(--color-accent);
-      border-radius: 50%;
-    }
   }
 }
 
-.application-shell {
+.application-shell:has(.aurora-page-content, .landing) {
   @apply mx-auto w-full max-w-4xl px-4 pt-24 pb-12;
 }
 
@@ -66,6 +107,9 @@
 }
 
 .aurora-docs-layout:has(.gallery-module-sidebar) {
+  grid-template-columns: minmax(0, var(--gallery-content-width));
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gallery-gutter) 4rem;
+
   & [data-aurora-content] > h1,
   & .gallery-module-intro h1 {
     color: var(--aurora-text);

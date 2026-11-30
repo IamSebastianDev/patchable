@@ -9,12 +9,17 @@ import { moduleDownloads } from './src/module-downloads.plugin';
 
 export default defineConfig({
   content: 'docs/**/*.md',
+  navigation: [
+    { root: '/docs', path: '/docs', label: 'Getting started' },
+    { root: '/modules', path: '/modules', label: 'All modules' },
+  ],
   site: {
     title: 'Patchable',
     description: 'A modular synth and module workshop in your browser.',
     navigation: [
       { text: 'Patchable', link: '/' },
       { text: 'Modules', link: '/modules' },
+      { text: 'Docs', link: '/docs' },
     ],
     social: [
       {
@@ -28,7 +33,7 @@ export default defineConfig({
   layouts: [
     { name: 'landing', layout: () => import('./src/components/landing.layout') },
     {
-      name: 'docs',
+      name: 'modules',
       layout: () => import('./src/components/modules.layout'),
       slots: {
         sidebar: {

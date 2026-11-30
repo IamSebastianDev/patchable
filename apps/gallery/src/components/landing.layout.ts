@@ -14,7 +14,10 @@ export default ({ content }: AuroraLayoutProps) => {
             A modular synth in your browser. Connect modules to make a patch, or build a module of
             your own in the workshop.
           </p>
-          <a class="landing-action" href="${base}modules">Browse modules <span>↗</span></a>
+          <div class="landing-actions">
+            <a class="landing-action" href="${base}modules">Browse modules <span>↗</span></a>
+            <a class="landing-action landing-action-secondary" href="${base}docs">Read the docs</a>
+          </div>
         </div>
         <div class="landing-rack-slot">${content}</div>
       </section>

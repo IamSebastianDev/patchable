@@ -1,26 +1,4 @@
-.aurora-app:has(.gallery-module-sidebar) {
-  & .aurora-header {
-    inset-inline-start: 0;
-    padding-inline-start: 1rem;
-  }
-
-  & .application-shell {
-    max-inline-size: none;
-    padding: var(--aurora-header-height) 0 0 var(--aurora-sidebar-offset);
-  }
-
-  & .aurora-docs-layout {
-    grid-template-columns: minmax(0, var(--gallery-content-width));
-    padding: clamp(1.5rem, 4vw, 3rem) var(--gallery-gutter) 4rem;
-  }
-}
-
 .gallery-module-sidebar.aurora-sidebar {
-  position: fixed;
-  inset-block-start: var(--aurora-header-height);
-  background: var(--aurora-surface);
-  border-inline-end: 1px solid var(--aurora-border-subtle);
-
   & .aurora-sidebar-body {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);

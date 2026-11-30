@@ -77,6 +77,9 @@ export default ({ base }: { base: string }) => {
   };
   return html`
     <aside class="aurora-sidebar gallery-module-sidebar">
+      <a class="aurora-brand" href="${base}" title="Patchable home">
+        <span class="aurora-brand-mark"></span><span>Patchable</span>
+      </a>
       <nav id="aurora-sidebar-navigation" class="aurora-sidebar-body">
         <form
           class="gallery-module-filters"
