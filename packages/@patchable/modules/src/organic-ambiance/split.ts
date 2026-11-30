@@ -1,5 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
+import { tree } from './tree.js';
 
 /** A line to start with, in semitones above C1, and which of it sounds. */
 const tune = [0, 7, 10, 3, 12, 5, 15];
@@ -29,57 +30,29 @@ const parts: PartTexts = {
   gate: ['Gate', 'On while a step that is switched on plays.'],
 };
 
-/*
- * The picture is one tree, up from the bottom edge, in seven branches. Its outline
- * goes from the foot of the trunk round every tip and back, and is left open at the
- * bottom, where it runs off the panel.
- */
-const tree = [
-  'M 100 362 C 108 336 110 312 108 292',
-  // The left limb, out to its tip and back, and two branches up from it.
-  'C 100 270 84 262 68 252 C 50 240 32 234 12 224',
-  'C 32 223 52 228 68 238 C 62 224 54 208 43 192',
-  'C 62 210 76 224 82 240 C 88 244 92 247 94 249',
-  'C 92 230 88 214 84 201 C 96 212 104 236 108 258',
-  // The middle one.
-  'C 112 262 114 262 116 262 C 118 240 115 218 121 190',
-  'C 126 222 124 244 126 262 C 130 262 132 260 133 258',
-  // And the three to the right.
-  'C 136 234 146 216 158 202 C 152 214 150 230 148 249',
-  'C 151 247 155 244 160 240 C 166 224 178 208 198 191',
-  'C 186 210 178 224 173 236 C 190 226 208 222 228 219',
-  'C 212 232 192 240 174 252 C 156 262 142 270 132 292',
-  'C 130 312 132 336 140 362',
-].join(' ');
-
-/** Grain up the trunk, and on into the outer limbs. */
-const grain = [
-  'M 115 362 C 119 330 118 300 115 284 C 106 262 84 252 66 245 C 48 238 34 232 22 227',
-  'M 125 362 C 121 330 122 300 125 284 C 134 264 150 254 166 245 C 184 234 202 227 218 223',
-].join(' ');
-
-/** A light in one half of the crown. */
+/** A light in one side of the crown. */
 const crown = (id: string, x: number, y: number, color: 'teal' | 'cobalt'): Control => ({
   kind: 'led',
   id,
   x,
   y,
-  size: 30,
+  size: 20,
   color,
   behind: 'tree',
 });
 
-// A steady light for the trunk. The left of the crown lights as a note sounds,
-// the right as one is passed over.
+// The picture is one tree, up from the foot of the panel. A steady light for the
+// trunk; the left of the crown lights as a note sounds, the right as one is passed
+// over.
 const picture: Control[] = [
-  { kind: 'line', id: 'tree', x: 0, y: 0, d: `${tree} Z`, width: 0, filled: true },
-  { kind: 'led', id: 'deep', x: 120, y: 322, size: 34, color: 'slate', behind: 'tree' },
-  crown('taken', 46, 222, 'teal'),
-  crown('taken2', 94, 232, 'teal'),
-  crown('passed', 194, 222, 'cobalt'),
-  crown('passed2', 146, 232, 'cobalt'),
-  { kind: 'line', id: 'outline', x: 0, y: 0, d: tree, width: 1.2 },
-  { kind: 'line', id: 'grain', x: 0, y: 0, d: grain, width: 0.8 },
+  { kind: 'line', id: 'tree', x: 0, y: 0, d: tree.shape, width: 0, filled: true },
+  { kind: 'led', id: 'deep', x: 120, y: 322, size: 24, color: 'slate', behind: 'tree' },
+  crown('taken', 48, 232, 'teal'),
+  crown('taken2', 88, 214, 'teal'),
+  crown('passed', 192, 232, 'cobalt'),
+  crown('passed2', 152, 214, 'cobalt'),
+  { kind: 'line', id: 'veins', x: 0, y: 0, d: tree.leaves, width: 0.5 },
+  { kind: 'line', id: 'grain', x: 0, y: 0, d: tree.grain, width: 0.8 },
 ];
 
 const name = { kind: 'label', size: 8 } as const;

@@ -275,7 +275,7 @@ Split and March.
 | Hardware          | Gold jacks and white topped black knobs, as the finish has them |
 | Colour use        | Gold and black; colour only comes as light behind the picture |
 | Type              | The finish's thin geometric letters, in lower case            |
-| Mark              | One connected shape, lit from behind: a wave, a tree, a band   |
+| Mark              | One connected shape, lit from behind: a wave, a tree, a snake  |
 | Header and footer | The module's name alone, in lower case; no footer             |
 | Linework          | Thin gold lines: a ring round what is played, the picture below |
 | Layout grid       | Controls in the upper half, the picture in the lower          |
@@ -285,9 +285,10 @@ The picture is a filled `line` with LEDs whose `behind` names it, so that what t
 module does is seen moving through it. It is one shape, organic or geometric, that
 runs off the panel: never several pieces, and nothing cute. Swell lights a steady
 deep with one lamp and its four phases with others. Split is a tree, its jacks in a V
-under the branches, whose left side lights as a note sounds and right side as one is
-passed over. March is a band cut into a triangle per step, lit as it plays. The
-sources are in `modules/src/organic-ambiance`.
+under the branches, in leaf, whose left side lights as a note sounds and right side as
+one is passed over. March is a snake of eight hexagons, halved at both ends, that
+lights as each of its two rows of eight plays. The sources are in
+`modules/src/organic-ambiance`.
 
 ## A suggested order
 

@@ -12,6 +12,8 @@ const steps = Array.from({ length: 16 }, (_, index) => {
     // Which block of four holds it, and as which of them.
     block: `block${Math.floor(index / 4) + 1}`,
     own: (index % 4) + 1,
+    // The hexagon that lights as it plays: both rows go by the same eight.
+    hexagon: (index % 8) + 1,
   };
 });
 
@@ -28,41 +30,49 @@ const hits = new Map([
 const blocks = [1, 2, 3, 4];
 
 /*
- * The picture is one band from edge to edge, cut into a triangle per step, point
- * up and point down in turn. Its corners lie alternately on its upper and lower
- * edge, and both edges rise and fall together.
+ * The picture is a snake of hexagons from edge to edge, up and down in turn, each
+ * sharing a side with the one before it and the one after. The first and the last
+ * are halves, cut by the edges of the panel.
  */
-const corners = Array.from({ length: 18 }, (_, index) => {
-  const x = (index * 240) / 17;
-  const middle = 252 - 14 * Math.sin((x / 240) * 2 * Math.PI);
 
-  return { x, y: middle + (index % 2 ? 34 : -34) };
-});
+/** From a hexagon's middle to its side corners, and to its flat top. */
+const REACH = 240 / 10.5;
+const HALF = (Math.sqrt(3) / 2) * REACH;
 
-/** A path through corners, one after the other. */
-const through = (points: typeof corners) =>
-  points.map(({ x, y }, index) => `${index ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+/** The corners of a hexagon from its middle, clockwise from the top left. */
+const corners = [
+  [-REACH / 2, -HALF],
+  [REACH / 2, -HALF],
+  [REACH, 0],
+  [REACH / 2, HALF],
+  [-REACH / 2, HALF],
+  [-REACH, 0],
+] as const;
 
-const faces = Array.from({ length: 16 }, (_, index) => {
-  const own = corners.slice(index, index + 3);
+/** Of the halves at the ends, only what is on the panel: from the cut round to it again. */
+const halves = {
+  first: [[0, -HALF], corners[1], corners[2], corners[3], [0, HALF]],
+  last: [[0, HALF], corners[4], corners[5], corners[0], [0, -HALF]],
+} as const;
 
-  return {
-    step: index + 1,
-    d: `${through(own)} Z`,
-    // The middle of the triangle, where its light sits.
-    x: Math.round(own.reduce((sum, { x }) => sum + x, 0) / 3),
-    y: Math.round(own.reduce((sum, { y }) => sum + y, 0) / 3),
+const through = (points: readonly (readonly [number, number])[], x: number, y: number) =>
+  points
+    .map(([dx, dy], index) => `${index ? 'L' : 'M'} ${(x + dx).toFixed(1)} ${(y + dy).toFixed(1)}`)
+    .join(' ');
+
+const hexagons = Array.from({ length: 8 }, (_, index) => {
+  const x = index * 1.5 * REACH;
+  const y = 253 + (index % 2 ? HALF : -HALF) / 2;
+  const whole = { outline: `${through(corners, x, y)} Z`, light: x };
+  // A half is lit from within it, and its outline stays open along the cut.
+  const ends: Record<number, typeof whole> = {
+    0: { outline: through(halves.first, x, y), light: x + REACH / 3 },
+    7: { outline: through(halves.last, x, y), light: x - REACH / 3 },
   };
-});
+  const { outline, light } = ends[index] ?? whole;
 
-/** Round the band, and then from corner to corner across it. */
-const edges = [
-  `${through([
-    ...corners.filter((_, index) => index % 2 === 0),
-    ...corners.filter((_, index) => index % 2 === 1).toReversed(),
-  ])} Z`,
-  through(corners),
-].join(' ');
+  return { hexagon: index + 1, outline, x: Math.round(light), y: Math.round(y) };
+});
 
 const parts: PartTexts = {
   ...Object.fromEntries(
@@ -80,12 +90,34 @@ const parts: PartTexts = {
 
 const name = { kind: 'label', size: 8 } as const;
 
-const picture: Control[] = faces
-  .flatMap(({ step, d, x, y }): Control[] => [
-    { kind: 'line', id: `face${step}`, x: 0, y: 0, d, width: 0, filled: true },
-    { kind: 'led', id: `light${step}`, x, y, size: 22, color: 'moss', behind: `face${step}` },
-  ])
-  .concat({ kind: 'line', id: 'band', x: 0, y: 0, d: edges, width: 1.2 });
+const picture: Control[] = [
+  {
+    kind: 'line',
+    id: 'snake',
+    x: 0,
+    y: 0,
+    d: hexagons.map(({ outline }) => `${outline} Z`).join(' '),
+    width: 0,
+    filled: true,
+  },
+  ...hexagons.map(({ hexagon, x, y }): Control => ({
+    kind: 'led',
+    id: `light${hexagon}`,
+    x,
+    y,
+    size: 11,
+    color: 'moss',
+    behind: 'snake',
+  })),
+  {
+    kind: 'line',
+    id: 'scales',
+    x: 0,
+    y: 0,
+    d: hexagons.map(({ outline }) => outline).join(' '),
+    width: 1.2,
+  },
+];
 
 const stepping = steps.flatMap(({ step, x, y }): Control[] => [
   {
@@ -139,7 +171,7 @@ const patching: Control[] = [
 
 /**
  * Sixteen steps for one drum voice: each hits or rests, and hits as hard as its
- * knob says. A faceted band runs below, lit a triangle at a time as it plays.
+ * knob says. A snake of hexagons runs below, lit one at a time as it plays.
  */
 export const march: ModuleSpec = withParts(parts)({
   name: 'March',
@@ -167,7 +199,7 @@ export const march: ModuleSpec = withParts(parts)({
       params: { gain: 0 },
     })),
     { id: 'held', type: 'sampleHold' },
-    // What the band glows with where it is not playing.
+    // What the snake glows with where it is not playing.
     { id: 'rest', type: 'constantSource', params: { offset: 0.25 } },
   ],
   wires: [
@@ -180,15 +212,15 @@ export const march: ModuleSpec = withParts(parts)({
       [`block${block}.gate`, 'gate'],
       [`block${block}.gate`, 'held.trigger'],
     ]),
-    ...steps.flatMap(({ step, block, own }): ModuleSpec['wires'] => [
+    ...steps.flatMap(({ step, block, own, hexagon }): ModuleSpec['wires'] => [
       [`hit${step}`, `${block}.on${own}`],
       [`${block}.lamp${own}`, `step${step}`],
-      [`${block}.lamp${own}`, `light${step}`],
-      ['rest.out', `light${step}`],
+      [`${block}.lamp${own}`, `light${hexagon}`],
       [`${block}.lamp${own}`, `pass${step}.in`],
       [`level${step}`, `pass${step}.gain`],
       [`pass${step}.out`, 'held.in'],
     ]),
+    ...hexagons.map(({ hexagon }): [string, string] => ['rest.out', `light${hexagon}`]),
     ['held.out', 'velocity'],
   ],
 });
