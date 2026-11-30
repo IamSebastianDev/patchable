@@ -23,7 +23,17 @@ export default ({ content }: AuroraLayoutProps) => {
             <a class="landing-action landing-action-secondary" href="${base}docs">Read the docs</a>
           </div>
         </div>
-        <div class="landing-rack-slot">${content}</div>
+        <div class="landing-rack-slot">
+          <div class="landing-rack-demo">${content}</div>
+          <div class="landing-rack-fallback">
+            <h2>More room to patch.</h2>
+            <p>
+              Open this page on a larger screen to play the demo. You can
+              <a href="${base}modules">explore the modules</a> and
+              <a href="${base}docs">read the guides</a> here.
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   `;

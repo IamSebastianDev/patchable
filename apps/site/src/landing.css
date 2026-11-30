@@ -1,3 +1,5 @@
+@reference '@patchable/ui/theme.css';
+
 .application-shell:has(.landing) {
   max-width: var(--site-content-width);
   padding: calc(var(--aurora-header-height) + clamp(2rem, 5vw, 4.5rem)) var(--site-gutter) 4rem;
@@ -120,6 +122,23 @@
   margin-inline: auto;
 }
 
+.landing-rack-fallback {
+  display: none;
+  @apply border-line rounded-lg border p-6 text-center;
+
+  & h2 {
+    @apply mb-3 text-lg font-bold;
+  }
+
+  & p {
+    @apply text-muted text-base leading-relaxed;
+  }
+
+  & a {
+    @apply text-accent underline underline-offset-4;
+  }
+}
+
 /* The landing rack fits whole, so its cables can hang past the stage. */
 .landing-rack [data-part='stage'] {
   overflow: visible;
@@ -133,14 +152,22 @@
  * side, it is not shown.
  */
 @container hero (width < 37rem) {
-  .landing-rack-slot {
+  .landing-rack-demo {
     display: none;
+  }
+
+  .landing-rack-fallback {
+    display: block;
   }
 }
 
 @media (pointer: coarse) and (height < 32rem) {
-  .landing-rack-slot {
+  .landing-rack-demo {
     display: none;
+  }
+
+  .landing-rack-fallback {
+    display: block;
   }
 }
 

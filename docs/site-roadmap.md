@@ -19,14 +19,13 @@ instruments, and a cohesive, carefully designed experience.
 - [x] **Hand-off** — [Module JSON URLs in a Workshop query parameter and existing
   patch links](studio-handoff.md) open work in the studio, reusing identical owned
   modules and asking about unsaved work before replacing it.
-- [ ] **Repository** — Make the repository public. The site's GitHub link and the
-  contribution workflows depend on it.
-- [ ] **Module names** — Settle built-in module names before the first public
-  link. Renaming a module drops it from saved racks, patches, and links, and
-  Patchable does not write migrations for this.
-- [ ] **Browsers** — Say on the site that the studio supports only Chrome. Give
-  phone visitors something other than an instruction to use the demo rack, which
-  is hidden where it does not fit.
+- [x] **Repository** — The GitHub repository is public, with a description and topics.
+- [x] **Module names** — Built-in module names are settled. Renaming a module
+  drops it from saved racks, patches, and links, and Patchable does not write
+  migrations for this.
+- [x] **Browsers** — The Studio keeps its existing Chrome notice. Getting started
+  names the requirement, and smaller screens get links to modules and guides
+  where the demo rack does not fit.
 - [ ] **Feedback** — Add `CONTRIBUTING.md` and an issue template, and link to
   them from the site.
 - [ ] **Legal** — Check whether the site needs a legal notice (Impressum) and a
