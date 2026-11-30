@@ -1,7 +1,7 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
 import { brain } from './brain.js';
-import { net, sparks } from './net.js';
+import { net } from './net.js';
 
 const parts: PartTexts = {
   clock: ['Clock', 'A clock to keep time with: each pulse is a tick.'],
@@ -108,23 +108,11 @@ const outputs = [
 
 const name = { kind: 'label', size: 7 } as const;
 
-/** The ground, darkened, with the band of triangles swept across it. */
+/** The band of triangles swept across the ground, and the name. */
 const printed: Control[] = [
-  {
-    kind: 'decal',
-    id: 'dusk',
-    shape: 'square',
-    x: 90,
-    y: 190,
-    size: 180,
-    height: 380,
-    color: 'slate',
-    blend: 'multiply',
-  },
-  { kind: 'line', id: 'net', x: 0, y: 0, d: net, width: 0.9, color: 'plum' },
-  { kind: 'line', id: 'sparks', x: 0, y: 0, d: sparks, width: 0, filled: true, color: 'rose' },
+  { kind: 'line', id: 'net', x: 0, y: 0, d: net, width: 0.9, color: 'graphite' },
   { kind: 'label', id: 'title', text: 'wednesday', x: 90, y: 14, size: 17, style: 'deco' },
-  { kind: 'label', id: 'kind', text: 'redux', x: 90, y: 31, size: 10, color: 'rose' },
+  { kind: 'label', id: 'kind', text: 'redux', x: 90, y: 31, size: 10, color: 'bone' },
 ];
 
 const timing: Control[] = [
@@ -141,7 +129,7 @@ const timing: Control[] = [
     curve: 'exp',
     format: 'whole',
     size: 30,
-    cap: 'coal',
+    cap: 'graphite',
   },
   { ...name, id: 'tempo_name', text: 'Tempo', x: 90, y: 84 },
   { kind: 'jack', id: 'reset', dir: 'in', x: 156, y: 60, gate: true, style: 'knurled' },
@@ -159,10 +147,18 @@ const choosing = selectors.flatMap(({ id, x, y, chosen, options }): Control[] =>
     x,
     y,
     size: 24,
-    cap: 'coal',
+    cap: 'graphite',
   },
-  { kind: 'display', id: `${id}_screen`, x: x + 38, y: y - 3, size: 46, height: 17 },
-  { ...name, id: `${id}_name`, text: id, x: x + 38, y: y + 14, color: 'rose' },
+  {
+    kind: 'display',
+    id: `${id}_screen`,
+    x: x + 38,
+    y: y - 3,
+    size: 46,
+    height: 17,
+    color: 'signal',
+  },
+  { ...name, id: `${id}_name`, text: id, x: x + 38, y: y + 14, color: 'bone' },
 ]);
 
 const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
@@ -173,7 +169,7 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     y: 0,
     d: `M ${x} 236 L ${x} 241 M ${x - 15} 256 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0`,
     width: 1.5,
-    color: 'rose',
+    color: 'bone',
   },
   {
     kind: 'knob',
@@ -185,7 +181,7 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     default: start,
     size: 38,
     style: 'skirted',
-    cap: 'rose',
+    cap: 'signal',
   },
   { kind: 'label', id: `${id}_name`, text, x, y: 187, size: 13 },
   { kind: 'jack', id: `${id}_cv`, dir: 'in', x, y: 256, style: 'knurled' },
@@ -200,7 +196,7 @@ const sending = outputs.flatMap(({ id, text, x, y, gate, lamp }): Control[] => {
     x: x + 16,
     y: y - 13,
     size: 7,
-    color: 'rose',
+    color: 'signal',
   };
 
   return lamp ? [jack, named, light] : [jack, named];
@@ -231,7 +227,7 @@ export const wednesdayRedux: ModuleSpec = withParts(parts)({
   category: 'Sources',
   tags: ['sequencer', 'generative', 'melody'],
   hp: 12,
-  color: 'plum',
+  color: 'coal',
   finish: 'machined',
   controls: [...printed, ...timing, ...choosing, ...shaping, ...sending],
   nodes: [

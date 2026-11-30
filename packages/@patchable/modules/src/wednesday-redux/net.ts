@@ -43,10 +43,3 @@ export const net = points
     }),
   )
   .join(' ');
-
-/** A spark on every few of its corners, as one filled path. */
-export const sparks = points
-  .flat()
-  .filter((_, index) => index % 5 === 2)
-  .map(([x, y]) => `M ${x - 1.4} ${y} a 1.4 1.4 0 1 0 2.8 0 a 1.4 1.4 0 1 0 -2.8 0 Z`)
-  .join(' ');
