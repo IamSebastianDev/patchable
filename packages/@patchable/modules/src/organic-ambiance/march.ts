@@ -12,8 +12,6 @@ const steps = Array.from({ length: 16 }, (_, index) => {
     // Which block of four holds it, and as which of them.
     block: `block${Math.floor(index / 4) + 1}`,
     own: (index % 4) + 1,
-    // The ant that walks as it plays: both rows go by the same eight.
-    ant: (index % 8) + 1,
   };
 });
 
@@ -29,71 +27,42 @@ const hits = new Map([
 
 const blocks = [1, 2, 3, 4];
 
-/** The trail the ants keep to: how far down it is at a place across the panel. */
-const ground = (x: number) => 261 - 11 * Math.sin(((x - 19) / 203) * 2 * Math.PI);
-
-/** How large an ant is drawn, beside the measures it is given in. */
-const SCALE = 0.7;
-
-/** How far above the trail an ant's middle is, which is the length of its legs. */
-const STANCE = 10;
-
-/**
- * Eight ants in a column, each leaning as the trail does under it. `at` puts a
- * point given from an ant's middle where it falls on the panel.
+/*
+ * The picture is one band from edge to edge, cut into a triangle per step, point
+ * up and point down in turn. Its corners lie alternately on its upper and lower
+ * edge, and both edges rise and fall together.
  */
-const ants = Array.from({ length: 8 }, (_, index) => {
-  const x = 19 + index * 29;
-  const y = ground(x) - STANCE * SCALE;
-  const lean = Math.atan((ground(x + 8) - ground(x - 8)) / 16);
-  const [cos, sin] = [Math.cos(lean) * SCALE, Math.sin(lean) * SCALE];
-  const at = (dx: number, dy: number) =>
-    `${(x + dx * cos - dy * sin).toFixed(1)} ${(y + dx * sin + dy * cos).toFixed(1)}`;
-  const degrees = ((lean * 180) / Math.PI).toFixed(1);
+const corners = Array.from({ length: 18 }, (_, index) => {
+  const x = (index * 240) / 17;
+  const middle = 252 - 14 * Math.sin((x / 240) * 2 * Math.PI);
 
-  return { ant: index + 1, x, y: Math.round(y), at, degrees };
+  return { x, y: middle + (index % 2 ? 34 : -34) };
 });
 
-type Ant = (typeof ants)[number];
+/** A path through corners, one after the other. */
+const through = (points: typeof corners) =>
+  points.map(({ x, y }, index) => `${index ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
 
-/** An oval along an ant, from its back end round to there again. */
-const oval = ({ at, degrees }: Ant, [dx, dy, wide, tall]: readonly number[]) => {
-  const size = `${wide! * SCALE} ${tall! * SCALE} ${degrees}`;
+const faces = Array.from({ length: 16 }, (_, index) => {
+  const own = corners.slice(index, index + 3);
 
-  return [
-    `M ${at(dx! - wide!, dy!)}`,
-    `A ${size} 0 1 ${at(dx! + wide!, dy!)}`,
-    `A ${size} 0 1 ${at(dx! - wide!, dy!)} Z`,
-  ].join(' ');
-};
+  return {
+    step: index + 1,
+    d: `${through(own)} Z`,
+    // The middle of the triangle, where its light sits.
+    x: Math.round(own.reduce((sum, { x }) => sum + x, 0) / 3),
+    y: Math.round(own.reduce((sum, { y }) => sum + y, 0) / 3),
+  };
+});
 
-/* An ant walking right: abdomen, waist and head, as one filled shape. */
-const bodies = ants
-  .flatMap((ant) =>
-    [
-      [-6, 0, 7, 5],
-      [3, 0, 3.5, 3],
-      [10, -1, 4, 4],
-    ].map((part) => oval(ant, part)),
-  )
-  .join(' ');
-
-/* Its legs, in fine gold. */
-const legs = ants
-  .map(({ at }) =>
-    [
-      `M ${at(1, 2)} L ${at(-3, STANCE)}`,
-      `M ${at(3, 3)} L ${at(3, STANCE)}`,
-      `M ${at(5, 2)} L ${at(9, STANCE)}`,
-    ].join(' '),
-  )
-  .join(' ');
-
-/** The trail itself, edge to edge. */
-const trail = Array.from(
-  { length: 49 },
-  (_, index) => `${index ? 'L' : 'M'} ${index * 5} ${ground(index * 5).toFixed(1)}`,
-).join(' ');
+/** Round the band, and then from corner to corner across it. */
+const edges = [
+  `${through([
+    ...corners.filter((_, index) => index % 2 === 0),
+    ...corners.filter((_, index) => index % 2 === 1).toReversed(),
+  ])} Z`,
+  through(corners),
+].join(' ');
 
 const parts: PartTexts = {
   ...Object.fromEntries(
@@ -111,20 +80,12 @@ const parts: PartTexts = {
 
 const name = { kind: 'label', size: 8 } as const;
 
-const picture: Control[] = [
-  { kind: 'line', id: 'ants', x: 0, y: 0, d: bodies, width: 0, filled: true },
-  ...ants.map(({ ant, x, y }): Control => ({
-    kind: 'led',
-    id: `ant${ant}`,
-    x,
-    y,
-    size: 17,
-    color: 'moss',
-    behind: 'ants',
-  })),
-  { kind: 'line', id: 'legs', x: 0, y: 0, d: legs, width: 0.6 },
-  { kind: 'line', id: 'trail', x: 0, y: 0, d: trail, width: 1.2 },
-];
+const picture: Control[] = faces
+  .flatMap(({ step, d, x, y }): Control[] => [
+    { kind: 'line', id: `face${step}`, x: 0, y: 0, d, width: 0, filled: true },
+    { kind: 'led', id: `light${step}`, x, y, size: 22, color: 'moss', behind: `face${step}` },
+  ])
+  .concat({ kind: 'line', id: 'band', x: 0, y: 0, d: edges, width: 1.2 });
 
 const stepping = steps.flatMap(({ step, x, y }): Control[] => [
   {
@@ -178,7 +139,7 @@ const patching: Control[] = [
 
 /**
  * Sixteen steps for one drum voice: each hits or rests, and hits as hard as its
- * knob says. A column of ants walks below, one lit as its step plays.
+ * knob says. A faceted band runs below, lit a triangle at a time as it plays.
  */
 export const march: ModuleSpec = withParts(parts)({
   name: 'March',
@@ -206,6 +167,8 @@ export const march: ModuleSpec = withParts(parts)({
       params: { gain: 0 },
     })),
     { id: 'held', type: 'sampleHold' },
+    // What the band glows with where it is not playing.
+    { id: 'rest', type: 'constantSource', params: { offset: 0.25 } },
   ],
   wires: [
     ['clock', 'count.clock'],
@@ -217,10 +180,11 @@ export const march: ModuleSpec = withParts(parts)({
       [`block${block}.gate`, 'gate'],
       [`block${block}.gate`, 'held.trigger'],
     ]),
-    ...steps.flatMap(({ step, block, own, ant }): ModuleSpec['wires'] => [
+    ...steps.flatMap(({ step, block, own }): ModuleSpec['wires'] => [
       [`hit${step}`, `${block}.on${own}`],
       [`${block}.lamp${own}`, `step${step}`],
-      [`${block}.lamp${own}`, `ant${ant}`],
+      [`${block}.lamp${own}`, `light${step}`],
+      ['rest.out', `light${step}`],
       [`${block}.lamp${own}`, `pass${step}.in`],
       [`level${step}`, `pass${step}.gain`],
       [`pass${step}.out`, 'held.in'],
