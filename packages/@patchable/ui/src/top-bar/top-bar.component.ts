@@ -1,10 +1,11 @@
 import { derived, grain, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
+import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX, X } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { valueFrom } from '../shared/value-from.directive.js';
 import { letterShortcut } from './letter-shortcut.directive.js';
+import { openWhile } from './open-while.directive.js';
 import { type Settings, settingsDialog } from './settings.dialog.js';
 import { type Theme, ThemePicker } from './theme-picker.component.js';
 import '../sidebar/sidebar.component.css';
@@ -55,8 +56,8 @@ export const TopBar = (props: TopBarProps) => {
       ${letterShortcut('m', mute)}
       ${letterShortcut('n', onNight)}
     >
-      <span class="text-panel-ink mr-auto min-w-0 truncate pl-4" data-part="bar-title">
-        ${title}
+      <span class="mr-auto flex min-w-0 items-center gap-1.5 pl-4" data-part="bar-title">
+        <span class="bar-name">${title}</span>
         <span
           class="text-accent"
           title="Not saved"
@@ -65,14 +66,11 @@ export const TopBar = (props: TopBarProps) => {
           >•</span
         >
       </span>
-      <span class="text-accent" data-part="power-hint" hidden="${derived(hint, (shown) => !shown)}">
-        Switch on to hear it →
-      </span>
       <!-- The size of the rail's buttons, the last of them right above it. -->
       <div class="flex gap-1">
         <button
           type="button"
-          class="rail-button"
+          class="rail-button power-button"
           title="Switch the whole rack on or off"
           data-part="master-power"
           data-shown="${powered}"
@@ -123,6 +121,26 @@ export const TopBar = (props: TopBarProps) => {
           ${on('click', () => void openDialog(settingsDialog, { caption: 'Settings', props }))}
         >
           ${Icon({ src: Cog })}
+        </button>
+      </div>
+      <!-- Open until the rack has been heard, or it is closed here. -->
+      <div
+        id="power-hint"
+        class="power-hint"
+        popover="manual"
+        data-part="power-hint"
+        ${openWhile(hint)}
+      >
+        Switch on to hear it
+        <button
+          type="button"
+          class="rail-button p-1!"
+          title="Close"
+          data-part="power-hint-close"
+          popovertarget="power-hint"
+          popovertargetaction="hide"
+        >
+          ${Icon({ src: X, size: 16 })}
         </button>
       </div>
       <!-- Opened, closed and light dismissed by the browser itself. -->

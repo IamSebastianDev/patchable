@@ -1,4 +1,4 @@
-import { grain } from '@grainular/grains';
+import { derived, grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
 import { expect, test, vi } from 'vitest';
 import '../../src/theme/theme.css';
@@ -15,6 +15,8 @@ const bar = () => {
   const powered = grain(false);
   const recording = grain(false);
   const performanceMode = grain(false);
+  // The hint is derived from more than it says, as in the app.
+  const liked = grain({ heard: false, volume: 1 });
   const asked: string[] = [];
   const host = document.createElement('div');
   document.body.replaceChildren(host);
@@ -30,7 +32,7 @@ const bar = () => {
         onVolume: (level) => volume.set(level),
         recording,
         onRecord: () => void asked.push('record'),
-        hint: grain(true),
+        hint: derived(liked, ({ heard }) => !heard),
         theme,
         onTheme: (next) => theme.set(next),
         onNight: () => void asked.push('night'),
@@ -40,7 +42,7 @@ const bar = () => {
       }),
     { to: host },
   );
-  return { volume, theme, unsaved, powered, recording, performanceMode, asked };
+  return { volume, theme, unsaved, powered, recording, performanceMode, liked, asked };
 };
 
 test('names the patch, and marks it while it is not saved', async () => {
@@ -51,6 +53,26 @@ test('names the patch, and marks it while it is not saved', async () => {
   unsaved.set(true);
 
   expect(part('bar-unsaved').hidden).toBe(false);
+});
+
+test('hints at the power in a popover, which stays closed once closed', async () => {
+  const { liked } = bar();
+  await expect.poll(() => part('power-hint')?.matches(':popover-open')).toBe(true);
+
+  part('power-hint-close').click();
+  // Something else changes, and the hint says again what it said.
+  liked.update((current) => ({ ...current, volume: 0.5 }));
+
+  expect(part('power-hint').matches(':popover-open')).toBe(false);
+});
+
+test('takes the hint away once it is no longer needed', async () => {
+  const { liked } = bar();
+  await expect.poll(() => part('power-hint')?.matches(':popover-open')).toBe(true);
+
+  liked.update((current) => ({ ...current, heard: true }));
+
+  expect(part('power-hint').matches(':popover-open')).toBe(false);
 });
 
 test('switches the power, and mutes and unmutes at the volume it had', async () => {
