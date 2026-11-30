@@ -1,6 +1,5 @@
 import { context } from '@grainular/aurora/runtime';
 import { html } from '@grainular/nord';
-import './site-footer.css';
 
 /** The credit stays centered while the legal links sit at the right edge. */
 export default () => {

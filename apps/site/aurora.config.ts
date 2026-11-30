@@ -1,11 +1,12 @@
 import { defineConfig } from '@grainular/aurora';
+import '@patchable/ui/theme.css';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
-import '@patchable/ui/theme.css';
-import './src/site.css';
-import './src/landing.css';
 import './src/components/module-sidebar.css';
+import './src/components/site-footer.css';
+import './src/landing.css';
 import { moduleDownloads } from './src/module-downloads.plugin';
+import './src/site.css';
 import { studioUrl } from './src/studio-url';
 
 export default defineConfig({
