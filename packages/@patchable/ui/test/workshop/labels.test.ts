@@ -54,8 +54,9 @@ test('has no pin on the board', async () => {
   expect(all('[data-pin="label1"]')).toHaveLength(0);
 });
 
-test('leaves nothing but the socket inside a jack being designed', () => {
+test('shows nothing but the socket inside a jack being designed', () => {
   const { find } = mountWorkshop();
 
-  expect(find('[data-jack="out"]').textContent?.trim()).toBe('');
+  // The name read out by a screen reader is all the text there is, and unseen.
+  expect(find('[data-jack="out"]').textContent?.trim()).toBe('Out output');
 });
