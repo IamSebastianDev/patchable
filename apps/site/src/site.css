@@ -78,7 +78,12 @@
 }
 
 .application-shell:has(.aurora-page-content, .landing) {
-  @apply mx-auto w-full max-w-4xl px-4 pt-24 pb-12;
+  @apply mx-auto w-full;
+}
+
+/* Content pages keep a reading width; the landing hero owns its wider layout. */
+.application-shell:has(.aurora-page-content) {
+  @apply max-w-4xl px-4 pt-24 pb-12;
 }
 
 .aurora-page-content {
