@@ -8,6 +8,8 @@ export const PreferencesSchema = v.object({
   editing: v.optional(v.string()),
   theme: v.optional(v.picklist(['dark', 'light'])),
   night: v.optional(v.boolean()),
+  /** Whether lights and motion that are only for show are left out. */
+  performanceMode: v.optional(v.boolean()),
   /** How loud the rack is, from 0 to 1. */
   volume: v.optional(v.number()),
   /** Whether the shortcut legend is open. */

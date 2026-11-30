@@ -23,7 +23,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
   const retell = tellPatched({ spec, nodes, inlets: jacks.inlets });
   retell();
   const leds = createLeds({ spec, context });
-  const lamps = new Map([...leds].map(([id, { node }]) => [id, node]));
+  const lamps = new Map([...leds].map(([id, { connect }]) => [id, connect]));
   const buttons = createButtons({ spec, context });
   const views = createViews({ spec, nodes });
   connectWires({ spec, nodes, jacks: jacks.nodes, buttons, lamps });
@@ -104,6 +104,12 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     return found.level();
   };
 
+  /**
+   * Puts out the LEDs and meters that only follow a signal, so that their signals
+   * are not listened to, or lights them again.
+   */
+  const darken = (on: boolean) => leds.forEach((led) => led.darken(on));
+
   /** What a node gives a display to show right now. */
   const view = (display: string) => {
     const found = views.get(display);
@@ -170,7 +176,6 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     disposed = true;
     nodes.forEach((node) => node.dispose());
     jacks.nodes.forEach((jack) => jack.disconnect());
-    lamps.forEach((lamp) => lamp.disconnect());
     buttons.forEach((button) => {
       button.stop();
       button.disconnect();
@@ -183,6 +188,7 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     inlet,
     tap,
     level,
+    darken,
     view,
     choose,
     picks,

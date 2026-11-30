@@ -11,12 +11,19 @@ export type Theme = 'dark' | 'light';
 export type Settings = {
   readonly theme: Grain<Theme>;
   readonly onTheme: (theme: Theme) => void;
+  /** Whether lights and motion that are only for show are left out, for speed. */
+  readonly performanceMode: Grain<boolean>;
+  readonly onPerformanceMode: (on: boolean) => void;
   /** Throws away everything kept here. */
   readonly onReset: () => void;
 };
 
 /** How the app looks, and what it keeps. */
-export const settingsDialog = createDialog<Settings, true>(({ theme, onTheme, onReset }) => {
+export const settingsDialog = createDialog<Settings, true>((props) => {
+  const { theme, onTheme, performanceMode, onPerformanceMode, onReset } = props;
+  const check = ({ target }: Event) => {
+    if (target instanceof HTMLInputElement) onPerformanceMode(target.checked);
+  };
   const choice = (name: Theme) => html`
     <label class="tool choice relative flex items-center justify-center capitalize">
       <input
@@ -46,6 +53,20 @@ export const settingsDialog = createDialog<Settings, true>(({ theme, onTheme, on
     <div class="grid gap-4">
       <span class="text-muted text-xs">Theme</span>
       <div class="grid grid-cols-2 gap-2">${choice('dark')} ${choice('light')}</div>
+      <label class="border-line flex cursor-pointer items-center gap-2 border-t pt-4 text-xs">
+        <input
+          class="accent-accent size-4 cursor-pointer"
+          type="checkbox"
+          data-part="performance-mode"
+          ${checkedWhen(performanceMode)}
+          ${on('change', check)}
+        />
+        Performance mode
+      </label>
+      <span class="text-muted text-xs">
+        For large racks: lights that only follow a signal stay dark, and animations are off. The
+        sound stays the same.
+      </span>
       <span class="text-muted border-line border-t pt-4 text-xs">
         Everything is kept in this browser only.
       </span>

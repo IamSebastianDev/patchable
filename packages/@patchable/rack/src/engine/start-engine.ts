@@ -30,15 +30,20 @@ type Options = {
   readonly repeat: (tick: () => void) => () => void;
   /** The jack being listened in on, and where to say what is heard. */
   readonly probe?: Probe;
+  /** Whether to spare the lights that only follow a signal. */
+  readonly performanceMode?: Grain<boolean>;
 };
 
 /** A running module, and the way to take it down again. */
-const build = (module: EngineModule, context: BaseAudioContext) => {
+const build = (module: EngineModule, { context, performanceMode }: Options) => {
   const { spec, values, levels, views = {}, code, faults, choices } = module;
   const instance = instantiate(spec, context);
   // Each its own, as modules may be fed by different supplies.
   const brownout = createBrownout(context);
   const steady = instance.drift(brownout.output);
+
+  instance.darken(performanceMode?.() ?? false);
+  const relight = performanceMode?.subscribe(instance.darken);
 
   const subscriptions = Object.entries(values).map(([control, value]) => {
     instance.set(control, value());
@@ -59,6 +64,7 @@ const build = (module: EngineModule, context: BaseAudioContext) => {
   );
 
   const dispose = () => {
+    relight?.();
     unwrite?.();
     unpick?.();
     faults?.set({});
@@ -99,7 +105,7 @@ export const startEngine = (options: Options) => {
     list
       .filter(({ id }) => !running.has(id))
       .forEach((module) => {
-        const built = build(module, context);
+        const built = build(module, options);
         built.strain(strain()[module.id] ?? 0);
         running.set(module.id, built);
         instances.set(module.id, built.instance);

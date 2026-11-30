@@ -160,6 +160,7 @@ export const weaves: ModuleSpec = withParts(parts)({
       {
         id: `lamp${index + 1}`,
         kind: 'led',
+        essential: true,
         behaviour: 'bipolar',
         x: 90,
         y,

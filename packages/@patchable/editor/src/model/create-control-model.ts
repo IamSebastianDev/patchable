@@ -94,6 +94,7 @@ const builders: {
   led: (spec, create) => ({
     kind: 'led',
     ...base(spec, create),
+    essential: create(spec.essential),
     behaviour: create(spec.behaviour),
     // Filled in once every control exists, as it points at one of them.
     behind: create<ControlModel | undefined>(undefined),
@@ -106,6 +107,7 @@ const builders: {
   meter: (spec, create) => ({
     kind: 'meter',
     ...base(spec, create),
+    essential: create(spec.essential),
     style: create(spec.style),
     color: create(spec.color),
   }),

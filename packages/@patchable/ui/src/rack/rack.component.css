@@ -18,7 +18,7 @@
  * panel under it is not painted again each time. Only there, as layers make
  * panning dearer.
  */
-[data-powered='true'] .led-lamp::after {
+:root:not([data-performance='true']) [data-powered='true'] .led-lamp::after {
   will-change: opacity;
 }
 

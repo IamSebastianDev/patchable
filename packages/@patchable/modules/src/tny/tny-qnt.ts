@@ -34,7 +34,15 @@ const lit: Control[] = lamps.flatMap((name, index): Control[] => [
     y: TOP + index * PITCH,
     size: 7,
   },
-  { kind: 'led', id: `lamp${index + 1}`, x: 24, y: TOP + index * PITCH, size: 6, color: 'moss' },
+  {
+    kind: 'led',
+    id: `lamp${index + 1}`,
+    essential: true,
+    x: 24,
+    y: TOP + index * PITCH,
+    size: 6,
+    color: 'moss',
+  },
 ]);
 
 /* Which lamps a place on the knob lights: first the families, then the last two. */

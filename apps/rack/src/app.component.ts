@@ -62,6 +62,8 @@ export const App = () => html`
         ),
         theme: derived(preferences, ({ theme }) => theme ?? 'dark'),
         onTheme: (theme) => prefer({ theme }),
+        performanceMode: derived(preferences, (liked) => liked.performanceMode ?? false),
+        onPerformanceMode: (performanceMode) => prefer({ performanceMode }),
         onReset: () => void resetData(),
         night,
         onNight: () => prefer({ night: !night() }),

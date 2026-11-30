@@ -8,7 +8,7 @@ type Options = {
   /** What only sends: wires start there and none end. */
   readonly buttons: ReadonlyMap<string, AudioNode>;
   /** What only listens: wires end there and none start. */
-  readonly lamps: ReadonlyMap<string, AudioNode>;
+  readonly lamps: ReadonlyMap<string, InputBinding['connect']>;
 };
 
 /**
@@ -29,10 +29,10 @@ export const connectWires = ({ spec: { wires }, nodes, jacks, buttons, lamps }: 
   const nodeSinks = [...nodes].flatMap(([id, { inputs }]) =>
     Object.entries(inputs).map(([port, { connect }]) => [`${id}.${port}`, connect] as const),
   );
-  const plainSinks = [...jacks, ...lamps].map(
+  const jackSinks = [...jacks].map(
     ([id, jack]) => [id, (source: AudioNode) => void source.connect(jack)] as const,
   );
-  const sinks = new Map<string, InputBinding['connect']>([...nodeSinks, ...plainSinks]);
+  const sinks = new Map<string, InputBinding['connect']>([...nodeSinks, ...jackSinks, ...lamps]);
 
   // What ends on a display is no signal, and has nothing to connect to.
   wires.forEach(([from, to]) => {

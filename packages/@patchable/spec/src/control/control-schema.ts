@@ -148,6 +148,9 @@ export const ControlSchema = v.variant('kind', [
   v.strictObject({
     kind: v.literal('led'),
     ...base,
+    // It tells what is picked or which state something is in, not how a signal
+    // goes, so it stays lit where performance mode darkens the rest.
+    essential: v.optional(v.boolean()),
     // Id of a decal, image or line it shines through from behind, rather than
     // being a lamp of its own.
     behind: v.optional(IdSchema),
@@ -166,6 +169,8 @@ export const ControlSchema = v.variant('kind', [
   v.strictObject({
     kind: v.literal('meter'),
     ...base,
+    // As for an LED.
+    essential: v.optional(v.boolean()),
     style: v.optional(v.picklist(meterStyles)),
     // Left out, its LEDs take the lamp colour of the module.
     color: v.optional(v.picklist(colors)),

@@ -175,6 +175,7 @@ export const chimes: ModuleSpec = withParts(parts)({
         {
           id: `${id}_lamp${index + 1}`,
           kind: 'led',
+          essential: true,
           x: lamp,
           y: 40 + index * 12,
           size: 7,

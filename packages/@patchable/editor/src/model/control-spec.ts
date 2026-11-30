@@ -96,6 +96,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...base(model),
     ...present({
       behind: model.behind()?.id(),
+      essential: model.essential() || undefined,
       behaviour: model.behaviour(),
       negative: model.negative() || undefined,
       threshold: model.threshold(),
@@ -108,7 +109,11 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
   meter: (model) => ({
     kind: 'meter',
     ...base(model),
-    ...present({ style: model.style(), color: model.color() }),
+    ...present({
+      essential: model.essential() || undefined,
+      style: model.style(),
+      color: model.color(),
+    }),
   }),
   display: (model) => ({
     kind: 'display',

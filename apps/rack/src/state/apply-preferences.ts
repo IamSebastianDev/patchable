@@ -8,6 +8,12 @@ const showTheme = () => {
   document.documentElement.dataset['theme'] = night ? 'dark' : theme;
 };
 
+const showSpeed = () => {
+  const spare = preferences().performanceMode ?? false;
+  document.documentElement.dataset['performance'] = String(spare);
+  rack.setPerformanceMode(spare);
+};
+
 /**
  * Puts what is liked to work: the theme on the page, the volume on the rack, the
  * legend as it was left, and notes once that the rack has been switched on.
@@ -15,6 +21,8 @@ const showTheme = () => {
 export const applyPreferences = () => {
   showTheme();
   preferences.subscribe(showTheme);
+  showSpeed();
+  preferences.subscribe(showSpeed);
 
   // As it was left, and from then on as it is left again.
   legendOpen.set(preferences().legend ?? true);

@@ -2,6 +2,7 @@ import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { colors, ledBehaviours } from '@patchable/spec';
 import { THRESHOLD } from '../../led/brightness.js';
+import { CheckRow } from '../rows/check-row.component.js';
 import { ColorRow } from '../rows/color-row.component.js';
 import { NumberRow } from '../rows/number-row.component.js';
 import { PartRow } from '../rows/part-row.component.js';
@@ -15,11 +16,12 @@ import { isStencil } from '../../stencil/is-stencil.js';
 const [usual, ...others] = ledBehaviours;
 
 export const LedForm = ({ model, control, quietly }: ControlFormProps<'led'>) => {
-  const { behaviour, threshold, size, color, rounding, negative, behind } = control;
+  const { behaviour, threshold, size, color, rounding, negative, behind, essential } = control;
   const shapes = derived(model.controls, (all) => all.filter(isStencil));
 
   return html`
     ${PartRow({ name: 'behind', value: behind, sources: shapes })}
+    ${CheckRow({ name: 'essential', value: essential })}
     ${PickRow({ name: 'behaviour', value: behaviour, options: ['', ...others], empty: usual })}
     ${PickRow({ name: 'below', value: negative, options: ['', ...colors], empty: 'signal' })}
     ${NumberRow({ name: 'threshold', value: threshold, placeholder: THRESHOLD })}

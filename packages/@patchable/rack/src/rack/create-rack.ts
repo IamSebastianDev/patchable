@@ -98,6 +98,8 @@ export const createRack = (options: Options) => {
   const volume = grain(1);
   /** Silenced for the moment, whatever the volume. */
   const muted = grain(false);
+  /** Lights that only follow a signal are left out, to spare the machine. */
+  const performanceMode = grain(false);
   /** The jack listened in on, and what is heard there. */
   const probed = grain<Plug | undefined>(undefined);
   const reading = grain<ProbeReading | undefined>(undefined);
@@ -436,6 +438,7 @@ export const createRack = (options: Options) => {
       context,
       repeat,
       probe: { probed, reading },
+      performanceMode,
     });
     // Squared, so that a turn is heard as evenly as it is made.
     const apply = () => setOutputLevel(context, muted() ? 0 : volume() ** 2);
@@ -485,6 +488,7 @@ export const createRack = (options: Options) => {
     probe,
     reading: readonly(reading),
     mute: (on: boolean) => muted.set(on),
+    setPerformanceMode: (on: boolean) => performanceMode.set(on),
     recording: recorder.recording,
     toggleRecording: () => recorder.toggle(audio),
     /** Whether there is a supply to switch. */

@@ -49,7 +49,15 @@ export const grundtonSequencer: ModuleSpec = withParts(parts)({
     ...grundtonPanel({ hp: 12, title: 'Sequencer' }),
     ...steps.flatMap(({ step, note, x }): Control[] => [
       // Drawn in the cap of its fader, which it lights while its step plays.
-      { kind: 'led', id: `lamp${step}`, x, y: 80, behaviour: 'gate', color: 'chalk' },
+      {
+        kind: 'led',
+        id: `lamp${step}`,
+        essential: true,
+        x,
+        y: 80,
+        behaviour: 'gate',
+        color: 'chalk',
+      },
       {
         kind: 'slider',
         id: `step${step}`,

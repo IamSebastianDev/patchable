@@ -43,11 +43,11 @@ export const grundtonPower: ModuleSpec = {
       color: 'chalk',
     },
     ...rails.flatMap(([id, text, y]): Control[] => [
-      { kind: 'led', id, x: 36, y, size: 12, color: 'moss', ...whilePowered },
+      { kind: 'led', id, essential: true, x: 36, y, size: 12, color: 'moss', ...whilePowered },
       { kind: 'label', id: `${id}_name`, x: 60, y, text, size: 7 },
     ]),
     // Over the lights, so that pointing at any of them says what is drawn.
-    { kind: 'meter', id: 'load', x: 45, y: 160, style: 'readout' },
+    { kind: 'meter', id: 'load', essential: true, x: 45, y: 160, style: 'readout' },
     // Only for the look of it: the supply makes its power from nothing.
     { kind: 'socket', id: 'usb', type: 'usb-c', x: 45, y: 272 },
     { kind: 'label', id: 'usb_name', x: 45, y: 288, text: 'USB-C', size: 7 },

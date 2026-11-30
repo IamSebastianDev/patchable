@@ -47,7 +47,9 @@ export const grundtonSampler: ModuleSpec = withParts(parts)({
   color: 'graphite',
   finish: 'machined',
   controls: [
-    ...grundtonPanel({ hp: 14, title: 'Sampler' }),
+    ...grundtonPanel({ hp: 14, title: 'Sampler' }).map((control) =>
+      control.id === 'lamp_right' ? Object.assign({}, control, { essential: true }) : control,
+    ),
     { kind: 'display', id: 'wave', x: 105, y: 91, size: 186, height: 34 },
     { kind: 'display', id: 'screen', x: 105, y: 133, size: 186, height: 40 },
     ...knobs.flatMap(({ text, ...knob }): Control[] => [

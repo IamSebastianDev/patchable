@@ -1,6 +1,7 @@
 import { grain, type Grain } from '@grainular/grains';
 import { createDirective } from '@grainular/nord';
 import type { Point } from '../layout/point.js';
+import { prefersStill } from '../shared/prefers-still.js';
 import type { Ends } from './ends.js';
 import { sagOf } from './sag-of.js';
 import { settle, shove, still, type Swing } from './spring.js';
@@ -57,7 +58,7 @@ export const createSwing = (ends: Grain<Ends | undefined>, from: Swing = still) 
 
       // A cable taken up anew hangs still; one that moved is left behind.
       const to = restOf(next);
-      swing = gone || !rest ? still : shove(swing, rest, to);
+      swing = gone || !rest || prefersStill() ? still : shove(swing, rest, to);
       rest = to;
       gone = false;
       drift.set(swing);

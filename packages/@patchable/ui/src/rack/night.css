@@ -73,7 +73,7 @@
   }
 
   /* Where lights flicker, their pools have layers of their own as well. */
-  & [data-powered='true'] .led > .led-lamp::before {
+  :root:not([data-performance='true']) & [data-powered='true'] .led > .led-lamp::before {
     will-change: opacity;
   }
 

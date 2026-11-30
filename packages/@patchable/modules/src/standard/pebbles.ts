@@ -206,6 +206,7 @@ export const pebbles: ModuleSpec = withParts(parts)({
         {
           id: `${id}_lamp${index + 1}`,
           kind: 'led',
+          essential: true,
           x: x - 19 + index * 19,
           y: 55,
           size: 6,
@@ -244,6 +245,7 @@ export const pebbles: ModuleSpec = withParts(parts)({
       {
         id: `scale_lamp${index + 1}`,
         kind: 'led',
+        essential: true,
         x: 24 + index * 36,
         y: 225,
         size: 6,

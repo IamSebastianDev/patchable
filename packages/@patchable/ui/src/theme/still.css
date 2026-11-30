@@ -1,0 +1,22 @@
+/*
+ * Nothing moves of its own accord for whoever asks the system for less motion, or
+ * the app for performance mode. Delays stay: they are what keeps a pointer
+ * passing over from changing anything.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}
+
+:root[data-performance='true'] {
+  & *,
+  & *::before,
+  & *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
+}

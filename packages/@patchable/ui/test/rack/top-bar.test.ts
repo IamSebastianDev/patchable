@@ -15,6 +15,7 @@ const bar = () => {
   const powered = grain(false);
   const recording = grain(false);
   const night = grain(false);
+  const performanceMode = grain(false);
   const asked: string[] = [];
   const host = document.createElement('div');
   document.body.replaceChildren(host);
@@ -33,13 +34,15 @@ const bar = () => {
         hint: grain(true),
         theme,
         onTheme: (next) => theme.set(next),
+        performanceMode,
+        onPerformanceMode: (on) => performanceMode.set(on),
         onReset: () => void asked.push('reset'),
         night,
         onNight: () => night.update((dark) => !dark),
       }),
     { to: host },
   );
-  return { volume, theme, unsaved, powered, recording, night, asked };
+  return { volume, theme, unsaved, powered, recording, night, performanceMode, asked };
 };
 
 test('names the patch, and marks it while it is not saved', async () => {
@@ -149,4 +152,17 @@ test('moves the volume slider on mute, also after it was moved by hand', async (
   part('mute').click();
 
   await expect.poll(() => slider.value).toBe('0');
+});
+
+test('turns performance mode on and off in the settings', async () => {
+  const { performanceMode } = bar();
+  await expect.poll(() => part('settings')).toBeTruthy();
+
+  part('settings').click();
+  await vi.waitUntil(() => part('performance-mode'));
+  part('performance-mode').click();
+  expect(performanceMode()).toBe(true);
+  part('performance-mode').click();
+
+  expect(performanceMode()).toBe(false);
 });
