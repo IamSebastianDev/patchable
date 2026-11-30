@@ -22,9 +22,8 @@ Decide these before drawing anything. One sentence each is enough.
 | Layout grid         | Which rows and columns repeat across the family?    | Jack rows at 280 and 340, outputs on a plate      |
 | Module names        | What kind of words?                                 | Plural nature words: Wakes, Drizzle, Chimes       |
 
-Make Klang is parked until it gets an identity of its own. Its modules keep
-`creator: 'Make Klang'` and their `MK ` names until then, apart from those that
-move to Grundton or TNY.
+Make Klang is parked until it gets an identity of its own. Only MK SWELL still
+carries it, with `creator: 'Make Klang'` and its `MK ` name.
 
 ## Where each decision lives
 
@@ -202,10 +201,10 @@ ones around `y: 188`. A volume knob has `square` travel and starts at 0.2.
 ### The modules
 
 In so far: Grundton Out, Amp, Oscillator, Filter, Envelope, Mixer, LFO, Power,
-Clock, Noise, Attenuverter, Sequencer, Delay, Reverb, MIDI, Scope and Sampler,
-which took the places of MK LOUD, MK VLT, MK SND, MK FLTR, Envelope, MK MIX,
+Clock, Noise, Attenuverter, Sequencer, Delay, Reverb, MIDI, Scope, Sampler and
+Drum, which took the places of MK LOUD, MK VLT, MK SND, MK FLTR, Envelope, MK MIX,
 MK LFO, MK PWR, MK CLK, MK NOISE, MK ATT, MK SEQ, MK DELAY, MK VERB, MK MIDI,
-MK SCOPE and MK SAMPLE. Their sources are in `modules/src/grundton/`. The Filter
+MK SCOPE, MK SAMPLE and MK DRUM. Their sources are in `modules/src/grundton/`. The Filter
 can sing by itself and be pinged, and the Envelope can bounce: both are firmware,
 to be read in the workshop.
 
@@ -238,6 +237,31 @@ The line for the utility rows, kept as simple as a panel can be.
 | Module names      | 1U and a short word: 1U ATT. Sequencer 8x keeps its own      |
 
 The plate and the jacks with their names come from `modules/src/one-u/`.
+
+## TNY
+
+The smallest line: one job in 2 HP.
+
+| Decision          | TNY                                                          |
+| ----------------- | ------------------------------------------------------------ |
+| Character         | A sliver of brushed aluminium                                |
+| Panel and ink     | `aluminium` with near black ink                              |
+| Hardware          | The `machined` finish, with `coal` caps and small knobs      |
+| Colour use        | None but lamps                                               |
+| Type              | The finish's own lettering                                   |
+| Mark              | The maker's name, pale on a `coal` strip across the top      |
+| Header and footer | The strip, the module's short name and a rule; no footer     |
+| Linework          | The one rule under the name                                  |
+| Layout grid       | One column; strip at 27, name at 48, rule at 62              |
+| Module names      | TNY and a short word: TNY MULT                               |
+
+A panel is 30 wide, so everything sits at `x: 15`. Jacks have their names 22 below
+them, outputs on plates, and the last output sits around `y: 322`. Knobs are 18 to
+20 across. What does not fit beside a control is printed under it, and a choice
+among many is a small rotary switch with lamps rather than a list.
+
+The strip, the name, the rule and the jacks come from
+`modules/src/tny/tny-panel.ts`.
 
 ## A suggested order
 
