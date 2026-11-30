@@ -3,6 +3,24 @@
 A Eurorack-inspired Web Audio framework. The app supports Chrome only, and says so in any other
 browser.
 
+## Principles
+
+Five principles guide every decision on a feature.
+
+1. **Free.** Music creation should be accessible to everyone. No subscriptions, artificial
+   limitations or paywalled functionality.
+2. **Open source.** Transparent implementation, community ownership and the freedom to inspect,
+   modify and contribute. Patchable should not be a closed ecosystem.
+3. **Flexible.** No prescribed workflow or musical genre. Patchable should accommodate
+   experimentation, unconventional patches, external instruments and different ways of making music.
+4. **Extendible.** Patchable is a platform, not a fixed collection of modules. Creating, customizing
+   and distributing modules should be a fundamental capability, not an afterthought.
+5. **Beautiful.** Beauty is a feature, not a finishing touch. From individual module panels to the
+   rack, cables, interactions and documentation, everything should feel intentional, cohesive and
+   enjoyable to use.
+
+## The app
+
 The record button in the top bar takes down what the rack plays while it is
 switched on, and downloads it as a WAV file.
 
