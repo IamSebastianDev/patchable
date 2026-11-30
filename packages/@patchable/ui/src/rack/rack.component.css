@@ -1,8 +1,11 @@
 /* The case, its rails and the things that sit around them. */
 @reference '../theme/theme.css';
 
-/* Keep the moving rack on its own layer when panning or zooming. */
-.rack[data-world] {
+/*
+ * Keep the moving rack on its own layer when panning or zooming. Let go of it for
+ * a moment after a zoom, or it stays as blurred as it was stretched.
+ */
+.rack[data-world]:not([data-redraw]) {
   will-change: transform;
 }
 

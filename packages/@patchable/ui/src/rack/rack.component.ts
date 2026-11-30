@@ -20,6 +20,7 @@ import { CableProbe } from '../probe/cable-probe.component.js';
 import { picksCables } from '../cable/picks-cables.directive.js';
 import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
+import { redrawsAfterZoom } from '../canvas/redraws-after-zoom.directive.js';
 import { addModuleDialog } from './add-module.dialog.js';
 import { patchActions } from './patch-actions.js';
 import { takesIncoming } from './takes-incoming.directive.js';
@@ -305,6 +306,7 @@ export const Rack = (props: RackProps) => {
             style="${world}"
             data-case="${props.caseStyle}"
             data-world
+            ${redrawsAfterZoom(camera)}
           >
             <div class="case-side">
               ${$each(
