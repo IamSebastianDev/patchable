@@ -60,13 +60,15 @@ export const App = () => html`
           combined([preferences, rack.powered]),
           ([{ heard }, powered]) => !heard && !powered,
         ),
-        theme: derived(preferences, ({ theme }) => theme ?? 'dark'),
-        onTheme: (theme) => prefer({ theme }),
+        // One choice of four, kept as two: night lies over the theme, so that
+        // taking it off again brings back what was there.
+        theme: derived(preferences, ({ night: late, theme = 'dark' }) => (late ? 'night' : theme)),
+        onTheme: (picked) =>
+          prefer(picked === 'night' ? { night: true } : { theme: picked, night: false }),
+        onNight: () => prefer({ night: !night() }),
         performanceMode: derived(preferences, (liked) => liked.performanceMode ?? false),
         onPerformanceMode: (performanceMode) => prefer({ performanceMode }),
         onReset: () => void resetData(),
-        night,
-        onNight: () => prefer({ night: !night() }),
       })}
     </nav>
     <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>

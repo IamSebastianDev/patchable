@@ -1,11 +1,12 @@
 import { derived, grain, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
-import { Circle, Moon, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
+import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX } from 'lucide';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { valueFrom } from '../shared/value-from.directive.js';
 import { letterShortcut } from './letter-shortcut.directive.js';
 import { type Settings, settingsDialog } from './settings.dialog.js';
+import { type Theme, ThemePicker } from './theme-picker.component.js';
 import '../sidebar/sidebar.component.css';
 import './top-bar.css';
 
@@ -25,15 +26,16 @@ type TopBarProps = Settings & {
   readonly onRecord: () => void;
   /** Whether to say that nothing sounds yet. */
   readonly hint: Grain<boolean>;
-  /** Whether the room is dark, but for what lights it. */
-  readonly night: Grain<boolean>;
+  readonly theme: Grain<Theme>;
+  readonly onTheme: (theme: Theme) => void;
+  /** Into the night, and out of it again to what was there before. */
   readonly onNight: () => void;
 };
 
 /** What holds wherever you are: what is open, the power, how loud, and the settings. */
 export const TopBar = (props: TopBarProps) => {
   const { title, unsaved, powered, hasSupply, onPower, volume, onVolume, hint } = props;
-  const { recording, onRecord, night, onNight } = props;
+  const { recording, onRecord, theme, onTheme, onNight } = props;
   // What the volume was before it was muted.
   const before = grain(1);
 
@@ -112,16 +114,7 @@ export const TopBar = (props: TopBarProps) => {
         >
           ${Icon({ src: Volume2 })}
         </button>
-        <button
-          type="button"
-          class="rail-button"
-          title="Night mode (N)"
-          data-part="night"
-          data-shown="${night}"
-          ${on('click', onNight)}
-        >
-          ${Icon({ src: Moon })}
-        </button>
+        ${ThemePicker({ theme, onTheme })}
         <button
           type="button"
           class="rail-button"

@@ -9,7 +9,7 @@ export { announceBrowser } from './browser/announce-browser.js';
 export { ModuleExplorer } from './explorer/module-explorer.component.js';
 export { download } from './shared/download.js';
 export { isChrome } from './browser/is-chrome.js';
-export type { Theme } from './top-bar/settings.dialog.js';
+export type { Theme } from './top-bar/theme-picker.component.js';
 export { Workshop } from './workshop/workshop.component.js';
 export { mayLeave } from './workshop/may-leave.js';
 export type { SavedModule } from './workshop/saved-module.js';

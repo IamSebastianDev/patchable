@@ -6,7 +6,8 @@ export const PreferencesSchema = v.object({
   version: v.literal(1),
   /** The library module open in the workshop. */
   editing: v.optional(v.string()),
-  theme: v.optional(v.picklist(['dark', 'light'])),
+  theme: v.optional(v.picklist(['system', 'light', 'dark'])),
+  /** Whether it is night, over whatever theme there is. */
   night: v.optional(v.boolean()),
   /** Whether lights and motion that are only for show are left out. */
   performanceMode: v.optional(v.boolean()),

@@ -1,15 +1,45 @@
-/* The volume slider, hung under its button and kept inside the window. */
+/* What hangs under a button of the bar, kept inside the window. */
 @reference '../theme/theme.css';
 
 .volume-button {
   anchor-name: --volume;
 }
 
-.volume-popover {
-  @apply bg-surface border-line m-0 mt-1 rounded-md border px-3 py-2 shadow-xl;
+.theme-button {
+  anchor-name: --theme;
+}
+
+.volume-popover,
+.theme-popover {
+  @apply bg-surface border-line m-0 mt-1 rounded-md border shadow-xl;
   position: fixed;
   inset: auto;
-  position-anchor: --volume;
   position-area: block-end span-inline-start;
   position-try-fallbacks: flip-inline;
+}
+
+.volume-popover {
+  @apply px-3 py-2;
+  position-anchor: --volume;
+}
+
+.theme-popover {
+  @apply min-w-32 p-1;
+  position-anchor: --theme;
+
+  &:popover-open {
+    @apply grid;
+  }
+}
+
+.theme-choice {
+  @apply text-muted flex cursor-pointer items-center gap-2 rounded border-0 bg-transparent px-2 py-1.5 text-left text-xs;
+
+  &:hover {
+    @apply text-panel-ink;
+  }
+
+  &[data-chosen='true'] {
+    @apply bg-button text-accent;
+  }
 }

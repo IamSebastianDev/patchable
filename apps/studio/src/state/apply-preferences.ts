@@ -1,12 +1,7 @@
 import { legendOpen, sidebarFolded } from '@patchable/ui';
 import { prefer, preferences } from './preferences.js';
 import { rack } from './rack.js';
-
-/** At night the room is dark, whatever the theme. */
-const showTheme = () => {
-  const { night, theme = 'dark' } = preferences();
-  document.documentElement.dataset['theme'] = night ? 'dark' : theme;
-};
+import { showTheme } from './show-theme.js';
 
 const showSpeed = () => {
   const spare = preferences().performanceMode ?? false;
@@ -19,8 +14,7 @@ const showSpeed = () => {
  * legend and sidebars as they were left, and notes once that the rack has been switched on.
  */
 export const applyPreferences = () => {
-  showTheme();
-  preferences.subscribe(showTheme);
+  showTheme(preferences);
   showSpeed();
   preferences.subscribe(showSpeed);
 

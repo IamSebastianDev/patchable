@@ -8,13 +8,8 @@
     @apply outline-accent outline-2;
   }
 
-  &[data-powered='true'],
-  &.choice:has(:checked) {
+  &[data-powered='true'] {
     @apply border-accent text-accent;
-  }
-
-  &.choice:has(:focus-visible) {
-    @apply outline-accent outline-2;
   }
 
   &[data-danger='true'] {

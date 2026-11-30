@@ -2,7 +2,7 @@ import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
 import { expect, test, vi } from 'vitest';
 import '../../src/theme/theme.css';
-import type { Theme } from '../../src/top-bar/settings.dialog.js';
+import type { Theme } from '../../src/top-bar/theme-picker.component.js';
 import { TopBar } from '../../src/top-bar/top-bar.component.js';
 
 const part = (name: string) => document.querySelector<HTMLElement>(`[data-part="${name}"]`)!;
@@ -14,7 +14,6 @@ const bar = () => {
   const unsaved = grain(false);
   const powered = grain(false);
   const recording = grain(false);
-  const night = grain(false);
   const performanceMode = grain(false);
   const asked: string[] = [];
   const host = document.createElement('div');
@@ -34,15 +33,14 @@ const bar = () => {
         hint: grain(true),
         theme,
         onTheme: (next) => theme.set(next),
+        onNight: () => void asked.push('night'),
         performanceMode,
         onPerformanceMode: (on) => performanceMode.set(on),
         onReset: () => void asked.push('reset'),
-        night,
-        onNight: () => night.update((dark) => !dark),
       }),
     { to: host },
   );
-  return { volume, theme, unsaved, powered, recording, night, performanceMode, asked };
+  return { volume, theme, unsaved, powered, recording, performanceMode, asked };
 };
 
 test('names the patch, and marks it while it is not saved', async () => {
@@ -67,20 +65,38 @@ test('switches the power, and mutes and unmutes at the volume it had', async () 
   expect([asked, volume()]).toEqual([['power'], 0.8]);
 });
 
-test('changes the theme, and resets only once confirmed', async () => {
-  const { theme, asked } = bar();
+test.each(['system', 'light', 'dark', 'night'] as const)(
+  'picks the %s theme in a popover, which then closes and shows it',
+  async (name) => {
+    const { theme } = bar();
+    await expect.poll(() => part('theme-open')).toBeTruthy();
+    const choice = document.querySelector<HTMLElement>(`[data-theme-choice="${name}"]`)!;
+    const popover = choice.closest<HTMLElement>('[popover]')!;
+    const icon = part('theme-open').querySelector<HTMLElement>(`[data-theme-icon="${name}"]`)!;
+    expect(popover.checkVisibility()).toBe(false);
+
+    part('theme-open').click();
+    expect(popover.matches(':popover-open')).toBe(true);
+    choice.click();
+
+    expect(popover.matches(':popover-open')).toBe(false);
+    expect(theme()).toBe(name);
+    await expect.poll(() => [choice.dataset['chosen'], icon.hidden]).toEqual(['true', false]);
+  },
+);
+
+test('resets only once confirmed', async () => {
+  const { asked } = bar();
   await expect.poll(() => part('settings')).toBeTruthy();
 
   part('settings').click();
-  await vi.waitUntil(() => document.querySelector('[data-theme-choice="light"]'));
-  document.querySelector<HTMLElement>('[data-theme-choice="light"]')!.click();
+  await vi.waitUntil(() => part('reset-data'));
   part('reset-data').click();
   expect(asked).toEqual([]);
   await vi.waitUntil(() => document.querySelector('[data-answer="confirm"]'));
   document.querySelector<HTMLElement>('[data-answer="confirm"]')!.click();
 
   await expect.poll(() => asked).toEqual(['reset']);
-  expect(theme()).toBe('light');
   document.querySelector('dialog')?.close();
 });
 
@@ -129,15 +145,13 @@ test('mutes and unmutes with M, but not while typing or with Cmd', async () => {
   expect(volume()).toBe(0.8);
 });
 
-test('turns night mode on and off by its button and by N', async () => {
-  const { night } = bar();
-  await expect.poll(() => part('night')).toBeTruthy();
+test('asks for the night with N', async () => {
+  const { asked } = bar();
+  await expect.poll(() => part('theme-open')).toBeTruthy();
 
-  part('night').click();
-  await expect.poll(() => part('night').dataset['shown']).toBe('true');
   document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'n', bubbles: true }));
 
-  expect(night()).toBe(false);
+  expect(asked).toEqual(['night']);
 });
 
 test('moves the volume slider on mute, also after it was moved by hand', async () => {
