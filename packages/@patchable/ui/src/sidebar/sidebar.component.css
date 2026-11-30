@@ -31,9 +31,35 @@
   }
 }
 
+/*
+ * Beside the canvas the rail is a column on the window's edge. Below it, where the
+ * sidebar goes on a smaller screen, the rail lies flat along the bottom, so that
+ * folding gives its height back. Open, it takes a steady half there, so the canvas
+ * does not jump with what the sidebar happens to hold.
+ */
+[data-part='aside'] {
+  @apply max-lg:h-1/2 max-lg:flex-col;
+
+  & > :not(nav) {
+    @apply min-h-0;
+  }
+
+  & > nav {
+    @apply max-lg:shrink-0 max-lg:flex-row max-lg:flex-wrap max-lg:border-t max-lg:border-l-0;
+
+    & > hr {
+      @apply max-lg:mr-1 max-lg:mb-0 max-lg:self-stretch max-lg:border-t-0 max-lg:border-l;
+    }
+
+    & > [data-part='remove'] {
+      @apply max-lg:mt-0 max-lg:ml-auto;
+    }
+  }
+}
+
 /* Folded, only the rail is left, still on its side of the window. */
 [data-part='aside'][data-folded='true'] {
-  @apply w-auto justify-end;
+  @apply h-auto w-auto justify-end;
 
   & > :not(nav) {
     @apply hidden;
@@ -41,6 +67,6 @@
 
   /* The sidebar's own edge is enough. */
   & > nav {
-    @apply border-l-0;
+    @apply border-0;
   }
 }

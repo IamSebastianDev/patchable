@@ -65,7 +65,8 @@ test('draws its icons', () => {
   expect(section('design').querySelector('svg')).toBeInstanceOf(SVGElement);
 });
 
-test('keeps the rail on the right edge', () => {
+test('keeps the rail on the right edge', async () => {
+  await page.viewport(1280, 800);
   const { part } = mountWorkshop();
   section('design').click();
   const rail = section('design').closest('nav')!;
@@ -94,6 +95,22 @@ test('folds into the rail on the section in sight, and back on any', async () =>
 
   expect(part('aside').offsetWidth).toBe(wide);
   expect(find('[data-panel="layers"]').checkVisibility()).toBe(true);
+});
+
+test('lays the rail flat under the canvas, and folds down to it', async () => {
+  await page.viewport(800, 800);
+  const { part, find } = mountWorkshop();
+  const rail = section('properties').closest('nav')!;
+  const tall = part('aside').offsetHeight;
+  expect(rail.offsetWidth).toBe(part('aside').offsetWidth);
+  expect(rail.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+    find('[data-panel="properties"]').parentElement!.getBoundingClientRect().bottom,
+  );
+
+  section('properties').click();
+
+  expect(part('aside').offsetHeight).toBeLessThan(tall);
+  expect(part('aside').offsetHeight).toBeLessThan(60);
 });
 
 test('unfolds for the properties of a double clicked part', () => {
