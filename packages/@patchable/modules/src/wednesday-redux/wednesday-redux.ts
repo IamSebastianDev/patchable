@@ -31,7 +31,7 @@ const selectors = [
   {
     id: 'way',
     x: 34,
-    y: 126,
+    y: 104,
     chosen: 'stomp',
     options: [
       ['trance', 'Trance'],
@@ -49,7 +49,7 @@ const selectors = [
   {
     id: 'scale',
     x: 175,
-    y: 126,
+    y: 104,
     chosen: 'min',
     options: [
       ['maj', 'Major'],
@@ -65,7 +65,7 @@ const selectors = [
   {
     id: 'ticks',
     x: 34,
-    y: 166,
+    y: 146,
     chosen: '4',
     options: [
       ['2', '2'],
@@ -77,7 +77,7 @@ const selectors = [
   {
     id: 'beats',
     x: 175,
-    y: 166,
+    y: 146,
     chosen: '4',
     options: [
       ['4', '4'],
@@ -106,7 +106,7 @@ const outputs = [
   { id: 'vel', text: 'Vel', gate: false, lamp: false },
 ].map((output, index) =>
   // Evenly across the panel.
-  Object.assign({ x: 20 + Math.round(index * 38.4), y: 328 }, output),
+  Object.assign({ x: 20 + Math.round(index * 38.4), y: 326 }, output),
 );
 
 const name = { kind: 'label', size: 7 } as const;
@@ -114,18 +114,18 @@ const name = { kind: 'label', size: 7 } as const;
 /** The band of triangles swept across the ground, and the name. */
 const printed: Control[] = [
   { kind: 'line', id: 'net', x: 0, y: 0, d: net, width: 0.9, color: 'graphite' },
-  { kind: 'label', id: 'title', text: 'wednesday', x: 135, y: 16, size: 18, style: 'deco' },
-  { kind: 'label', id: 'kind', text: 'redux', x: 135, y: 35, size: 10, color: 'bone' },
+  { kind: 'label', id: 'title', text: 'wednesday', x: 135, y: 29, size: 18, style: 'deco' },
+  { kind: 'label', id: 'kind', text: 'redux', x: 135, y: 49, size: 10, color: 'bone' },
 ];
 
 const timing: Control[] = [
-  { kind: 'jack', id: 'clock', dir: 'in', x: 40, y: 68, gate: true, style: 'knurled' },
-  { ...name, id: 'clock_name', text: 'Clock', x: 40, y: 91 },
+  { kind: 'jack', id: 'clock', dir: 'in', x: 30, y: 38, gate: true, style: 'knurled' },
+  { ...name, id: 'clock_name', text: 'Clock', x: 30, y: 62 },
   {
     kind: 'knob',
     id: 'tempo',
     x: 135,
-    y: 68,
+    y: 122,
     min: 40,
     max: 240,
     default: 120,
@@ -134,9 +134,9 @@ const timing: Control[] = [
     size: 30,
     cap: 'graphite',
   },
-  { ...name, id: 'tempo_name', text: 'Tempo', x: 135, y: 92 },
-  { kind: 'jack', id: 'reset', dir: 'in', x: 230, y: 68, gate: true, style: 'knurled' },
-  { ...name, id: 'reset_name', text: 'Reset', x: 230, y: 91 },
+  { ...name, id: 'tempo_name', text: 'Tempo', x: 135, y: 146 },
+  { kind: 'jack', id: 'reset', dir: 'in', x: 240, y: 38, gate: true, style: 'knurled' },
+  { ...name, id: 'reset_name', text: 'Reset', x: 240, y: 62 },
 ];
 
 const choosing = selectors.flatMap(({ id, x, y, chosen, options }): Control[] => [
@@ -170,7 +170,7 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     id: `${id}_stem`,
     x: 0,
     y: 0,
-    d: `M ${x} 253 L ${x} 261 M ${x - 15} 276 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0`,
+    d: `M ${x} 235 L ${x} 251 M ${x - 15} 266 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0`,
     width: 1.5,
     color: 'bone',
   },
@@ -178,7 +178,7 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     kind: 'knob',
     id,
     x,
-    y: 232,
+    y: 212,
     min: 0,
     max: 1,
     default: start,
@@ -186,8 +186,8 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     style: 'skirted',
     cap: 'signal',
   },
-  { kind: 'label', id: `${id}_name`, text, x, y: 201, size: 13 },
-  { kind: 'jack', id: `${id}_cv`, dir: 'in', x, y: 276, style: 'knurled' },
+  { kind: 'label', id: `${id}_name`, text, x: x + 24, y: 246, size: 14 },
+  { kind: 'jack', id: `${id}_cv`, dir: 'in', x, y: 266, style: 'knurled' },
 ]);
 
 const sending = outputs.flatMap(({ id, text, x, y, gate, lamp }): Control[] => {
