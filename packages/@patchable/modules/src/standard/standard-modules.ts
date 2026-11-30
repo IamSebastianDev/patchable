@@ -32,6 +32,8 @@ import { grundtonScope } from '../grundton/grundton-scope.js';
 import { grundtonSequencer } from '../grundton/grundton-sequencer.js';
 import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { swell } from '../organic-ambiance/swell.js';
+import { split } from '../organic-ambiance/split.js';
+import { march } from '../organic-ambiance/march.js';
 import { grundtonReverb } from '../grundton/grundton-reverb.js';
 import { grundtonAmp } from '../grundton/grundton-amp.js';
 import { tnyMult } from '../tny/tny-mult.js';
@@ -52,6 +54,8 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonSequencer,
   wednesdayRedux,
   sequencer8x,
+  split,
+  march,
   grundtonClock,
   grundtonLfo,
   swell,

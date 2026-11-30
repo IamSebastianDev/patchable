@@ -265,7 +265,8 @@ The strip, the name, the rule and the jacks come from
 
 ## Organic Ambiance
 
-Slow, living modulation, after the look of Instruō's panels. Swell is the first.
+Slow, living modulation and sequencing, after the look of Instruō's panels: Swell,
+Split and March.
 
 | Decision          | Organic Ambiance                                              |
 | ----------------- | ------------------------------------------------------------- |
@@ -274,7 +275,7 @@ Slow, living modulation, after the look of Instruō's panels. Swell is the first
 | Hardware          | Gold jacks and white topped black knobs, as the finish has them |
 | Colour use        | Gold and black; colour only comes as light behind the picture |
 | Type              | The finish's thin geometric letters, in lower case            |
-| Mark              | A picture from nature, lit from behind: Swell's breaking wave |
+| Mark              | A picture from nature, lit from behind: a wave, a river, ants |
 | Header and footer | The module's name alone, in lower case; no footer             |
 | Linework          | Thin gold lines: a ring round what is played, the picture below |
 | Layout grid       | Controls in the upper half, the picture in the lower          |
@@ -282,7 +283,10 @@ Slow, living modulation, after the look of Instruō's panels. Swell is the first
 
 The picture is a filled `line` with LEDs whose `behind` names it, so that what the
 module does is seen moving through it. Swell lights a steady deep with one lamp and
-its four phases with others. Its source is `modules/src/organic-ambiance/swell.ts`.
+its four phases with others, Split lights the arm of its river that a step goes down,
+and March the ant of the step that plays. A picture is calm and plain, with few
+details and no faces or cartoon touches. The sources are in
+`modules/src/organic-ambiance`.
 
 ## A suggested order
 

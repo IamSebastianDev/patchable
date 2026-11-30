@@ -20,6 +20,8 @@ export { grundtonDrum } from './grundton/grundton-drum.js';
 export { weaves } from './standard/weaves.js';
 export { ioCode } from './io-systems/io-code.js';
 export { swell } from './organic-ambiance/swell.js';
+export { split } from './organic-ambiance/split.js';
+export { march } from './organic-ambiance/march.js';
 export { chimes } from './standard/chimes.js';
 export { pebbles } from './standard/pebbles.js';
 export { mists } from './standard/mists.js';
