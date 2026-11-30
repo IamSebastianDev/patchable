@@ -1,9 +1,8 @@
-import { derived, grain } from '@grainular/grains';
-import { $each, html } from '@grainular/nord';
+import { grain } from '@grainular/grains';
 import type { Selection } from '@patchable/editor';
 import { layoutModel } from '../../layout/layout-model.js';
 import { placeOf } from '../../layout/place-of.js';
-import { ContextMenu } from '../../menu/context-menu.component.js';
+import { $contextMenu } from '../../menu/context-menu.struct.js';
 import type { Menu } from '../../menu/menu.js';
 import type { WorkshopProps } from '../workshop-props.js';
 import { canvasMenu } from './canvas-menu.js';
@@ -51,17 +50,5 @@ export const stageMenu = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'ben
     menu.set({ ...offered, x, y, pointerId: held ? event.pointerId : undefined });
   };
 
-  const Shown = () => html`
-    ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
-      // Only its own closing counts: another may have been asked for meanwhile.
-      ContextMenu({
-        ...open,
-        close: () => {
-          if (menu() === open) menu.set(undefined);
-        },
-      }),
-    )}
-  `;
-
-  return { ask, Menu: Shown };
+  return { ask, Menu: () => $contextMenu(menu) };
 };

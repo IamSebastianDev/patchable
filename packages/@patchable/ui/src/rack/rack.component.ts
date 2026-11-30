@@ -7,7 +7,7 @@ import { RowButtons } from './row-buttons.component.js';
 import { cableAt } from '../cable/cable-at.js';
 import { CaseFrame } from './case-frame.component.js';
 import { cableName, createCaseFront } from './create-case-front.js';
-import { ContextMenu } from '../menu/context-menu.component.js';
+import { $contextMenu } from '../menu/context-menu.struct.js';
 import { menuFor } from './menu/menu-for.js';
 import type { Menu } from '../menu/menu.js';
 import { placeAtPoint } from './place-at-point.js';
@@ -327,15 +327,7 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
       </div>
       ${CableProbe({ at: probing.cable, reading: rack.reading })}
       ${RackSidebar({ rack, files: loading, picked, focused, onFocus, onHover, shown })}
-      ${$each(derived(menu, (open) => (open ? [open] : []))).$as((open) =>
-        // Only its own closing counts: another may have been asked for meanwhile.
-        ContextMenu({
-          ...open,
-          close: () => {
-            if (menu() === open) menu.set(undefined);
-          },
-        }),
-      )}
+      ${$contextMenu(menu)}
     </main>
   `;
 };
