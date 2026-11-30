@@ -22,8 +22,8 @@ Decide these before drawing anything. One sentence each is enough.
 | Layout grid         | Which rows and columns repeat across the family?    | Jack rows at 280 and 340, outputs on a plate      |
 | Module names        | What kind of words?                                 | Plural nature words: Wakes, Drizzle, Chimes       |
 
-Make Klang is parked until it gets an identity of its own. Only MK SWELL still
-carries it, with `creator: 'Make Klang'` and its `MK ` name.
+Make Klang is parked until it gets an identity of its own. No module carries it
+at present.
 
 ## Where each decision lives
 
@@ -262,6 +262,27 @@ among many is a small rotary switch with lamps rather than a list.
 
 The strip, the name, the rule and the jacks come from
 `modules/src/tny/tny-panel.ts`.
+
+## Organic Ambiance
+
+Slow, living modulation, after the look of Instruō's panels. Swell is the first.
+
+| Decision          | Organic Ambiance                                              |
+| ----------------- | ------------------------------------------------------------- |
+| Character         | A lacquered black plate with a picture drawn in gold          |
+| Panel and ink     | The `gilt` finish, which keeps its panel black                 |
+| Hardware          | Gold jacks and white topped black knobs, as the finish has them |
+| Colour use        | Gold and black; colour only comes as light behind the picture |
+| Type              | The finish's thin geometric letters, in lower case            |
+| Mark              | A picture from nature, lit from behind: Swell's breaking wave |
+| Header and footer | The module's name alone, in lower case; no footer             |
+| Linework          | Thin gold lines: a ring round what is played, the picture below |
+| Layout grid       | Controls in the upper half, the picture in the lower          |
+| Module names      | One word for something that moves in nature: Swell            |
+
+The picture is a filled `line` with LEDs whose `behind` names it, so that what the
+module does is seen moving through it. Swell lights a steady deep with one lamp and
+its four phases with others. Its source is `modules/src/organic-ambiance/swell.ts`.
 
 ## A suggested order
 

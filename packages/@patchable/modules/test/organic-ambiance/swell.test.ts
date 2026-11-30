@@ -1,12 +1,12 @@
 import { instantiate } from '@patchable/runtime';
 import { expect, test } from 'vitest';
-import { mkSwell } from '../../src/standard/mk-swell.js';
+import { swell } from '../../src/organic-ambiance/swell.js';
 
 const RATE = 48_000;
 
 const heard = async (out: string) => {
   const context = new OfflineAudioContext(1, RATE, RATE);
-  const module = instantiate(mkSwell, context);
+  const module = instantiate(swell, context);
   module.set('rate', 2);
   module.connect(out, context.destination);
   await module.ready;
