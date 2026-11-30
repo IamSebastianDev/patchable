@@ -1,0 +1,45 @@
+@reference '@patchable/ui/theme.css';
+
+.site-footer {
+  @apply text-muted py-3 text-xs;
+  padding-inline: calc(var(--aurora-sidebar-offset) + var(--site-gutter)) var(--site-gutter);
+  container: site-footer / inline-size;
+
+  & a {
+    @apply text-accent/80 hover:text-accent underline-offset-2 hover:underline;
+  }
+}
+
+.site-footer-content {
+  @apply mx-auto flex items-center gap-4;
+  max-inline-size: var(--site-content-width);
+
+  /* Equal side columns keep the credit centered independently of the links. */
+  &::before {
+    content: '';
+    flex: 1;
+  }
+}
+
+.site-footer-credit {
+  @apply m-0 text-center;
+}
+
+.site-footer-links {
+  @apply flex flex-1 justify-end gap-4 whitespace-nowrap;
+}
+
+/* Stack before the credit and its two balanced side columns compete for room. */
+@container site-footer (width < 48rem) {
+  .site-footer-content {
+    @apply flex-col gap-2;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  .site-footer-links {
+    @apply flex-none justify-center;
+  }
+}

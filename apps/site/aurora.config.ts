@@ -19,6 +19,12 @@ export default defineConfig({
     { root: '/docs', path: '/docs/share-a-patch', label: 'Share a patch' },
     { root: '/modules', path: '/modules', label: 'All modules' },
   ],
+  slots: {
+    footer: {
+      client: false,
+      component: () => import('./src/components/site-footer.component'),
+    },
+  },
   site: {
     title: 'Patchable',
     logo: '/favicon.png',
@@ -36,7 +42,6 @@ export default defineConfig({
         link: 'https://github.com/IamSebastianDev/patchable',
       },
     ],
-    footer: false,
   },
   layouts: [
     { name: 'landing', layout: () => import('./src/components/landing.layout') },

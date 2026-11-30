@@ -92,6 +92,8 @@ export const App = () => html`
         version: `${version} · ${BUILD_COMMIT}`,
         docsUrl: `${siteUrl}/docs`,
         moduleGuideUrl: `${siteUrl}/docs/create-a-module`,
+        legalUrl: `${siteUrl}/legal`,
+        privacyUrl: `${siteUrl}/privacy`,
       })}
     </nav>
     <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>

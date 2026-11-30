@@ -29,8 +29,9 @@ instruments, and a cohesive, carefully designed experience.
 - [x] **Contributing** — Document JSON-only PRs for `community/modules` and
   `community/patches`, add `CONTRIBUTING.md` and a PR template, and link the guide
   from the site and Studio. UI extensions require an issue first and closer review.
-- [ ] **Legal** — Check whether the site needs a legal notice (Impressum) and a
-  privacy note.
+- [x] **Legal** — Add the operator's legal notice and a privacy page covering
+  hosting, local storage, downloads, contact, and contributions. Link them from
+  the site footer and Studio settings.
 
 **Done when** someone new can open the public address in Chrome, get from the
 landing page into the studio, and report a problem.
