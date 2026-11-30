@@ -1,5 +1,5 @@
 /* What hangs under a button of the bar, kept inside the window. */
-@reference '../theme/theme.css';
+@reference '@patchable/ui/theme.css';
 
 .volume-button {
   anchor-name: --volume;

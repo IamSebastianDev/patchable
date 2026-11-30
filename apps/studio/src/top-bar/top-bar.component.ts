@@ -1,60 +1,56 @@
-import { derived, grain, type Grain } from '@grainular/grains';
+import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
+import { Icon, openDialog, valueFrom } from '@patchable/ui';
+import '@patchable/ui/rail.css';
 import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX, X } from 'lucide';
-import { openDialog } from '../dialog/open-dialog.js';
-import { Icon } from '../shared/icon.component.js';
-import { valueFrom } from '../shared/value-from.directive.js';
+import { router } from '../router.js';
+import { editor } from '../state/editor.js';
+import { patchFiles } from '../state/patch-files.js';
+import { preferences } from '../state/preferences.js';
+import { rack } from '../state/rack.js';
+import { themeChoice } from '../state/theme-choice.js';
 import { letterShortcut } from './letter-shortcut.directive.js';
 import { openWhile } from './open-while.directive.js';
-import { type Settings, settingsDialog } from './settings.dialog.js';
-import { type Theme, ThemePicker } from './theme-picker.component.js';
-import '../sidebar/sidebar.component.css';
+import { settingsDialog } from './settings.dialog.js';
+import { ThemePicker } from './theme-picker.component.js';
 import './top-bar.css';
 
-type TopBarProps = Settings & {
-  /** What is being worked on, and whether it has changes not saved. */
-  readonly title: Grain<string>;
-  readonly unsaved: Grain<boolean>;
-  readonly powered: Grain<boolean>;
-  readonly hasSupply: Grain<boolean>;
-  /** One switch for every supply. */
-  readonly onPower: () => void;
-  /** From 0 to 1. */
-  readonly volume: Grain<number>;
-  readonly onVolume: (volume: number) => void;
-  /** Whether the rack is being recorded, which it can only be while powered. */
-  readonly recording: Grain<boolean>;
-  readonly onRecord: () => void;
-  /** Whether to say that nothing sounds yet. */
-  readonly hint: Grain<boolean>;
-  readonly theme: Grain<Theme>;
-  readonly onTheme: (theme: Theme) => void;
-  /** Into the night, and out of it again to what was there before. */
-  readonly onNight: () => void;
-};
+// What the bar names is what is being worked on: the module in the workshop,
+// and everywhere else the patch in the rack.
+const inWorkshop = derived(router.state, ({ path }) => path === '/workshop');
+const title = derived(
+  combined([inWorkshop, patchFiles.title, editor.spec]),
+  ([workshop, patch, { name }]) => (workshop ? name : patch),
+);
+const unsaved = derived(
+  combined([inWorkshop, patchFiles.unsaved, editor.unsaved]),
+  ([workshop, patch, module]) => (workshop ? module : patch),
+);
+// Switching on is what makes it heard, so that says it all.
+const hint = derived(preferences.heard, (heard) => !heard);
 
 /** What holds wherever you are: what is open, the power, how loud, and the settings. */
-export const TopBar = (props: TopBarProps) => {
-  const { title, unsaved, powered, hasSupply, onPower, volume, onVolume, hint } = props;
-  const { recording, onRecord, theme, onTheme, onNight } = props;
+export const TopBar = () => {
+  const { volume } = preferences;
+  const { powered, hasSupply, recording, toggleAll, toggleRecording } = rack;
   // What the volume was before it was muted.
   const before = grain(1);
 
   const mute = () => {
-    if (volume() === 0) return onVolume(before());
+    if (volume() === 0) return volume.set(before());
 
     before.set(volume());
-    onVolume(0);
+    volume.set(0);
   };
   const turn = ({ target }: Event) => {
-    if (target instanceof HTMLInputElement) onVolume(Number(target.value));
+    if (target instanceof HTMLInputElement) volume.set(Number(target.value));
   };
 
   return html`
     <div
       class="flex min-w-0 flex-1 items-center justify-end gap-3 tracking-normal normal-case"
       ${letterShortcut('m', mute)}
-      ${letterShortcut('n', onNight)}
+      ${letterShortcut('n', themeChoice.toggleNight)}
     >
       <!-- Ruled off, muted and slanted: a name, not one more way to somewhere. -->
       <span
@@ -79,7 +75,7 @@ export const TopBar = (props: TopBarProps) => {
           data-part="master-power"
           data-shown="${powered}"
           disabled="${derived(hasSupply, (has) => !has)}"
-          ${on('click', onPower)}
+          ${on('click', toggleAll)}
         >
           ${Icon({ src: Power })}
         </button>
@@ -90,7 +86,7 @@ export const TopBar = (props: TopBarProps) => {
           data-part="record"
           data-recording="${recording}"
           disabled="${derived(powered, (live) => !live)}"
-          ${on('click', onRecord)}
+          ${on('click', toggleRecording)}
         >
           <span class="grid" hidden="${recording}">${Icon({ src: Circle })}</span>
           <span class="grid" hidden="${derived(recording, (runs) => !runs)}">
@@ -116,13 +112,13 @@ export const TopBar = (props: TopBarProps) => {
         >
           ${Icon({ src: Volume2 })}
         </button>
-        ${ThemePicker({ theme, onTheme })}
+        ${ThemePicker()}
         <button
           type="button"
           class="rail-button"
           title="Settings"
           data-part="settings"
-          ${on('click', () => void openDialog(settingsDialog, { caption: 'Settings', props }))}
+          ${on('click', () => void openDialog(settingsDialog, { caption: 'Settings', props: undefined }))}
         >
           ${Icon({ src: Cog })}
         </button>

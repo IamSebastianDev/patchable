@@ -1,59 +1,78 @@
-import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
-import { expect, test, vi } from 'vitest';
-import '../../src/theme/theme.css';
-import type { Theme } from '../../src/top-bar/theme-picker.component.js';
+import '@patchable/ui/theme.css';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { version } from '../../package.json';
+import { preferences } from '../../src/state/preferences.js';
+import { rack } from '../../src/state/rack.js';
+import { resetData } from '../../src/state/reset-data.js';
+import { themeChoice } from '../../src/state/theme-choice.js';
 import { TopBar } from '../../src/top-bar/top-bar.component.js';
+
+// Powering the real rack would be heard, so these stand in for what it would say
+// and do, and a test sets them as audio would.
+const audio = await vi.hoisted(async () => {
+  const { grain } = await import('@grainular/grains');
+
+  return { powered: grain(false), recording: grain(false) };
+});
+vi.mock('../../src/state/rack.js', async (original) => {
+  const real = await original<typeof import('../../src/state/rack.js')>();
+
+  return {
+    rack: {
+      ...real.rack,
+      ...audio,
+      toggleAll: vi.fn<() => void>(),
+      toggleRecording: vi.fn<() => void>(),
+    },
+  };
+});
+vi.mock('../../src/state/reset-data.js', async (original) => ({
+  ...(await original<typeof import('../../src/state/reset-data.js')>()),
+  resetData: vi.fn<() => Promise<void>>(),
+}));
 
 const part = (name: string) => document.querySelector<HTMLElement>(`[data-part="${name}"]`)!;
 
-/** Mounts a top bar and notes what is asked of it. */
+const press = (key: string) =>
+  document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+
+const host = document.createElement('div');
+let unmount = () => {};
+
+/** Mounts the top bar into the page. */
 const bar = () => {
-  const volume = grain(0.8);
-  const theme = grain<Theme>('dark');
-  const unsaved = grain(false);
-  const powered = grain(false);
-  const recording = grain(false);
-  const performanceMode = grain(false);
-  const hint = grain(true);
-  const asked: string[] = [];
-  const host = document.createElement('div');
   document.body.replaceChildren(host);
-  mount(
-    () =>
-      TopBar({
-        title: grain('Drone'),
-        unsaved,
-        powered,
-        hasSupply: grain(true),
-        onPower: () => void asked.push('power'),
-        volume,
-        onVolume: (level) => volume.set(level),
-        recording,
-        onRecord: () => void asked.push('record'),
-        hint,
-        theme,
-        onTheme: (next) => theme.set(next),
-        onNight: () => void asked.push('night'),
-        performanceMode,
-        onPerformanceMode: (on) => performanceMode.set(on),
-        onReset: () => void asked.push('reset'),
-        version: '1.2.3',
-        docsUrl: 'https://patchable.test/docs',
-      }),
-    { to: host },
-  );
-  return { volume, theme, unsaved, powered, recording, performanceMode, hint, asked };
+  unmount = mount(TopBar, { to: host });
 };
 
+// Every bar works the same state, so the last must let go of its shortcuts. Nørd
+// hears a moment later that it left the page; only then is it unmounted.
+afterEach(async () => {
+  host.replaceChildren();
+  await Promise.resolve();
+  unmount();
+});
+
+beforeEach(() => {
+  preferences.volume.set(0.8);
+  preferences.theme.set('dark');
+  preferences.night.set(false);
+  preferences.performanceMode.set(false);
+  preferences.heard.set(false);
+  audio.powered.set(false);
+  audio.recording.set(false);
+  vi.clearAllMocks();
+});
+
 test('names the patch, and marks it while it is not saved', async () => {
-  const { unsaved } = bar();
-  await expect.poll(() => part('bar-title')?.textContent).toContain('Drone');
+  bar();
+  await expect.poll(() => part('bar-title')?.textContent).toContain('INTRO');
   expect(part('bar-unsaved').hidden).toBe(true);
 
-  unsaved.set(true);
+  rack.setCableColor('teal');
 
-  expect(part('bar-unsaved').hidden).toBe(false);
+  await expect.poll(() => part('bar-unsaved').hidden).toBe(false);
 });
 
 test('hints at the power in a popover, which can be closed', async () => {
@@ -66,30 +85,31 @@ test('hints at the power in a popover, which can be closed', async () => {
 });
 
 test('takes the hint away once it is no longer needed', async () => {
-  const { hint } = bar();
+  bar();
   await expect.poll(() => part('power-hint')?.matches(':popover-open')).toBe(true);
 
-  hint.set(false);
+  preferences.heard.set(true);
 
   expect(part('power-hint').matches(':popover-open')).toBe(false);
 });
 
 test('switches the power, and mutes and unmutes at the volume it had', async () => {
-  const { volume, asked } = bar();
+  bar();
   await expect.poll(() => part('master-power')).toBeTruthy();
 
   part('master-power').click();
   part('mute').click();
-  expect(volume()).toBe(0);
+  expect(preferences.volume()).toBe(0);
   part('mute').click();
 
-  expect([asked, volume()]).toEqual([['power'], 0.8]);
+  expect(rack.toggleAll).toHaveBeenCalledOnce();
+  expect(preferences.volume()).toBe(0.8);
 });
 
 test.each(['system', 'light', 'dark', 'night'] as const)(
   'picks the %s theme in a popover, which then closes and shows it',
   async (name) => {
-    const { theme } = bar();
+    bar();
     await expect.poll(() => part('theme-open')).toBeTruthy();
     const choice = document.querySelector<HTMLElement>(`[data-theme-choice="${name}"]`)!;
     const popover = choice.closest<HTMLElement>('[popover]')!;
@@ -101,28 +121,28 @@ test.each(['system', 'light', 'dark', 'night'] as const)(
     choice.click();
 
     expect(popover.matches(':popover-open')).toBe(false);
-    expect(theme()).toBe(name);
+    expect(themeChoice.theme()).toBe(name);
     await expect.poll(() => [choice.dataset['chosen'], icon.hidden]).toEqual(['true', false]);
   },
 );
 
 test('resets only once confirmed', async () => {
-  const { asked } = bar();
+  bar();
   await expect.poll(() => part('settings')).toBeTruthy();
 
   part('settings').click();
   await vi.waitUntil(() => part('reset-data'));
   part('reset-data').click();
-  expect(asked).toEqual([]);
+  expect(resetData).not.toHaveBeenCalled();
   await vi.waitUntil(() => document.querySelector('[data-answer="confirm"]'));
   document.querySelector<HTMLElement>('[data-answer="confirm"]')!.click();
 
-  await expect.poll(() => asked).toEqual(['reset']);
+  await expect.poll(() => vi.mocked(resetData).mock.calls.length).toBe(1);
   document.querySelector('dialog')?.close();
 });
 
 test('opens the volume in a popover of its own, apart from mute', async () => {
-  const { volume } = bar();
+  bar();
   await expect.poll(() => part('volume-open')).toBeTruthy();
   const popover = () => part('volume').closest<HTMLElement>('[popover]')!;
   expect(popover().matches(':popover-open')).toBe(false);
@@ -130,21 +150,21 @@ test('opens the volume in a popover of its own, apart from mute', async () => {
   part('volume-open').click();
 
   expect(popover().matches(':popover-open')).toBe(true);
-  expect(volume()).toBe(0.8);
+  expect(preferences.volume()).toBe(0.8);
 });
 
 test('records only while powered, and shows that it does', async () => {
-  const { powered, recording, asked } = bar();
+  bar();
   await expect.poll(() => part('record')).toBeTruthy();
   const button = part('record');
   expect(button.matches(':disabled')).toBe(true);
 
-  powered.set(true);
+  audio.powered.set(true);
   await expect.poll(() => button.matches(':disabled')).toBe(false);
   button.click();
-  recording.set(true);
+  audio.recording.set(true);
 
-  expect(asked).toEqual(['record']);
+  expect(rack.toggleRecording).toHaveBeenCalledOnce();
   await expect.poll(() => button.dataset['recording']).toBe('true');
 });
 
@@ -152,37 +172,39 @@ const pressM = (target: Element, init: KeyboardEventInit = {}) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: 'm', bubbles: true, ...init }));
 
 test('mutes and unmutes with M, but not while typing or with Cmd', async () => {
-  const { volume } = bar();
+  bar();
   await expect.poll(() => part('mute')).toBeTruthy();
   const field = document.body.appendChild(document.createElement('input'));
 
   pressM(field);
   pressM(document.body, { metaKey: true });
-  expect(volume()).toBe(0.8);
+  expect(preferences.volume()).toBe(0.8);
   pressM(document.body);
-  expect(volume()).toBe(0);
+  expect(preferences.volume()).toBe(0);
   pressM(part('mute'), { key: 'M' });
 
-  expect(volume()).toBe(0.8);
+  expect(preferences.volume()).toBe(0.8);
 });
 
-test('asks for the night with N', async () => {
-  const { asked } = bar();
+test('goes into the night with N, and back to the theme there was', async () => {
+  bar();
   await expect.poll(() => part('theme-open')).toBeTruthy();
 
-  document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'n', bubbles: true }));
+  press('n');
+  expect(themeChoice.theme()).toBe('night');
+  press('n');
 
-  expect(asked).toEqual(['night']);
+  expect(themeChoice.theme()).toBe('dark');
 });
 
 test('moves the volume slider on mute, also after it was moved by hand', async () => {
-  const { volume } = bar();
+  bar();
   await expect.poll(() => part('volume')).toBeTruthy();
   const slider = part('volume');
   if (!(slider instanceof HTMLInputElement)) throw new Error('No volume slider.');
   slider.value = '0.5';
   slider.dispatchEvent(new Event('input', { bubbles: true }));
-  expect(volume()).toBe(0.5);
+  expect(preferences.volume()).toBe(0.5);
 
   part('mute').click();
 
@@ -195,19 +217,20 @@ test('says in the settings which version is running', async () => {
 
   part('settings').click();
 
-  await expect.poll(() => part('version')?.textContent).toBe('Version 1.2.3');
+  await expect.poll(() => part('version')?.textContent).toBe(`Version ${version} · abc123`);
   document.querySelector('dialog')?.close();
 });
 
 test('turns performance mode on and off in the settings', async () => {
-  const { performanceMode } = bar();
+  bar();
   await expect.poll(() => part('settings')).toBeTruthy();
 
   part('settings').click();
   await vi.waitUntil(() => part('performance-mode'));
   part('performance-mode').click();
-  expect(performanceMode()).toBe(true);
+  expect(preferences.performanceMode()).toBe(true);
   part('performance-mode').click();
 
-  expect(performanceMode()).toBe(false);
+  expect(preferences.performanceMode()).toBe(false);
+  document.querySelector('dialog')?.close();
 });

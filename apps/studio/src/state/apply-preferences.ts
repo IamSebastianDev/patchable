@@ -24,6 +24,7 @@ export const applyPreferences = () => {
   sidebarFolded.subscribe(preferences.folded.set);
 
   rack.setVolume(preferences.volume());
+  preferences.volume.subscribe(rack.setVolume);
   rack.powered.subscribe((on) => {
     if (on) preferences.heard.set(true);
   });

@@ -15,6 +15,14 @@
     "./theme.css": {
       "source": "./src/theme/theme.css",
       "default": "./dist/theme/theme.css"
+    },
+    "./rail.css": {
+      "source": "./src/sidebar/sidebar.component.css",
+      "default": "./dist/sidebar/sidebar.component.css"
+    },
+    "./tool.css": {
+      "source": "./src/workshop/workshop.component.css",
+      "default": "./dist/workshop/workshop.component.css"
     }
   },
   "scripts": {
