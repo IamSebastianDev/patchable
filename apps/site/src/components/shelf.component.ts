@@ -12,15 +12,13 @@ export default () => {
   const { base = '/' } = context();
 
   return html`
-    <ul class="gallery-shelf">
+    <ul class="site-shelf">
       ${readData('modules', Shelved).map(
         ({ slug, spec }) => html`
           <li>
-            <a class="gallery-module-card" href="${base}modules/${slug}">
-              <div class="gallery-panel-well">
-                ${ModulePreview({ spec, most: 0.52, within: 134 })}
-              </div>
-              <div class="gallery-module-caption">
+            <a class="site-module-card" href="${base}modules/${slug}">
+              <div class="site-panel-well">${ModulePreview({ spec, most: 0.52, within: 134 })}</div>
+              <div class="site-module-caption">
                 <span>${spec.name}</span>
                 <small
                   >${spec.category || 'Uncategorized'} · ${spec.hp ?? DEFAULT_HP} HP ·

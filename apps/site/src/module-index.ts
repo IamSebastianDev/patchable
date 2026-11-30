@@ -15,7 +15,7 @@ export const ModuleIndexSchema = v.object({
   ),
 });
 
-/** The gallery's module links and search metadata, without any panel definitions. */
+/** The site's module links and search metadata, without any panel definitions. */
 export const moduleIndex = (modules: ReturnType<typeof readModules>) => {
   const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 

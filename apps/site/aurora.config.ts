@@ -2,7 +2,7 @@ import { defineConfig } from '@grainular/aurora';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import '@patchable/ui/theme.css';
-import './src/gallery.css';
+import './src/site.css';
 import './src/landing.css';
 import './src/components/module-sidebar.css';
 import { moduleDownloads } from './src/module-downloads.plugin';

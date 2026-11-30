@@ -76,21 +76,21 @@ export default ({ base }: { base: string }) => {
     heights.set([]);
   };
   return html`
-    <aside class="aurora-sidebar gallery-module-sidebar">
+    <aside class="aurora-sidebar site-module-sidebar">
       <a class="aurora-brand" href="${base}" title="Patchable home">
         <span class="aurora-brand-mark"></span><span>Patchable</span>
       </a>
       <nav id="aurora-sidebar-navigation" class="aurora-sidebar-body">
         <form
-          class="gallery-module-filters"
+          class="site-module-filters"
           ${on('submit', (event) => event.preventDefault())}
           ${on('reset', clearFilters)}
         >
-          <div class="gallery-module-sidebar-heading">
+          <div class="site-module-sidebar-heading">
             <a data-current="${selected === undefined}" href="${base}modules">All modules</a>
             <output>${resultCount}</output>
           </div>
-          <label class="gallery-module-search">
+          <label class="site-module-search">
             <span class="sr-only">Search modules</span>
             <input
               type="search"
@@ -108,7 +108,7 @@ export default ({ base }: { base: string }) => {
               })}
             />
           </label>
-          <div class="gallery-module-format-row">
+          <div class="site-module-format-row">
             <fieldset>
               <legend class="sr-only">Filter by height</legend>
               ${moduleHeights.map((value) => heightChip(value, value.toUpperCase()))}
@@ -122,9 +122,9 @@ export default ({ base }: { base: string }) => {
             ${categories.map((value) => categoryChip(value))}
           </fieldset>
         </form>
-        <div class="gallery-module-results" ${revealCurrentModule}>
+        <div class="site-module-results" ${revealCurrentModule}>
           <p
-            class="gallery-module-empty"
+            class="site-module-empty"
             role="status"
             hidden="${derived(matching, (matches) => matches.length > 0)}"
           >
@@ -132,7 +132,7 @@ export default ({ base }: { base: string }) => {
           </p>
           ${$each(groups).$as(
             ([name, modules]) => html`
-              <section class="gallery-module-group">
+              <section class="site-module-group">
                 <h2>${name}</h2>
                 <ul>
                   ${modules.map(

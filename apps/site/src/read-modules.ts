@@ -11,7 +11,7 @@ export const readModules = () => {
     const { spec, issues } = readModule(file.text);
 
     if (!spec) throw new Error(`${file.name}: ${issues.map(({ message }) => message).join(' ')}`);
-    if (slugs.has(slug)) throw new Error(`Duplicate gallery module slug: ${slug}`);
+    if (slugs.has(slug)) throw new Error(`Duplicate site module slug: ${slug}`);
     slugs.add(slug);
 
     return { slug, spec, file };

@@ -21,11 +21,11 @@ export default () => {
         <dl>
           ${parts.map(
             ({ name, about, description }) => html`
-              <div class="gallery-module-part">
+              <div class="site-module-part">
                 <dt>${name}</dt>
                 <dd>
                   ${description ? html`<span>${description}</span>` : null}
-                  <span class="gallery-module-part-spec">${about}</span>
+                  <span class="site-module-part-spec">${about}</span>
                 </dd>
               </div>
             `,
@@ -42,25 +42,22 @@ export default () => {
   ].filter(Boolean);
 
   return html`
-    <article class="gallery-module-detail">
-      <div class="gallery-module-hero">
-        <header class="gallery-module-intro">
-          <a class="gallery-module-back" href="${base}modules">← All modules</a>
+    <article class="site-module-detail">
+      <div class="site-module-hero">
+        <header class="site-module-intro">
+          <a class="site-module-back" href="${base}modules">← All modules</a>
           <h1>${spec.name}</h1>
-          <ul class="gallery-module-meta">
+          <ul class="site-module-meta">
             ${metadata.map((item) => html`<li>${item}</li>`)}
           </ul>
           ${spec.description ? html`<p>${spec.description}</p>` : null}
-          <a
-            class="gallery-module-download"
-            href="${base}downloads/${filename}"
-            download="${filename}"
+          <a class="site-module-download" href="${base}downloads/${filename}" download="${filename}"
             >Download JSON</a
           >
         </header>
-        <div class="gallery-panel-well">${ModulePreview({ spec, most: 1, within: 240 })}</div>
+        <div class="site-panel-well">${ModulePreview({ spec, most: 1, within: 240 })}</div>
       </div>
-      <div class="gallery-module-parts">
+      <div class="site-module-parts">
         ${section('Inputs', inputs)} ${section('Outputs', outputs)} ${section('Controls', controls)}
       </div>
     </article>

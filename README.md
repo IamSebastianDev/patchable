@@ -58,15 +58,15 @@ edits show up without a build.
 Packages live in `packages/@patchable/*`, apps in `apps/*`. Shared TypeScript configs are in `packages/@repository/configs`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
 enforced by commitlint through a lefthook `commit-msg` hook.
 
-## Gallery
+## Site
 
-`apps/gallery` is a static site built with Aurora. It generates a page and a
-downloadable JSON file for each module in `standardModules`. The gallery validates
+`apps/site` is a static site built with Aurora. It generates a page and a
+downloadable JSON file for each module in `standardModules`. The site validates
 each file with the same reader the workshop uses.
 
 ```sh
 npm run build
-npm run dev -w apps/gallery   # http://localhost:5180
+npm run dev -w apps/site   # http://localhost:5180
 ```
 
 ## Licence

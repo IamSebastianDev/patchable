@@ -1,6 +1,6 @@
 .application-shell:has(.landing) {
-  max-width: var(--gallery-content-width);
-  padding: calc(var(--aurora-header-height) + clamp(2rem, 5vw, 4.5rem)) var(--gallery-gutter) 4rem;
+  max-width: var(--site-content-width);
+  padding: calc(var(--aurora-header-height) + clamp(2rem, 5vw, 4.5rem)) var(--site-gutter) 4rem;
 }
 
 .landing-hero {

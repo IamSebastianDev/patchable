@@ -5,7 +5,7 @@ section teaches the workflows that connect those modules into a patch.
 
 ## Guiding principles
 
-Patchable is free, open source, flexible, extendible, and beautiful. The gallery
+Patchable is free, open source, flexible, extendible, and beautiful. The site
 should reflect these principles: accessible learning material, transparent
 sources, no prescribed musical workflow, a clear path to creating and sharing
 instruments, and a cohesive, carefully designed experience.
@@ -47,7 +47,7 @@ search finds related material in both sections.
 ## 3. Open and try a module from its detail page
 
 - [ ] **Open in Workshop** — Open the exact module as an editable copy. Reuse
-  the Workshop's unsaved-changes prompt so opening from the gallery preserves
+  the Workshop's unsaved-changes prompt so opening from the site preserves
   the reader's current work.
 - [ ] **Download JSON** — When a module outside the standard catalog is
   published, offer its validated Workshop JSON on the detail page. Standard
@@ -96,14 +96,14 @@ recipes using modules from the standard catalog.
   to put the module source and test, and how to register it in the catalog.
   Start with the existing [module registration steps](creator-identity.md#putting-a-module-into-the-app).
 - [ ] **Docs** — Explain how to fork the repo, create a branch, run
-  `npm run check`, preview the gallery detail page, and open the pull request.
+  `npm run check`, preview the module's detail page, and open the pull request.
   Show what reviewers need in the description, including what the module does,
   how to patch it, and credits for anything it adapts. Explain where the module
   appears once the change is merged and published.
 
 **Done when** a first-time contributor can follow the guide from Workshop
 export to a review-ready pull request and confirm that the module appears in
-their local gallery preview.
+their local site preview.
 
 ## 6. Discover modules beyond categories
 
@@ -148,7 +148,7 @@ the implementation.
 
 ## 8. Discover, play, and share patches
 
-- [ ] **Patches** — Add a patch gallery with its own overview and detail pages.
+- [ ] **Patches** — Add a Patches section with its own overview and detail pages.
   Include a title, description, creator, musical tags, required modules,
   playing instructions, and an interactive rack preview.
 - [ ] **Open in Patchable** — Open a published patch as a playable, editable
@@ -156,7 +156,7 @@ the implementation.
   the supported patch format.
 - [ ] **Shareable patches** — Define a versioned URL representation for patches
   small enough to share directly. For larger patches, retain file export and
-  published gallery links. Include module dependencies and report missing or
+  published site links. Include module dependencies and report missing or
   incompatible modules clearly.
 - [ ] **Cross-linking** — Link patches to their modules, creators, collections,
   and related guides. Include patches in site-wide search. Reuse published
@@ -165,9 +165,9 @@ the implementation.
   Document the patch format, metadata, licensing and attribution, validation,
   preview, and pull request process. Do not require accounts on Patchable.
 - [ ] **Embeddable racks** — Explore a lightweight, shareable rack player for
-  external websites, reusing the gallery's interactive rack component.
+  external websites, reusing the site's interactive rack component.
 
-**Done when** someone can discover a published patch, play it on the gallery,
+**Done when** someone can discover a published patch, play it on the site,
 open an editable copy in the rack, and share it with another person without
 requiring a Patchable account or manual setup for standard modules.
 
@@ -190,7 +190,7 @@ requiring a Patchable account or manual setup for standard modules.
   configuration. Include these checks in the existing contribution workflow.
 
 **Done when** a contributor can establish a recognizable creator identity,
-publish a coherent module family, and have its gallery pages generated from
+publish a coherent module family, and have its site pages generated from
 validated metadata without hand-maintaining duplicate module listings.
 
 ## 10. Prepare for an external module ecosystem
@@ -214,7 +214,7 @@ validated metadata without hand-maintaining duplicate module listings.
 in a patch with clear licensing and compatibility information, without making
 the standard application bundle unnecessarily large.
 
-## 11. Keep the gallery fast, durable, and shareable
+## 11. Keep the site fast, durable, and shareable
 
 - [ ] **Navigation** — Add stable deep links to modules, patches, creators, and
   Workshop examples. Preserve links across renames through stable identifiers
@@ -229,12 +229,12 @@ the standard application bundle unnecessarily large.
   interactive benches, and release audio resources when they are no longer
   needed. Avoid running multiple hidden racks.
 - [ ] **Accessibility** — Preserve keyboard navigation, focus visibility,
-  accessible control names, and reduced-motion behavior across the gallery.
+  accessible control names, and reduced-motion behavior across the site.
   Provide textual explanations alongside interactive examples.
 - [ ] **About** — Introduce Patchable's five guiding principles and link to
   the source repository, license, contribution guides, and project updates.
 
-**Done when** the gallery remains fast and accessible as the catalog grows,
+**Done when** the site remains fast and accessible as the catalog grows,
 published links remain useful, and interactive content does not start audio
 or consume unnecessary DSP resources during ordinary browsing.
 
@@ -243,7 +243,7 @@ or consume unnecessary DSP resources during ordinary browsing.
 - Mandatory Patchable accounts, subscriptions, or paid functionality.
 - Comments, ratings, follower systems, and social feeds.
 - A commercial marketplace, cloud patch storage, or dedicated backend.
-- DAW hosting and collaborative patching as prerequisites for the gallery.
+- DAW hosting and collaborative patching as prerequisites for the site.
 
 Prefer static generation with Aurora, GitHub contributions, browser-local
 storage, and shared Patchable components. Revisit infrastructure decisions when
