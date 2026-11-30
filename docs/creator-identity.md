@@ -22,8 +22,8 @@ Decide these before drawing anything. One sentence each is enough.
 | Layout grid         | Which rows and columns repeat across the family?    | Jack rows at 280 and 340, outputs on a plate      |
 | Module names        | What kind of words?                                 | Plural nature words: Wakes, Drizzle, Chimes       |
 
-Make Krach is parked until it gets an identity of its own. Its modules keep
-`creator: 'Make Krach'` and their `MK ` names until then, apart from those that
+Make Klang is parked until it gets an identity of its own. Its modules keep
+`creator: 'Make Klang'` and their `MK ` names until then, apart from those that
 move to Grundton.
 
 ## Where each decision lives

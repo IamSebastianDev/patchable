@@ -10,7 +10,7 @@ const parts: PartTexts = {
 /** To the speakers, in stereo: a lone left input is heard on both sides. */
 export const out1u: ModuleSpec = withParts(parts)({
   name: 'MK OUT 1U',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Stereo output to the speakers.',
   label: 'OUT',
   category: 'Utility',

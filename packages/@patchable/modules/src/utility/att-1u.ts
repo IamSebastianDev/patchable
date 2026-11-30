@@ -10,7 +10,7 @@ const parts: PartTexts = {
 /** A signal scaled down, or turned upside down. */
 export const att1u: ModuleSpec = withParts(parts)({
   name: 'MK ATT 1U',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Attenuates or inverts a signal.',
   label: 'ATT',
   category: 'Utility',

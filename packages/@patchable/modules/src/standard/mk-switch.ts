@@ -17,7 +17,7 @@ const parts: PartTexts = {
  */
 export const mkSwitch: ModuleSpec = withParts(parts)({
   name: 'MK SWITCH',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Steps through four inputs with each pulse.',
   label: 'MK SW',
   category: 'Utility',

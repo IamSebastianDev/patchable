@@ -57,7 +57,7 @@ const jacks = [
 /** A module to write: open it in the workshop, where its code is under the stage. */
 export const mkCode: ModuleSpec = withParts(parts)({
   name: 'MK CODE',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'A voice you write: its sound is code, edited in the workshop.',
   label: 'MK CODE',
   category: 'Sources',

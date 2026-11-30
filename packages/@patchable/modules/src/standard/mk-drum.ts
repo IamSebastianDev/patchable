@@ -30,7 +30,7 @@ const cvs = [
 /** One drum of eight kinds: use as many as a beat needs. */
 export const mkDrum: ModuleSpec = withParts(parts)({
   name: 'MK DRUM',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'One drum voice with eight sounds, attack and decay.',
   label: 'MK DRUM',
   category: 'Drums',

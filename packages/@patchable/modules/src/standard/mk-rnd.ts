@@ -19,7 +19,7 @@ const parts: PartTexts = {
  */
 export const mkRnd: ModuleSpec = withParts(parts)({
   name: 'MK RND',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Clocked random voltages and sample and hold.',
   label: 'MK RND',
   category: 'Modulation',

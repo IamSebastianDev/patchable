@@ -28,7 +28,7 @@ const outputs = [
 /** Notes from a MIDI device, or the computer's keys, picked on its screen. */
 export const mkMidi: ModuleSpec = withParts(parts)({
   name: 'MK MIDI',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Plays the rack from a MIDI device or the computer’s keys.',
   label: 'MK MIDI',
   category: 'Sources',

@@ -24,7 +24,7 @@ const channels = [
  */
 export const mkScope: ModuleSpec = withParts(parts)({
   name: 'MK SCOPE',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Two channel oscilloscope for seeing what a patch is doing.',
   label: 'MK SCOPE',
   category: 'Utility',

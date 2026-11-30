@@ -117,7 +117,7 @@ const printing: ModuleSpec['controls'] = [
 /** A slow sine in four phases, over water that its own light moves. */
 export const mkSwell: ModuleSpec = withParts(parts)({
   name: 'MK SWELL',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'A slow sine LFO in four phases, with a wave lit from behind.',
   label: 'swell',
   category: 'Modulation',

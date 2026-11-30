@@ -11,7 +11,7 @@ const parts: PartTexts = {
 /** One signal, three times over. Passive: it needs no power. */
 export const mult1u: ModuleSpec = withParts(parts)({
   name: 'MK MULT 1U',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Splits one signal into three passive outputs.',
   label: 'MULT',
   category: 'Utility',

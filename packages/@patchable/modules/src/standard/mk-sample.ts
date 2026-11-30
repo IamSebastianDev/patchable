@@ -32,7 +32,7 @@ const jacks = [
 /** Plays and records sounds, kept in a library and picked on its screen. */
 export const mkSample: ModuleSpec = withParts(parts)({
   name: 'MK SAMPLE',
-  creator: 'Make Krach',
+  creator: 'Make Klang',
   description: 'Sampler: load or record a sound, and play it once, looped or backwards.',
   label: 'MK SAMPLE',
   category: 'Sources',
