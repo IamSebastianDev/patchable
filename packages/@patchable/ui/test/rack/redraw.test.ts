@@ -1,30 +1,48 @@
-import { expect, test } from 'vitest';
+import { html, mount } from '@grainular/nord';
+import { afterEach, expect, test, vi } from 'vitest';
+import { createCamera } from '../../src/canvas/create-camera.js';
+import { redrawsAfterZoom } from '../../src/canvas/redraws-after-zoom.directive.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
-const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
+afterEach(() => void vi.useRealTimers());
+
+const zoomed = () => document.querySelector<HTMLElement>('[data-part="zoomed"]')!;
+
+// The timers are stood in for, so that nothing hangs on how fast the machine is.
+test('marks what is zoomed for a moment once the zoom is done, and not for a pan', async () => {
+  const camera = createCamera();
+  const host = document.createElement('div');
+  document.body.replaceChildren(host);
+  mount(() => html`<div data-part="zoomed" ${redrawsAfterZoom(camera)}></div>`, { to: host });
+  await expect.poll(zoomed).toBeTruthy();
+  const marked = () => zoomed().hasAttribute('data-redraw');
+  vi.useFakeTimers();
+
+  camera.pan({ x: 40, y: 0 });
+  vi.advanceTimersByTime(1000);
+  expect(marked()).toBe(false);
+
+  camera.zoomAt({ x: 0, y: 0 }, 2);
+  vi.advanceTimersByTime(199);
+  expect(marked()).toBe(false);
+  vi.advanceTimersByTime(1);
+  expect(marked()).toBe(true);
+
+  // Two frames on, it is let be again.
+  vi.advanceTimersToNextFrame();
+  vi.advanceTimersToNextFrame();
+  expect(marked()).toBe(false);
+});
 
 // A hinted layer is stretched when zoomed, and stays blurred until it is let go.
-test('lets go of the layer of the rack for a moment after a zoom, not after a pan', async () => {
+test('lets go of the layer of the rack while it is marked', async () => {
   const { find } = mountRack();
   await expect.poll(() => find('[data-world]')).toBeTruthy();
   const world = find('[data-world]');
   const hint = () => getComputedStyle(world).willChange;
-  const scroll = (also: WheelEventInit) =>
-    find('[data-part="stage"]').dispatchEvent(
-      new WheelEvent('wheel', { deltaY: -20, bubbles: true, cancelable: true, ...also }),
-    );
-  /** The hint as it was each time the mark was put on or taken off. */
-  const seen: string[] = [];
-  const watched = new MutationObserver(() => seen.push(hint()));
-  // The rack is fitted to the stage as it comes on, which is a zoom too.
-  await settle();
-  watched.observe(world, { attributeFilter: ['data-redraw'] });
+  expect(hint()).toBe('transform');
 
-  scroll({});
-  await settle();
-  expect(seen).toEqual([]);
+  world.setAttribute('data-redraw', '');
 
-  scroll({ ctrlKey: true });
-  await expect.poll(() => seen).toEqual(['auto', 'transform']);
-  watched.disconnect();
+  expect(hint()).toBe('auto');
 });
