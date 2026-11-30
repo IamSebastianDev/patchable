@@ -49,6 +49,14 @@ test('keeps its state from one sample to the next, and hears its inputs', async 
 test('holds what it puts out to a sensible range', async () => {
   expect((await run('return 1000;')).samples.at(-1)).toBe(10);
   expect((await run('return NaN;')).samples.at(-1)).toBe(0);
+  expect((await run('return -Infinity;')).samples.at(-1)).toBe(0);
+  expect((await run('return -1000;')).samples.at(-1)).toBe(-10);
+});
+
+test('hands every sample its inputs anew, silent where nothing is patched', async () => {
+  const { samples } = await run('const heard = inputs[0]; inputs[0] = 1; return heard + 0.25;');
+
+  expect([samples[0], samples[1], samples.at(-1)]).toEqual([0.25, 0.25, 0.25]);
 });
 
 test('shows text on its view', async () => {

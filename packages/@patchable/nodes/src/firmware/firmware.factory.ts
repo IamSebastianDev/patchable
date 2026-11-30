@@ -23,6 +23,11 @@ const BARS = 64;
  * set aside, with whatever it kept, until other code arrives. Either is said.
  * Staged code is run once, here, for the function that is then run per sample.
  * A loop that runs on is made to throw, as nothing outside could stop it.
+ *
+ * The loop over the samples is most of what a small program costs, so what stays
+ * the same for a block is looked up ahead of it: the channel each input reads,
+ * silence for one with nothing on it, and the channel each output writes. A rack
+ * runs dozens of these on the one audio thread.
  */
 const source = processorSource({
   name: NAME,
@@ -35,6 +40,13 @@ const source = processorSource({
     this.heard = new Array(8).fill(0);
     this.set = new Array(8).fill(0);
     this.out = new Array(4).fill(0);
+    this.channels = new Array(8);
+    this.silence = new Float32Array(128);
+    // What is not a number is nothing, and the rest is kept within bounds.
+    this.held = (value) => {
+      if (!Number.isFinite(value)) return 0;
+      return value > ${LIMIT} ? ${LIMIT} : value < -${LIMIT} ? -${LIMIT} : value;
+    };
     this.high = [];
     // Kept the one list, so that code which holds on to it sees it change.
     this.patched = new Array(8).fill(false);
@@ -162,26 +174,32 @@ const source = processorSource({
   block: `
     if (!this.tick) return !this.done;
 
-    for (let port = 0; port < 8; port += 1) this.set[port] = parameters['p' + (port + 1)][0];
+    for (let port = 0; port < 8; port += 1) {
+      this.set[port] = parameters['p' + (port + 1)][0];
+      this.channels[port] = inputs[port][0] ?? this.silence;
+    }
 
     this.rounds = 0;
 
     try {
+      const { channels, heard, set, out, state, rising, show, loop, plot, bars, patched, keep, held } = this;
+      const [[out1], [out2], [out3], [out4]] = outputs;
+
       for (let i = 0; i < 128; i += 1) {
-        for (let port = 0; port < 8; port += 1) this.heard[port] = inputs[port][0]?.[i] ?? 0;
-        this.out.fill(0);
+        for (let port = 0; port < 8; port += 1) heard[port] = channels[port][i];
+        out[0] = 0;
+        out[1] = 0;
+        out[2] = 0;
+        out[3] = 0;
 
         const result = this.tick(
-          this.heard, this.set, this.out, this.state, sampleRate, this.rising, this.show,
-          this.loop, this.plot, this.bars, this.patched, this.keep);
-        if (typeof result === 'number') this.out[0] = result;
+          heard, set, out, state, sampleRate, rising, show, loop, plot, bars, patched, keep);
+        if (typeof result === 'number') out[0] = result;
 
-        for (let port = 0; port < 4; port += 1) {
-          const value = this.out[port];
-          outputs[port][0][i] = Number.isFinite(value)
-            ? Math.max(-${LIMIT}, Math.min(${LIMIT}, value))
-            : 0;
-        }
+        out1[i] = held(out[0]);
+        out2[i] = held(out[1]);
+        out3[i] = held(out[2]);
+        out4[i] = held(out[3]);
       }
 
       // What is kept is looked over some sixteen times a second, and said once it differs.
