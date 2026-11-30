@@ -26,8 +26,9 @@ const BARS = 64;
  *
  * The loop over the samples is most of what a small program costs, so what stays
  * the same for a block is looked up ahead of it: the channel each input reads,
- * silence for one with nothing on it, and the channel each output writes. A rack
- * runs dozens of these on the one audio thread.
+ * silence for one with nothing on it, the channel each output writes, and the
+ * sample rate, which is slow to ask the audio thread for. A rack runs dozens of
+ * these on that one thread.
  */
 const source = processorSource({
   name: NAME,
@@ -184,6 +185,7 @@ const source = processorSource({
     try {
       const { channels, heard, set, out, state, rising, show, loop, plot, bars, patched, keep, held } = this;
       const [[out1], [out2], [out3], [out4]] = outputs;
+      const rate = sampleRate;
 
       for (let i = 0; i < 128; i += 1) {
         for (let port = 0; port < 8; port += 1) heard[port] = channels[port][i];
@@ -193,7 +195,7 @@ const source = processorSource({
         out[3] = 0;
 
         const result = this.tick(
-          heard, set, out, state, sampleRate, rising, show, loop, plot, bars, patched, keep);
+          heard, set, out, state, rate, rising, show, loop, plot, bars, patched, keep);
         if (typeof result === 'number') out[0] = result;
 
         out1[i] = held(out[0]);
