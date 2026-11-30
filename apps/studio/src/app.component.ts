@@ -5,7 +5,7 @@ import { TopBar } from '@patchable/ui';
 import { router } from './router.js';
 import { editor } from './state/editor.js';
 import { patchFiles } from './state/patch-files.js';
-import { prefer, preferences } from './state/preferences.js';
+import { preferences } from './state/preferences.js';
 import { rack } from './state/rack.js';
 import { resetData } from './state/reset-data.js';
 
@@ -24,10 +24,9 @@ const title = derived(
   combined([inWorkshop, patchFiles.title, editor.spec]),
   ([workshop, patch, { name }]) => (workshop ? name : patch),
 );
-const night = derived(preferences, (liked) => liked.night ?? false);
 // Only the rack goes dark: the workshop is for seeing what is drawn.
 const darkened = derived(
-  combined([night, router.state]),
+  combined([preferences.night, router.state]),
   ([dark, { path }]) => dark && path === '/',
 );
 const unsaved = derived(
@@ -52,22 +51,26 @@ export const App = () => html`
         volume: rack.volume,
         onVolume: (volume) => {
           rack.setVolume(volume);
-          prefer({ volume });
+          preferences.volume.set(volume);
         },
         recording: rack.recording,
         onRecord: rack.toggleRecording,
-        hint: derived(
-          combined([preferences, rack.powered]),
-          ([{ heard }, powered]) => !heard && !powered,
-        ),
+        // Switching on is what makes it heard, so that says it all.
+        hint: derived(preferences.heard, (heard) => !heard),
         // One choice of four, kept as two: night lies over the theme, so that
         // taking it off again brings back what was there.
-        theme: derived(preferences, ({ night: late, theme = 'dark' }) => (late ? 'night' : theme)),
-        onTheme: (picked) =>
-          prefer(picked === 'night' ? { night: true } : { theme: picked, night: false }),
-        onNight: () => prefer({ night: !night() }),
-        performanceMode: derived(preferences, (liked) => liked.performanceMode ?? false),
-        onPerformanceMode: (performanceMode) => prefer({ performanceMode }),
+        theme: derived(combined([preferences.night, preferences.theme]), ([night, theme]) =>
+          night ? 'night' : theme,
+        ),
+        onTheme: (picked) => {
+          if (picked === 'night') return preferences.night.set(true);
+
+          preferences.theme.set(picked);
+          preferences.night.set(false);
+        },
+        onNight: () => preferences.night.update((night) => !night),
+        performanceMode: preferences.performanceMode,
+        onPerformanceMode: preferences.performanceMode.set,
         onReset: () => void resetData(),
       })}
     </nav>

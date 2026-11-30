@@ -6,6 +6,11 @@ import { cdp } from 'vitest/browser';
 import { showTheme } from '../../src/state/show-theme.js';
 import type { Preferences } from '../../src/storage/preferences-schema.js';
 
+const liked = (theme: Preferences['theme']) => ({
+  theme: grain(theme),
+  night: grain(false),
+});
+
 /** Has the browser say what the system's colour scheme is. */
 const system = (scheme: 'light' | 'dark') =>
   cdp().send('Emulation.setEmulatedMedia', {
@@ -19,7 +24,7 @@ afterEach(() => stop());
 
 test('follows the system while it is open', async () => {
   await system('light');
-  stop = showTheme(grain({ theme: 'system' }));
+  stop = showTheme(liked('system'));
   expect(shown()).toBe('light');
 
   await system('dark');
@@ -29,11 +34,11 @@ test('follows the system while it is open', async () => {
 
 test('holds to a picked theme, and is dark at night', async () => {
   await system('dark');
-  const liked = grain<Pick<Preferences, 'theme' | 'night'>>({ theme: 'light' });
-  stop = showTheme(liked);
+  const picked = liked('light');
+  stop = showTheme(picked);
   expect(shown()).toBe('light');
 
-  liked.set({ theme: 'light', night: true });
+  picked.night.set(true);
 
   await expect.poll(shown).toBe('dark');
 });

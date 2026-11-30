@@ -6,21 +6,21 @@ export const PreferencesSchema = v.object({
   version: v.literal(1),
   /** The library module open in the workshop. */
   editing: v.optional(v.string()),
-  theme: v.optional(v.picklist(['system', 'light', 'dark'])),
+  theme: v.optional(v.picklist(['system', 'light', 'dark']), 'dark'),
   /** Whether it is night, over whatever theme there is. */
-  night: v.optional(v.boolean()),
+  night: v.optional(v.boolean(), false),
   /** Whether lights and motion that are only for show are left out. */
-  performanceMode: v.optional(v.boolean()),
+  performanceMode: v.optional(v.boolean(), false),
   /** How loud the rack is, from 0 to 1. */
-  volume: v.optional(v.number()),
+  volume: v.optional(v.number(), 1),
   /** Whether the shortcut legend is open. */
-  legend: v.optional(v.boolean()),
+  legend: v.optional(v.boolean(), true),
   /** Whether the sidebars are folded into their rails. */
-  folded: v.optional(v.boolean()),
+  folded: v.optional(v.boolean(), false),
   /** Whether the rack has ever been switched on here. */
-  heard: v.optional(v.boolean()),
+  heard: v.optional(v.boolean(), false),
   /** Whether the notice that Chrome is recommended has been closed. */
-  warned: v.optional(v.boolean()),
+  warned: v.optional(v.boolean(), false),
 });
 
 export type Preferences = v.InferOutput<typeof PreferencesSchema>;

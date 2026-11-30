@@ -1,10 +1,9 @@
 import { legendOpen, sidebarFolded } from '@patchable/ui';
-import { prefer, preferences } from './preferences.js';
+import { preferences } from './preferences.js';
 import { rack } from './rack.js';
 import { showTheme } from './show-theme.js';
 
-const showSpeed = () => {
-  const spare = preferences().performanceMode ?? false;
+const showSpeed = (spare: boolean) => {
   document.documentElement.dataset['performance'] = String(spare);
   rack.setPerformanceMode(spare);
 };
@@ -15,17 +14,17 @@ const showSpeed = () => {
  */
 export const applyPreferences = () => {
   showTheme(preferences);
-  showSpeed();
-  preferences.subscribe(showSpeed);
+  showSpeed(preferences.performanceMode());
+  preferences.performanceMode.subscribe(showSpeed);
 
   // As it was left, and from then on as it is left again.
-  legendOpen.set(preferences().legend ?? true);
-  legendOpen.subscribe((legend) => prefer({ legend }));
-  sidebarFolded.set(preferences().folded ?? false);
-  sidebarFolded.subscribe((folded) => prefer({ folded }));
+  legendOpen.set(preferences.legend());
+  legendOpen.subscribe(preferences.legend.set);
+  sidebarFolded.set(preferences.folded());
+  sidebarFolded.subscribe(preferences.folded.set);
 
-  rack.setVolume(preferences().volume ?? 1);
+  rack.setVolume(preferences.volume());
   rack.powered.subscribe((on) => {
-    if (on && !preferences().heard) prefer({ heard: true });
+    if (on) preferences.heard.set(true);
   });
 };
