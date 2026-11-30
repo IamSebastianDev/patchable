@@ -2,6 +2,7 @@ import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { download } from '../shared/download.js';
 import { JsonView } from '../shared/json-view.component.js';
+import { linkNotice } from './link-notice.js';
 import type { PatchActions } from './patch-actions.js';
 import type { PatchFiles } from './patch-files.js';
 import '../workshop/workshop.component.css';
@@ -10,7 +11,9 @@ type PatchBarProps = PatchFiles & Pick<PatchActions, 'mayReplace'>;
 
 /** The patch in the rack: its name, and taking it to and from a file. */
 export const PatchBar = (props: PatchBarProps) => {
-  const { unsaved, text, onExport, onImport, mayReplace } = props;
+  const { unsaved, text, onExport, onImport, onLink, mayReplace } = props;
+  /** What became of the last link asked for. */
+  const linked = grain('');
   /** Why the last file was not taken. */
   const refused = grain('');
 
@@ -24,6 +27,18 @@ export const PatchBar = (props: PatchBarProps) => {
     // So that choosing the same file again is a change again.
     target.value = '';
     if (await mayReplace()) refused.set((await onImport(content)) ?? '');
+  };
+
+  const copyLink = async () => {
+    if (!onLink) return;
+
+    const link = await onLink();
+    try {
+      await navigator.clipboard.writeText(link.url);
+      linked.set(linkNotice(link));
+    } catch {
+      linked.set('The browser did not let the link be copied.');
+    }
   };
 
   const title = derived(combined([props.title, unsaved]), ([name, changed]) =>
@@ -53,6 +68,16 @@ export const PatchBar = (props: PatchBarProps) => {
           Export
         </button>
       </div>
+      <button
+        type="button"
+        class="tool"
+        data-part="copy-link"
+        hidden="${!onLink}"
+        ${on('click', () => void copyLink())}
+      >
+        Copy link
+      </button>
+      <p class="text-muted text-xs" data-part="link-notice">${linked}</p>
       <p class="text-danger text-xs" data-part="patch-refused">${refused}</p>
       ${JsonView({ text })}
     </div>

@@ -5,6 +5,9 @@ import { library } from './library.js';
 /** What there is of your own: the library's modules, and the folder's. */
 const own = () => [...library.modules(), ...(folder.linked()?.modules ?? [])];
 
+/** Every module there is here: the built-in ones, and your own. */
+export const knownSpecs = () => [...existingModules, ...own().map(({ spec }) => spec)];
+
 /** The module a source stands for now, if there still is one. */
 export const specOf = (source: string) =>
   existingModules.find((spec) => source === `builtin:${spec.name}`) ??

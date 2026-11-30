@@ -3,13 +3,14 @@ import { oscillator } from '@patchable/modules';
 import { mount } from '@grainular/nord';
 import type { Cable, Color, ScrewHead, CaseStyle, CaseSize, ProbeReading } from '@patchable/spec';
 import '../../src/theme/theme.css';
+import type { PatchFiles } from '../../src/rack/patch-files.js';
 import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
 import { memoryPatches } from './patch-files.js';
 
 /** Mounts a rack into the page and gives tests handles on what they look at. */
-export const mountRack = () => {
+export const mountRack = (also: Partial<PatchFiles> = {}) => {
   const built = createModules();
   const modules = grain<readonly RackModule[]>(built);
   const choices = grain([{ source: 'spare', spec: oscillator, custom: false }]);
@@ -56,7 +57,7 @@ export const mountRack = () => {
       Rack({
         modules,
         choices,
-        files: memory.files,
+        files: { ...memory.files, ...also },
         onAdd: ({ spec }) =>
           modules.update((all) => [
             ...all,

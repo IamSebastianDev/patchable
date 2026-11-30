@@ -1,4 +1,4 @@
-import type { Grain } from '@grainular/grains';
+import type { Grain, WritableGrain } from '@grainular/grains';
 
 /** A patch that is saved by name. */
 export type SavedPatch = {
@@ -28,4 +28,8 @@ export type PatchFiles = {
   readonly onExport: () => { readonly name: string; readonly text: string };
   /** Puts the patch in a file into the rack; answers why not, if it cannot. */
   readonly onImport: (text: string) => Promise<string | undefined>;
+  /** The rack as a link, and how many sounds it had to leave out. */
+  readonly onLink?: () => Promise<{ readonly url: string; readonly left: number }>;
+  /** A patch that has arrived from elsewhere, for the rack to take. */
+  readonly incoming?: WritableGrain<string | undefined>;
 };

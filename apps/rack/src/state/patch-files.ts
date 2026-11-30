@@ -1,21 +1,24 @@
 import { combined, derived } from '@grainular/grains';
 import { grundtonPower } from '@patchable/modules';
 import type { ModuleSpec } from '@patchable/spec';
-import type { PatchFiles } from '@patchable/ui';
+import { approveCode, type PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
 import { clouds } from '../patch/clouds.js';
 import { generative } from '../patch/generative.js';
 import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
+import { patchLink } from '../share/patch-link.js';
+import { unknownCode } from '../share/unknown-code.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
 import { fromKept } from './from-kept.js';
+import { incoming } from './incoming.js';
 import { library } from './library.js';
 import { rack } from './rack.js';
 import { samples } from './samples.js';
 import { session, unsaved } from './session.js';
-import { specOf } from './spec-of.js';
+import { knownSpecs, specOf } from './spec-of.js';
 import { toKept } from './to-kept.js';
 
 /**
@@ -84,6 +87,15 @@ const soundsOf = ({ modules }: RackPatch) =>
 const onExport: PatchFiles['onExport'] = () =>
   patchFile({ ...written(), sounds: soundsOf(rack.patch()) });
 
+/**
+ * A link to the rack as it stands. Sounds are too long for one, so those of your
+ * own are left out, and counted.
+ */
+const onLink: PatchFiles['onLink'] = async () => ({
+  url: await patchLink({ origin: window.location.origin, ...written() }),
+  left: Object.keys(soundsOf(rack.patch())).filter((id) => !id.startsWith('builtin:')).length,
+});
+
 /** Takes into the library what a file carries and is not there yet. */
 const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sounds']) =>
   Promise.all(
@@ -107,7 +119,14 @@ const adopt = async ([source, spec]: readonly [string, ModuleSpec]) => {
 /** Puts the patch in a file into the rack, or says why not. */
 const onImport: PatchFiles['onImport'] = async (text) => {
   const read = readPatchFile(text);
-  if (!read) return 'That file is not a patch, or holds a module that is broken.';
+  if (!read) return 'That is not a patch, or holds a module that is broken.';
+
+  // Only what is not to be had here is taken, and so only that can bring code.
+  const brought = [...read.modules].flatMap(([source, spec]) => (specOf(source) ? [] : [spec]));
+  const code = unknownCode(brought, knownSpecs());
+  if (code.length > 0 && !(await approveCode(code))) {
+    return 'Not opened, as its code was not allowed to run.';
+  }
 
   try {
     await takeSounds(read.sounds);
@@ -162,4 +181,6 @@ export const patchFiles: PatchFiles = {
   text: derived(combined([rack.patch, session, saved.patches]), () => patchFile(written()).text),
   onExport,
   onImport,
+  onLink,
+  incoming,
 };

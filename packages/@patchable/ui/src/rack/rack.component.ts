@@ -22,6 +22,7 @@ import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
 import { addModuleDialog } from './add-module.dialog.js';
 import { patchActions } from './patch-actions.js';
+import { takesIncoming } from './takes-incoming.directive.js';
 import { rackShortcuts } from './rack-shortcuts.directive.js';
 import { caseGeometry } from './case-geometry.js';
 import {
@@ -151,6 +152,7 @@ export const Rack = (props: RackProps) => {
       return refused;
     },
   };
+  const takes = takesIncoming({ ...loading, mayReplace: patchActions(files).mayReplace });
   const fitsAtFirst = createDirective<HTMLElement>((element) => {
     stage = element;
     const frame = fitSoon();
@@ -283,6 +285,7 @@ export const Rack = (props: RackProps) => {
           class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing"
           data-part="stage"
           ${fitsAtFirst}
+          ${takes}
           ${follows}
           ${on('pointermove', level)}
           ${on('pointerleave', () => pointed.set(undefined))}

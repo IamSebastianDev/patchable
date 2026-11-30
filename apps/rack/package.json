@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p . && vite build"
+    "build": "tsc -p . && vite build",
+    "test": "vitest run"
   },
   "dependencies": {
     "@grainular/grains": "^2.4.0",
