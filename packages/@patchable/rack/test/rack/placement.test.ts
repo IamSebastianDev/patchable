@@ -80,6 +80,17 @@ test('gives one cable a colour of its own, and the rest the usual one', () => {
   expect(rack.patch().cables[0]!.color).toBe('teal');
 });
 
+test('gives one cable an opacity of its own, and takes it away again', () => {
+  const { rack } = offlineRack();
+  rack.setCableOpacity(0.4);
+
+  rack.dim(rack.cables()[0]!, 0.9);
+  expect([rack.patch().cableOpacity, rack.patch().cables[0]!.opacity]).toEqual([0.4, 0.9]);
+  rack.dim(rack.cables()[0]!);
+
+  expect(rack.cables()[0]).not.toHaveProperty('opacity');
+});
+
 const tiny = { ...oscillator, name: 'Tiny', height: '1u' as const };
 
 test('keeps 1U modules to utility rows, and full ones out of them', () => {

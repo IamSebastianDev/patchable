@@ -59,6 +59,7 @@ type State = {
   readonly caseStyle: CaseStyle;
   readonly size: CaseSize;
   readonly cableColor: Color;
+  readonly cableOpacity: number;
   readonly wired: Wiring;
   readonly autowire: boolean;
 };
@@ -90,6 +91,7 @@ export const createRack = (options: Options) => {
   const caseStyle = grain<CaseStyle>(start.caseStyle);
   const size = grain<CaseSize>(start.size);
   const cableColor = grain<Color>(start.cableColor);
+  const cableOpacity = grain(start.cableOpacity);
   const wired = grain<Wiring>(start.wired);
   const autowire = grain(start.autowire);
   /** How loud the whole rack is, as a knob stands, from 0 to 1. */
@@ -166,7 +168,18 @@ export const createRack = (options: Options) => {
   );
   /** The rack as plain data, kept current: what to save. */
   const patch = derived(
-    combined([modules, cables, screws, caseStyle, size, cableColor, wired, autowire, states]),
+    combined([
+      modules,
+      cables,
+      screws,
+      caseStyle,
+      size,
+      cableColor,
+      cableOpacity,
+      wired,
+      autowire,
+      states,
+    ]),
     () =>
       written({
         modules: modules(),
@@ -175,6 +188,7 @@ export const createRack = (options: Options) => {
         caseStyle: caseStyle(),
         size: size(),
         cableColor: cableColor(),
+        cableOpacity: cableOpacity(),
         wired: wired(),
         autowire: autowire(),
       }),
@@ -276,6 +290,13 @@ export const createRack = (options: Options) => {
   const recolor = (cable: Cable, color: Color) =>
     cables.update((all) => all.map((other) => (other === cable ? { ...cable, color } : other)));
 
+  /** Gives one cable an opacity of its own, or none, to be as the others again. */
+  const dim = (cable: Cable, opacity?: number) => {
+    const { opacity: _, ...plain } = cable;
+    const next = opacity === undefined ? plain : { ...plain, opacity };
+    cables.update((all) => all.map((other) => (other === cable ? next : other)));
+  };
+
   // Holding the way to stop the audio is what there being any means.
   let shutDown: (() => void) | undefined;
 
@@ -344,6 +365,7 @@ export const createRack = (options: Options) => {
     screws.set(state.screws);
     caseStyle.set(state.caseStyle);
     cableColor.set(state.cableColor);
+    cableOpacity.set(state.cableOpacity);
   };
 
   const history = createRackHistory({ patch, restore, delay: settle });
@@ -388,6 +410,7 @@ export const createRack = (options: Options) => {
     screws.set(state.screws);
     caseStyle.set(state.caseStyle);
     cableColor.set(state.cableColor);
+    cableOpacity.set(state.cableOpacity);
     // Another rack has no past of its own here.
     history.clear();
   };
@@ -476,6 +499,7 @@ export const createRack = (options: Options) => {
     caseStyle: readonly(caseStyle),
     size: readonly(size),
     cableColor: readonly(cableColor),
+    cableOpacity: readonly(cableOpacity),
     wired: readonly(wired),
     autowire: readonly(autowire),
     connectPower,
@@ -485,10 +509,12 @@ export const createRack = (options: Options) => {
     setScrews: (head: ScrewHead) => screws.set(head),
     setCaseStyle: (style: CaseStyle) => caseStyle.set(style),
     setCableColor: (color: Color) => cableColor.set(color),
+    setCableOpacity: (opacity: number) => cableOpacity.set(opacity),
     move,
     resize,
     setRowUtility,
     recolor,
+    dim,
     togglePower,
     plug,
     unplug,

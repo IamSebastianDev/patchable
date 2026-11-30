@@ -16,6 +16,7 @@ const announce = () => {
 
 export const RackPage = () => {
   const { modules, cables, power, screws, caseStyle, size, cableColor, wired, autowire } = rack;
+  const { cableOpacity } = rack;
 
   queueMicrotask(announce);
 
@@ -27,6 +28,7 @@ export const RackPage = () => {
     caseStyle,
     size,
     cableColor,
+    cableOpacity,
     wired,
     choices,
     files,
@@ -54,5 +56,7 @@ export const RackPage = () => {
     onRowKind: rack.setRowUtility,
     onCableColor: rack.setCableColor,
     onRecolor: rack.recolor,
+    onCableOpacity: rack.setCableOpacity,
+    onDim: rack.dim,
   });
 };

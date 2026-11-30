@@ -9,6 +9,21 @@
     stroke-linecap: round;
   }
 
+  /*
+   * Its own opacity is on its parts: on the whole drawing it would be a layer
+   * the size of the case for every cable.
+   */
+  & .cable-body,
+  & .plug {
+    opacity: var(--cable-opacity, 1);
+  }
+
+  /* What is pointed at is seen whole, however faint it is otherwise. */
+  &[data-spotted='true'] :is(.cable-body, .plug) {
+    @apply transition-hover;
+    opacity: 1;
+  }
+
   &[data-faded='true'] {
     @apply transition-hover opacity-10;
   }

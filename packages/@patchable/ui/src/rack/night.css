@@ -96,7 +96,7 @@
     opacity: 0.2;
   }
 
-  & .cable[data-faded='false'] {
+  & .cable[data-faded='false'][data-spotted='false'] {
     opacity: 0.35;
   }
 

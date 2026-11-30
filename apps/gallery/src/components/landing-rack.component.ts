@@ -65,6 +65,7 @@ export default () => {
         screws: rack.screws,
         caseStyle: rack.caseStyle,
         cableColor: rack.cableColor,
+        cableOpacity: rack.cableOpacity,
         power: rack.power,
         wired: rack.wired,
         reading: rack.reading,

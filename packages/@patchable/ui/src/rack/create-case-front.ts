@@ -27,6 +27,8 @@ export type CaseFrontProps = {
   readonly cables: Grain<readonly CablePatch[]>;
   readonly size: Grain<CaseSize>;
   readonly cableColor: Grain<Color>;
+  /** How much is seen of a cable that does not say. */
+  readonly cableOpacity: Grain<number>;
   readonly onPlug: (cable: CablePatch) => void;
   readonly onUnplug: (input: Plug) => void;
   /** Listens in on a jack, or on none. */
@@ -59,6 +61,7 @@ export const cableName = ({ module, jack }: Plug) => `${module}.${jack}`;
  */
 export const createCaseFront = (props: CaseFrontProps & Around) => {
   const { modules, cables, size, cableColor, onPlug, onUnplug, power, wired, onPower } = props;
+  const { cableOpacity } = props;
   const { focused = grain<string | undefined>(undefined), onMove } = props;
   const { picked = grain<CablePatch | undefined>(undefined) } = props;
   const probing = createProbing(props.onProbe);
@@ -142,6 +145,8 @@ export const createCaseFront = (props: CaseFrontProps & Around) => {
       // One just let go of onto its jacks swings on from the hand.
       swing: createSwing(ends, loose.handOn(ends())),
       color: derived(cableColor, (usual) => cable.color ?? usual),
+      opacity: derived(cableOpacity, (usual) => cable.opacity ?? usual),
+      spotted: derived(spot, (current) => current !== '' && isLit(current, cable)),
       selected: derived(picked, (current) => current === cable),
       faded: derived(spot, (current) => !isLit(current, cable)),
       input: cableName(to),

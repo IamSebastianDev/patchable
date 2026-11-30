@@ -35,6 +35,9 @@ export type RackSidebarProps = {
   readonly onCaseStyle: (style: CaseStyle) => void;
   readonly onResize: (size: CaseSize) => void;
   readonly cableColor: Grain<Color>;
+  readonly cableOpacity: Grain<number>;
+  readonly onCableOpacity: (opacity: number) => void;
+  readonly onDim: (cable: Cable, opacity?: number) => void;
   readonly onCableColor: (color: Color) => void;
   readonly onRecolor: (cable: Cable, color: Color) => void;
   readonly onUnplug: (input: Plug) => void;

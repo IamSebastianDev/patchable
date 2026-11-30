@@ -33,6 +33,7 @@ export const opened = (patch: RackPatch, samples?: SampleStore) => {
     caseStyle: patch.caseStyle ?? caseStyles[0],
     size,
     cableColor: patch.cableColor ?? DEFAULT_CABLE_COLOR,
+    cableOpacity: patch.cableOpacity ?? 1,
     wired,
     autowire,
   };

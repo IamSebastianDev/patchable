@@ -38,6 +38,7 @@ export const mountRack = (also: Partial<PatchFiles> = {}) => {
   const caseStyle = grain<CaseStyle>('wood');
   const size = grain<CaseSize>({ hp: 30, rows: 2 });
   const cableColor = grain<Color>('rust');
+  const cableOpacity = grain(1);
   const cables = grain<readonly Cable[]>([
     { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
   ]);
@@ -85,6 +86,17 @@ export const mountRack = (also: Partial<PatchFiles> = {}) => {
         onCaseStyle: (style) => caseStyle.set(style),
         size,
         cableColor,
+        cableOpacity,
+        onCableOpacity: (opacity) => cableOpacity.set(opacity),
+        onDim: (cable, opacity) =>
+          cables.update((all) =>
+            all.map((other) => {
+              if (other !== cable) return other;
+
+              const { opacity: _, ...plain } = other;
+              return opacity === undefined ? plain : { ...plain, opacity };
+            }),
+          ),
         onCableColor: (color) => cableColor.set(color),
         onRecolor: (cable, color) =>
           cables.update((all) =>
@@ -137,6 +149,7 @@ export const mountRack = (also: Partial<PatchFiles> = {}) => {
     asked,
     wired,
     cableColor,
+    cableOpacity,
     memory,
     cables,
     tune: built[0]!.values.tune!,

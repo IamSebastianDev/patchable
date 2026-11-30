@@ -36,6 +36,8 @@ export type RackPatch = {
   readonly size?: CaseSize | undefined;
   /** The colour of a cable that does not name one. */
   readonly cableColor?: Color | undefined;
+  /** How much is seen of a cable that does not say, up to 1; left out, all of it. */
+  readonly cableOpacity?: number | undefined;
   /**
    * What is in each header of each supply; left out, as many as there are headers
    * for. A plain list is that of the first supply.

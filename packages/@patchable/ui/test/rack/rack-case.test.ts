@@ -22,6 +22,7 @@ test('shows the case alone, with nothing printed that is not on it', async () =>
         screws: grain<ScrewHead>('slit'),
         caseStyle: grain<CaseStyle>('minimal'),
         cableColor: grain<Color>('rust'),
+        cableOpacity: grain(1),
         power: derived(combined([powered]), ([on]) => ({
           psu: { powered: on, tripped: false, load: 60, brownout: 0 },
         })),
