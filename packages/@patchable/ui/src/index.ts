@@ -18,6 +18,7 @@ export type { WorkshopProps } from './workshop/workshop-props.js';
 export type { ModuleChoice } from './rack/module-choice.js';
 export { announceChanged } from './rack/announce-changed.js';
 export { announce } from './dialog/announce.js';
+export { showLoading } from './dialog/show-loading.js';
 export { approveCode } from './rack/approve-code.js';
 export type { PatchFiles, SavedPatch } from './rack/patch-files.js';
 export { manageSounds } from './sounds/manage-sounds.js';

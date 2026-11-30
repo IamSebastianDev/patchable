@@ -14,13 +14,11 @@ instruments, and a cohesive, carefully designed experience.
 
 - [x] **Studio link** — Link to the studio from the header, the landing page, and
   Getting started.
-- [ ] **Hosting** — Put the site and the studio on one domain, with the studio
-  under `/studio`. Pick the domain before anyone saves work, since browser
-  storage does not move to a new one. The studio's router and share links assume
-  they sit at the root. Add CI that runs `npm run check` and deploys both.
-- [ ] **Hand-off** — Define how a site page passes a module or patch to the
-  studio, which asks about unsaved work before taking it. Opening anything from
-  the site depends on this.
+- [x] **Hosting** — The site is live at `patchable.cv` and the studio at
+  `rack.patchable.cv`. CI runs `npm run check`.
+- [x] **Hand-off** — [Module JSON URLs in a Workshop query parameter and existing
+  patch links](studio-handoff.md) open work in the studio, reusing identical owned
+  modules and asking about unsaved work before replacing it.
 - [ ] **Repository** — Make the repository public. The site's GitHub link and the
   contribution workflows depend on it.
 - [ ] **Module names** — Settle built-in module names before the first public
@@ -73,13 +71,13 @@ search finds related material in both sections.
 
 ## 4. Open and try a module from its detail page
 
-- [ ] **Open in Workshop** — Open the exact module as an editable copy. Reuse
+- [x] **Open in Workshop** — Open an identical owned module or an editable copy. Reuse
   the Workshop's unsaved-changes prompt so opening from the site preserves
   the reader's current work.
 - [ ] **Download JSON** — When a module outside the standard catalog is
   published, offer its validated Workshop JSON on the detail page. Standard
   modules use **Open in Workshop** for editing.
-- [ ] **Getting started** — Once **Open in Workshop** is in, replace the
+- [x] **Getting started** — Once **Open in Workshop** is in, replace the
   instructions to download a module's JSON and open it by hand.
 - [ ] **Try it** — Offer a live panel beside the existing Workshop test rail for
   modules the rail can exercise. Reuse its audio, pitch, LFO, and gate sources,

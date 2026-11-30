@@ -4,6 +4,7 @@ import { html } from '@grainular/nord';
 import { DEFAULT_HP, ModuleSpecSchema } from '@patchable/spec';
 import { describeModule, ModulePreview } from '@patchable/ui';
 import * as v from 'valibot';
+import { studioUrl } from '../studio-url';
 
 /** One module: its front, what it takes and gives, and the file to take away. */
 export default () => {
@@ -11,6 +12,11 @@ export default () => {
   const filename = readData('filename', v.string());
   const { base = '/' } = context();
   const { inputs, outputs, controls } = describeModule(spec);
+  const workshop = new URL('/workshop', studioUrl);
+  workshop.searchParams.set(
+    'module',
+    new URL(`${base}downloads/${filename}`, 'https://patchable.cv').href,
+  );
 
   const section = (title: string, parts: typeof inputs) => {
     if (parts.length === 0) return null;
@@ -51,9 +57,7 @@ export default () => {
             ${metadata.map((item) => html`<li>${item}</li>`)}
           </ul>
           ${spec.description ? html`<p>${spec.description}</p>` : null}
-          <a class="site-module-download" href="${base}downloads/${filename}" download="${filename}"
-            >Download JSON</a
-          >
+          <a class="site-module-download" href="${workshop.href}">Open in Workshop</a>
         </header>
         <div class="site-panel-well">${ModulePreview({ spec, most: 1, within: 240 })}</div>
       </div>

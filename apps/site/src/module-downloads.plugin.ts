@@ -18,6 +18,7 @@ export const moduleDownloads = () => {
         const text = pathname.startsWith(prefix) && files.get(pathname.slice(prefix.length));
         if (!text) return next();
 
+        response.setHeader('Access-Control-Allow-Origin', '*');
         response.setHeader('Content-Type', 'application/json; charset=utf-8');
         response.end(method === 'HEAD' ? undefined : text);
       });

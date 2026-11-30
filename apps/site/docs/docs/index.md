@@ -16,4 +16,4 @@ On the Patchable home page, flip **Power** to start the demo. The sequencer send
 
 ## Use a module from the site
 
-Open **Modules** and choose a module to see what its jacks and controls do. Select **Download JSON**, then open that file in the Patchable workshop.
+Open **Modules** and choose a module to see what its jacks and controls do. Select **Open in Workshop** to edit it in the studio. If the same module is already in your library, the Workshop opens that entry; otherwise it opens a copy you can save. It asks about unsaved module changes before switching modules.
