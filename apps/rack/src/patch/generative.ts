@@ -25,7 +25,7 @@ const TEMPO = 108;
 /** A dotted eighth, which the echo repeats at. */
 const ECHO = (60 / TEMPO) * 0.75;
 /** Minor pentatonic, by its number on TNY QNT. */
-const PENTATONIC = 3;
+const PENTATONIC = 4;
 
 /** One supply to a row, and what it feeds. */
 const wired = {

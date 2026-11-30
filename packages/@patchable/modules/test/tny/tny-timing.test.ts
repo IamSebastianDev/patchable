@@ -40,12 +40,45 @@ const play = async ({ spec, out, set = {}, feed = {} }: Played, times: readonly 
 
 const constant = (value: number) => () => value;
 
-test('the quantizer snaps into its scale, after moving by semitones', async () => {
-  // C sharp, which major has not, is snapped down to C; two semitones up it is D sharp, down to D.
+test('the quantizer snaps into its scale, and bias moves along it', async () => {
+  // C sharp, which major has not, is snapped down to C.
   const given = { spec: tnyQnt, out: 'out', feed: { in: constant(1 / 12) } };
 
   expect(await play({ ...given, set: { scale: 1 } }, [0.5])).toEqual([0]);
-  expect(await play({ ...given, set: { scale: 1, shift: 2 } }, [0.5])).toEqual([0.17]);
+  // One step of six along major is D, and all six is B.
+  expect(await play({ ...given, set: { scale: 1, bias: 1 / 6 } }, [0.5])).toEqual([0.17]);
+  expect(await play({ ...given, set: { scale: 1, bias: 1 } }, [0.5])).toEqual([0.92]);
+});
+
+// Chromatic lights them all; after it each family comes twice, with the star the second time.
+test.each([
+  [0, [1, 1, 1, 1, 1, 1]],
+  [1, [1, 0, 0, 0, 0, 0]],
+  [2, [1, 0, 0, 0, 0, 1]],
+  [10, [0, 0, 0, 0, 1, 1]],
+])('lights its lamps for scale %i', async (scale, lamps) => {
+  const probed = {
+    ...tnyQnt,
+    controls: [
+      ...tnyQnt.controls,
+      ...lamps.map((_, index) => ({
+        kind: 'jack' as const,
+        id: `probe${index}`,
+        dir: 'out' as const,
+      })),
+    ],
+    wires: [
+      ...tnyQnt.wires,
+      ...tnyQnt.wires
+        .filter(([, to]) => /^lamp\d$/.test(to))
+        .map(([from, to]): [string, string] => [from, `probe${Number(to.slice(4)) - 1}`]),
+    ],
+  };
+  const heard = await Promise.all(
+    lamps.map((_, index) => play({ spec: probed, out: `probe${index}`, set: { scale } }, [0.5])),
+  );
+
+  expect(heard.flat()).toEqual(lamps);
 });
 
 test('slew takes its time to rise', async () => {

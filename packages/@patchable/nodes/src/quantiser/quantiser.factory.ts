@@ -7,11 +7,12 @@ const NAME = 'patchable-quantiser';
 
 const source = processorSource({
   name: NAME,
-  parameters: { scale: 0 },
+  parameters: { scale: 0, bias: 0 },
   block: `
     const [[signal]] = inputs;
     const [[out]] = outputs;
     const scale = ${JSON.stringify(SCALE_INTERVALS)}[parameters.scale[0]];
+    const along = Math.round(parameters.bias[0] * (scale.length - 1));
 
     for (let i = 0; i < out.length; i += 1) {
       // Looked up, never counted down to: what is no number, or is too large to
@@ -20,7 +21,9 @@ const source = processorSource({
       const note = Number.isFinite(pitch) ? Math.round(pitch) : 0;
       const within = ((note % 12) + 12) % 12;
       // Every scale has its root, so there is always a step at or below.
-      out[i] = (note - within + scale.findLast((step) => step <= within)) / 12;
+      const step = scale.findLastIndex((degree) => degree <= within) + along;
+      const octaves = Math.floor(step / scale.length);
+      out[i] = (note - within + scale[step % scale.length] + 12 * octaves) / 12;
     }
 `,
 });
