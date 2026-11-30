@@ -12,7 +12,7 @@ export const MeterForm = ({ model, control }: ControlFormProps<'meter'>) => {
   const { style, color, essential } = control;
 
   return html`
-    ${CheckRow({ name: 'essential', value: essential })}
+    ${CheckRow({ name: 'essential', value: essential, label: 'always lit' })}
     ${PickRow({ name: 'style', value: style, options: ['', ...others], empty: usual })}
     ${ColorRow({
       value: color,

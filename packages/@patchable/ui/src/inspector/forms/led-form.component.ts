@@ -21,7 +21,7 @@ export const LedForm = ({ model, control, quietly }: ControlFormProps<'led'>) =>
 
   return html`
     ${PartRow({ name: 'behind', value: behind, sources: shapes })}
-    ${CheckRow({ name: 'essential', value: essential })}
+    ${CheckRow({ name: 'essential', value: essential, label: 'always lit' })}
     ${PickRow({ name: 'behaviour', value: behaviour, options: ['', ...others], empty: usual })}
     ${PickRow({ name: 'below', value: negative, options: ['', ...colors], empty: 'signal' })}
     ${NumberRow({ name: 'threshold', value: threshold, placeholder: THRESHOLD })}

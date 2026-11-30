@@ -6,11 +6,15 @@ import { Row } from './row.component.js';
 type CheckRowProps<T> = {
   readonly name: string;
   readonly value: WritableGrain<T>;
+  /** What it reads as, where the field's name would not say enough. */
+  readonly label?: string;
 };
 
-export const CheckRow = <T extends boolean | undefined>({ name, value }: CheckRowProps<T>) =>
-  Row({
-    name,
+export const CheckRow = <T extends boolean | undefined>(props: CheckRowProps<T>) => {
+  const { name, value, label = name } = props;
+
+  return Row({
+    name: label,
     input: html`<input
       class="accent-accent size-4 cursor-pointer justify-self-start"
       type="checkbox"
@@ -18,3 +22,4 @@ export const CheckRow = <T extends boolean | undefined>({ name, value }: CheckRo
       ${bind(value, 'change')}
     />`,
   });
+};
