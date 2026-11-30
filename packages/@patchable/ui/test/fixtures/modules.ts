@@ -1,5 +1,5 @@
 import { grain } from '@grainular/grains';
-import { oscillator, output, supplies } from '@patchable/modules';
+import { oscillator, output, supplies } from '@repository/fixtures';
 
 /** The two modules as the UI receives them, fresh for each test. */
 export const createModules = () => [

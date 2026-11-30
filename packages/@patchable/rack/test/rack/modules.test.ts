@@ -1,4 +1,4 @@
-import { oscillator, output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { offlineRack } from '../fixtures/offline-rack.js';
 

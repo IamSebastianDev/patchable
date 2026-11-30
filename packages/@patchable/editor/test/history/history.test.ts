@@ -1,5 +1,5 @@
 import type { WritableGrain } from '@grainular/grains';
-import { oscillator, output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor, type Editor } from '../../src/editor/create-editor.js';
 import { createHistory } from '../../src/history/create-history.js';
@@ -16,7 +16,7 @@ const tune = (editor: Editor) => {
 };
 
 test('puts back the value a change replaced, and redoes it', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   tune(editor).default.set(10);
   await tick();
   tune(editor).default.set(12);
@@ -28,13 +28,13 @@ test('puts back the value a change replaced, and redoes it', async () => {
 });
 
 test('starts with nothing to undo or redo', () => {
-  const { canUndo, canRedo } = createEditor();
+  const { canUndo, canRedo } = createEditor(oscillator);
 
   expect([canUndo(), canRedo()]).toEqual([false, false]);
 });
 
 test('takes what happens in one tick as one step', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const before = editor.spec();
 
   editor.removeSelected();
@@ -47,7 +47,7 @@ test('takes what happens in one tick as one step', () => {
 });
 
 test('records nothing of work done quietly', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.quietly(() => tune(editor).x.set(5));
   await tick();
@@ -56,7 +56,7 @@ test('records nothing of work done quietly', async () => {
 });
 
 test('forgets what could be redone once something new is changed', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.add('knob');
   await tick();
   editor.undo();
@@ -68,7 +68,7 @@ test('forgets what could be redone once something new is changed', async () => {
 });
 
 test('brings back the very same node, with its wires', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const [node] = editor.model().nodes();
   const before = editor.spec();
 
@@ -82,7 +82,7 @@ test('brings back the very same node, with its wires', async () => {
 });
 
 test('drops a selection that undo takes away, and keeps one it does not', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const [node] = editor.model().nodes();
   node!.x.set(40);
   await tick();
@@ -98,7 +98,7 @@ test('drops a selection that undo takes away, and keeps one it does not', async 
 });
 
 test('undoes starting another module, back to the one that was open', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const open = editor.model();
 
   editor.start(output);
@@ -129,7 +129,7 @@ const writable = (item: object): WritableGrain<unknown>[] =>
 
 // Guards against a field made with a plain `grain`, which would not undo.
 test('records every field of a module and its parts', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   expect(editor.importModule(JSON.stringify(everything))).toEqual([]);
   editor.add('knob');
   editor.insert('gain');

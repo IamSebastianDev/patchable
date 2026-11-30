@@ -45,15 +45,19 @@ test('starts a blank module', async () => {
 test('starts from an existing module', async () => {
   const { editor, all } = await asked();
 
-  choose('Limiter');
+  choose('TNY SUM');
 
-  await expect.poll(() => editor.spec().name).toBe('Limiter');
+  await expect.poll(() => editor.spec().name).toBe('TNY SUM');
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual([
-    'threshold',
-    'in',
+    'maker_strip',
+    'maker',
+    'title',
+    'header_rule',
+    'a',
+    'a_name',
+    'b',
+    'b_name',
     'out',
-    'threshold_name',
-    'in_name',
     'out_name',
   ]);
 });

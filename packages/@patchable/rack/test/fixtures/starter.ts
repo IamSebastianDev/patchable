@@ -1,4 +1,4 @@
-import { oscillator, output, supplies } from '@patchable/modules';
+import { oscillator, output, supplies } from '@repository/fixtures';
 import type { RackPatch } from '../../src/patch/rack-patch.js';
 
 export const starter: RackPatch = {

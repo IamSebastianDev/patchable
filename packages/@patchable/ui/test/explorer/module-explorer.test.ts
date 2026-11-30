@@ -1,6 +1,6 @@
 import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
-import { oscillator, output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test, vi } from 'vitest';
 import type { ModuleSpec } from '@patchable/spec';
 import '../../src/theme/theme.css';

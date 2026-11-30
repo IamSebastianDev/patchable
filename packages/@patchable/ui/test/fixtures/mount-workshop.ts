@@ -1,3 +1,4 @@
+import { oscillator } from '@repository/fixtures';
 import { grain } from '@grainular/grains';
 import { mount } from '@grainular/nord';
 import { createEditor } from '@patchable/editor';
@@ -25,7 +26,7 @@ const usedBy = () => ['“Drone”'];
 
 /** Mounts a workshop into the page. */
 export const mountWorkshop = (bench?: Bench, also: Partial<WorkshopProps> = {}) => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   // A library kept in memory, saving as an app would.
   const library = grain<readonly SavedModule[]>([]);
   const save = async () => {

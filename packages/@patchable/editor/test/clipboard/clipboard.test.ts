@@ -1,3 +1,4 @@
+import { oscillator } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import type { PlaceOf } from '../../src/clipboard/place.js';
 import { createEditor } from '../../src/editor/create-editor.js';
@@ -16,7 +17,7 @@ const placeOf: PlaceOf = (item) => {
 const tick = () => Promise.resolve();
 
 test('copies what is chosen beside itself, as one thing to undo', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const count = () => editor.spec().controls.length;
   const before = count();
   const [first] = editor.model().controls();
@@ -37,7 +38,7 @@ test('copies what is chosen beside itself, as one thing to undo', async () => {
 });
 
 test('puts what was cut back where it was, keeping its name', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const [first] = editor.model().controls();
   const id = first!.id();
   const { x, y } = placeOf(first!);
@@ -51,7 +52,7 @@ test('puts what was cut back where it was, keeping its name', () => {
 });
 
 test('pastes where asked, keeping how things lie to each other', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.selectAll();
   const [first, second] = editor.model().controls().map(placeOf);
 
@@ -72,7 +73,7 @@ test('pastes where asked, keeping how things lie to each other', () => {
 });
 
 test('carries the wires among copied nodes, and no others', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.flip();
   const { nodes, wires } = editor.spec();
   const among = wires.filter((ends) => ends.every((end) => end.includes('.'))).length;
@@ -86,7 +87,7 @@ test('carries the wires among copied nodes, and no others', () => {
 });
 
 test('pastes only on the side that what was copied belongs to', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.select(editor.model().controls()[0]);
   editor.copy(placeOf);
   editor.flip();

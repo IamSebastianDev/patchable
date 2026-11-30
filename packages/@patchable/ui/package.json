@@ -37,6 +37,7 @@
   "devDependencies": {
     "@patchable/modules": "*",
     "@repository/configs": "*",
+    "@repository/fixtures": "*",
     "@tailwindcss/vite": "^4.3.5"
   }
 }

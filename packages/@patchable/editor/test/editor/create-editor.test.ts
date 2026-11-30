@@ -1,17 +1,17 @@
-import { oscillator, output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
 import { blankModule } from '../../src/starter/blank-module.js';
 
 test('starts on a valid copy of the oscillator', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   expect(editor.spec().name).toBe('Oscillator');
   expect(editor.issues()).toEqual([]);
 });
 
 test('selects what it adds, and removes what is selected', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.add('input');
   expect(editor.selection()).toBe(editor.model().controls().at(-1));
@@ -27,7 +27,7 @@ test('selects what it adds, and removes what is selected', () => {
 });
 
 test('imports another module as a fresh model', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const before = editor.model();
 
   editor.importModule(JSON.stringify(output));
@@ -37,7 +37,7 @@ test('imports another module as a fresh model', () => {
 });
 
 test('says what is wrong with the module', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.model().name.set('');
 
@@ -45,7 +45,7 @@ test('says what is wrong with the module', () => {
 });
 
 test('flips between the panel and the board, letting go of the selection', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.add('knob');
 
   editor.flip();
@@ -56,7 +56,7 @@ test('flips between the panel and the board, letting go of the selection', () =>
 });
 
 test('starts over from a blank or an existing module, on its front', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.add('knob');
   editor.flip();
 
@@ -67,7 +67,7 @@ test('starts over from a blank or an existing module, on its front', () => {
 });
 
 test('starts from a copy, leaving the original alone', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.start(output);
   editor.model().name.set('Mine');

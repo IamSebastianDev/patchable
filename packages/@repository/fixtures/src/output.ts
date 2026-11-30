@@ -1,11 +1,4 @@
 import type { ModuleSpec } from '@patchable/spec';
-import { type PartTexts, withParts } from '../parts/with-parts.js';
-
-const parts: PartTexts = {
-  volume: ['Volume', 'How loud it reaches the speakers.'],
-  l: ['Left', 'Audio for the left side. Heard on both while Right is unpatched.'],
-  r: ['Right', 'Audio for the right side.'],
-};
 
 /**
  * The way to the speakers. `r` is normalled to `l`: patch only `l` and it plays
@@ -13,14 +6,20 @@ const parts: PartTexts = {
  *
  * The volume starts low, because an oscillator arrives at full scale.
  */
-export const output: ModuleSpec = withParts(parts)({
+export const output: ModuleSpec = {
   name: 'Output',
   label: 'OUT',
   category: 'Utility',
   hp: 6,
   controls: [
     { id: 'volume', kind: 'knob', min: 0, max: 1, curve: 'square', default: 0.2 },
-    { id: 'l', kind: 'jack', dir: 'in' },
+    {
+      id: 'l',
+      kind: 'jack',
+      dir: 'in',
+      name: 'Left',
+      description: 'Audio for the left side. Heard on both while Right is unpatched.',
+    },
     { id: 'r', kind: 'jack', dir: 'in', normal: 'l' },
     { id: 'volume_name', kind: 'label', text: 'Volume', x: 45, y: 60 },
     { id: 'l_name', kind: 'label', text: 'L', x: 22.5, y: 313 },
@@ -38,4 +37,4 @@ export const output: ModuleSpec = withParts(parts)({
     ['volume', 'amp.gain'],
     ['amp.out', 'speakers.in'],
   ],
-});
+};

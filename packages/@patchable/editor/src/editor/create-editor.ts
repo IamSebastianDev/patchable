@@ -1,5 +1,5 @@
 import { combined, derived, flattened, grain, readonly } from '@grainular/grains';
-import { oscillator } from '@patchable/modules';
+import { grundtonOscillator } from '@patchable/modules';
 import { manifests } from '@patchable/nodes';
 import {
   createValidator,
@@ -30,8 +30,11 @@ import type { Selection } from './selection.js';
 const registry: ManifestRegistry = manifests;
 const validate = createValidator(registry);
 
-/** The state of the workshop: the module, what is selected, and which side shows. */
-export const createEditor = () => {
+/**
+ * The state of the workshop: the module, what is selected, and which side shows.
+ * It opens on a copy of `first`.
+ */
+export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
   const history = createHistory();
   const create = history.grain;
 
@@ -39,8 +42,8 @@ export const createEditor = () => {
   const modelOf = (spec: ModuleSpec) =>
     history.quietly(() => createModel({ spec, manifests: registry, create }));
 
-  // Work starts on a copy of the oscillator; anything else comes from a file.
-  const model = create(modelOf(structuredClone(oscillator)));
+  // Work starts on a copy; anything else comes from a file.
+  const model = create(modelOf(structuredClone(first)));
   /** Everything picked out, controls or nodes but not both. */
   const chosen = grain<readonly Selection[]>([]);
   /** The one thing selected, while it is just the one. */

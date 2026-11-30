@@ -1,30 +1,8 @@
 import { expect, test } from 'vitest';
-import {
-  limiter,
-  oscillator,
-  output,
-  sequencer,
-  standardModules,
-  supplies,
-  vca,
-  wednesday,
-} from '../../src/index.js';
+import { standardModules } from '../../src/index.js';
 
 const worked = new Set(['knob', 'slider', 'switch', 'button', 'jack']);
-const builtIn = [
-  ...new Set([
-    ...standardModules,
-    ...supplies,
-    limiter,
-    oscillator,
-    output,
-    sequencer,
-    vca,
-    wednesday,
-  ]),
-];
-
-test.each(builtIn)('says what every part of $name is called and does', (spec) => {
+test.each(standardModules)('says what every part of $name is called and does', (spec) => {
   const unsaid = spec.controls.filter(
     (control) =>
       worked.has(control.kind) &&

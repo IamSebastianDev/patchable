@@ -1,8 +1,9 @@
+import { oscillator } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
 
 test('chooses several, with no one selection while there are', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const [first, second] = editor.model().controls();
 
   editor.select(first);
@@ -14,7 +15,7 @@ test('chooses several, with no one selection while there are', () => {
 });
 
 test('keeps controls and nodes apart, and removes all that is chosen', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const [first, second] = editor.model().controls();
   editor.toggle(first!);
   editor.toggle(editor.model().nodes()[0]!);

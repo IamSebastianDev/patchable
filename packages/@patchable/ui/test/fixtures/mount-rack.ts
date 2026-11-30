@@ -1,5 +1,5 @@
 import { combined, derived, grain } from '@grainular/grains';
-import { oscillator } from '@patchable/modules';
+import { oscillator } from '@repository/fixtures';
 import { mount } from '@grainular/nord';
 import type { Cable, Color, ScrewHead, CaseStyle, CaseSize, ProbeReading } from '@patchable/spec';
 import '../../src/theme/theme.css';

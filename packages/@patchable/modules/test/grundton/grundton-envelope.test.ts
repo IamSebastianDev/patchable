@@ -1,24 +1,25 @@
 import { instantiate, patch } from '@patchable/runtime';
 import { expect, test } from 'vitest';
 import { grundtonEnvelope } from '../../src/grundton/grundton-envelope.js';
-import { oscillator } from '../../src/oscillator/oscillator.js';
-import { vca } from '../../src/vca/vca.js';
+import { oscillator } from '@repository/fixtures';
+import { grundtonAmp } from '../../src/grundton/grundton-amp.js';
 import { listen } from '../fixtures/listen.js';
 import { offline } from '../fixtures/offline.js';
 
 const RATE = 48_000;
 
-/** An oscillator through the VCA, which the envelope opens. */
+/** An oscillator through an amplifier, which the envelope opens. */
 const voice = async () => {
   const context = offline();
   const source = instantiate(oscillator, context);
   const shape = instantiate(grundtonEnvelope, context);
-  const amp = instantiate(vca, context);
+  const amp = instantiate(grundtonAmp, context);
   await shape.ready;
 
-  patch({ from: { module: source, jack: 'out' }, to: { module: amp, jack: 'in' } });
-  patch({ from: { module: shape, jack: 'out' }, to: { module: amp, jack: 'cv' } });
-  amp.connect('out', context.destination);
+  patch({ from: { module: source, jack: 'out' }, to: { module: amp, jack: 'in_1' } });
+  patch({ from: { module: shape, jack: 'out' }, to: { module: amp, jack: 'cv_in_1' } });
+  amp.set('cv_1', 0);
+  amp.connect('out_1', context.destination);
 
   return { context, shape };
 };

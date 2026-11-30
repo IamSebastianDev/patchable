@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@patchable/modules": "*",
-    "@repository/configs": "*"
+    "@repository/configs": "*",
+    "@repository/fixtures": "*"
   }
 }

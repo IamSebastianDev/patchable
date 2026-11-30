@@ -1,5 +1,5 @@
 import { grain } from '@grainular/grains';
-import { oscillator } from '@patchable/modules';
+import { oscillator } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { mountRack } from '../fixtures/mount-rack.js';
 

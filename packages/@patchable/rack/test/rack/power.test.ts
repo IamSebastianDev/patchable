@@ -1,4 +1,4 @@
-import { oscillator, supplies } from '@patchable/modules';
+import { oscillator, supplies } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createRack } from '../../src/rack/create-rack.js';
 import { strainOf } from '../../src/power/strain-of.js';

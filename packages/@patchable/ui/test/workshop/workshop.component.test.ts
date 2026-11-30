@@ -1,4 +1,4 @@
-import { output } from '@patchable/modules';
+import { output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 

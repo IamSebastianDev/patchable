@@ -1,4 +1,4 @@
-import { oscillator, output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { toSpec } from '../../src/model/to-spec.js';
 import { everything } from '../fixtures/everything.js';

@@ -23,6 +23,7 @@
   "devDependencies": {
     "@patchable/nodes": "*",
     "@patchable/runtime": "*",
-    "@repository/configs": "*"
+    "@repository/configs": "*",
+    "@repository/fixtures": "*"
   }
 }

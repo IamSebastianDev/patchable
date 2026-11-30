@@ -1,9 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
-import { limiter } from '../limiter/limiter.js';
-import { sequencer } from '../sequencer/sequencer.js';
 import { sequoiaMini } from '../sequencer/sequoia-mini.js';
-import { wednesday } from '../wednesday/wednesday.js';
 import { mult1u } from '../utility/mult-1u.js';
 import { att1u } from '../utility/att-1u.js';
 import { rnd1u } from '../utility/rnd-1u.js';
@@ -21,7 +18,6 @@ import { mkCode } from './mk-code.js';
 import { grundtonDelay } from '../grundton/grundton-delay.js';
 import { mkDrum } from './mk-drum.js';
 import { grundtonFilter } from '../grundton/grundton-filter.js';
-import { mkKeys } from './mk-keys.js';
 import { grundtonOut } from '../grundton/grundton-out.js';
 import { mkMidi } from './mk-midi.js';
 import { weaves } from './weaves.js';
@@ -50,14 +46,11 @@ import { tnyRnd } from '../tny/tny-rnd.js';
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
   mkMidi,
-  mkKeys,
   grundtonOscillator,
   weaves,
   mkCode,
   grundtonSequencer,
-  sequencer,
   sequoiaMini,
-  wednesday,
   grundtonClock,
   grundtonLfo,
   mkSwell,
@@ -78,7 +71,6 @@ export const standardModules: readonly ModuleSpec[] = [
   mists,
   knots,
   drizzle,
-  limiter,
   mkScope,
   grundtonOut,
   tnyMult,

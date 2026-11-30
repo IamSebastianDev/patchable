@@ -1,0 +1,25 @@
+{
+  "name": "@repository/fixtures",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json"
+  },
+  "dependencies": {
+    "@patchable/spec": "*"
+  },
+  "devDependencies": {
+    "@repository/configs": "*"
+  }
+}

@@ -1,4 +1,4 @@
-import { output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor } from '../../src/editor/create-editor.js';
 import { moduleFile } from '../../src/file/module-file.js';
@@ -29,7 +29,7 @@ test.each([
 });
 
 test('exports the module as it is, and imports it again', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.model().name.set('Mine');
   const file = editor.exportModule()!;
   editor.importModule(JSON.stringify(output));
@@ -41,7 +41,7 @@ test('exports the module as it is, and imports it again', () => {
 });
 
 test('keeps what is open when a file is refused', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   const before = editor.model();
   editor.add('knob');
 
@@ -52,7 +52,7 @@ test('keeps what is open when a file is refused', () => {
 });
 
 test('has nothing to export while the module is invalid', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.model().name.set('');
 

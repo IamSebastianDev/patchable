@@ -38,14 +38,14 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(49);
+  expect(panels).toHaveLength(45);
   const titled = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="MK DRUM"]'),
   )!;
   expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('MK DRUM');
   expect(titled.closest('[inert]')).not.toBeNull();
   const wide = panels.find((panel) =>
-    panel.closest('.catalog-card')?.querySelector('[data-pick="Sequencer"]'),
+    panel.closest('.catalog-card')?.querySelector('[data-pick="Drizzle"]'),
   )!;
   expect(wide.getBoundingClientRect().width).toBeLessThan(
     wide.closest('.catalog-panel')!.getBoundingClientRect().width,

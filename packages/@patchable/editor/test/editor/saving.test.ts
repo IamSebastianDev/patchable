@@ -1,4 +1,4 @@
-import { output } from '@patchable/modules';
+import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor, type Editor } from '../../src/editor/create-editor.js';
 
@@ -6,13 +6,13 @@ const tick = () => Promise.resolve();
 const written = (editor: Editor) => JSON.stringify(editor.spec());
 
 test('has nothing unsaved when freshly opened', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   expect([editor.unsaved(), editor.saved().id]).toEqual([false, undefined]);
 });
 
 test('is unsaved after a change, and not once it is undone', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.model().name.set('Mine');
   await tick();
@@ -23,7 +23,7 @@ test('is unsaved after a change, and not once it is undone', async () => {
 });
 
 test('is saved as it was written, under an id, without that being undoable', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
   editor.model().name.set('Mine');
   await tick();
 
@@ -35,7 +35,7 @@ test('is saved as it was written, under an id, without that being undoable', asy
 });
 
 test('opens a saved module under its id, and undo goes back to the one before', async () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.start(output, 'two');
   await tick();
@@ -46,7 +46,7 @@ test('opens a saved module under its id, and undo goes back to the one before', 
 });
 
 test('counts an imported module as not saved yet', () => {
-  const editor = createEditor();
+  const editor = createEditor(oscillator);
 
   editor.importModule(JSON.stringify(output));
 

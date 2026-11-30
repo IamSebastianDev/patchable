@@ -1,5 +1,5 @@
 import { grain } from '@grainular/grains';
-import { supplies } from '@patchable/modules';
+import { supplies } from '@repository/fixtures';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
 import { mountRack } from '../fixtures/mount-rack.js';
