@@ -4,6 +4,7 @@ import {
   grundtonClock,
   grundtonDelay,
   grundtonFilter,
+  grundtonLfo,
   grundtonOut,
   grundtonMixer,
   grundtonNoise,
@@ -15,6 +16,7 @@ import {
   tnySwitch,
   grundtonReverb,
   grundtonAmp,
+  wednesdayRedux,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
@@ -24,31 +26,24 @@ import { mounted } from './mounted.js';
 const TEMPO = 108;
 /** A dotted eighth, which the echo repeats at. */
 const ECHO = (60 / TEMPO) * 0.75;
-/** Minor pentatonic, by its number on TNY QNT. */
+/** Minor pentatonic, by its number on TNY QNT and on Wednesday Redux. */
 const PENTATONIC = 4;
+/** Stomp, by its number on Wednesday Redux. */
+const STOMP = 1;
 
 /** One supply to a row, and what it feeds. */
 const wired = {
   power1: ['clock', 'random', 'att', 'quantizer', 'glide', 'lead', 'leadFilter', ''],
-  power2: [
-    'turns',
-    'leadEnv',
-    'leadAmp',
-    'bassRandom',
-    'bassQuantizer',
-    'bass',
-    'bassFilter',
-    'bassEnv',
-    'bassAmp',
-  ],
-  power3: ['tides', 'hatEnv', 'hatAmp', 'mix', 'echo', 'room', 'out'],
+  power2: ['turns', 'leadEnv', 'leadAmp', 'wednesday', 'bass', 'bassFilter', 'bassEnv', 'bassAmp'],
+  power3: ['drift', 'tides', 'hatEnv', 'hatAmp', 'mix', 'echo', 'room', 'out'],
 };
 
-/** The lead's cables, the bass's, the hat's and the timing. */
+/** The lead's cables, the bass's, the hat's, the timing and what wanders. */
 const lead = (from: string, to: string) => cable(from, to, 'signal');
 const bass = (from: string, to: string) => cable(from, to, 'teal');
 const hat = (from: string, to: string) => cable(from, to, 'chalk');
 const time = (from: string, to: string) => cable(from, to, 'mustard');
+const wander = (from: string, to: string) => cable(from, to, 'plum');
 
 /**
  * A patch that writes its own music and does not repeat itself for a long while.
@@ -58,8 +53,8 @@ const time = (from: string, to: string) => cable(from, to, 'mustard');
  * and a rest, which makes the rhythm, and a new note is drawn only when one is
  * played.
  *
- * Middle row, the bass: a second random voltage, new on every beat and kept
- * close around its root, played twice a beat.
+ * Middle row, the bass: Wednesday Redux, clocked at half speed, while slow waves
+ * move what its loop is made from and how busy it is.
  *
  * Bottom row, a hat of noise on every third pulse, the mix, an echo on the left
  * and the same in a room on the right.
@@ -78,7 +73,7 @@ export const generative: RackPatch = {
       id: 'att',
       spec: grundtonAttenuverter,
       x: 12,
-      values: { a_amount: 0.8, b_amount: 0.5 },
+      values: { a_amount: 0.8, b_amount: 0.3 },
     }),
     mounted({ id: 'quantizer', spec: tnyQnt, x: 18, values: { scale: PENTATONIC } }),
     mounted({ id: 'glide', spec: tnySlew, x: 20, values: { rise: 0.03, fall: 0.03 } }),
@@ -99,58 +94,59 @@ export const generative: RackPatch = {
       row: 1,
       values: { attack: 0.005, decay: 0.28, sustain: 0, release: 0.3 },
     }),
-    mounted({ id: 'leadAmp', spec: grundtonAmp, x: 16, row: 1 }),
-    mounted({ id: 'bassRandom', spec: tnyRnd, x: 22, row: 1 }),
+    // Its second half trims the slow wave that moves X.
+    mounted({ id: 'leadAmp', spec: grundtonAmp, x: 16, row: 1, values: { cv_2: 0.175 } }),
     mounted({
-      id: 'bassQuantizer',
-      spec: tnyQnt,
-      x: 24,
+      id: 'wednesday',
+      spec: wednesdayRedux,
+      x: 22,
       row: 1,
-      values: { scale: PENTATONIC },
+      values: { x: 0.525, y: 0.2, density: 0.6, way: STOMP, scale: PENTATONIC },
     }),
-    mounted({ id: 'bass', spec: grundtonOscillator, x: 26, row: 1, values: { freq: 65.41 } }),
+    mounted({ id: 'bass', spec: grundtonOscillator, x: 34, row: 1, values: { freq: 65.41 } }),
     mounted({
       id: 'bassFilter',
       spec: grundtonFilter,
-      x: 36,
+      x: 44,
       row: 1,
       values: { cutoff: 220, res: 0.47, amount: 2400 },
     }),
     mounted({
       id: 'bassEnv',
       spec: grundtonEnvelope,
-      x: 44,
+      x: 52,
       row: 1,
       values: { attack: 0.003, decay: 0.2, sustain: 0.2, release: 0.12 },
     }),
-    mounted({ id: 'bassAmp', spec: grundtonAmp, x: 52, row: 1 }),
+    mounted({ id: 'bassAmp', spec: grundtonAmp, x: 60, row: 1 }),
 
     mounted({ id: 'power3', spec: grundtonPower, x: 0, row: 2 }),
-    mounted({ id: 'tides', spec: grundtonNoise, x: 6, row: 2 }),
+    mounted({ id: 'drift', spec: grundtonLfo, x: 6, row: 2, values: { rate: 0.03 } }),
+    mounted({ id: 'tides', spec: grundtonNoise, x: 10, row: 2 }),
     mounted({
       id: 'hatEnv',
       spec: grundtonEnvelope,
-      x: 10,
+      x: 14,
       row: 2,
       values: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.04 },
     }),
-    mounted({ id: 'hatAmp', spec: grundtonAmp, x: 18, row: 2 }),
+    mounted({ id: 'hatAmp', spec: grundtonAmp, x: 22, row: 2 }),
     mounted({
       id: 'mix',
       spec: grundtonMixer,
-      x: 24,
+      x: 28,
       row: 2,
       values: { level1: 0.8, level2: 0.6, level3: 0.45, level4: 0, main: 0.8 },
     }),
     mounted({
       id: 'echo',
       spec: grundtonDelay,
-      x: 32,
+      x: 36,
       row: 2,
       values: { time: ECHO, feedback: 0.45, mix: 0.35 },
     }),
-    mounted({ id: 'room', spec: grundtonReverb, x: 38, row: 2, values: { decay: 3.5, mix: 0.35 } }),
-    mounted({ id: 'out', spec: grundtonOut, x: 44, row: 2, values: { volume: 0.35 } }),
+    mounted({ id: 'room', spec: grundtonReverb, x: 42, row: 2, values: { decay: 3.5, mix: 0.35 } }),
+    mounted({ id: 'out', spec: grundtonOut, x: 48, row: 2, values: { volume: 0.35 } }),
   ],
   cables: [
     // The rhythm: a division at a time, moved on every eighth pulse.
@@ -160,8 +156,7 @@ export const generative: RackPatch = {
     time('clock.eighth', 'turns.step'),
     time('turns.out', 'random.clock'),
     time('turns.out', 'leadEnv.gate'),
-    time('clock.quarter', 'bassRandom.clock'),
-    time('clock.half', 'bassEnv.gate'),
+    time('clock.half', 'wednesday.clock'),
     time('clock.quarter', 'hatEnv.gate'),
 
     lead('random.stepped', 'att.a_in'),
@@ -174,9 +169,8 @@ export const generative: RackPatch = {
     lead('leadEnv.out', 'leadAmp.cv_in_1'),
     lead('leadAmp.out_1', 'mix.in1'),
 
-    bass('bassRandom.stepped', 'att.b_in'),
-    bass('att.b_out', 'bassQuantizer.in'),
-    bass('bassQuantizer.out', 'bass.voct'),
+    bass('wednesday.note', 'bass.voct'),
+    bass('wednesday.gate', 'bassEnv.gate'),
     bass('bass.saw', 'bassFilter.in'),
     bass('bassEnv.out', 'bassFilter.cv'),
     bass('bassFilter.out', 'bassAmp.in_1'),
@@ -186,6 +180,12 @@ export const generative: RackPatch = {
     hat('tides.white', 'hatAmp.in_1'),
     hat('hatEnv.out', 'hatAmp.cv_in_1'),
     hat('hatAmp.out_1', 'mix.in3'),
+
+    wander('drift.slow', 'leadAmp.in_2'),
+    wander('leadAmp.out_2', 'wednesday.x_cv'),
+    wander('random.smoothed', 'wednesday.y_cv'),
+    wander('drift.fast', 'att.b_in'),
+    wander('att.b_out', 'wednesday.density_cv'),
 
     cable('mix.out', 'echo.in', 'rose'),
     cable('echo.out', 'room.in', 'rose'),
