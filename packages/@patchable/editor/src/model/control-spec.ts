@@ -58,6 +58,7 @@ const readers: { readonly [K in Kind]: (model: ModelBy[K]) => Control } = {
     ...present({
       appearance: model.appearance() || undefined,
       style: model.style() || undefined,
+      size: model.size(),
       color: model.color(),
       cap: model.cap(),
       labels: model.labels(),

@@ -5,6 +5,8 @@ import { derived } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { PickRow } from '../rows/pick-row.component.js';
 import { Row } from '../rows/row.component.js';
+import { NumberRow } from '../rows/number-row.component.js';
+import { controlSizes } from '../../layout/control-sizes.js';
 import { TextRow } from '../rows/text-row.component.js';
 import type { ControlFormProps } from './control-form-props.js';
 
@@ -16,7 +18,7 @@ const list = (event: Event) => {
 /** Comma-separated values keep the enum and its optional panel labels editable. */
 export const SwitchForm = ({
   model,
-  control: { appearance, style, options, labels, default: initial, color, cap },
+  control: { appearance, style, size, options, labels, default: initial, color, cap },
 }: ControlFormProps<'switch'>) => {
   const values = derived(options, (all) => all.join(', '));
   const names = derived(labels, (all) => all?.join(', ') ?? '');
@@ -24,6 +26,7 @@ export const SwitchForm = ({
     ${PickRow({ name: 'appearance', value: appearance, options: ['', 'rocker', 'rotary', 'leds'], empty: 'toggle' })}
     <div hidden="${derived(appearance, (chosen) => chosen !== 'rotary')}">
       ${DialRow({ value: style })}
+      ${NumberRow({ name: 'size', value: size, placeholder: controlSizes.knob })}
     </div>
     ${Row({ name: 'options', input: html`<input class="input" data-field="options" value="${values}" ${on('change', (event: Event) => options.set(list(event)))} />` })}
     ${Row({

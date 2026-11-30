@@ -109,8 +109,9 @@ export const ControlSchema = v.variant('kind', [
     ...about,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
     appearance: v.optional(v.picklist(['toggle', 'rocker', 'rotary', 'leds'])),
-    // The shape of its dial, while it is a rotary one.
+    // The shape of its dial and how far across it is, while it is a rotary one.
     style: dial,
+    size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
     color: light,
     cap,
     // Panel text per option, for when it differs from the value.

@@ -152,7 +152,7 @@ const toggle = ({ control, at, host }: ViewProps<'switch'>) => {
   const drawn = {
     toggle: () => Switch({ ...handling, style }),
     rocker: () => Rocker({ ...handling, style }),
-    rotary: () => Rotary({ ...named, look: control.style }),
+    rotary: () => Rotary({ ...named, look: control.style, size: control.size }),
     leds: () => LedGroup(named),
   };
 

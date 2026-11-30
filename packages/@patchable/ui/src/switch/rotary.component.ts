@@ -2,6 +2,7 @@ import { combined, derived, grain, type Grain } from '@grainular/grains';
 import { createDirective, html } from '@grainular/nord';
 import { onPress } from '../shared/on-press.js';
 import { controlSizes } from '../layout/control-sizes.js';
+import { sizedStyle } from '../shared/sized-style.js';
 import '../knob/knob.component.css';
 import '../knob/knob-styles.css';
 import type { KnobStyle } from '@patchable/spec';
@@ -16,12 +17,18 @@ type Props = {
   readonly style: Grain<string>;
   /** The shape of the dial. */
   readonly look?: Grain<KnobStyle | undefined> | undefined;
+  /** How far across the dial is. */
+  readonly size?: Grain<number | undefined> | undefined;
 };
 
 const plain = grain<KnobStyle | undefined>(undefined);
+const unsized = grain<number | undefined>(undefined);
 
 /** A switch with a detent for each option, turned by dragging or arrow keys. */
-export const Rotary = ({ throwAt, options, labels, select, style, look = plain }: Props) => {
+export const Rotary = (props: Props) => {
+  const { throwAt, options, labels, select, style, look = plain, size = unsized } = props;
+  const placed = sizedStyle({ style, size, property: '--knob', fallback: controlSizes.knob });
+
   const index = () => Math.round(throwAt() * Math.max(0, options().length - 1));
   const choose = (position: number) =>
     select(Math.round(Math.max(0, Math.min(1, position)) * (options().length - 1)));
@@ -59,7 +66,7 @@ export const Rotary = ({ throwAt, options, labels, select, style, look = plain }
     <div
       class="knob absolute grid justify-items-center gap-0.5"
       data-style="${derived(look, (chosen) => chosen || 'standard')}"
-      style="${derived(style, (at) => `${at}; --knob: ${controlSizes.knob}px`)}"
+      style="${placed}"
     >
       <button
         type="button"

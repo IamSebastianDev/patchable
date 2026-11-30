@@ -11,6 +11,7 @@ test('configures a rotary switch and keeps its options in the module', async () 
   change(input('options'), 'sine, triangle, sawtooth, square');
   change(input('labels'), 'Sine, Tri, Saw, Square');
   change(input('default'), 'sawtooth');
+  change(input('size'), '24');
   await Promise.resolve();
 
   expect(editor.spec().controls.at(-1)).toMatchObject({
@@ -19,6 +20,7 @@ test('configures a rotary switch and keeps its options in the module', async () 
     options: ['sine', 'triangle', 'sawtooth', 'square'],
     labels: ['Sine', 'Tri', 'Saw', 'Square'],
     default: 'sawtooth',
+    size: 24,
   });
   const picker = part('rotary-value');
   await expect

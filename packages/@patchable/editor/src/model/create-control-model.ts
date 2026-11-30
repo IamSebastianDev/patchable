@@ -62,6 +62,7 @@ const builders: {
     options: create(spec.options),
     appearance: create(spec.appearance),
     style: create(spec.style),
+    size: create(spec.size),
     color: create(spec.color),
     cap: create(spec.cap),
     labels: create(spec.labels),
