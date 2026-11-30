@@ -38,6 +38,7 @@ const bar = () => {
         performanceMode,
         onPerformanceMode: (on) => performanceMode.set(on),
         onReset: () => void asked.push('reset'),
+        version: '1.2.3',
       }),
     { to: host },
   );
@@ -185,6 +186,16 @@ test('moves the volume slider on mute, also after it was moved by hand', async (
   part('mute').click();
 
   await expect.poll(() => slider.value).toBe('0');
+});
+
+test('says in the settings which version is running', async () => {
+  bar();
+  await expect.poll(() => part('settings')).toBeTruthy();
+
+  part('settings').click();
+
+  await expect.poll(() => part('version')?.textContent).toBe('Version 1.2.3');
+  document.querySelector('dialog')?.close();
 });
 
 test('turns performance mode on and off in the settings', async () => {

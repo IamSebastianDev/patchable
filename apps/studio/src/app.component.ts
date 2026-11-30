@@ -2,6 +2,7 @@ import { combined, derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import { $outlet, active } from '@grainular/router';
 import { TopBar } from '@patchable/ui';
+import { version } from '../package.json';
 import { router } from './router.js';
 import { editor } from './state/editor.js';
 import { patchFiles } from './state/patch-files.js';
@@ -72,6 +73,7 @@ export const App = () => html`
         performanceMode: preferences.performanceMode,
         onPerformanceMode: preferences.performanceMode.set,
         onReset: () => void resetData(),
+        version,
       })}
     </nav>
     <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>

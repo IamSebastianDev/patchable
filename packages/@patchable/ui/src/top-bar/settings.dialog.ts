@@ -12,11 +12,13 @@ export type Settings = {
   readonly onPerformanceMode: (on: boolean) => void;
   /** Throws away everything kept here. */
   readonly onReset: () => void;
+  /** The version of the app that is running, to trace a problem by. */
+  readonly version: string;
 };
 
 /** How hard the app works, and what it keeps. */
 export const settingsDialog = createDialog<Settings, true>((props) => {
-  const { performanceMode, onPerformanceMode, onReset } = props;
+  const { performanceMode, onPerformanceMode, onReset, version } = props;
   const check = ({ target }: Event) => {
     if (target instanceof HTMLInputElement) onPerformanceMode(target.checked);
   };
@@ -60,6 +62,7 @@ export const settingsDialog = createDialog<Settings, true>((props) => {
       >
         Reset data…
       </button>
+      <span class="text-muted text-center text-xs" data-part="version">Version ${version}</span>
     </div>
   `;
 });
