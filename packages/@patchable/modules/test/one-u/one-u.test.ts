@@ -41,3 +41,25 @@ test('the attenuverter turns a signal upside down', async () => {
 test('the slew arrives where its input is', async () => {
   expect(await through(oneUSlew, 'out', { time: 0.1 })).toBe(0.5);
 });
+
+test('the output holds back what is too loud', async () => {
+  const context = offline();
+  const module = instantiate(oneUOut, context);
+  module.set('volume', 1);
+  const inlet = module.inlet('l');
+  inlet.occupy();
+  // A wave four times as large as full scale.
+  const loud = new GainNode(context, { gain: 4 });
+  const wave = new OscillatorNode(context, { frequency: 220 });
+  wave.connect(loud).connect(inlet.node);
+  wave.start();
+  await module.ready;
+  const samples = (await context.startRendering()).getChannelData(0);
+  // Not the first tenth, which the limiter takes to settle.
+  const peak = samples
+    .subarray(samples.length / 10)
+    .reduce((most, sample) => Math.max(most, Math.abs(sample)), 0);
+
+  expect(peak).toBeGreaterThan(0.3);
+  expect(peak).toBeLessThan(1);
+});

@@ -8,11 +8,14 @@ const parts: PartTexts = {
   r: ['Right', 'Audio for the right side.'],
 };
 
-/** To the speakers, in stereo: a lone left input is heard on both sides. */
+/**
+ * To the speakers, in stereo: a lone left input is heard on both sides. What is
+ * too loud is held back, as Grundton Out does it.
+ */
 export const oneUOut: ModuleSpec = withParts(parts)({
   name: '1U OUT',
   creator: '1U',
-  description: 'Stereo output to the speakers.',
+  description: 'Stereo output to the speakers, with a limiter.',
   label: 'OUT',
   category: 'Utility',
   tags: ['output', 'speakers'],
@@ -40,6 +43,7 @@ export const oneUOut: ModuleSpec = withParts(parts)({
   nodes: [
     { id: 'stereo', type: 'channelMerger' },
     { id: 'amp', type: 'gain' },
+    { id: 'limit', type: 'limiter' },
     { id: 'speakers', type: 'destination' },
   ],
   wires: [
@@ -47,6 +51,7 @@ export const oneUOut: ModuleSpec = withParts(parts)({
     ['r', 'stereo.right'],
     ['stereo.out', 'amp.in'],
     ['volume', 'amp.gain'],
-    ['amp.out', 'speakers.in'],
+    ['amp.out', 'limit.in'],
+    ['limit.out', 'speakers.in'],
   ],
 });
