@@ -43,23 +43,6 @@
 
   /* The grain of paper, a small tile of noise drawn once. */
   --texture-tape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url%28%23n%29' opacity='0.6'/%3E%3C/svg%3E");
-  /* The torn ends of a strip of it. */
-  --clip-tape: polygon(
-    0 8%,
-    3% 0,
-    6% 6%,
-    100% 0,
-    97% 22%,
-    100% 40%,
-    96% 62%,
-    100% 82%,
-    97% 100%,
-    4% 94%,
-    0 100%,
-    3% 70%,
-    0 52%,
-    3% 30%
-  );
 
   /* Panel lettering is smaller than anything on Tailwind's own scale. */
   --text-label: 9px;

@@ -13,17 +13,6 @@
   anchor-name: --power;
 }
 
-/*
- * What is worked on is written on a strip of tape, so that it never passes for a
- * way to somewhere beside the links, however it is spelled.
- */
-.bar-name {
-  @apply bg-tape text-tape-biro font-biro truncate px-3 text-base leading-6;
-  background-image: var(--texture-tape);
-  background-blend-mode: overlay;
-  clip-path: var(--clip-tape);
-}
-
 /* Hung under the power button, pointing up at it. */
 .power-hint {
   @apply bg-surface border-accent text-accent m-0 mt-2 items-center gap-2 overflow-visible rounded-md border py-1 pr-1 pl-3 shadow-xl;

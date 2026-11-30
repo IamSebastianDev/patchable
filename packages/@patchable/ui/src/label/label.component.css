@@ -27,7 +27,22 @@
   @apply bg-tape text-tape-ink font-marker rounded-none px-2.5 py-1 tracking-normal normal-case;
   background-image: var(--texture-tape);
   background-blend-mode: overlay;
-  clip-path: var(--clip-tape);
+  clip-path: polygon(
+    0 8%,
+    3% 0,
+    6% 6%,
+    100% 0,
+    97% 22%,
+    100% 40%,
+    96% 62%,
+    100% 82%,
+    97% 100%,
+    4% 94%,
+    0 100%,
+    3% 70%,
+    0 52%,
+    3% 30%
+  );
 }
 
 .label[data-style='biro'] {

@@ -56,8 +56,12 @@ export const TopBar = (props: TopBarProps) => {
       ${letterShortcut('m', mute)}
       ${letterShortcut('n', onNight)}
     >
-      <span class="mr-auto flex min-w-0 items-center gap-1.5 pl-4" data-part="bar-title">
-        <span class="bar-name">${title}</span>
+      <!-- Ruled off, muted and slanted: a name, not one more way to somewhere. -->
+      <span
+        class="text-muted border-line mr-auto flex min-w-0 items-center gap-1.5 border-l py-1 pl-4"
+        data-part="bar-title"
+      >
+        <span class="truncate pr-0.5 italic">${title}</span>
         <span
           class="text-accent"
           title="Not saved"
