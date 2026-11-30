@@ -10,7 +10,34 @@ should reflect these principles: accessible learning material, transparent
 sources, no prescribed musical workflow, a clear path to creating and sharing
 instruments, and a cohesive, carefully designed experience.
 
-## 1. Get from the demo to a first patch
+## 1. Get online and into the studio
+
+- [ ] **Studio link** — Link to the studio from the header, the landing page, and
+  Getting started.
+- [ ] **Hosting** — Put the site and the studio on one domain, with the studio
+  under `/studio`. Pick the domain before anyone saves work, since browser
+  storage does not move to a new one. The studio's router and share links assume
+  they sit at the root. Add CI that runs `npm run check` and deploys both.
+- [ ] **Hand-off** — Define how a site page passes a module or patch to the
+  studio, which asks about unsaved work before taking it. Opening anything from
+  the site depends on this.
+- [ ] **Repository** — Make the repository public. The site's GitHub link and the
+  contribution workflows depend on it.
+- [ ] **Module names** — Settle built-in module names before the first public
+  link. Renaming a module drops it from saved racks, patches, and links, and
+  Patchable does not write migrations for this.
+- [ ] **Browsers** — Say on the site that the studio supports only Chrome. Give
+  phone visitors something other than an instruction to use the demo rack, which
+  is hidden where it does not fit.
+- [ ] **Feedback** — Add `CONTRIBUTING.md` and an issue template, and link to
+  them from the site.
+- [ ] **Legal** — Check whether the site needs a legal notice (Impressum) and a
+  privacy note.
+
+**Done when** someone new can open the public address in Chrome, get from the
+landing page into the studio, and report a problem.
+
+## 2. Get from the demo to a first patch
 
 - [ ] **Docs** — Make Getting started the entry to a hands-on First patch guide.
   Start with a blank rack and walk through power, an oscillator, and stereo
@@ -24,7 +51,7 @@ instruments, and a cohesive, carefully designed experience.
 **Done when** someone can go from the landing page to the guide, wire an audible
 patch, and look up the jacks they used without leaving the site for instructions.
 
-## 2. Make the catalog easy to browse
+## 3. Make the catalog easy to browse
 
 - [ ] **Modules** — Make the existing sidebar search and category and height
   filters narrow the overview grid as well. Show the same match count in both
@@ -44,7 +71,7 @@ patch, and look up the jacks they used without leaving the site for instructions
 in the sidebar and grid, the view can be reopened from its URL, and site-wide
 search finds related material in both sections.
 
-## 3. Open and try a module from its detail page
+## 4. Open and try a module from its detail page
 
 - [ ] **Open in Workshop** — Open the exact module as an editable copy. Reuse
   the Workshop's unsaved-changes prompt so opening from the site preserves
@@ -52,6 +79,8 @@ search finds related material in both sections.
 - [ ] **Download JSON** — When a module outside the standard catalog is
   published, offer its validated Workshop JSON on the detail page. Standard
   modules use **Open in Workshop** for editing.
+- [ ] **Getting started** — Once **Open in Workshop** is in, replace the
+  instructions to download a module's JSON and open it by hand.
 - [ ] **Try it** — Offer a live panel beside the existing Workshop test rail for
   modules the rail can exercise. Reuse its audio, pitch, LFO, and gate sources,
   speaker output, and level meter. Let readers turn the module's controls and
@@ -73,7 +102,7 @@ the rail's speaker output or by loading an example. Focusing the filter's input
 in the reference highlights the correct jack. Once an external module is
 listed, its JSON imports successfully in the Workshop.
 
-## 4. Document the Workshop and add patch recipes
+## 5. Document the Workshop and add patch recipes
 
 - [ ] **Docs** — Add a Workshop guide that builds one small module end to end.
   Cover choosing nodes, wiring them to panel controls, testing the module,
@@ -89,7 +118,7 @@ listed, its JSON imports successfully in the Workshop.
 **Done when** a reader can build, test, and re-import one module and follow two
 recipes using modules from the standard catalog.
 
-## 5. Publish a module via GitHub
+## 6. Publish a module via GitHub
 
 - [ ] **Docs** — Write a Publish a module guide that takes a contributor from a
   working Workshop module to a GitHub pull request. Show what to export, where
@@ -100,12 +129,18 @@ recipes using modules from the standard catalog.
   Show what reviewers need in the description, including what the module does,
   how to patch it, and credits for anything it adapts. Explain where the module
   appears once the change is merged and published.
+- [ ] **Contribution terms** — Before the first outside pull request, state the
+  licence that contributed modules come under, and that a design following real
+  hardware keeps names and artwork its own.
+- [ ] **Firmware review** — Say how firmware in a contributed module is
+  reviewed. A merged module ships as built-in code, which runs without asking,
+  so review is its main check.
 
 **Done when** a first-time contributor can follow the guide from Workshop
 export to a review-ready pull request and confirm that the module appears in
 their local site preview.
 
-## 6. Discover modules beyond categories
+## 7. Discover modules beyond categories
 
 - [ ] **Modules** — Extend the existing category, creator, and height filters
   with HP width filtering. Add locally stored favorites and recently added or
@@ -122,7 +157,7 @@ their local site preview.
 creator, revisit their favorites, and navigate from a module to related
 instruments without returning to the catalog overview.
 
-## 7. Teach modular synthesis with playable examples
+## 8. Teach modular synthesis with playable examples
 
 - [ ] **Docs** — Build on Patch basics and the existing recipes with a modular
   synthesis learning path. Cover waveforms, subtractive synthesis, amplitude
@@ -146,7 +181,7 @@ modifying an actual patch, then open the same example in the rack; a module
 author can look up the supported controls and DSP primitives without reading
 the implementation.
 
-## 8. Discover, play, and share patches
+## 9. Discover, play, and share patches
 
 - [ ] **Patches** — Add a Patches section with its own overview and detail pages.
   Include a title, description, creator, musical tags, required modules,
@@ -154,10 +189,12 @@ the implementation.
 - [ ] **Open in Patchable** — Open a published patch as a playable, editable
   copy without discarding unsaved rack work. Offer patch file downloads using
   the supported patch format.
-- [ ] **Shareable patches** — Define a versioned URL representation for patches
-  small enough to share directly. For larger patches, retain file export and
-  published site links. Include module dependencies and report missing or
-  incompatible modules clearly.
+- [x] **Patch links** — **Copy link** packs a versioned patch into the address,
+  naming the modules it needs. Missing modules are left out and reported. Sounds
+  of your own travel only in patch files.
+- [ ] **Shareable patches** — Give links the public address. For patches too
+  large to share that way, retain file export and published site links. Report
+  incompatible modules as clearly as missing ones.
 - [ ] **Cross-linking** — Link patches to their modules, creators, collections,
   and related guides. Include patches in site-wide search. Reuse published
   patches as the interactive examples in module pages and Docs recipes.
@@ -171,16 +208,16 @@ the implementation.
 open an editable copy in the rack, and share it with another person without
 requiring a Patchable account or manual setup for standard modules.
 
-## 9. Give creators a distinct identity
+## 10. Give creators a distinct identity
 
-- [ ] **Creators** — Expand the creator pages from milestone 2 with a logo,
+- [ ] **Creators** — Expand the creator pages from milestone 3 with a logo,
   introduction, musical philosophy, panel design identity, product families,
   module lineup, example patches, external links, and licensing information.
   Generate module and patch listings from their metadata.
 - [ ] **Docs** — Expand the existing creator identity and module design guides
   with practical guidance on typography, materials, colors, control styling,
   consistent panel layouts, naming, and musical purpose. Use existing creators
-  such as Make Krach Instruments and TNY as examples where appropriate.
+  such as Grundton and TNY as examples where appropriate.
 - [ ] **Quality guidelines** — Document expectations for legible panels,
   accessible controls, useful jack descriptions, predictable behavior, testing,
   safe output levels, and attribution. Preserve freedom of visual style and
@@ -193,7 +230,7 @@ requiring a Patchable account or manual setup for standard modules.
 publish a coherent module family, and have its site pages generated from
 validated metadata without hand-maintaining duplicate module listings.
 
-## 10. Prepare for an external module ecosystem
+## 11. Prepare for an external module ecosystem
 
 - [ ] **Modules** — Distinguish standard modules bundled with Patchable from
   optional add-ons. Keep the existing standard catalog workflow until external
@@ -214,7 +251,7 @@ validated metadata without hand-maintaining duplicate module listings.
 in a patch with clear licensing and compatibility information, without making
 the standard application bundle unnecessarily large.
 
-## 11. Keep the site fast, durable, and shareable
+## 12. Keep the site fast, durable, and shareable
 
 - [ ] **Navigation** — Add stable deep links to modules, patches, creators, and
   Workshop examples. Preserve links across renames through stable identifiers
