@@ -12,7 +12,7 @@ import {
   tnySlew,
   grundtonOscillator,
   grundtonAmp,
-  sequoiaMini,
+  sequencer8x,
 } from '@patchable/modules';
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
@@ -22,7 +22,7 @@ const TEMPO = 128;
 /** A dotted eighth, which the echo repeats at. */
 const ECHO = (60 / TEMPO) * 0.75;
 
-/** The line on Sequoia, in semitones above its lowest, and which steps sound. */
+/** The line on Sequencer 8x, in semitones above its lowest, and which steps sound. */
 const notes = [0, 0, 12, 0, 3, 10, 0, 15];
 const pads = [1, 1, 1, 0, 1, 1, 0, 1];
 const line = Object.fromEntries(
@@ -43,7 +43,7 @@ const HAT = 2;
 const CLAP = 4;
 
 const wired = {
-  power1: ['sequoia', 'clock', 'glide', 'vco', 'filter', 'sweep', 'shape', 'vca'],
+  power1: ['steps', 'clock', 'glide', 'vco', 'filter', 'sweep', 'shape', 'vca'],
   power2: ['echo', 'scope', 'kick', 'hat', 'clap', 'backbeat', 'mix', 'out'],
 };
 
@@ -54,7 +54,7 @@ const shaping = (from: string, to: string) => cable(from, to, 'plum');
 const drums = (from: string, to: string) => cable(from, to, 'signal');
 
 /**
- * Acid house in three rows. On top, the line on Sequoia. In the middle, its
+ * Acid house in three rows. On top, the line on Sequencer 8x. In the middle, its
  * voice: a saw that slides from note to note into a filter close to ringing,
  * thrown open on each note, with the scope watching it and an echo after. Below,
  * a kick on every beat, hats on the sixteenths and a clap on two and four.
@@ -68,7 +68,7 @@ export const acid: RackPatch = {
   autowire: true,
   wired,
   modules: [
-    mounted({ id: 'sequoia', spec: sequoiaMini, x: 0, values: line }),
+    mounted({ id: 'steps', spec: sequencer8x, x: 0, values: line }),
 
     mounted({ id: 'power1', spec: grundtonPower, x: 0, row: 1 }),
     mounted({ id: 'clock', spec: grundtonClock, x: 6, row: 1, values: { tempo: TEMPO } }),
@@ -132,13 +132,13 @@ export const acid: RackPatch = {
     mounted({ id: 'out', spec: grundtonOut, x: 56, row: 2, values: { volume: 0.3 } }),
   ],
   cables: [
-    time('clock.one', 'sequoia.clock'),
+    time('clock.one', 'steps.clock'),
     time('clock.one', 'hat.gate_in'),
     time('clock.quarter', 'kick.gate_in'),
     time('clock.half', 'backbeat.clock'),
     time('backbeat.gate', 'clap.gate_in'),
 
-    acidLine('sequoia.out_pitch', 'glide.in'),
+    acidLine('steps.out_pitch', 'glide.in'),
     acidLine('glide.out', 'vco.voct'),
     acidLine('vco.saw', 'filter.in'),
     acidLine('filter.out', 'vca.in_1'),
@@ -146,8 +146,8 @@ export const acid: RackPatch = {
     acidLine('scope.a_thru', 'echo.in'),
     acidLine('echo.out', 'mix.in1'),
 
-    shaping('sequoia.out_gate', 'sweep.gate'),
-    shaping('sequoia.out_gate', 'shape.gate'),
+    shaping('steps.out_gate', 'sweep.gate'),
+    shaping('steps.out_gate', 'shape.gate'),
     shaping('sweep.out', 'filter.cv'),
     shaping('shape.out', 'vca.cv_in_1'),
 

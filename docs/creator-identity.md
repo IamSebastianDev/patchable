@@ -222,23 +222,22 @@ panels: that height is a line of its own.
 
 ## 1U
 
-The line for the utility rows, taken from Sequoia Mini.
+The line for the utility rows, kept as simple as a panel can be.
 
-| Decision          | 1U                                                          |
-| ----------------- | ----------------------------------------------------------- |
-| Character         | White metal with one bright ribbon: light and quick to read |
-| Panel and ink     | `chalk` with near black ink                                 |
-| Hardware          | The `machined` finish, with black caps                      |
-| Colour use        | Only the ribbon is coloured, and lamps                      |
+| Decision          | 1U                                                           |
+| ----------------- | ------------------------------------------------------------ |
+| Character         | Plain white metal, quick to read                             |
+| Panel and ink     | `chalk` with near black ink                                  |
+| Hardware          | The `machined` finish, with black caps                       |
+| Colour use        | None but lamps                                               |
 | Type              | The finish's own lettering                                   |
-| Mark              | The ribbon, one wave across each panel                      |
+| Mark              | None                                                         |
 | Header and footer | The panel's own title at the top; no maker, for lack of room |
-| Linework          | The ribbon meets both edges halfway, so neighbours join     |
-| Layout grid       | Rows at 42 and 80, names at 102, outputs on a shaded plate  |
-| Module names      | 1U and a short word: 1U ATT                                 |
+| Linework          | None: only a shaded plate under the outputs                  |
+| Layout grid       | Rows at 42 and 80, names at 102                              |
+| Module names      | 1U and a short word: 1U ATT. Sequencer 8x keeps its own      |
 
-The ribbon, the plate and the jacks with their names come from
-`modules/src/one-u/`.
+The plate and the jacks with their names come from `modules/src/one-u/`.
 
 ## A suggested order
 

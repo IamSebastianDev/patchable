@@ -1,6 +1,7 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
-import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
+import { oneUJacks, rows } from './one-u-jacks.js';
+import { oneUPlate } from './one-u-plate.js';
 
 const parts: PartTexts = {
   time: ['Time', 'Seconds it takes to move by 1, up or down.'],
@@ -21,7 +22,7 @@ export const oneUSlew: ModuleSpec = withParts(parts)({
   color: 'chalk',
   finish: 'machined',
   controls: [
-    ...oneUPanel({ hp: 6, plate: { x: 66, width: 40 } }),
+    oneUPlate({ x: 66, width: 40 }),
     {
       kind: 'knob',
       id: 'time',

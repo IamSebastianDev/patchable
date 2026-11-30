@@ -81,11 +81,11 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   view('name');
   search('');
   chip('height', '1u').click();
-  await expect.poll(() => names()).toEqual(['Sequoia Mini']);
+  await expect.poll(() => names()).toEqual(['Sequencer 8x']);
   chip('category', 'Sources').click();
   await expect
     .poll(() => names())
-    .toEqual(['1U ATT', '1U MULT', '1U OUT', '1U RND', '1U SLEW', 'Sequoia Mini']);
+    .toEqual(['1U ATT', '1U MULT', '1U OUT', '1U RND', '1U SLEW', 'Sequencer 8x']);
 });
 
 test('finds modules by their tags', async () => {

@@ -1,6 +1,7 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
-import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
+import { oneUJacks, rows } from './one-u-jacks.js';
+import { oneUPlate } from './one-u-plate.js';
 
 const parts: PartTexts = {
   amount: ['Amount', 'Scales the signal. Below zero it is turned upside down.'],
@@ -21,7 +22,7 @@ export const oneUAtt: ModuleSpec = withParts(parts)({
   color: 'chalk',
   finish: 'machined',
   controls: [
-    ...oneUPanel({ hp: 6, plate: { x: 66, width: 40 } }),
+    oneUPlate({ x: 66, width: 40 }),
     { kind: 'knob', id: 'amount', x: 45, y: rows.top, min: -1, max: 1, default: 1, size: 28 },
     { kind: 'label', id: 'less', x: 20, y: rows.top, text: '−', size: 9 },
     { kind: 'label', id: 'more', x: 70, y: rows.top, text: '+', size: 9 },

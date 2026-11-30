@@ -6,11 +6,11 @@ import { oneUMult } from '../../src/one-u/one-u-mult.js';
 import { oneUOut } from '../../src/one-u/one-u-out.js';
 import { oneURnd } from '../../src/one-u/one-u-rnd.js';
 import { oneUSlew } from '../../src/one-u/one-u-slew.js';
-import { sequoiaMini } from '../../src/one-u/sequoia-mini.js';
+import { sequencer8x } from '../../src/one-u/sequencer-8x.js';
 import { offline } from '../fixtures/offline.js';
 
 test('are all 1U, from one maker', () => {
-  const line = [oneUMult, oneUAtt, oneURnd, oneUSlew, oneUOut, sequoiaMini];
+  const line = [oneUMult, oneUAtt, oneURnd, oneUSlew, oneUOut, sequencer8x];
 
   expect(line.every(isUtility)).toBe(true);
   expect(new Set(line.map(({ creator }) => creator))).toEqual(new Set(['1U']));

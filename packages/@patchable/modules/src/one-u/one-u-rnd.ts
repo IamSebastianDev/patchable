@@ -1,6 +1,7 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
-import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
+import { oneUJacks, rows } from './one-u-jacks.js';
+import { oneUPlate } from './one-u-plate.js';
 
 const parts: PartTexts = {
   noise: ['Noise', 'White noise.'],
@@ -21,7 +22,7 @@ export const oneURnd: ModuleSpec = withParts(parts)({
   color: 'chalk',
   finish: 'machined',
   controls: [
-    ...oneUPanel({ hp: 8, plate: { x: 76, width: 76 } }),
+    oneUPlate({ x: 76, width: 76 }),
     { kind: 'led', id: 'lamp', x: 60, y: rows.top, size: 12, color: 'signal' },
     ...oneUJacks([
       { id: 'trig', dir: 'in', text: 'Trig', x: 20, gate: true },

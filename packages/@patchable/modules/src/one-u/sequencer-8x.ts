@@ -1,6 +1,5 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
-import { ribbon } from './ribbon.js';
 
 const parts: PartTexts = {
   knob1: ['Note 1', 'The pitch of step 1.'],
@@ -29,10 +28,10 @@ const parts: PartTexts = {
  * Eight steps on one strip, each with a note and a pad. Pads start off: press
  * those that should sound. Designed in the workshop, where its parts are locked.
  */
-export const sequoiaMini: ModuleSpec = withParts(parts)({
-  name: 'Sequoia Mini',
+export const sequencer8x: ModuleSpec = withParts(parts)({
+  name: 'Sequencer 8x',
   creator: '1U',
-  label: 'SEQUOIA Mini',
+  label: 'SEQUENCER 8x',
   description: 'Minimal 1u 8 step sequencer',
   category: 'Sources',
   tags: ['sequencer', 'gate'],
@@ -200,18 +199,8 @@ export const sequoiaMini: ModuleSpec = withParts(parts)({
       format: 'note',
     },
     {
-      kind: 'line',
-      id: 'ribbon',
-      x: 0,
-      y: 0,
-      locked: true,
-      d: ribbon(480),
-      width: 0,
-      filled: true,
-    },
-    {
       kind: 'decal',
-      id: 'decal2',
+      id: 'plate',
       x: 450,
       y: 58.5,
       locked: true,

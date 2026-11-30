@@ -1,6 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
-import { oneUJacks, oneUPanel, rows } from './one-u-panel.js';
+import { oneUJacks, rows } from './one-u-jacks.js';
 
 const parts: PartTexts = {
   volume: ['Level', 'How loud it reaches the speakers.'],
@@ -21,7 +21,6 @@ export const oneUOut: ModuleSpec = withParts(parts)({
   color: 'chalk',
   finish: 'machined',
   controls: [
-    ...oneUPanel({ hp: 8 }),
     {
       kind: 'knob',
       id: 'volume',

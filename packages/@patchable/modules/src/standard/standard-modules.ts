@@ -1,6 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
-import { sequoiaMini } from '../one-u/sequoia-mini.js';
+import { sequencer8x } from '../one-u/sequencer-8x.js';
 import { oneUMult } from '../one-u/one-u-mult.js';
 import { oneUAtt } from '../one-u/one-u-att.js';
 import { oneURnd } from '../one-u/one-u-rnd.js';
@@ -50,7 +50,7 @@ export const standardModules: readonly ModuleSpec[] = [
   weaves,
   mkCode,
   grundtonSequencer,
-  sequoiaMini,
+  sequencer8x,
   grundtonClock,
   grundtonLfo,
   mkSwell,
