@@ -1,8 +1,9 @@
-/** Where the band runs: its middle at the left and right edge, and how wide it is. */
-const FROM = 292;
-const TO = 168;
+/** Where the band runs: across the panel, its middle at the left and right edge, and how wide it is. */
+const ACROSS = 270;
+const FROM = 300;
+const TO = 180;
 const WIDE = 70;
-const COLUMNS = 14;
+const COLUMNS = 20;
 const ROWS = 3;
 
 const rounded = (value: number) => Number(value.toFixed(1));
@@ -17,7 +18,7 @@ const points = Array.from({ length: ROWS + 1 }, (_, row) =>
     const middle = FROM + (TO - FROM) * along - 22 * Math.sin(2 * Math.PI * along);
 
     return [
-      rounded(along * 180 + scatter(row * 31 + column) * 12),
+      rounded(along * ACROSS + scatter(row * 31 + column) * 12),
       rounded(middle + (row / ROWS - 0.5) * WIDE + scatter(row * 17 + column * 7) * 20),
     ] as const;
   }),

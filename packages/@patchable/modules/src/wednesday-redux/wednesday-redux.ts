@@ -30,8 +30,8 @@ const parts: PartTexts = {
 const selectors = [
   {
     id: 'way',
-    x: 20,
-    y: 116,
+    x: 34,
+    y: 126,
     chosen: 'stomp',
     options: [
       ['trance', 'Trance'],
@@ -48,8 +48,8 @@ const selectors = [
   },
   {
     id: 'scale',
-    x: 110,
-    y: 116,
+    x: 175,
+    y: 126,
     chosen: 'min',
     options: [
       ['maj', 'Major'],
@@ -64,8 +64,8 @@ const selectors = [
   },
   {
     id: 'ticks',
-    x: 20,
-    y: 158,
+    x: 34,
+    y: 166,
     chosen: '4',
     options: [
       ['2', '2'],
@@ -76,8 +76,8 @@ const selectors = [
   },
   {
     id: 'beats',
-    x: 110,
-    y: 158,
+    x: 175,
+    y: 166,
     chosen: '4',
     options: [
       ['4', '4'],
@@ -90,39 +90,42 @@ const selectors = [
 
 /** What shapes the loop, in a row, each with its CV hung below. */
 const shapers = [
-  { id: 'x', text: 'X', x: 32, start: 0.5 },
-  { id: 'y', text: 'Y', x: 90, start: 0.5 },
-  { id: 'density', text: '!', x: 148, start: 0.7 },
+  { id: 'x', text: 'X', x: 55, start: 0.5 },
+  { id: 'y', text: 'Y', x: 135, start: 0.5 },
+  { id: 'density', text: '!', x: 215, start: 0.7 },
 ] as const;
 
-/** The outputs in two rows, and whether each is a pulse with a lamp. */
+/** The outputs in a row, and whether each is a pulse and has a lamp. */
 const outputs = [
-  { id: 'tick', text: 'Tick', x: 24, y: 294, gate: true, lamp: true },
-  { id: 'beat', text: 'Beat', x: 68, y: 294, gate: true, lamp: true },
-  { id: 'loop', text: 'Loop', x: 112, y: 294, gate: true, lamp: true },
-  { id: 'acc', text: 'Acc', x: 156, y: 294, gate: true, lamp: true },
-  { id: 'note', text: 'Note', x: 24, y: 340, gate: false, lamp: false },
-  { id: 'gate', text: 'Gate', x: 68, y: 340, gate: true, lamp: true },
-  { id: 'vel', text: 'Vel', x: 112, y: 340, gate: false, lamp: false },
-];
+  { id: 'tick', text: 'Tick', gate: true, lamp: true },
+  { id: 'beat', text: 'Beat', gate: true, lamp: true },
+  { id: 'loop', text: 'Loop', gate: true, lamp: true },
+  { id: 'acc', text: 'Acc', gate: true, lamp: true },
+  { id: 'note', text: 'Note', gate: false, lamp: false },
+  { id: 'gate', text: 'Gate', gate: true, lamp: true },
+  { id: 'vel', text: 'Vel', gate: false, lamp: false },
+].map((output, index) =>
+  // Evenly across the panel.
+  Object.assign({ x: 20 + Math.round(index * 38.4), y: 328 }, output),
+);
 
 const name = { kind: 'label', size: 7 } as const;
 
 /** The band of triangles swept across the ground, and the name. */
 const printed: Control[] = [
   { kind: 'line', id: 'net', x: 0, y: 0, d: net, width: 0.9, color: 'graphite' },
-  { kind: 'label', id: 'title', text: 'wednesday', x: 90, y: 14, size: 17, style: 'deco' },
-  { kind: 'label', id: 'kind', text: 'redux', x: 90, y: 31, size: 10, color: 'bone' },
+  { kind: 'label', id: 'title', text: 'wednesday', x: 135, y: 16, size: 18, style: 'deco' },
+  { kind: 'label', id: 'kind', text: 'redux', x: 135, y: 35, size: 10, color: 'bone' },
 ];
 
 const timing: Control[] = [
-  { kind: 'jack', id: 'clock', dir: 'in', x: 24, y: 60, gate: true, style: 'knurled' },
-  { ...name, id: 'clock_name', text: 'Clock', x: 24, y: 83 },
+  { kind: 'jack', id: 'clock', dir: 'in', x: 40, y: 68, gate: true, style: 'knurled' },
+  { ...name, id: 'clock_name', text: 'Clock', x: 40, y: 91 },
   {
     kind: 'knob',
     id: 'tempo',
-    x: 90,
-    y: 60,
+    x: 135,
+    y: 68,
     min: 40,
     max: 240,
     default: 120,
@@ -131,9 +134,9 @@ const timing: Control[] = [
     size: 30,
     cap: 'graphite',
   },
-  { ...name, id: 'tempo_name', text: 'Tempo', x: 90, y: 84 },
-  { kind: 'jack', id: 'reset', dir: 'in', x: 156, y: 60, gate: true, style: 'knurled' },
-  { ...name, id: 'reset_name', text: 'Reset', x: 156, y: 83 },
+  { ...name, id: 'tempo_name', text: 'Tempo', x: 135, y: 92 },
+  { kind: 'jack', id: 'reset', dir: 'in', x: 230, y: 68, gate: true, style: 'knurled' },
+  { ...name, id: 'reset_name', text: 'Reset', x: 230, y: 91 },
 ];
 
 const choosing = selectors.flatMap(({ id, x, y, chosen, options }): Control[] => [
@@ -152,13 +155,13 @@ const choosing = selectors.flatMap(({ id, x, y, chosen, options }): Control[] =>
   {
     kind: 'display',
     id: `${id}_screen`,
-    x: x + 38,
+    x: x + 44,
     y: y - 3,
-    size: 46,
+    size: 58,
     height: 17,
     color: 'signal',
   },
-  { ...name, id: `${id}_name`, text: id, x: x + 38, y: y + 14, color: 'bone' },
+  { ...name, id: `${id}_name`, text: id, x: x + 44, y: y + 14, color: 'bone' },
 ]);
 
 const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
@@ -167,7 +170,7 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     id: `${id}_stem`,
     x: 0,
     y: 0,
-    d: `M ${x} 236 L ${x} 241 M ${x - 15} 256 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0`,
+    d: `M ${x} 253 L ${x} 261 M ${x - 15} 276 a 15 15 0 1 0 30 0 a 15 15 0 1 0 -30 0`,
     width: 1.5,
     color: 'bone',
   },
@@ -175,16 +178,16 @@ const shaping = shapers.flatMap(({ id, text, x, start }): Control[] => [
     kind: 'knob',
     id,
     x,
-    y: 216,
+    y: 232,
     min: 0,
     max: 1,
     default: start,
-    size: 38,
+    size: 40,
     style: 'skirted',
     cap: 'signal',
   },
-  { kind: 'label', id: `${id}_name`, text, x, y: 187, size: 13 },
-  { kind: 'jack', id: `${id}_cv`, dir: 'in', x, y: 256, style: 'knurled' },
+  { kind: 'label', id: `${id}_name`, text, x, y: 201, size: 13 },
+  { kind: 'jack', id: `${id}_cv`, dir: 'in', x, y: 276, style: 'knurled' },
 ]);
 
 const sending = outputs.flatMap(({ id, text, x, y, gate, lamp }): Control[] => {
@@ -193,8 +196,8 @@ const sending = outputs.flatMap(({ id, text, x, y, gate, lamp }): Control[] => {
   const light: Control = {
     kind: 'led',
     id: `${id}_lamp`,
-    x: x + 16,
-    y: y - 13,
+    x: x + 15,
+    y: y - 14,
     size: 7,
     color: 'signal',
   };
@@ -226,7 +229,7 @@ export const wednesdayRedux: ModuleSpec = withParts(parts)({
   label: '',
   category: 'Sources',
   tags: ['sequencer', 'generative', 'melody'],
-  hp: 12,
+  hp: 18,
   color: 'coal',
   finish: 'machined',
   controls: [...printed, ...timing, ...choosing, ...shaping, ...sending],
