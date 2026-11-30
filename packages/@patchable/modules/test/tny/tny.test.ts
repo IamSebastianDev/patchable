@@ -4,6 +4,10 @@ import { expect, test } from 'vitest';
 import { tnyAtt } from '../../src/tny/tny-att.js';
 import { tnyHold } from '../../src/tny/tny-hold.js';
 import { tnyMult } from '../../src/tny/tny-mult.js';
+import { tnyQnt } from '../../src/tny/tny-qnt.js';
+import { tnyRnd } from '../../src/tny/tny-rnd.js';
+import { tnySlew } from '../../src/tny/tny-slew.js';
+import { tnySwitch } from '../../src/tny/tny-switch.js';
 import { tnySum } from '../../src/tny/tny-sum.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
@@ -32,10 +36,13 @@ const render = async ({ spec, out, feed, gain }: Patch) => {
   return (time: number) => samples[Math.round(time * SAMPLE_RATE)];
 };
 
-test.each([tnyMult, tnySum, tnyAtt, tnyHold])('$name is a 2 HP machined panel', (spec) => {
-  expect(spec).toMatchObject({ hp: 2, creator: 'TNY', color: 'aluminium', finish: 'machined' });
-  expect(isUtility(spec)).toBe(false);
-});
+test.each([tnyMult, tnySum, tnyAtt, tnyHold, tnyQnt, tnySlew, tnySwitch, tnyRnd])(
+  '$name is a 2 HP machined panel',
+  (spec) => {
+    expect(spec).toMatchObject({ hp: 2, creator: 'TNY', color: 'aluminium', finish: 'machined' });
+    expect(isUtility(spec)).toBe(false);
+  },
+);
 
 test.each(['one', 'two', 'three'])('the passive mult copies its input to %s', async (out) => {
   expect(needsPower(tnyMult)).toBe(false);

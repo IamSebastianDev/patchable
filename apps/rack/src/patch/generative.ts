@@ -9,11 +9,11 @@ import {
   grundtonMixer,
   grundtonNoise,
   grundtonPower,
-  mkQnt,
-  mkRnd,
-  mkSlew,
+  tnyQnt,
+  tnyRnd,
+  tnySlew,
   grundtonOscillator,
-  mkSwitch,
+  tnySwitch,
   grundtonReverb,
   grundtonAmp,
   wednesday,
@@ -26,7 +26,7 @@ import { mounted } from './mounted.js';
 const TEMPO = 108;
 /** A dotted eighth, which the echo repeats at. */
 const ECHO = (60 / TEMPO) * 0.75;
-/** Minor pentatonic, by its number on MK QNT and on Wednesday. */
+/** Minor pentatonic, by its number on TNY QNT and on Wednesday. */
 const QUANTIZER_PENTATONIC = 3;
 const WEDNESDAY_PENTATONIC = 4;
 
@@ -67,15 +67,15 @@ export const generative: RackPatch = {
   modules: [
     mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
     mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO / 2 } }),
-    mounted({ id: 'random', spec: mkRnd, x: 10, values: { smooth: 1.5 } }),
+    mounted({ id: 'random', spec: tnyRnd, x: 10, values: { smooth: 1.5 } }),
     mounted({
       id: 'att',
       spec: grundtonAttenuverter,
       x: 18,
       values: { a_amount: 0.8, b_amount: 0.3 },
     }),
-    mounted({ id: 'quantizer', spec: mkQnt, x: 24, values: { scale: QUANTIZER_PENTATONIC } }),
-    mounted({ id: 'glide', spec: mkSlew, x: 30, values: { rise: 0.03, fall: 0.03 } }),
+    mounted({ id: 'quantizer', spec: tnyQnt, x: 24, values: { scale: QUANTIZER_PENTATONIC } }),
+    mounted({ id: 'glide', spec: tnySlew, x: 30, values: { rise: 0.03, fall: 0.03 } }),
     mounted({ id: 'lead', spec: grundtonOscillator, x: 36, values: { freq: 261.63 } }),
     mounted({
       id: 'leadFilter',
@@ -85,7 +85,7 @@ export const generative: RackPatch = {
     }),
 
     mounted({ id: 'power2', spec: grundtonPower, x: 0, row: 1 }),
-    mounted({ id: 'turns', spec: mkSwitch, x: 6, row: 1 }),
+    mounted({ id: 'turns', spec: tnySwitch, x: 6, row: 1 }),
     mounted({
       id: 'leadEnv',
       spec: grundtonEnvelope,

@@ -1,9 +1,10 @@
 import { instantiate } from '@patchable/runtime';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { mkQnt } from '../../src/standard/mk-qnt.js';
-import { mkSlew } from '../../src/standard/mk-slew.js';
-import { mkSwitch } from '../../src/standard/mk-switch.js';
+import { tnyQnt } from '../../src/tny/tny-qnt.js';
+import { tnyRnd } from '../../src/tny/tny-rnd.js';
+import { tnySlew } from '../../src/tny/tny-slew.js';
+import { tnySwitch } from '../../src/tny/tny-switch.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
 type Played = {
@@ -41,14 +42,14 @@ const constant = (value: number) => () => value;
 
 test('the quantizer snaps into its scale, after moving by semitones', async () => {
   // C sharp, which major has not, is snapped down to C; two semitones up it is D sharp, down to D.
-  const given = { spec: mkQnt, out: 'out', feed: { in: constant(1 / 12) } };
+  const given = { spec: tnyQnt, out: 'out', feed: { in: constant(1 / 12) } };
 
   expect(await play({ ...given, set: { scale: 1 } }, [0.5])).toEqual([0]);
   expect(await play({ ...given, set: { scale: 1, shift: 2 } }, [0.5])).toEqual([0.17]);
 });
 
 test('slew takes its time to rise', async () => {
-  const given = { spec: mkSlew, out: 'out', set: { rise: 1 }, feed: { in: constant(1) } };
+  const given = { spec: tnySlew, out: 'out', set: { rise: 1 }, feed: { in: constant(1) } };
 
   expect(await play(given, [0.25, 0.75])).toEqual([0.25, 0.75]);
 });
@@ -62,5 +63,15 @@ test('the switch moves on through its inputs, a pulse at a time', async () => {
     step: (time: number) => Number((time > 0.2 && time < 0.3) || (time > 0.6 && time < 0.7)),
   };
 
-  expect(await play({ spec: mkSwitch, out: 'out', feed }, [0.1, 0.4, 0.8])).toEqual([0.1, 0.2, 0]);
+  expect(await play({ spec: tnySwitch, out: 'out', feed }, [0.1, 0.4, 0.8])).toEqual([0.1, 0.2, 0]);
+});
+
+test('random takes a new voltage at each beat and holds it', async () => {
+  // Five beats a second.
+  const given = { spec: tnyRnd, out: 'stepped', set: { tempo: 300 } };
+
+  const [early, later, next] = await play(given, [0.1, 0.15, 0.35]);
+
+  expect(later).toBe(early);
+  expect(next).not.toBe(later);
 });

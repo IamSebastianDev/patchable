@@ -29,16 +29,12 @@ import { grundtonMixer } from '../grundton/grundton-mixer.js';
 import { grundtonLfo } from '../grundton/grundton-lfo.js';
 import { grundtonNoise } from '../grundton/grundton-noise.js';
 import { grundtonPower } from '../grundton/grundton-power.js';
-import { mkQnt } from './mk-qnt.js';
 import { wakes } from './wakes.js';
-import { mkRnd } from './mk-rnd.js';
 import { mkSample } from './mk-sample.js';
 import { mkScope } from './mk-scope.js';
 import { grundtonSequencer } from '../grundton/grundton-sequencer.js';
-import { mkSlew } from './mk-slew.js';
 import { grundtonOscillator } from '../grundton/grundton-oscillator.js';
 import { mkSwell } from './mk-swell.js';
-import { mkSwitch } from './mk-switch.js';
 import { mkTape } from './mk-tape.js';
 import { grundtonReverb } from '../grundton/grundton-reverb.js';
 import { grundtonAmp } from '../grundton/grundton-amp.js';
@@ -46,6 +42,10 @@ import { tnyMult } from '../tny/tny-mult.js';
 import { tnySum } from '../tny/tny-sum.js';
 import { tnyAtt } from '../tny/tny-att.js';
 import { tnyHold } from '../tny/tny-hold.js';
+import { tnyQnt } from '../tny/tny-qnt.js';
+import { tnySlew } from '../tny/tny-slew.js';
+import { tnySwitch } from '../tny/tny-switch.js';
+import { tnyRnd } from '../tny/tny-rnd.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
@@ -61,7 +61,6 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonClock,
   grundtonLfo,
   mkSwell,
-  mkRnd,
   grundtonNoise,
   mkSample,
   mkDrum,
@@ -71,9 +70,6 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonAmp,
   grundtonMixer,
   grundtonAttenuverter,
-  mkQnt,
-  mkSlew,
-  mkSwitch,
   grundtonDelay,
   mkTape,
   grundtonReverb,
@@ -89,6 +85,10 @@ export const standardModules: readonly ModuleSpec[] = [
   tnySum,
   tnyAtt,
   tnyHold,
+  tnyQnt,
+  tnySlew,
+  tnySwitch,
+  tnyRnd,
   mult1u,
   att1u,
   rnd1u,

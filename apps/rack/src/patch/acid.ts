@@ -9,7 +9,7 @@ import {
   grundtonPower,
   mkScope,
   grundtonSequencer,
-  mkSlew,
+  tnySlew,
   grundtonOscillator,
   grundtonAmp,
   sequoiaMini,
@@ -72,7 +72,7 @@ export const acid: RackPatch = {
 
     mounted({ id: 'power1', spec: grundtonPower, x: 0, row: 1 }),
     mounted({ id: 'clock', spec: grundtonClock, x: 6, row: 1, values: { tempo: TEMPO } }),
-    mounted({ id: 'glide', spec: mkSlew, x: 10, row: 1, values: { rise: 0.04, fall: 0.04 } }),
+    mounted({ id: 'glide', spec: tnySlew, x: 10, row: 1, values: { rise: 0.04, fall: 0.04 } }),
     mounted({
       id: 'vco',
       spec: grundtonOscillator,
