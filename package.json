@@ -16,7 +16,7 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check": "npm run format:check && npm run lint && turbo run build test",
+    "check": "npm run format:check && turbo run build && npm run lint && turbo run test",
     "prepare": "lefthook install"
   },
   "devDependencies": {

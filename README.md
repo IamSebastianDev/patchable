@@ -49,11 +49,12 @@ short guide to building one.
 ```sh
 npm install
 npm run dev     # the studio at http://localhost:5173
-npm run check   # format check, lint, build (type check), test; needs Google Chrome
+npm run check   # format check, build (type check), lint, test; needs Google Chrome
 ```
 
 The dev server reads package source directly (the `source` export condition), so
-edits show up without a build.
+edits show up without a build. The linter is type-aware and reads each package's
+built types, so build before linting a fresh checkout.
 
 Packages live in `packages/@patchable/*`, apps in `apps/*`. Shared TypeScript configs are in `packages/@repository/configs`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
 enforced by commitlint through a lefthook `commit-msg` hook.
