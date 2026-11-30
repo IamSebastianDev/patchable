@@ -23,6 +23,7 @@ import { createContour } from './contour/contour.factory.js';
 import { createCrossfade } from './crossfade/crossfade.factory.js';
 import { createKeys } from './keys/keys.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
+import { createLogic } from './logic/logic.factory.js';
 import { createMacro } from './macro/macro.factory.js';
 import { createMidi } from './midi/midi.factory.js';
 import { createNoise } from './noise/noise.factory.js';
@@ -85,4 +86,5 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   distribution: createDistribution,
   terrace: createTerrace,
   contour: createContour,
+  logic: createLogic,
 };

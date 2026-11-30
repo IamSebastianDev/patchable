@@ -94,6 +94,28 @@ test.each([
   expect(played[0]).toBeCloseTo(expected, -25);
 });
 
+// Each of the four ways two gates can be, one after the other.
+const first = (time: number) => Number(time % 0.04 >= 0.02);
+const second = (time: number) => Number(time >= 0.04);
+
+test.each([
+  ['and', [0, 0, 0, 1]],
+  ['or', [0, 1, 1, 1]],
+  ['xor', [0, 1, 1, 0]],
+])('logic %s of two gates, and its opposite', async (mode, expected) => {
+  const given = { type: 'logic', params: { mode }, feed: { a: first, b: second } } as const;
+  const middles = [0.01, 0.03, 0.05, 0.07];
+
+  expect(await play(given, middles)).toEqual(expected);
+  expect(await play({ ...given, out: 'not' }, middles)).toEqual(expected.map((on) => 1 - on));
+});
+
+test('logic with one gate inverts it at not', async () => {
+  const given = { type: 'logic', feed: { a: first }, out: 'not' } as const;
+
+  expect(await play(given, [0.01, 0.03])).toEqual([1, 0]);
+});
+
 test('selector lets one through, and moves on with each step', async () => {
   const feed = { a: constant(0.1), b: constant(0.2), step: (time: number) => Number(time > 0.05) };
 

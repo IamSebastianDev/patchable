@@ -8,6 +8,7 @@ import { drum } from './drum/drum.manifest.js';
 import { envelope } from './envelope/envelope.manifest.js';
 import { gain } from './gain/gain.manifest.js';
 import { limiter } from './limiter/limiter.manifest.js';
+import { logic } from './logic/logic.manifest.js';
 import { macro } from './macro/macro.manifest.js';
 import { firmware } from './firmware/firmware.manifest.js';
 import { keys } from './keys/keys.manifest.js';
@@ -94,6 +95,7 @@ export const manifests = {
   distribution,
   terrace,
   contour,
+  logic,
 } as const satisfies ManifestRegistry;
 
 export type NodeType = keyof typeof manifests;

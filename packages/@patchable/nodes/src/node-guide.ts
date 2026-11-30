@@ -108,7 +108,8 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
   gain: {
     title: 'Gain',
     group: 'Levels and routing',
-    description: 'Makes a signal louder or softer, as an amplifier or attenuator.',
+    description:
+      'Makes a signal louder or softer. At -1 it will invert; at 0, with a signal into gain, it will multiply the two.',
   },
   pan: {
     title: 'Pan',
@@ -194,6 +195,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     title: 'Clock divider',
     group: 'Sequencing',
     description: 'Slower clocks from a clock: every second, third, fourth and eighth pulse.',
+  },
+  logic: {
+    title: 'Logic',
+    group: 'Sequencing',
+    description: 'And, or and xor of two gates, with the opposite at not.',
   },
   quantiser: {
     title: 'Quantiser',

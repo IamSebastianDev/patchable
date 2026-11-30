@@ -30,6 +30,7 @@ export { terrace } from './terrace/terrace.manifest.js';
 export { contour } from './contour/contour.manifest.js';
 export { crossfade } from './crossfade/crossfade.manifest.js';
 export { limiter } from './limiter/limiter.manifest.js';
+export { logic } from './logic/logic.manifest.js';
 export { macro } from './macro/macro.manifest.js';
 export { noise } from './noise/noise.manifest.js';
 export { oscillator } from './oscillator/oscillator.manifest.js';

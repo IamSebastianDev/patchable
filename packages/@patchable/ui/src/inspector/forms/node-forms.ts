@@ -18,6 +18,7 @@ import {
   terrace,
   contour,
   keys,
+  logic,
   macro,
   midi,
   type NodeType,
@@ -88,4 +89,5 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   terrace: settingsForm(terrace),
   contour: settingsForm(contour),
   keys: settingsForm(keys),
+  logic: settingsForm(logic),
 };

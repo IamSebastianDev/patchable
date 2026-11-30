@@ -7,7 +7,7 @@ The node types, in two entry points:
 
 Nodes: `oscillator`, `noise`, `limiter`, `biquadFilter`, `gain`, `constantSource`, `delay`,
 `channelMerger`, `destination`, `envelope`, `sequencer`, `steps`, `random`, `shaper`, `sampleHold`, `slew`, `clockDivider`,
-`quantiser`, `selector`, `pan`, `reverb`, `supply`. Port names and enum values are Web
+`quantiser`, `selector`, `logic`, `pan`, `reverb`, `supply`. Port names and enum values are Web
 Audio's own. `delayTime` is limited to 2 seconds.
 
 `envelope` and `sequencer` run as AudioWorklet processors, loaded from a blob the
