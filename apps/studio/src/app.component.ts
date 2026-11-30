@@ -73,7 +73,7 @@ export const App = () => html`
         performanceMode: preferences.performanceMode,
         onPerformanceMode: preferences.performanceMode.set,
         onReset: () => void resetData(),
-        version,
+        version: `${version} · ${BUILD_COMMIT}`,
       })}
     </nav>
     <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>

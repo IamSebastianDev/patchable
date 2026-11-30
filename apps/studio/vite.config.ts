@@ -1,5 +1,9 @@
+import { execSync } from 'node:child_process';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions, defineConfig } from 'vite';
+
+/** The commit this is built from; while developing, the one the server started at. */
+const commit = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
 
 /**
  * While developing, workspace packages are read from their source (the `source`
@@ -8,6 +12,7 @@ import { defaultClientConditions, defineConfig } from 'vite';
  */
 export default defineConfig(({ command }) => ({
   plugins: [tailwindcss()],
+  define: { BUILD_COMMIT: JSON.stringify(commit) },
   resolve: {
     conditions:
       command === 'serve' ? ['source', ...defaultClientConditions] : [...defaultClientConditions],
