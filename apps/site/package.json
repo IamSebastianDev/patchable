@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "aurora dev --port 5180",
     "build": "tsc -p . && aurora build",
-    "preview": "aurora preview --port 5181"
+    "preview": "aurora preview --port 5181",
+    "test": "vitest run"
   },
   "dependencies": {
     "@grainular/aurora": "^2.4.0",

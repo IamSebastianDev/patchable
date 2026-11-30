@@ -26,8 +26,9 @@ instruments, and a cohesive, carefully designed experience.
 - [x] **Browsers** — The Studio keeps its existing Chrome notice. Getting started
   names the requirement, and smaller screens get links to modules and guides
   where the demo rack does not fit.
-- [ ] **Feedback** — Add `CONTRIBUTING.md` and an issue template, and link to
-  them from the site.
+- [x] **Contributing** — Document JSON-only PRs for `community/modules` and
+  `community/patches`, add `CONTRIBUTING.md` and a PR template, and link the guide
+  from the site and Studio. UI extensions require an issue first and closer review.
 - [ ] **Legal** — Check whether the site needs a legal notice (Impressum) and a
   privacy note.
 
@@ -73,7 +74,7 @@ search finds related material in both sections.
 - [x] **Open in Workshop** — Open an identical owned module or an editable copy. Reuse
   the Workshop's unsaved-changes prompt so opening from the site preserves
   the reader's current work.
-- [ ] **Download JSON** — When a module outside the standard catalog is
+- [x] **Download JSON** — When a module outside the standard catalog is
   published, offer its validated Workshop JSON on the detail page. Standard
   modules use **Open in Workshop** for editing.
 - [x] **Getting started** — Once **Open in Workshop** is in, replace the
@@ -117,25 +118,16 @@ recipes using modules from the standard catalog.
 
 ## 6. Publish a module via GitHub
 
-- [ ] **Docs** — Write a Publish a module guide that takes a contributor from a
-  working Workshop module to a GitHub pull request. Show what to export, where
-  to put the module source and test, and how to register it in the catalog.
-  Start with the existing [module registration steps](creator-identity.md#putting-a-module-into-the-app).
-- [ ] **Docs** — Explain how to fork the repo, create a branch, run
-  `npm run check`, preview the module's detail page, and open the pull request.
-  Show what reviewers need in the description, including what the module does,
-  how to patch it, and credits for anything it adapts. Explain where the module
-  appears once the change is merged and published.
-- [ ] **Contribution terms** — Before the first outside pull request, state the
-  licence that contributed modules come under, and that a design following real
-  hardware keeps names and artwork its own.
-- [ ] **Firmware review** — Say how firmware in a contributed module is
-  reviewed. A merged module ships as built-in code, which runs without asking,
-  so review is its main check.
+- [x] **Docs** — The Create a module guide covers Workshop exports, JSON-only PRs,
+  the community directories, local checks and previews, and publication after deployment.
+- [x] **Contribution terms** — The guide and contribution instructions state the
+  AGPL licence, attribution, and keeping names and artwork one's own.
+- [x] **Firmware review** — Contributions identify custom firmware for manual
+  review. Community modules are imported through the Workshop's existing code approval.
 
 **Done when** a first-time contributor can follow the guide from Workshop
 export to a review-ready pull request and confirm that the module appears in
-their local site preview.
+their local site preview. Contributions use JSON; no TypeScript registry edit is required.
 
 ## 7. Discover modules beyond categories
 

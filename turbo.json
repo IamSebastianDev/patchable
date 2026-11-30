@@ -13,5 +13,5 @@
       "persistent": true
     }
   },
-  "globalDependencies": ["vitest.chrome.ts"]
+  "globalDependencies": ["vitest.chrome.ts", "community/**/*.json"]
 }

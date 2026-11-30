@@ -15,6 +15,8 @@ export default defineConfig({
   },
   navigation: [
     { root: '/docs', path: '/docs', label: 'Getting started' },
+    { root: '/docs', path: '/docs/create-a-module', label: 'Create a module' },
+    { root: '/docs', path: '/docs/share-a-patch', label: 'Share a patch' },
     { root: '/modules', path: '/modules', label: 'All modules' },
   ],
   site: {

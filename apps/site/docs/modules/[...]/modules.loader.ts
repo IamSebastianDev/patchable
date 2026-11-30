@@ -6,9 +6,14 @@ export default (async () => {
   const modules = readModules();
   const items = moduleIndex(modules);
 
-  return modules.map(({ slug, spec, file }) => ({
+  return modules.map(({ slug, spec, file, contributed }) => ({
     slug,
-    data: { module: spec, filename: file.name, moduleIndex: { items, selected: slug } },
+    data: {
+      module: spec,
+      filename: file.name,
+      contributed,
+      moduleIndex: { items, selected: slug },
+    },
     meta: { title: spec.name, description: spec.description ?? '' },
   }));
 }) satisfies AuroraContentLoader;

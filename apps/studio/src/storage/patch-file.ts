@@ -1,23 +1,6 @@
 import * as v from 'valibot';
 import type { SoundText } from '@patchable/rack';
-import { type KeptRack, RackSchema } from './rack-schema.js';
-
-const SoundSchema = v.object({ name: v.string(), rate: v.number(), data: v.string() });
-
-/**
- * A patch as a file. It names its modules and does not carry them: whoever opens
- * it has them or goes without. It does carry the sounds they play.
- */
-const PatchFileSchema = v.object({
-  patchable: v.literal('patch'),
-  version: v.literal(2),
-  name: v.string(),
-  rack: RackSchema,
-  // What each module of the rack is called, by its source.
-  modules: v.record(v.string(), v.string()),
-  // The sounds its samplers play, by what the rack knows them by.
-  sounds: v.optional(v.record(v.string(), SoundSchema)),
-});
+import { type KeptRack, PatchFileSchema } from '@patchable/spec';
 
 type Written = {
   readonly name: string;

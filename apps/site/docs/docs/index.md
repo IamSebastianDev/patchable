@@ -17,3 +17,11 @@ On a larger screen, the Patchable home page has a live demo rack. Flip **Power**
 ## Use a module from the site
 
 Open **Modules** and choose a module to see what its jacks and controls do. Select **Open in Workshop** to edit it in the studio. If the same module is already in your library, the Workshop opens that entry; otherwise it opens a copy you can save. It asks about unsaved module changes before switching modules.
+
+## Make something of your own
+
+[Create a module](/docs/create-a-module) covers building and testing a module in the
+Workshop, exporting its JSON, and contributing it through GitHub.
+
+[Share a patch](/docs/share-a-patch) explains patch links, exported files, and
+contributing a patch to the community.

@@ -1,5 +1,9 @@
 # Designing a module
 
+Community modules are contributed as JSON in `community/modules`. Use the
+existing UI; if it needs extending, open an issue first and agree on the platform
+work before implementing it. See [Create a module](../apps/site/docs/docs/create-a-module.md).
+
 A quick guide. For how a line of modules gets its look, see
 [Giving a creator an identity](creator-identity.md).
 

@@ -43,6 +43,10 @@ Try as much as you can in the workshop first. Existing finishes are `machined`,
 
 ## Adding a finish
 
+This is platform work. Community module PRs use existing finishes and cannot
+change the UI. Open an issue first if a new finish or other UI extension is
+needed; the proposal and its module receive closer review.
+
 A finish says how a panel and its hardware are drawn. It never moves anything.
 
 1. Add the name to `packages/@patchable/spec/src/look/finishes.ts`.

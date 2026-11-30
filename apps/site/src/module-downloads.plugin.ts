@@ -1,9 +1,13 @@
 import type { Plugin } from 'vite';
 import { readModules } from './read-modules';
+import { readCommunityPatches } from './read-community-patches';
 
 /** Serve the workshop files in development and emit the same files in the static build. */
 export const moduleDownloads = () => {
-  const files = new Map(readModules().map(({ file }) => [`downloads/${file.name}`, file.text]));
+  const files = new Map<string, string>([
+    ...readModules().map(({ file }) => [`downloads/${file.name}`, file.text] as const),
+    ...readCommunityPatches().map(({ name, text }) => [`downloads/patches/${name}`, text] as const),
+  ]);
 
   return {
     name: 'patchable-module-downloads',

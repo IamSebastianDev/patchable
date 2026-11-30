@@ -6,5 +6,10 @@
     "moduleResolution": "bundler",
     "types": ["vite/client"]
   },
-  "include": ["${configDir}/src", "${configDir}/docs", "${configDir}/aurora.config.ts"]
+  "include": [
+    "${configDir}/src",
+    "${configDir}/test",
+    "${configDir}/docs",
+    "${configDir}/aurora.config.ts"
+  ]
 }

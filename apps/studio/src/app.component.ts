@@ -91,6 +91,7 @@ export const App = () => html`
         onReset: () => void resetData(),
         version: `${version} · ${BUILD_COMMIT}`,
         docsUrl: `${siteUrl}/docs`,
+        moduleGuideUrl: `${siteUrl}/docs/create-a-module`,
       })}
     </nav>
     <div class="min-h-0 flex-1">${$outlet({ for: router })}</div>

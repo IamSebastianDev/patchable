@@ -10,6 +10,7 @@ import { studioUrl } from '../studio-url';
 export default () => {
   const spec = readData('module', ModuleSpecSchema);
   const filename = readData('filename', v.string());
+  const contributed = readData('contributed', v.boolean());
   const { base = '/' } = context();
   const { inputs, outputs, controls } = describeModule(spec);
   const workshop = new URL('/workshop', studioUrl);
@@ -58,6 +59,13 @@ export default () => {
           </ul>
           ${spec.description ? html`<p>${spec.description}</p>` : null}
           <a class="site-module-download" href="${workshop.href}">Open in Workshop</a>
+          <a
+            class="site-module-download"
+            href="${base}downloads/${filename}"
+            download="${filename}"
+            hidden="${!contributed}"
+            >Download JSON</a
+          >
         </header>
         <div class="site-panel-well">${ModulePreview({ spec, most: 1, within: 240 })}</div>
       </div>

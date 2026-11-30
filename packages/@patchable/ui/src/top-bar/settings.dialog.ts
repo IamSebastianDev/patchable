@@ -15,11 +15,12 @@ export type Settings = {
   /** The version of the app that is running, to trace a problem by. */
   readonly version: string;
   readonly docsUrl: string;
+  readonly moduleGuideUrl?: string;
 };
 
 /** How hard the app works, and what it keeps. */
 export const settingsDialog = createDialog<Settings, true>((props) => {
-  const { performanceMode, onPerformanceMode, onReset, version, docsUrl } = props;
+  const { performanceMode, onPerformanceMode, onReset, version, docsUrl, moduleGuideUrl } = props;
   const check = ({ target }: Event) => {
     if (target instanceof HTMLInputElement) onPerformanceMode(target.checked);
   };
@@ -73,6 +74,15 @@ export const settingsDialog = createDialog<Settings, true>((props) => {
           >Docs</a
         >
         <span data-part="version">Version ${version}</span>
+        <a
+          class="text-panel-ink hover:text-accent underline underline-offset-2"
+          href="${moduleGuideUrl}"
+          hidden="${!moduleGuideUrl}"
+          target="_blank"
+          rel="noopener"
+          title="Open the module guide in a new tab"
+          >Create a module</a
+        >
       </footer>
     </div>
   `;
