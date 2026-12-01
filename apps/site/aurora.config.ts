@@ -22,10 +22,13 @@ export default defineConfig({
       root: '/docs',
       path: '/docs',
       label: 'Getting started',
-      children: [
-        { path: '/docs/eurorack', label: 'How Eurorack works' },
-        ...firstPatchLessons.map(({ path, title }) => ({ path, label: title })),
-      ],
+      children: [{ path: '/docs/eurorack', label: 'How Eurorack works' }],
+    },
+    {
+      root: '/docs',
+      path: '/docs/first-patch',
+      label: 'Patching your first rack',
+      children: firstPatchLessons.map(({ path, title }) => ({ path, label: title })),
     },
     {
       root: '/docs',

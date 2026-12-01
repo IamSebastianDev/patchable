@@ -38,9 +38,9 @@ landing page into the studio, and report a problem.
 
 ## 2. Get from the demo to a first patch
 
-- [x] **Docs** — Make Getting started the hands-on first patch course itself,
-  with How Eurorack works beside it, and Community and Framework sections after.
-  Begin with power, output, and utilities, then make sounds and shape them with
+- [x] **Docs** — Lead from Getting started through How Eurorack works to a
+  hands-on course, Patching your first rack, with Community and Framework
+  sections after. Begin with power, output, and utilities, then make sounds and shape them with
   filtering and modulation. Build toward a sequenced bassline and an evolving
   generative patch using more of the catalog. Use playable on-page racks with
   explicit audio start/stop and reset, and let only one example play at a time.

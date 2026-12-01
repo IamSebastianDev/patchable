@@ -13,13 +13,15 @@ export default ({ content, meta }: AuroraLayoutProps) => {
   const following = firstPatchLessons[index + 1];
   const next = following
     ? { path: following.path, label: 'Next lesson', title: following.title }
-    : { path: '/docs', label: 'All lessons', title: 'Getting started' };
+    : { path: '/docs/first-patch', label: 'All lessons', title: 'Patching your first rack' };
 
   return html`
     ${Navigation()}
     <main class="first-patch-layout" data-aurora-transition-content>
       <header class="first-patch-lesson-header">
-        <a href="/docs">Getting started · Lesson ${index + 1} of ${firstPatchLessons.length}</a>
+        <a href="/docs/first-patch"
+          >Your first rack · Lesson ${index + 1} of ${firstPatchLessons.length}</a
+        >
         <h1>${meta.title}</h1>
       </header>
       ${renderComponentHost({ name: 'FirstPatchLesson', client: true }, FirstPatchLesson, { lesson, next, children: content })}
