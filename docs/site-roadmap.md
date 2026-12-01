@@ -86,26 +86,16 @@ search finds related material in both sections.
   JSON exports are available in the Workshop.
 - [x] **Getting started** — Once **Open in Workshop** is in, replace the
   instructions to download a module's JSON and open it by hand.
-- [ ] **Try it** — Offer a live panel beside the existing Workshop test rail for
-  modules the rail can exercise. Reuse its audio, pitch, LFO, and gate sources,
-  speaker output, and level meter. Let readers turn the module's controls and
-  drag patch cables directly between the rail and module jacks. Start audio on
-  request and stop it when the reader closes the bench or leaves the page.
-  For modules that need a larger rack or external gear, explain what setup to
-  use and link to the Workshop.
-- [ ] **Load example** — Give selected modules an example that prewires the
-  rail and sets useful starting values. Start with a filter sweep and an
-  LFO-modulated filter. Open examples that need several modules in the rack.
-  Reuse the same examples in the Docs recipes.
-- [ ] **Panel reference** — Highlight the matching jack or control when a
+- [ ] ~~**Try it**~~ — Rejected. A live panel and test rail on the detail page would
+  repeat what **Open in Workshop** already offers, at a high cost in complexity.
+- [ ] ~~**Load example**~~ — Rejected along with **Try it**, which it prewired.
+- [x] **Panel reference** — Highlight the matching jack or control when a
   reader hovers or focuses its reference entry. Keep the full name in the
   reference so abbreviated panel labels are easy to look up.
 
-**Done when** a reader can open a built-in as an editable Workshop copy, then
-try a filter on its detail page by patching the rail's saw output through it to
-the rail's speaker output or by loading an example. Focusing the filter's input
-in the reference highlights the correct jack. Once an external module is
-listed, its JSON imports successfully in the Workshop.
+**Done when** a reader can open a built-in as an editable Workshop copy, and
+focusing the filter's input in the reference highlights the correct jack. Once an
+external module is listed, its JSON imports successfully in the Workshop.
 
 ## 5. Document the Workshop and add patch recipes
 

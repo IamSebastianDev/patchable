@@ -4,6 +4,8 @@ import { formatValue } from '../shared/format-value.js';
 
 /** A part by name, what can be told from the spec, and what its maker says of it. */
 export type Part = {
+  /** The control it is on the panel. */
+  readonly id: string;
   readonly name: string;
   readonly about: string;
   readonly description?: string | undefined;
@@ -20,6 +22,7 @@ const range = (control: Of<'knob' | 'slider'>) => {
   const printed = (value: number) => formatValue(value, format);
 
   return {
+    id: control.id,
     name: named(control),
     about: `${printed(min)} to ${printed(max)}, starts at ${printed(initial)}`,
     description: control.description,
@@ -27,12 +30,14 @@ const range = (control: Of<'knob' | 'slider'>) => {
 };
 
 const options = (control: Of<'switch'>) => ({
+  id: control.id,
   name: named(control),
   about: (control.labels ?? control.options).join(', '),
   description: control.description,
 });
 
 const pressed = (control: Of<'button'>) => ({
+  id: control.id,
   name: named(control),
   about: control.mode === 'toggle' ? 'stays on when pressed' : 'on while held',
   description: control.description,
@@ -57,9 +62,9 @@ export const describeModule = (spec: ModuleSpec) => {
       const source = spec.controls.find(({ id }) => id === control.normal);
       const from = source?.kind === 'jack' ? `, from ${named(source)} while unpatched` : '';
 
-      return [
-        { name: named(control), about: `${carries}${from}`, description: control.description },
-      ];
+      const about = `${carries}${from}`;
+
+      return [{ id: control.id, name: named(control), about, description: control.description }];
     });
 
   return {

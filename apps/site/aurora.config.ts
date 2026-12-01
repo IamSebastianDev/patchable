@@ -147,6 +147,11 @@ export default defineConfig({
       client: false,
       component: () => import('./src/components/module-page.component'),
     },
+    {
+      name: 'PointOutParts',
+      client: true,
+      component: () => import('./src/catalog/point-out-parts.component'),
+    },
   ],
   // The workspace packages are read as they are built, as the rack's build does.
   vite: {

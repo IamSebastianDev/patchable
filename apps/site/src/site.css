@@ -206,24 +206,69 @@
   }
 }
 
-.site-module-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: clamp(1.25rem, 4cqi, 3rem);
+/* A ring around the part whose entry is being looked at. */
+.catalog-mark {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 999px;
+  outline: 3px solid var(--aurora-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--color-shade) 55%, transparent);
+  pointer-events: none;
+  opacity: 0;
 
-  & .site-panel-well {
-    flex: 1 1 18rem;
-    min-inline-size: 0;
+  &[data-shown] {
+    opacity: 1;
+  }
+}
+
+/*
+ * The panel stays in view beside the reference, so that a part can be found
+ * however far down its entry is. Where there is no room for both, it comes
+ * between the introduction and the reference, and scrolls with them.
+ */
+.site-module-page {
+  container-type: inline-size;
+}
+
+.site-module-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(1.25rem, 4cqi, 3rem);
+
+  & > .site-panel-well {
     padding: 1.1rem 0.65rem;
     border: 1px solid var(--aurora-border);
     border-radius: 0.7rem;
+    margin-block-start: 1.25rem;
+  }
+
+  & .site-module-parts {
+    min-inline-size: 0;
+  }
+}
+
+@container (inline-size >= 42rem) {
+  .site-module-detail {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 20rem);
+  }
+
+  .site-module-detail > * {
+    grid-column: 1;
+  }
+
+  .site-module-detail > .site-panel-well {
+    position: sticky;
+    inset-block-start: 5rem;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-block-start: 0;
   }
 }
 
 .site-module-intro {
   display: grid;
-  flex: 2 1 20rem;
   justify-items: start;
   align-content: start;
   gap: 0.95rem;
@@ -297,8 +342,17 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 1.5rem;
-    padding-block: 0.65rem;
+    padding: 0.65rem 0.5rem;
     border-block-start: 1px solid var(--aurora-border-subtle);
+
+    &:is(:hover, :focus) {
+      background: color-mix(in srgb, var(--aurora-accent) 8%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--aurora-accent);
+      outline-offset: -2px;
+    }
   }
 
   & dt {

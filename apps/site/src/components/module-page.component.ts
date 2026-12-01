@@ -28,8 +28,8 @@ export default () => {
         <h2>${title}</h2>
         <dl>
           ${parts.map(
-            ({ name, about, description }) => html`
-              <div class="site-module-part">
+            ({ id, name, about, description }) => html`
+              <div class="site-module-part" tabindex="0" data-ref="${id}">
                 <dt>${name}</dt>
                 <dd>
                   ${description ? html`<span>${description}</span>` : null}
@@ -50,8 +50,8 @@ export default () => {
   ].filter(Boolean);
 
   return html`
-    <article class="site-module-detail">
-      <div class="site-module-hero">
+    <div class="site-module-page">
+      <article class="site-module-detail">
         <header class="site-module-intro">
           <a class="site-module-back" href="${base}modules">← All modules</a>
           <h1>${spec.name}</h1>
@@ -70,11 +70,14 @@ export default () => {
           ${spec.description ? html`<p>${spec.description}</p>` : null}
           <a class="site-module-action" href="${workshop.href}">Open in Workshop</a>
         </header>
-        <div class="site-panel-well">${ModulePreview({ spec, most: 1, within: 240 })}</div>
-      </div>
-      <div class="site-module-parts">
-        ${section('Inputs', inputs)} ${section('Outputs', outputs)} ${section('Controls', controls)}
-      </div>
-    </article>
+        <div class="site-panel-well">
+          ${ModulePreview({ spec, most: 1, within: 240, marked: true })}
+        </div>
+        <div class="site-module-parts">
+          ${section('Inputs', inputs)} ${section('Outputs', outputs)}
+          ${section('Controls', controls)}
+        </div>
+      </article>
+    </div>
   `;
 };

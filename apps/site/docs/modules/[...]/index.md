@@ -5,3 +5,6 @@ loader: ./modules.loader.ts
 
 :::ModulePage
 :::
+
+:::PointOutParts
+:::
