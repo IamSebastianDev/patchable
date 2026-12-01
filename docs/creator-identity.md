@@ -316,6 +316,22 @@ one is passed over. March is a snake of eight hexagons, halved at both ends, tha
 lights as each of its two rows of eight plays. The sources are in
 `modules/src/organic-ambiance`.
 
+## Opus Machima
+
+Opus Machima's first module is [Iter Retis](opus-machima/iter-retis.md): machined
+aluminium, black caps, angular black ink around upright monospaced lettering,
+and colour reserved for its four channels. The `mono` label style uses bundled IBM Plex Mono.
+Its source is in `modules/src/opus-machima/`.
+
+Cinis-Acris follows it with three cascaded hard-clipping gain stages in 6 HP.
+Its staggered knobs on the right and outputs on the left follow an irregular black
+zigzag, with tapered ends and shared stage labels in IBM Plex Mono. Each stage has
+its own output; patching one leaves the cascade connected. A bypass beside the
+input copies the dry signal without gain or clipping. Drive I, II and III span
+0.1–10, 0.1–20 and 0.1–40 times gain, each starting at 2. Lamps opposite the knobs
+are green, amber and red respectively. Fed directly from each shaper's output,
+they show that stage's signal level.
+
 ## A suggested order
 
 1. Fill in the table at the top.
@@ -335,10 +351,8 @@ lights as each of its two rows of eight plays. The sources are in
 2. Give its parts names and descriptions with `withParts`.
 3. Everything listed there is checked to build. Add a test of its own in
    `modules/test/standard/` for what it does.
-4. A new or removed module changes the count in
-   `ui/test/workshop/catalog.test.ts`.
-5. `npm run check`.
-6. Look at it on the Modules page, and in a rack beside its siblings, powered and
+4. `npm run check`.
+5. Look at it on the Modules page, and in a rack beside its siblings, powered and
    not.
 
 Renaming a built-in removes it from saved racks and patches, since they know it by

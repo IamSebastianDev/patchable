@@ -12,7 +12,7 @@ type ButtonProps = ButtonHandling & {
   readonly shape: Grain<'round' | 'square' | undefined>;
   /** Across, in panel pixels, where not as its shape comes. */
   readonly size: Grain<number | undefined>;
-  /** A light inside it, which makes its cap clear. */
+  /** Light that shines through its cap. */
   readonly lamp?: Lamp | undefined;
 };
 

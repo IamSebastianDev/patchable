@@ -88,8 +88,8 @@ const geometry = v.pipe(
   v.regex(/^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]*$/, 'A line is a path of SVG commands and numbers.'),
 );
 
-/** The id of the LED that shines from inside a part. */
-const lamp = v.optional(IdSchema);
+/** One lamp, or several colours of light behind the same cap. */
+const lamp = v.optional(v.union([IdSchema, v.pipe(v.array(IdSchema), v.minLength(1))]));
 
 /**
  * Objects are strict throughout the format: a misspelled field from a person or

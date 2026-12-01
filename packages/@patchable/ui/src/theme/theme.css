@@ -11,6 +11,8 @@
 @import '@fontsource/caveat/latin-400.css';
 /* A thin geometric face, for lettering that is to be fine. */
 @import '@fontsource/poiret-one/latin-400.css';
+/* Upright, monospaced lettering for instrument panels. */
+@import '@fontsource/ibm-plex-mono/latin-400.css';
 @import './colors.css';
 @import './screws.css';
 @import './finishes/machined.css';
@@ -32,6 +34,7 @@
   --font-marker: 'Permanent Marker', cursive;
   --font-biro: 'Caveat', cursive;
   --font-deco: 'Poiret One', var(--font-rack);
+  --font-panel-mono: 'IBM Plex Mono', var(--font-rack);
 
   /* Masking tape and what is written on it, a label maker's strip, a sticker's edge. */
   --color-tape: #e6d6a8;

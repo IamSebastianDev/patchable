@@ -31,7 +31,7 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
   const host: ControlHost = {
     ...designHost,
     // As the module is when the panel is drawn: lit, so that its colour is seen.
-    ...lampsOf(toSpec(model), () => grain(1)),
+    ...lampsOf({ spec: toSpec(model), glow: () => grain(1) }),
     ...stencilsOf({ model, layout, glow: designHost.glow }),
     view: (display) =>
       derived(combined([model.wires]), ([wires]) => {

@@ -59,6 +59,10 @@
   --cap: #5d6b3a;
 }
 
+[data-cap='sage'] {
+  --cap: #9aa58d;
+}
+
 [data-cap='teal'] {
   --cap: #1f6f6c;
 }
