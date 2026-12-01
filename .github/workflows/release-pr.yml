@@ -1,0 +1,77 @@
+name: Release PR
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release-pr-main
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci
+
+      - name: Read the application release plan
+        run: npm run changeset -- status --output="$RUNNER_TEMP/release-plan.json"
+
+      - name: Check for pending application changes
+        id: plan
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { readFileSync } = await import('node:fs');
+            const plan = JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/release-plan.json`, 'utf8'));
+            core.setOutput('pending', plan.releases.length > 0);
+
+      # An App token lets the generated PR trigger ordinary PR checks as well.
+      - uses: actions/create-github-app-token@v3
+        if: steps.plan.outputs.pending == 'true' && vars.RELEASE_APP_ID != ''
+        id: app-token
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # Versioning only: no publishing command, npm token, or package tags.
+      - uses: changesets/action/version@v2
+        if: steps.plan.outputs.pending == 'true'
+        id: version
+        with:
+          github-token: ${{ steps.app-token.outputs.token || github.token }}
+          script: npm run version:apps
+          commit-message: 'chore: release Patchable'
+          pr-title: 'chore: release Patchable'
+
+      - name: Describe application delivery in the Release PR
+        if: steps.version.outputs.pr-number != ''
+        uses: actions/github-script@v9
+        env:
+          RELEASE_PR: ${{ steps.version.outputs.pr-number }}
+        with:
+          github-token: ${{ steps.app-token.outputs.token || github.token }}
+          script: |
+            const pull_number = Number(process.env.RELEASE_PR);
+            const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number });
+            const notes = pr.body.slice(pr.body.indexOf('# Releases'));
+            const guide = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/blob/main/docs/releasing.md`;
+            const body = `Merge this Release PR when ready to ship. The Release workflow checks its merge commit, creates one product tag and GitHub release, and deploys Studio and the site to Cloudflare. No workspace packages are published. See [Releasing](${guide}) for rollout and retry instructions.\n\n${notes}`;
+            await github.rest.pulls.update({ ...context.repo, pull_number, body });
