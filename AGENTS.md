@@ -6,6 +6,8 @@ Patchable is free, open source, flexible, extendible and beautiful. Weigh every 
 
 These apply to all code in this repository, including tests and configuration.
 
+Don't format by hand or run a formatter yourself: the git hooks format what is committed.
+
 ## Organization
 
 - Group by domain first. Keep the code for a domain together. Within that domain, group by concern where it helps navigation.
