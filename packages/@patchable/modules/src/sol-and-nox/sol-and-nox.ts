@@ -1,7 +1,9 @@
-import type { Control, ModuleSpec } from '@patchable/spec';
+import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../parts/with-parts.js';
 import { controlCode } from './control-code.js';
 import { coreCode } from './core-code.js';
+import { lightsCode } from './lights-code.js';
+import { panel } from './panel.js';
 
 const parts: PartTexts = {
   pitch_a: [
@@ -47,71 +49,7 @@ const parts: PartTexts = {
 
 const oscillators = ['a', 'b'] as const;
 const waves = ['ramp', 'pulse', 'sub'] as const;
-const modes = ['Chorus', 'PWM', 'FM', 'Sync'];
-
-type KnobPlace = {
-  readonly id: string;
-  readonly text: string;
-  readonly x: number;
-  readonly y: number;
-  readonly size?: number;
-  readonly default?: number;
-};
-
-/*
- * A plain layout to play it by, until it has a panel of its own: Sol on the left,
- * Nox mirrored on the right, what they share in the middle.
- */
-const knobs: readonly KnobPlace[] = [
-  { id: 'pitch_a', text: 'Sol', x: 45, y: 66, size: 48 },
-  { id: 'lfo', text: 'LFO', x: 165, y: 66 },
-  { id: 'pitch_b', text: 'Nox', x: 285, y: 66, size: 48 },
-  { id: 'width_a', text: 'Width', x: 45, y: 128 },
-  { id: 'width_b', text: 'Width', x: 285, y: 128 },
-  { id: 'mix_a_ramp', text: 'Ramp', x: 30, y: 180 },
-  { id: 'mix_a_pulse', text: 'Pulse', x: 75, y: 180, default: 0 },
-  { id: 'mix_a_sub', text: 'Sub', x: 120, y: 180, default: 0 },
-  { id: 'blend', text: 'Mix', x: 165, y: 180 },
-  { id: 'mix_b_sub', text: 'Sub', x: 210, y: 180, default: 0 },
-  { id: 'mix_b_pulse', text: 'Pulse', x: 255, y: 180, default: 0 },
-  { id: 'mix_b_ramp', text: 'Ramp', x: 300, y: 180 },
-];
-
-const jacks = [
-  { id: 'width_cv_a', text: 'Width', dir: 'in', x: 30, y: 278 },
-  { id: 'width_cv_b', text: 'Width', dir: 'in', x: 300, y: 278 },
-  { id: 'voct_a', text: 'V/Oct', dir: 'in', x: 30, y: 331 },
-  { id: 'out_a', text: 'Sol', dir: 'out', x: 98, y: 331 },
-  { id: 'mix', text: 'Mix', dir: 'out', x: 165, y: 331 },
-  { id: 'out_b', text: 'Nox', dir: 'out', x: 232, y: 331 },
-  { id: 'voct_b', text: 'V/Oct', dir: 'in', x: 300, y: 331 },
-] as const;
-
-const panel: Control[] = [
-  { kind: 'label', id: 'title', text: 'Sol and Nox', x: 165, y: 16, size: 14 },
-  ...knobs.flatMap(({ id, text, x, y, size = 24, default: start = 0.5 }): Control[] => [
-    { kind: 'knob', id, x, y, size, min: 0, max: 1, default: start },
-    { kind: 'label', id: `${id}_name`, text, x, y: y + size / 2 + 10, size: 7 },
-  ]),
-  { kind: 'button', id: 'mode', x: 145, y: 128, size: 20, shape: 'square' },
-  { kind: 'label', id: 'mode_name', text: 'Mode', x: 145, y: 150, size: 7 },
-  { kind: 'button', id: 'tweak', x: 185, y: 128, size: 20, shape: 'square' },
-  { kind: 'label', id: 'tweak_name', text: 'Layer', x: 185, y: 150, size: 7 },
-  { kind: 'led', id: 'layer_1', x: 178, y: 107, size: 8, color: 'moss', essential: true },
-  { kind: 'led', id: 'layer_2', x: 192, y: 107, size: 8, color: 'signal', essential: true },
-  ...modes.flatMap((text, index): Control[] => {
-    const x = 105 + index * 40;
-
-    return [
-      { kind: 'led', id: `mode_${index + 1}`, x, y: 222, essential: true },
-      { kind: 'label', id: `mode_${index + 1}_name`, text, x, y: 236, size: 7 },
-    ];
-  }),
-  ...jacks.flatMap(({ id, text, dir, x, y }): Control[] => [
-    { kind: 'jack', id, dir, x, y },
-    { kind: 'label', id: `${id}_name`, text, x, y: y + 23, size: 7, plate: dir === 'out' },
-  ]),
-];
+const modes = ['chorus', 'pwm', 'fm', 'sync'];
 
 /** Two oscillators in the manner of the Juno, the second one leaning on the first. */
 export const solAndNox: ModuleSpec = withParts(parts)({
@@ -121,8 +59,9 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     'Two Juno style oscillators with ramp, pulse and sub, chorus, PWM, FM and hard sync. Adapted from Castor & Pollux by Winterbloom.',
   category: 'Sources',
   tags: ['vco', 'oscillator', 'dco', 'juno', 'sync', 'castor', 'pollux'],
-  hp: 22,
-  color: 'graphite',
+  hp: 16,
+  color: 'coal',
+  finish: 'moulded',
   controls: panel,
   nodes: [
     { id: 'brain', type: 'firmware', code: controlCode },
@@ -134,6 +73,7 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     ),
     { id: 'layers', type: 'chooser', params: { count: 2 } },
     { id: 'fade', type: 'crossfade' },
+    { id: 'lights', type: 'firmware', code: lightsCode },
   ],
   wires: [
     ['voct_a', 'brain.in1'],
@@ -172,5 +112,18 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     ),
     ['blend', 'fade.mix'],
     ['fade.out', 'mix'],
+
+    // Each mode lights a shape of its own behind the panel.
+    ...modes.map((mode, index): [string, string] => [`modes.lamp${index + 1}`, `decal_${mode}`]),
+
+    // And the sky behind it all moves with what is played.
+    ['core_a.out1', 'lights.in1'],
+    ['core_b.out1', 'lights.in2'],
+    ['brain.out2', 'lights.in3'],
+    ['brain.out4', 'lights.in4'],
+    ['brain.out1', 'lights.in5'],
+    ['lights.out1', 'sky_beat'],
+    ['lights.out2', 'sky_wobble'],
+    ['lights.out3', 'sky_note'],
   ],
 });
