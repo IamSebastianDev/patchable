@@ -316,6 +316,13 @@ one is passed over. March is a snake of eight hexagons, halved at both ends, tha
 lights as each of its two rows of eight plays. The sources are in
 `modules/src/organic-ambiance`.
 
+## Opus Machima
+
+Opus Machima's first module is [Iter Retis](opus-machima/iter-retis.md): machined
+aluminium, black caps, angular black ink around upright monospaced lettering,
+and colour reserved for its four channels. The `mono` label style uses bundled IBM Plex Mono.
+Its source is in `modules/src/opus-machima/`.
+
 ## A suggested order
 
 1. Fill in the table at the top.

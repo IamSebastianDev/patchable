@@ -1,6 +1,7 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
 import { sequencer8x } from '../one-u/sequencer-8x.js';
+import { iterRetis } from '../opus-machima/iter-retis.js';
 import { wednesdayRedux } from '../wednesday-redux/wednesday-redux.js';
 import { oneUMult } from '../one-u/one-u-mult.js';
 import { oneUAtt } from '../one-u/one-u-att.js';
@@ -13,6 +14,7 @@ import { grundtonClock } from '../grundton/grundton-clock.js';
 import { grundtonLogic } from '../grundton/grundton-logic.js';
 import { grundtonComparator } from '../grundton/grundton-comparator.js';
 import { grundtonBurst } from '../grundton/grundton-burst.js';
+import { solAndNox } from '../sol-and-nox/sol-and-nox.js';
 import { chimes } from './chimes.js';
 import { pebbles } from './pebbles.js';
 import { mists } from './mists.js';
@@ -57,11 +59,13 @@ export const standardModules: readonly ModuleSpec[] = [
   ioMidi,
   grundtonOscillator,
   weaves,
+  solAndNox,
   baaah,
   ioCode,
   grundtonSequencer,
   wednesdayRedux,
   sequencer8x,
+  iterRetis,
   split,
   march,
   grundtonClock,

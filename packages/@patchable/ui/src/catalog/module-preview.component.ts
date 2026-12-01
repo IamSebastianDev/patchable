@@ -38,7 +38,7 @@ export const ModulePreview = (props: ModulePreviewProps) => {
   // What is wired to a display says what it shows: a node's end has a port in it.
   const host: ControlHost = {
     ...previewHost,
-    ...lampsOf(spec, () => grain(0)),
+    ...lampsOf({ spec, glow: () => grain(0) }),
     ...stencilsOf({ model, layout, glow: previewHost.glow }),
     view: ({ id }) => {
       const [from] = spec.wires.find(([, to]) => to === id()) ?? [];

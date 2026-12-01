@@ -121,6 +121,15 @@
   --color-glow: #2affd0;
 }
 
+[data-color='sage'] {
+  --color-panel: #9aa58d;
+  --color-panel-ink: #1c241d;
+  --color-plate: #263029;
+  --color-plate-ink: #e8eee1;
+  --color-art: #6a775e;
+  --color-glow: #b6cba8;
+}
+
 [data-color='cobalt'] {
   --color-panel: #28509c;
   --color-panel-ink: #eaf0fb;

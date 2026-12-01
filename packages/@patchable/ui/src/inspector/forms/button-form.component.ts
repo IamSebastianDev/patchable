@@ -3,7 +3,7 @@ import { LightRow } from '../rows/light-row.component.js';
 import { NumberRow } from '../rows/number-row.component.js';
 import { html } from '@grainular/nord';
 import { PickRow } from '../rows/pick-row.component.js';
-import { TextRow } from '../rows/text-row.component.js';
+import { LampRow } from '../rows/lamp-row.component.js';
 import type { ControlFormProps } from './control-form-props.js';
 
 /** The empty choice is momentary, which a button is anyway. */
@@ -15,5 +15,5 @@ export const ButtonForm = ({
   ${PickRow({ name: 'shape', value: shape, options: ['', 'square'], empty: 'round' })}
   ${NumberRow({ name: 'size', value: size, placeholder: 32 })}
   ${LightRow({ value: color, of: model.color })} ${CapRow({ value: cap, of: model.color })}
-  ${TextRow({ name: 'lamp', value: lamp })}
+  ${LampRow({ value: lamp })}
 `;

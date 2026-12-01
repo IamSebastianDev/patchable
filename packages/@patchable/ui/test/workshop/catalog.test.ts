@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(54);
+  expect(panels).toHaveLength(56);
   const titled = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="IO Code"]'),
   )!;
@@ -70,14 +70,18 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   await asked(workshop);
 
   search('oscillator');
-  await expect.poll(() => names()).toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Weaves']);
+  await expect
+    .poll(() => names())
+    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Sol and Nox', 'Weaves']);
   view('category');
   await expect
     .poll(() => inCategory('Sources'))
-    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Weaves']);
+    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Sol and Nox', 'Weaves']);
   expect(inCategory('Modulation')).toEqual([]);
   chip('category', 'Sources').click();
-  await expect.poll(() => names()).toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Weaves']);
+  await expect
+    .poll(() => names())
+    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Sol and Nox', 'Weaves']);
   view('custom');
   await expect.poll(() => names()).toEqual(['Mine']);
   view('name');
@@ -96,7 +100,9 @@ test('finds modules by their tags', async () => {
   search('vca');
   await expect.poll(() => names()).toEqual(['Grundton Amp', 'Mists']);
   search('vco');
-  await expect.poll(() => names()).toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Weaves']);
+  await expect
+    .poll(() => names())
+    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Sol and Nox', 'Weaves']);
   search('xnor');
   await expect.poll(() => names()).toEqual(['Grundton Logic']);
   search('level detector');

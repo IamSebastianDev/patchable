@@ -71,6 +71,11 @@
   letter-spacing: 0.04em;
 }
 
+/* Upright monospace lettering, with enough air for small control captions. */
+.label.label[data-style='mono'] {
+  @apply font-panel-mono tracking-normal normal-case;
+}
+
 /*
  * Written straight on the panel, as hand drawn artwork is. Twice the class, as
  * above.
