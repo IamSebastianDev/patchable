@@ -1,64 +1,89 @@
 name: Release
 
+# Every push to main either collects pending changesets into the Release PR, or,
+# once that PR is merged and nothing is pending, ships the version it set.
 on:
-  pull_request:
+  push:
     branches: [main]
-    types: [closed]
-  workflow_dispatch:
-    inputs:
-      release_pr:
-        description: Merged Release PR number to retry (uses its original merge commit)
-        required: true
-        type: string
 
 permissions: {}
 
-# Keep both applications together even when another release or retry is requested.
 concurrency:
-  group: production-release
+  group: release
   cancel-in-progress: false
 
 jobs:
-  prepare:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.merged == true &&
-       github.event.pull_request.head.ref == 'changeset-release/main' &&
-       github.event.pull_request.head.repo.full_name == github.repository)
+  version:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 10
     permissions:
-      contents: read
-      pull-requests: read
+      contents: write
+      pull-requests: write
     outputs:
-      commit: ${{ steps.candidate.outputs.commit }}
-      tag: ${{ steps.release.outputs.tag }}
+      unreleased: ${{ steps.plan.outputs.unreleased }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
-          persist-credentials: false
-
-      - name: Resolve the merged Release PR
-        id: candidate
-        uses: actions/github-script@v9
-        env:
-          RELEASE_PR: ${{ inputs.release_pr || github.event.pull_request.number }}
-        with:
-          script: |
-            const { releaseCommit } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release/release-commit.mjs`);
-            const { data: pullRequest } = await github.rest.pulls.get({
-              ...context.repo,
-              pull_number: Number(process.env.RELEASE_PR),
-            });
-            const repository = `${context.repo.owner}/${context.repo.repo}`;
-            core.setOutput('commit', releaseCommit({ pullRequest, repository }));
-
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ steps.candidate.outputs.commit }}
           persist-credentials: false
           fetch-depth: 0
+
+      # A version without a GitHub release has not shipped yet. Listing, rather than
+      # viewing one release, keeps an API error from looking like a missing release.
+      - name: Decide between versioning and releasing
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=false
+          if [ -n "$(find .changeset -name '*.md' ! -name README.md)" ]; then pending=true; fi
+          version=$(node -p "require('./apps/studio/package.json').version")
+          released=$(gh release list --limit 1000 --json tagName --jq "any(.[]; .tagName == \"v$version\")")
+
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+          if [ "$pending" = false ] && [ "$released" = false ]; then
+            echo "unreleased=v$version" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.plan.outputs.pending == 'true'
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci
+        if: steps.plan.outputs.pending == 'true'
+
+      # An App token lets the generated PR trigger ordinary PR checks as well.
+      - uses: actions/create-github-app-token@v3
+        if: steps.plan.outputs.pending == 'true' && vars.RELEASE_APP_ID != ''
+        id: app-token
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: changesets/action/version@v2
+        if: steps.plan.outputs.pending == 'true'
+        with:
+          github-token: ${{ steps.app-token.outputs.token || github.token }}
+          script: npm run version:apps
+          commit-message: 'chore: release Patchable'
+          pr-title: 'chore: release Patchable'
+
+  release:
+    needs: version
+    if: needs.version.outputs.unreleased != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    environment:
+      name: production
+      url: https://rack.patchable.cv
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
@@ -67,113 +92,28 @@ jobs:
 
       - run: npm ci
 
-      - name: Read the version and bundled release notes
-        id: release
-        run: node scripts/release/prepare-release.mjs
-
-      - name: Check and build the exact release commit
-        run: npm run check
+      - run: npm run check
         env:
-          BUILD_COMMIT: ${{ steps.candidate.outputs.commit }}
+          BUILD_COMMIT: ${{ github.sha }}
 
-      - uses: actions/upload-artifact@v7
-        with:
-          name: studio-${{ steps.candidate.outputs.commit }}
-          path: apps/studio/dist
-          if-no-files-found: error
-          include-hidden-files: true
-          overwrite: true
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: site-${{ steps.candidate.outputs.commit }}
-          path: apps/site/dist
-          if-no-files-found: error
-          include-hidden-files: true
-          overwrite: true
-
-      - name: Require Cloudflare rollout to be complete
-        env:
-          AUTOMATIC_DEPLOYMENTS_DISABLED: ${{ vars.CLOUDFLARE_AUTOMATIC_DEPLOYMENTS_DISABLED }}
-        run: |
-          if [ "$AUTOMATIC_DEPLOYMENTS_DISABLED" != "true" ]; then
-            echo '::error::Disable automatic production deployments for both Cloudflare projects, then set CLOUDFLARE_AUTOMATIC_DEPLOYMENTS_DISABLED=true. See docs/releasing.md.'
-            exit 1
-          fi
-
-  publish:
-    needs: prepare
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.prepare.outputs.commit }}
-          persist-credentials: false
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-
-      - run: node scripts/release/prepare-release.mjs
-
-      - name: Create or reuse the product tag and GitHub release
-        uses: actions/github-script@v9
-        env:
-          RELEASE_COMMIT: ${{ needs.prepare.outputs.commit }}
-          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
-        with:
-          script: |
-            const { readFileSync } = await import('node:fs');
-            const { publishRelease } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release/publish-release.mjs`);
-            await publishRelease({
-              github,
-              repository: context.repo,
-              commit: process.env.RELEASE_COMMIT,
-              tag: process.env.RELEASE_TAG,
-              notes: readFileSync('.release-notes.md', 'utf8'),
-            });
-
-  deploy:
-    needs: [prepare, publish]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    environment:
-      name: production
-      url: ${{ matrix.url }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - app: studio
-            url: https://rack.patchable.cv
-          - app: site
-            url: https://patchable.cv
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.prepare.outputs.commit }}
-          persist-credentials: false
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-
-      - run: npm ci
-
-      - uses: actions/download-artifact@v8
-        with:
-          name: ${{ matrix.app }}-${{ needs.prepare.outputs.commit }}
-          path: apps/${{ matrix.app }}/dist
-
-      - name: Deploy the checked application build
-        working-directory: apps/${{ matrix.app }}
-        run: npm exec --no -- wrangler deploy
+      - name: Deploy Studio and the site
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          for app in studio site; do
+            (cd "apps/$app" && npm exec --no -- wrangler deploy)
+          done
+
+      # Last, so a failed deployment stays unreleased and re-running the job retries it.
+      # The fixed group gives Studio's changelog the shared version; generated notes
+      # add the merged PRs, including any that only touched the site.
+      - name: Tag and publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.unreleased }}
+        run: |
+          awk -v heading="## ${TAG#v}" '$0 == heading { found = 1; next } /^## / { found = 0 } found' \
+            apps/studio/CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Patchable $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes

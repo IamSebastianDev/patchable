@@ -6,5 +6,5 @@ your change. The applications always receive the same version.
 
 Shared package changes are described against the affected applications, not the
 private library packages. See [Contributing](../CONTRIBUTING.md) for examples and
-[Releasing](../docs/releasing.md) for the initial version, bump policy, automation,
-and Cloudflare rollout.
+[Releasing](../docs/releasing.md) for the bump policy, automation,
+and Cloudflare setup.
