@@ -78,7 +78,7 @@ await test('prepares notes from the versioned commit and rejects a later feature
   const prepare = () =>
     execFileSync(process.execPath, [resolve('scripts/release/prepare-release.mjs')], {
       cwd: project.directory,
-      env: { ...process.env, GITHUB_OUTPUT: join(project.directory, '.release-output') },
+      env: { ...project.environment, GITHUB_OUTPUT: join(project.directory, '.release-output') },
       stdio: 'pipe',
     });
   prepare();

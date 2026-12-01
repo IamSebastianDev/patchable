@@ -13,6 +13,11 @@ import { dirname, join, resolve } from 'node:path';
 
 /** A real workspace and Git history, without the application's dependencies or builds. */
 export const releaseProject = (context) => {
+  // Git hooks export repository locations. Child Git and Changesets commands must
+  // discover the fixture's repository instead of inheriting the caller's one.
+  const environment = Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_')),
+  );
   const directory = mkdtempSync(join(tmpdir(), 'patchable-release-'));
   context.after(() => rmSync(directory, { recursive: true, force: true }));
 
@@ -23,7 +28,12 @@ export const releaseProject = (context) => {
   const read = (path) => readFileSync(join(directory, path), 'utf8');
   const json = (path) => JSON.parse(read(path));
   const run = (command, args) =>
-    execFileSync(command, args, { cwd: directory, encoding: 'utf8', stdio: 'pipe' });
+    execFileSync(command, args, {
+      cwd: directory,
+      env: environment,
+      encoding: 'utf8',
+      stdio: 'pipe',
+    });
 
   const { workspaces, packageManager } = JSON.parse(readFileSync('package.json', 'utf8'));
   write(
@@ -56,5 +66,5 @@ export const releaseProject = (context) => {
   const version = () =>
     run(process.execPath, [resolve('node_modules/@changesets/cli/bin.js'), 'version']);
 
-  return { directory, paths, write, read, json, run, version };
+  return { directory, environment, paths, write, read, json, run, version };
 };
