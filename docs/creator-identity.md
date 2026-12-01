@@ -228,6 +228,12 @@ The comparison is per sample in module firmware, with no stored gate state, so
 powering on compares the current inputs again. Adjustable hysteresis is deferred.
 Gate and Inverse sit above the rule; the inputs and their names share Logic's row.
 
+Grundton Burst keeps the plain 4 HP panel: Count and Rate above Width and a square
+Hit pad, Pulse and Active above the rule, Trigger/Reset at 278, and Count/Rate CV
+at 331. It turns one trigger into 1–16 pulses; Count 1 is a single pulse.
+[Its timing contract](grundton/burst.md) defines retriggering, reset, sampled
+settings, pulse separation and what is restored with a patch.
+
 Most Grundton modules are to stay basic: one job and few knobs.
 
 Besides them there are blank panels of 4, 6 and 8 HP, printed plain, which take no
