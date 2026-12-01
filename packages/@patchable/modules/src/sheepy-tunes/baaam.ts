@@ -25,12 +25,20 @@ const { felt, jack, decal } = sheepy;
 /** A ring around every jack. */
 const rings = [
   [22, 52],
-  [22, 301],
-  [60, 301],
-  [98, 301],
-  [22, 346],
-  [98, 346],
-].map(([x, y], index) => decal(`ring${index + 1}`, x!, y!, { shape: 'ring', size: 28 }));
+  [22, 296],
+  [60, 296],
+  [98, 296],
+  [22, 334],
+  [98, 334],
+].map(([x, y], index) => decal(`ring${index + 1}`, x!, y!, { shape: 'ring', size: 30 }));
+
+/** The cog behind a small knob, or behind the output. */
+const mug = (id: string, x: number, y: number, size: number) =>
+  decal(id, x, y, { shape: 'mug', size });
+
+/** A thick chalk path that ties parts together. */
+const path = (id: string, x: number, y: number, width: number) =>
+  decal(id, x, y, { shape: 'bar', size: width, height: 22 });
 
 /** A kick drum, after the Kickall by Befaco, and the ram that plays it. */
 export const baaam: ModuleSpec = withParts(parts)({
@@ -47,9 +55,17 @@ export const baaam: ModuleSpec = withParts(parts)({
     // The artwork first, which the hardware stands on.
     ...baaamRam,
     ...rings,
-    decal('burst', 98, 346, { shape: 'burst', size: 32, sticker: true }),
+    mug('tune_gear', 30, 208, 37),
+    mug('sweep_gear', 22, 256, 30),
+    mug('time_gear', 66, 256, 30),
+    mug('kick_gear', 98, 334, 36),
+    path('trig_path', 42, 52, 40),
+    path('cv_path', 60, 296, 76),
+    path('out_path', 60, 334, 76),
     sheep({ id: 'sheep1', x: 66, y: 205, size: 0.9, turn: -12, face: 'dead' }),
     sheep({ id: 'sheep2', x: 44, y: 256, size: 0.7, turn: 14, face: 'dizzy', cheeky: true }),
+    sheep({ id: 'sheep3', x: 11, y: 29, size: 0.75, turn: -18, face: 'asleep' }),
+    sheep({ id: 'sheep4', x: 109, y: 28, size: 0.7, turn: 24, face: 'wink' }),
 
     {
       kind: 'knob',
@@ -118,20 +134,20 @@ export const baaam: ModuleSpec = withParts(parts)({
     { kind: 'led', id: 'lamp', x: 98, y: 52, color: 'signal' },
 
     jack('trig_in', 'in', 22, 52),
-    jack('tune_in', 'in', 22, 301),
-    jack('shape_in', 'in', 60, 301),
-    jack('decay_in', 'in', 98, 301),
-    jack('gain_in', 'in', 22, 346),
-    jack('kick_out', 'out', 98, 346),
+    jack('tune_in', 'in', 22, 296),
+    jack('shape_in', 'in', 60, 296),
+    jack('decay_in', 'in', 98, 296),
+    jack('gain_in', 'in', 22, 334),
+    jack('kick_out', 'out', 98, 334),
 
     {
       kind: 'label',
       id: 'title',
       x: 60,
-      y: 17,
-      text: 'BÄÄÄM',
-      size: 14,
-      color: 'signal',
+      y: 12.5,
+      text: 'BÄÄÄM KICK',
+      size: 9,
+      color: 'graphite',
       style: 'marker',
     },
     felt('trig_name', 'Trig', 22, 74, 5),
@@ -141,17 +157,17 @@ export const baaam: ModuleSpec = withParts(parts)({
     felt('sweep_name', 'Sweep', 22, 276, 5),
     felt('time_name', 'Time', 66, 276, 5),
     felt('decay_name', 'Decay', 98, 279, 5),
-    felt('tune_in_name', 'V/Oct', 22, 320, 5),
-    felt('shape_in_name', 'Shape', 60, 320, 5),
-    felt('decay_in_name', 'Decay', 98, 320, 5),
-    felt('gain_name', 'Gain', 22, 366, 5),
-    felt('kick_name', 'Kick', 98, 368, 5),
+    felt('tune_in_name', 'V/Oct', 22, 314, 5),
+    felt('shape_in_name', 'Shape', 60, 314, 5),
+    felt('decay_in_name', 'Decay', 98, 314, 5),
+    felt('gain_name', 'Gain', 22, 353, 5),
+    felt('kick_name', 'Kick', 98, 356, 5),
     {
       kind: 'label',
       id: 'maker',
       x: 60,
-      y: 348,
-      text: 'Sheepy',
+      y: 366,
+      text: 'A Sheepy Kick',
       size: 7,
       color: 'signal',
       style: 'marker',
