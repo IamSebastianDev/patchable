@@ -46,6 +46,8 @@ import { tnySwitch } from '../tny/tny-switch.js';
 import { tnyRnd } from '../tny/tny-rnd.js';
 import { baaah } from '../sheepy-tunes/baaah.js';
 import { baaam } from '../sheepy-tunes/baaam.js';
+import { baaamSnr } from '../sheepy-tunes/baaam-snr.js';
+import { baaamTss } from '../sheepy-tunes/baaam-tss.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
@@ -66,6 +68,8 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonSampler,
   grundtonDrum,
   baaam,
+  baaamSnr,
+  baaamTss,
   grundtonFilter,
   wakes,
   grundtonEnvelope,
