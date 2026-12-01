@@ -69,15 +69,52 @@ section[data-finish='moulded'] {
   box-shadow: var(--contact-shadow);
 }
 
-/* A plain moulded cap, shining along one side. */
+/*
+ * A fader: a wide black slot with marks printed either side of it, and a chunky
+ * plastic cap with a hollow for the finger on each side of its line. The upright
+ * style, which says more, keeps its own.
+ */
+[data-finish='moulded'] .slider:not([data-style='upright']) {
+  --cap-height: 20px;
+
+  & .slider-track::before {
+    width: 6px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-light) 25%, transparent);
+  }
+
+  /* Nine marks, from where the middle of the cap stops to where it stops. */
+  & .slider-track::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(var(--cap-height) / 2);
+    inset-inline: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      currentColor 0 1px,
+      transparent 1px calc((100% - 1px) / 8)
+    );
+    /* Only at the sides, clear of the slot. */
+    mask: linear-gradient(90deg, var(--color-shade) 5px, transparent 0 17px, var(--color-shade) 0);
+  }
+}
+
 [data-finish='moulded'] .slider-cap {
+  z-index: 1;
+  inset-inline: 1px;
+  border-radius: 3px;
   background: linear-gradient(
     var(--color-knob-highlight),
-    var(--color-knob) 35%,
-    var(--color-knob) 70%,
+    var(--color-knob) 12%,
+    var(--color-knob-edge) 38%,
+    var(--color-knob) 50%,
+    var(--color-knob-edge) 62%,
+    var(--color-knob) 88%,
     var(--color-knob-edge)
   );
-  box-shadow: 1px 3px 4px color-mix(in srgb, var(--color-shade) 45%, transparent);
+  box-shadow:
+    0 0 0 1px var(--color-knob-edge),
+    2px 4px 4px color-mix(in srgb, var(--color-shade) 55%, transparent);
 }
 
 /* A plastic collar, and a glossy dome in it. */
