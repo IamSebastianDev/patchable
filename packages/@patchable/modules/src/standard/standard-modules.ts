@@ -2,6 +2,7 @@ import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from '../grundton/grundton-envelope.js';
 import { sequencer8x } from '../one-u/sequencer-8x.js';
 import { iterRetis } from '../opus-machima/iter-retis.js';
+import { cinisAcris } from '../opus-machima/cinis-acris.js';
 import { wednesdayRedux } from '../wednesday-redux/wednesday-redux.js';
 import { oneUMult } from '../one-u/one-u-mult.js';
 import { oneUAtt } from '../one-u/one-u-att.js';
@@ -88,6 +89,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonComparator,
   grundtonDelay,
   grundtonReverb,
+  cinisAcris,
   chimes,
   pebbles,
   mists,
