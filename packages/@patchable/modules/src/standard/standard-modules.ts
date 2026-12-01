@@ -13,6 +13,7 @@ import { grundtonClock } from '../grundton/grundton-clock.js';
 import { grundtonLogic } from '../grundton/grundton-logic.js';
 import { grundtonComparator } from '../grundton/grundton-comparator.js';
 import { grundtonBurst } from '../grundton/grundton-burst.js';
+import { solAndNox } from '../sol-and-nox/sol-and-nox.js';
 import { chimes } from './chimes.js';
 import { pebbles } from './pebbles.js';
 import { mists } from './mists.js';
@@ -57,6 +58,7 @@ export const standardModules: readonly ModuleSpec[] = [
   ioMidi,
   grundtonOscillator,
   weaves,
+  solAndNox,
   baaah,
   ioCode,
   grundtonSequencer,
