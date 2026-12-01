@@ -4,6 +4,8 @@ import { html } from '@grainular/nord';
 import { DEFAULT_HP, ModuleSpecSchema } from '@patchable/spec';
 import { describeModule, ModulePreview } from '@patchable/ui';
 import * as v from 'valibot';
+import { filterSearch } from '../catalog/filter-search';
+import { noFilters } from '../catalog/module-filter-values';
 import { studioUrl } from '../studio-url';
 
 /** One module: its front, what it takes and gives, and the file to take away. */
@@ -40,8 +42,8 @@ export default () => {
       </section>
     `;
   };
+  const { creator } = spec;
   const metadata = [
-    spec.creator,
     spec.category || 'Uncategorized',
     `${spec.hp ?? DEFAULT_HP} HP`,
     (spec.height ?? '3u').toUpperCase(),
@@ -54,6 +56,15 @@ export default () => {
           <a class="site-module-back" href="${base}modules">← All modules</a>
           <h1>${spec.name}</h1>
           <ul class="site-module-meta">
+            ${
+              creator
+                ? html`<li>
+                    <a href="${base}modules${filterSearch({ ...noFilters, creator })}"
+                      >${creator}</a
+                    >
+                  </li>`
+                : null
+            }
             ${metadata.map((item) => html`<li>${item}</li>`)}
           </ul>
           ${spec.description ? html`<p>${spec.description}</p>` : null}

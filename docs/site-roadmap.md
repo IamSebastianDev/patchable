@@ -63,12 +63,12 @@ patch, and look up the jacks they used without leaving the site for instructions
 - [x] **Modules** — Make the existing sidebar search and category and height
   filters narrow the overview grid as well. Show the same match count in both
   views and provide a clear way back from zero results.
-- [ ] **Modules** — Add creator as a browse option using the creator metadata in
+- [x] **Modules** — Add creator as a browse option using the creator metadata in
   module specs. Link the creator on a detail page back to their modules.
 - [ ] **Modules** — Give each creator a page with a short introduction and a
   shelf generated from their modules. Let readers see a line such as Grundton,
   TNY, or IO Systems together.
-- [ ] **Modules** — Keep search and filter state in the overview URL so a filter
+- [x] **Modules** — Keep search and filter state in the overview URL so a filter
   can be shared and survives opening a detail page and going back.
 - [ ] **Modules and Docs** — Add site-wide search that returns module pages,
   guides, and recipes together. A search for “clock” should find clock modules,

@@ -1,6 +1,7 @@
 import type { ModuleIndexItem } from '../module-index';
 import { countLabel } from './count-label';
-import { type ModuleFilterValues, matchModules } from './match-modules';
+import { matchModules } from './match-modules';
+import type { ModuleFilterValues } from './module-filter-values';
 
 const hide = (selectors: string[]) =>
   selectors.length ? `${selectors.join(',\n')} { display: none !important; }` : '';

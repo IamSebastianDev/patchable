@@ -256,6 +256,11 @@
     background: var(--aurora-surface);
     font: 0.75rem / 1.35 var(--aurora-font-mono);
   }
+
+  & a {
+    color: var(--aurora-accent-text);
+    text-underline-offset: 0.18em;
+  }
 }
 
 .site-module-action {

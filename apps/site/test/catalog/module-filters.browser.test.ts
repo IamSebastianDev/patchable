@@ -15,6 +15,7 @@ const catalog = {
       slug: 'oscillator',
       name: 'Oscillator',
       category: 'Sound',
+      creator: 'Grundton',
       height: '3u',
       searchable: 'oscillator sound grundton 3u',
     },
@@ -22,19 +23,22 @@ const catalog = {
       slug: 'utility',
       name: 'Utility',
       category: 'Utility',
+      creator: 'TNY',
       height: '1u',
-      searchable: 'utility grundton 1u',
+      searchable: 'utility tny 1u',
     },
   ],
 };
 
 let dispose: (() => void) | undefined;
+const address = location.pathname;
 afterEach(() => {
   dispose?.();
+  history.replaceState(history.state, '', address);
   document.body.replaceChildren();
 });
 
-test('filters the static list and grid by stylesheet, and clears the native form', async () => {
+const render = async () => {
   const host = document.createElement('div');
   document.body.append(host);
   dispose = withPageData(
@@ -61,8 +65,13 @@ test('filters the static list and grid by stylesheet, and clears the native form
       ),
   );
   await vi.waitUntil(() => host.querySelector('input[type="search"]') !== null);
+  return host;
+};
+
+test('filters the static list and grid by stylesheet, and clears the native form', async () => {
+  const host = await render();
   const form = host.querySelector('form')!;
-  const query = form.querySelector<HTMLInputElement>('[name="query"]')!;
+  const query = form.querySelector<HTMLInputElement>('[name="q"]')!;
   const height = form.querySelector<HTMLInputElement>('[value="1u"]')!;
   const category = form.querySelector<HTMLInputElement>('[value="Utility"]')!;
   const shown = (selector: string) =>
@@ -84,7 +93,7 @@ test('filters the static list and grid by stylesheet, and clears the native form
 
   expect(getComputedStyle(empty).display).toBe('none');
 
-  input('  GRUNDTON  ');
+  input('  UTILITY  ');
   height.click();
   category.click();
   await vi.waitFor(() => expect(counts()).toEqual(['1 of 2', '"1 of 2"']));
@@ -103,4 +112,31 @@ test('filters the static list and grid by stylesheet, and clears the native form
   expect(query.value).toBe('');
   expect(height.checked).toBe(false);
   expect(category.checked).toBe(false);
+});
+
+test('restores the filters from the address and keeps it in step', async () => {
+  history.replaceState(history.state, '', '?creator=TNY&height=1u');
+  const host = await render();
+  const form = host.querySelector('form')!;
+  const creator = form.querySelector('select')!;
+  const query = form.querySelector<HTMLInputElement>('[name="q"]')!;
+  const height = form.querySelector<HTMLInputElement>('[value="1u"]')!;
+  const shown = () =>
+    [...host.querySelectorAll<HTMLElement>('.site-shelf > li')].filter(
+      (card) => getComputedStyle(card).display !== 'none',
+    ).length;
+
+  await vi.waitFor(() => expect(shown()).toBe(1));
+  expect(creator.value).toBe('TNY');
+  expect(height.checked).toBe(true);
+
+  creator.value = 'Grundton';
+  creator.dispatchEvent(new Event('input', { bubbles: true }));
+  await vi.waitFor(() => expect(location.search).toBe('?creator=Grundton&height=1u'));
+  expect(shown()).toBe(0);
+
+  form.reset();
+  await vi.waitFor(() => expect(location.search).toBe(''));
+  expect([creator.value, query.value, height.checked]).toEqual(['', '', false]);
+  expect(shown()).toBe(2);
 });
