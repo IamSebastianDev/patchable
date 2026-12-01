@@ -212,6 +212,12 @@ MK SCOPE, MK SAMPLE and MK DRUM. Their sources are in `modules/src/grundton/`. T
 can sing by itself and be pinged, and the Envelope can bounce: both are firmware,
 to be read in the workshop.
 
+Grundton Logic combines two gates into AND/NAND, OR/NOR and XOR/XNOR at once.
+It uses a plain 4 HP panel without lamps. Three rows of output pairs sit above the
+rule at 250, with the inputs at 278 and their names at 301, matching the Amp.
+An input is high only above 0.5; unpatched inputs are low and outputs are 0 or 1.
+With B unpatched, OR and XOR pass A through; NOR and XNOR invert it.
+
 Most Grundton modules are to stay basic: one job and few knobs.
 
 Besides them there are blank panels of 4, 6 and 8 HP, printed plain, which take no
