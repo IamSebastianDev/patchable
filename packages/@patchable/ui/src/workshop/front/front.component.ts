@@ -16,6 +16,8 @@ import { stencilsOf } from '../../stencil/stencils-of.js';
 import { lampsOf } from '../../control/lamp-of.js';
 import { toSpec } from '@patchable/editor';
 import { ResizeGrip } from './resize-grip.component.js';
+import { marquee } from './marquee.directive.js';
+import { Marquee, type Box } from './marquee.component.js';
 
 type FrontProps = {
   readonly editor: Editor;
@@ -26,6 +28,8 @@ type FrontProps = {
 /** The panel being designed, with a handle over each of its controls. */
 export const Front = ({ editor, model, layout }: FrontProps) => {
   const guides = grain<Lines>({});
+  /** The rectangle being drawn to choose with, while one is. */
+  const drawn = grain<Box | undefined>(undefined);
 
   // What is wired to a display says what it will show.
   const host: ControlHost = {
@@ -49,10 +53,16 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
     ${isResizable(item) ? ResizeGrip({ editor, layout, control: item }) : ''}
   `;
 
-  return ModulePanel({
+  const panel = ModulePanel({
     module: 'draft',
     model,
     layout,
     children: html`${$each(model.controls).$as(control)} ${PanelGrid(editor)} ${Guides({ guides })}`,
   });
+
+  return html`
+    <div class="relative w-max" data-marquee ${marquee({ editor, model, drawn })}>
+      ${panel} ${Marquee({ drawn })}
+    </div>
+  `;
 };

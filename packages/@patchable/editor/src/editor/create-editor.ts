@@ -90,6 +90,9 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
       return alike ? [...all, item] : [item];
     });
 
+  /** Chooses these and nothing else. They are all controls, or all nodes. */
+  const choose = (items: readonly Selection[]) => chosen.set(items);
+
   const load = (next: ReturnType<typeof modelOf>) => {
     select(undefined);
     model.set(next);
@@ -239,6 +242,7 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     selection,
     chosen: readonly(chosen),
     toggle,
+    choose,
     side: readonly(side),
     grid,
     spec,
