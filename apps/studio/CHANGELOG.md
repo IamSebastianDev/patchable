@@ -1,5 +1,11 @@
 # @patchable/studio
 
+## 0.2.0
+
+### Minor Changes
+
+- 60aaf74: Add Grundton Burst: turn one trigger into a single pulse or a rhythmic fill, with pulse count, rate, width, reset and count/rate CV control.
+
 ## 0.1.0
 
 ### Minor Changes
