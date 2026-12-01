@@ -12,8 +12,8 @@ export default ({ content, meta }: AuroraLayoutProps) => {
   const index = firstPatchLessons.findIndex(({ id }) => id === lesson);
   const following = firstPatchLessons[index + 1];
   const next = following
-    ? { path: following.path, label: `Next lesson: ${following.title}` }
-    : { path: '/docs/first-patch', label: 'Back to all lessons' };
+    ? { path: following.path, label: 'Next lesson', title: following.title }
+    : { path: '/docs/first-patch', label: 'All lessons', title: 'First patch overview' };
 
   return html`
     ${Navigation()}

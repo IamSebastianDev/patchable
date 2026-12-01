@@ -27,7 +27,8 @@ const showLesson = (lesson = 'utilities') => {
         children,
         next: {
           path: '/docs/first-patch/making-sound',
-          label: 'Next lesson: Make a sound',
+          label: 'Next lesson',
+          title: 'Make a sound',
         },
       }),
     { to: host },

@@ -8,7 +8,7 @@ import './first-patch-lesson.css';
 
 type Props = {
   lesson: string;
-  next: { path: string; label: string };
+  next: { path: string; label: string; title: string };
   children: Fragment;
 };
 
@@ -22,8 +22,6 @@ export default ({ lesson, next, children }: Props) => {
   const position = derived(combined([step, titles]), ([index, all]) =>
     all.length ? `Step ${index + 1} of ${all.length}` : '',
   );
-
-  const show = (index: number) => document.startViewTransition(() => step.set(index));
 
   const panels = mounted<HTMLElement>((element) => {
     const sections = [...element.querySelectorAll<HTMLElement>('[data-tutorial-step]')];
@@ -47,7 +45,7 @@ export default ({ lesson, next, children }: Props) => {
       type="button"
       title="${title}"
       data-state="${derived(step, (current) => (index > current ? 'ahead' : index < current ? 'done' : 'current'))}"
-      ${on('click', () => show(index))}
+      ${on('click', () => step.set(index))}
     ></button>`;
   };
 
@@ -62,7 +60,7 @@ export default ({ lesson, next, children }: Props) => {
             class="first-patch-button"
             data-part="step-back"
             disabled="${first}"
-            ${on('click', () => show(step() - 1))}
+            ${on('click', () => step.set(step() - 1))}
           >
             ${Icon({ src: ArrowLeft, size: 16 })} Back
           </button>
@@ -76,7 +74,7 @@ export default ({ lesson, next, children }: Props) => {
             data-part="step-forward"
             data-tone="primary"
             data-show="${derived(last, (value) => !value)}"
-            ${on('click', () => show(step() + 1))}
+            ${on('click', () => step.set(step() + 1))}
           >
             Next step ${Icon({ src: ArrowRight, size: 16 })}
           </button>
@@ -86,6 +84,7 @@ export default ({ lesson, next, children }: Props) => {
             data-tone="primary"
             data-show="${last}"
             href="${next.path}"
+            title="${next.title}"
           >
             ${next.label} ${Icon({ src: ArrowRight, size: 16 })}
           </a>
