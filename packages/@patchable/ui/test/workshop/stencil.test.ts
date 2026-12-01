@@ -1,7 +1,8 @@
 import { expect, test } from 'vitest';
 import { mountWorkshop } from '../fixtures/mount-workshop.js';
 
-const stencil = () => document.querySelector<HTMLElement>('[data-part="stencil"]:not([hidden])');
+const stencil = () =>
+  document.querySelector<HTMLElement>('[data-part="stencil"]:not([data-hidden="true"])');
 const lights = () => document.querySelectorAll('[data-part="back-light"]');
 
 /** A workshop with a decal and an LED, the LED not yet behind it. */

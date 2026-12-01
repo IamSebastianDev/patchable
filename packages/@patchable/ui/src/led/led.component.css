@@ -4,6 +4,11 @@
 /* Centred on its place by the lamp, however large that is. */
 .led {
   translate: -50% calc(var(--lamp) / -2);
+
+  /* Not the native `hidden`: a static page would be given it as "false", and hide. */
+  &[data-hidden='true'] {
+    display: none;
+  }
 }
 
 /* Dark glass in its own colour, and the same colour lit over it. */

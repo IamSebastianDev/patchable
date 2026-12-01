@@ -28,7 +28,11 @@ export const Led = (props: LedProps) => {
   const placed = sizedStyle({ style, size, property: '--lamp', fallback: controlSizes.led });
 
   return html`
-    <div class="led absolute grid justify-items-center gap-1" hidden="${hidden}" style="${placed}">
+    <div
+      class="led absolute grid justify-items-center gap-1"
+      data-hidden="${hidden}"
+      style="${placed}"
+    >
       <span
         class="led-lamp"
         data-color="${derived(color, (chosen) => chosen || 'theme')}"

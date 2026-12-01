@@ -6,10 +6,17 @@
   background: color-mix(in srgb, var(--color-light) 14%, transparent);
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
+
+  /* Without a light behind it, only the printing shows. */
+  &[data-hidden='true'] {
+    display: none;
+  }
 }
 
 /* The printing it stands in for. */
-:is([data-part='decal'], [data-part='picture'], [data-part='line']):has(+ .stencil:not([hidden])) {
+:is([data-part='decal'], [data-part='picture'], [data-part='line']):has(
+  + .stencil:not([data-hidden='true'])
+) {
   visibility: hidden;
 }
 

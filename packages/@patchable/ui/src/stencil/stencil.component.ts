@@ -36,7 +36,7 @@ export const Stencil = ({ mask, lights }: StencilProps) => html`
   <div
     class="stencil"
     data-part="stencil"
-    hidden="${derived(lights, (all) => all.length === 0)}"
+    data-hidden="${derived(lights, (all) => all.length === 0)}"
     style="${derived(mask, (image) => `mask-image: ${image}`)}"
   >
     ${$each(lights).$as(light)}
