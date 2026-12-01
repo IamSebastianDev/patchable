@@ -44,12 +44,14 @@ import { tnyQnt } from '../tny/tny-qnt.js';
 import { tnySlew } from '../tny/tny-slew.js';
 import { tnySwitch } from '../tny/tny-switch.js';
 import { tnyRnd } from '../tny/tny-rnd.js';
+import { baaah } from '../sheepy-tunes/baaah.js';
 
 /** The library there is to build a rack from, sources first and power last. */
 export const standardModules: readonly ModuleSpec[] = [
   ioMidi,
   grundtonOscillator,
   weaves,
+  baaah,
   ioCode,
   grundtonSequencer,
   wednesdayRedux,
