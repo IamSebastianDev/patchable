@@ -41,7 +41,14 @@ export default defineConfig({
       root: '/docs',
       path: '/docs/first-module',
       label: 'Build your first module',
-      children: [{ path: '/docs/first-module/share', label: 'Share your module' }],
+      children: [
+        { path: '/docs/first-module/start', label: 'Start an empty module' },
+        { path: '/docs/first-module/panel', label: 'Put the parts on the panel' },
+        { path: '/docs/first-module/circuit', label: 'Add the circuit' },
+        { path: '/docs/first-module/try-it', label: 'Try it' },
+        { path: '/docs/first-module/save', label: 'Save it and check the file' },
+        { path: '/docs/first-module/share', label: 'Share your module' },
+      ],
     },
     {
       root: '/docs',
