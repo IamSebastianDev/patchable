@@ -14,7 +14,8 @@ select.select {
 
   &::picker-icon {
     content: '';
-    @apply text-muted size-1.5 shrink-0 border-e border-b border-current;
+    /* Safari pads the icon, which would stretch one arm of the chevron, and lifts it. */
+    @apply text-muted my-0 size-1.5 shrink-0 border-e border-b border-current p-0;
     rotate: 45deg;
     translate: 0 -1px;
   }
