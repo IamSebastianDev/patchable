@@ -18,7 +18,8 @@ Patch **Clock x1 → Sequencer Clock**. Turn Clock **Tempo**.
 
 **Listen for:** the melody following the new tempo. The sequencer's own Tempo no longer controls it while Clock is patched.
 
-Clock x1 sends four pulses per beat. Each pulse advances the sequence by one step.
+Clock x1 sends four pulses per beat. Each pulse advances the sequence by one
+step. For a signal overview, see [Signals in a patch](/docs/eurorack#signals-in-a-patch).
 :::
 
 :::LessonStep{title="Add a beat"}

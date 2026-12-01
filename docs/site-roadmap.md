@@ -38,7 +38,8 @@ landing page into the studio, and report a problem.
 
 ## 2. Get from the demo to a first patch
 
-- [x] **Docs** — Make Getting started the entry to a hands-on First patch guide.
+- [x] **Docs** — Make Getting started the hands-on first patch course itself,
+  with How Eurorack works beside it, and Community and Framework sections after.
   Begin with power, output, and utilities, then make sounds and shape them with
   filtering and modulation. Build toward a sequenced bassline and an evolving
   generative patch using more of the catalog. Use playable on-page racks with
@@ -49,10 +50,10 @@ landing page into the studio, and report a problem.
   the patch, the side navigation retained, and no heading outline. Export the
   current lesson rack as a patch to keep playing in the Studio.
   Give readers changes to try, sounds to listen for, and silence checks.
-- [ ] **Docs** — Add a Patch basics page covering audio, CV, gates, and clocks.
-  Link to it from the first patch at the point each signal type is introduced.
+- [x] **Docs** — Explain audio, CV, gates, and clocks in a Signals in a patch
+  section on How Eurorack works, linked from the relevant lessons.
 - [x] **Modules** — Explain that catalog modules are already in the rack's module
-  picker. Link the First patch guide directly to the modules it uses.
+  picker. Link the lessons directly to the modules it uses.
 
 **Done when** someone can go from the landing page to the guide, wire an audible
 patch, and look up the jacks they used without leaving the site for instructions.
@@ -154,7 +155,7 @@ instruments without returning to the catalog overview.
 
 ## 8. Teach modular synthesis with playable examples
 
-- [ ] **Docs** — Build on Patch basics and the existing recipes with a modular
+- [ ] **Docs** — Build on Signals in a patch and the existing recipes with a modular
   synthesis learning path. Cover waveforms, subtractive synthesis, amplitude
   modulation, envelopes, frequency modulation, generative sequencing,
   controlled feedback, and stereo processing.

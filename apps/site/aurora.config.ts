@@ -3,14 +3,14 @@ import '@patchable/ui/theme.css';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import './src/components/module-sidebar.css';
-import './src/not-found/not-found.css';
 import './src/components/site-footer.css';
+import { firstPatchLessons } from './src/first-patch/first-patch-lessons';
 import './src/first-patch/lesson-index.css';
 import './src/landing.css';
 import { moduleDownloads } from './src/module-downloads.plugin';
+import './src/not-found/not-found.css';
 import './src/site.css';
 import { studioUrl } from './src/studio-url';
-import { firstPatchLessons } from './src/first-patch/first-patch-lessons';
 
 export default defineConfig({
   content: 'docs/**/*.md',
@@ -18,18 +18,34 @@ export default defineConfig({
     head: '<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />',
   },
   navigation: [
-    { root: '/docs', path: '/docs', label: 'Getting started' },
     {
       root: '/docs',
-      path: '/docs/first-patch',
-      label: 'First patch',
-      children: firstPatchLessons.map(({ path, title }) => ({
-        path,
-        label: title,
-      })),
+      path: '/docs',
+      label: 'Getting started',
+      children: [
+        { path: '/docs/eurorack', label: 'How Eurorack works' },
+        ...firstPatchLessons.map(({ path, title }) => ({ path, label: title })),
+      ],
     },
-    { root: '/docs', path: '/docs/create-a-module', label: 'Create a module' },
-    { root: '/docs', path: '/docs/share-a-patch', label: 'Share a patch' },
+    {
+      root: '/docs',
+      path: '/docs/community',
+      label: 'Community',
+      children: [
+        { path: '/docs/create-a-module', label: 'Create a module' },
+        { path: '/docs/share-a-patch', label: 'Share a patch' },
+      ],
+    },
+    {
+      root: '/docs',
+      path: '/docs/framework',
+      label: 'Framework',
+      children: [
+        { path: '/docs/framework/modules', label: 'Module files' },
+        { path: '/docs/framework/signals', label: 'Nodes and signals' },
+        { path: '/docs/framework/patches', label: 'Patches and storage' },
+      ],
+    },
     { root: '/modules', path: '/modules', label: 'All modules' },
   ],
   slots: {
@@ -46,7 +62,7 @@ export default defineConfig({
       { text: 'Patchable', link: '/' },
       { text: 'Modules', link: '/modules' },
       { text: 'Docs', link: '/docs' },
-      { text: 'Studio', link: studioUrl },
+      { text: 'Play', link: studioUrl },
     ],
     social: [
       {

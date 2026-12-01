@@ -8,7 +8,8 @@ layout: docs
 
 Build your module in the [Workshop](https://rack.patchable.cv/workshop), export
 its JSON, and submit a pull request with the file in
-`community/modules/<module-name>.json`. For patches, see [Share a patch](/docs/share-a-patch).
+`community/modules/<module-name>.json`. For patches, see [Share a patch](/docs/share-a-patch); for what is in the file,
+[Module files](/docs/framework/modules).
 
 Use lowercase, hyphenated filenames. A normal contribution changes only the JSON
 files it adds or updates. You do not need to convert a module to TypeScript,
@@ -84,7 +85,6 @@ contribution automatically.
 After the PR is accepted, merged, and deployed, the module appears in the site's
 **Modules** catalog. Its page offers **Open in Workshop**, where readers can
 play, edit, save, or export the module's JSON.
-Readers can open it, save it to their library, and use it in a rack.
 
 ## When the existing UI is not enough
 

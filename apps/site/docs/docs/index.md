@@ -1,40 +1,74 @@
 ---
 title: Getting started
-description: Play the demo rack, then learn to patch with a course of playable lessons.
+description: Make your first patch, from a working rack to sequenced bass and evolving melodies.
 layout: docs
 ---
 
 # Getting started
 
-Patchable is a modular synth that runs in your browser. Each module has a job, and cables carry signals between modules.
+Patchable is a modular synth that runs in your browser. Each module has a job,
+and cables carry signals between modules. A patch can be a bass instrument, a
+rhythm machine, a small landscape that keeps changing, or something you discover
+while moving cables.
 
-The Studio supports Google Chrome only. [Open Studio](https://rack.patchable.cv) to build your own patch or create a module in the Workshop.
+The lessons below use real racks you can play here on the page. You'll hear each
+idea, change it, and follow the cables that make it work. If power, HP, or
+control voltage are new words, read [How Eurorack works](/docs/eurorack) first,
+or come back to it when you meet them.
 
-## Play the demo rack
+## Your first patch
 
-On a larger screen, the Patchable home page has a live demo rack. Flip **Power** to start it. The sequencer sends notes and triggers to Chimes, and Chimes sends audio to the stereo output. Turn a knob on Chimes to hear how it shapes the sound.
+Start with a way to power and hear it, choose a sound, and give that sound a
+shape. Then let a few modules start playing together.
 
-## Build your first patch
+:::LessonIndex
+:::
 
-Explore [First patch](/docs/first-patch), a series of lessons with playable
-racks here on the site. Get power and output ready, make a sound, and shape it
-with filters and modulation. Patch a sequenced bassline, shared clocks, and a
-quantizer yourself, then grow an evolving melody and export your version to keep
-playing in the Studio. Each lesson has changes
-to try, sounds to listen for, and a way back if something stays silent.
+[Start with power, output, and utilities](/docs/first-patch/utilities).
 
-## Use a module from the site
+## Playing the examples
 
-The standard catalog modules are already in the Studio's module picker, ready
-to add to your rack. Save community modules such as MICRO to your library from
-the Workshop first.
+Use Google Chrome and start with your speakers or headphones at a low volume.
+Each lesson keeps its rack and a short instruction on screen together. **Next
+step** and **Back** move through the instructions without changing your cables,
+controls, or audio. You don't need to complete a step to continue. The side
+navigation stays available for changing lessons.
 
-Open **Modules** and choose a module to see what its jacks and controls do. Select **Open in Workshop** to edit it in the studio. If the same module is already in your library, the Workshop opens that entry; otherwise it opens a copy you can save. It asks about unsaved module changes before switching modules.
+Choose **Start audio** or switch on MICRO's Power switch to hear an example.
+**Stop audio** silences it. **Reset example**, the circular arrow above the rack,
+restores its starting settings and cables, with power off. Starting another
+example stops the previous one; leaving a lesson or hiding its tab also stops
+audio.
 
-## Make something of your own
+Turn knobs by dragging up or down. Hold Shift for finer changes, or focus a
+knob and use the arrow keys. Drag an output jack to an input to patch a cable.
+Drag a plug from a patched input into empty space to remove it. On a narrow
+screen, scroll the rack sideways to reach the other panels.
 
-[Create a module](/docs/create-a-module) covers building and testing a module in the
-Workshop, exporting its JSON, and contributing it through GitHub.
+In the examples, teal cables carry audio, plum cables carry pitch and other
+control voltages, and mustard cables carry gates.
 
-[Share a patch](/docs/share-a-patch) explains patch links, exported files, and
-contributing a patch to the community.
+## Take it to the Studio
+
+[Open the Rack](https://rack.patchable.cv) to build your own patches in the
+Studio. It works best in Google Chrome.
+
+**Export patch**, the download icon beside a lesson's rack, saves the cables and
+settings you've reached as a patch file that opens there. The examples are
+independent of your Studio, so experimenting here changes nothing saved in your
+library.
+
+The standard modules are already in the Studio's module picker.
+[MICRO](/modules/micro), which handles power and output throughout the lessons,
+is a community module by IO Systems: open its catalog page in the Workshop and
+save it to your library before opening an exported lesson patch. Patch files
+name their modules; they don't carry definitions.
+
+## Where to go next
+
+- [All modules](/modules) shows what each module's jacks and controls do.
+  **Open in Workshop** opens one for editing. If the same module is already in
+  your library, the Workshop opens that entry; otherwise it opens a copy you can
+  save.
+- [Community](/docs/community) is where modules and patches are shared.
+- [Framework](/docs/framework) describes how Patchable is put together.

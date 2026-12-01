@@ -25,6 +25,7 @@ Patch **Sequencer Gate → Envelope Gate**.
 Watch the envelope's lights start moving with the active steps. You still hear the continuous tone because the envelope hasn't reached the amplifier yet.
 
 A gate says when a note is active; an envelope turns it into a changing shape.
+For a signal overview, see [Signals in a patch](/docs/eurorack#signals-in-a-patch).
 :::
 
 :::LessonStep{title="Shape the loudness"}

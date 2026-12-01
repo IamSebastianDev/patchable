@@ -38,7 +38,8 @@ Drag from MICRO's patched **OUT** jack and release over empty space.
 
 **Listen for:** silence, even though the power light stays on.
 
-The OUT label means out of the rack to your speakers. The jack itself takes an audio input.
+The OUT label means out of the rack to your speakers. The jack itself takes an audio input. For a signal overview, see
+[Signals in a patch](/docs/eurorack#signals-in-a-patch).
 :::
 
 :::LessonStep{title="Complete the path"}

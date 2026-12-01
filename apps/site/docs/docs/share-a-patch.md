@@ -33,4 +33,5 @@ Credit any sounds you include and make sure you have permission to redistribute 
 The build checks the file format and module dependencies. After review, merge,
 and deployment, the file is available at
 `https://patchable.cv/downloads/patches/<patch-name>.patch.json`.
-A dedicated Patches section is planned separately.
+A dedicated Patches section is planned separately. [Patches and
+storage](/docs/framework/patches) says more about what a patch holds.

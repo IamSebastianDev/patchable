@@ -28,7 +28,8 @@ Raise **Res** a little, then sweep Cutoff again. Keep Res below its highest sett
 :::LessonStep{title="Let CV turn the filter"}
 Return Cutoff to around **600 Hz**. Slowly raise Filter's small **CV** amount knob to around **2400**.
 
-The plum cable is **LFO x1 → Filter CV**.
+The plum cable is **LFO x1 → Filter CV**. For a signal overview, see
+[Signals in a patch](/docs/eurorack#signals-in-a-patch).
 
 **Listen for:** the filter opening and closing without your hand on Cutoff. A control voltage, or CV, is changing its tone over time.
 :::
