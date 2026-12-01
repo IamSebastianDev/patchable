@@ -1,4 +1,5 @@
 import { createDirective } from '@grainular/nord';
+import { spaceClaims } from '../shared/space-claims.js';
 
 type Shortcuts = {
   readonly onUndo: () => void;
@@ -13,15 +14,6 @@ type Shortcuts = {
 
 /** Text being typed has keys of its own, and so has a jack with its cable. */
 const claims = 'input, textarea, select, dialog, [data-jack]';
-
-/**
- * Space is for the rack wherever it is pressed, a button just clicked included,
- * but for where it is typed, or picks from a list or menu. A file field is such
- * a button: after an import it still has the focus, and Space is to play what
- * came in rather than ask for another file.
- */
-const spaceClaims =
-  'input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select, dialog, [popover]';
 
 /**
  * Cmd or Ctrl with Z undoes, and redoes with Shift, and with S saves. Delete

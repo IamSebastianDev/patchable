@@ -38,10 +38,12 @@ test('lets go of it with Escape', async () => {
   expect(editor.selection()).toBeUndefined();
 });
 
-test('keeps it while the canvas is being dragged, or something on it pressed', async () => {
+test('keeps it while the canvas is being moved, or something on it pressed', async () => {
   const { editor, part, handle } = await selected();
 
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
   click(part('stage'), 40);
+  window.dispatchEvent(new KeyboardEvent('keyup', { key: ' ' }));
   expect(editor.selection()).toBeDefined();
   click(handle('out'));
   expect(editor.selection()?.id()).toBe('out');

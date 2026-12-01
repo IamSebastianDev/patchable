@@ -2,7 +2,8 @@ import type { Shortcut } from '../shared/shortcut-legend.component.js';
 
 export const workshopShortcutList: readonly Shortcut[] = [
   ['Shift or ⌘ click', 'choose several'],
-  ['Drag on the panel', 'choose what it touches'],
+  ['Drag', 'choose what it touches'],
+  ['Space drag', 'move the canvas'],
   ['Double click', 'a part’s properties'],
   ['Arrows', 'nudge, by 10 with Shift'],
   ['Alt drag', 'move without snapping'],

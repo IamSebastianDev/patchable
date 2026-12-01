@@ -1,14 +1,12 @@
 import type { WritableGrain } from '@grainular/grains';
 import { createDirective } from '@grainular/nord';
-import type { Editor, ModuleModel } from '@patchable/editor';
-import { CLAIMED } from '../../canvas/claimed.js';
-import { onPress } from '../../shared/on-press.js';
-import { scaleOf } from '../../shared/scale-of.js';
+import type { Editor } from '@patchable/editor';
+import { CLAIMED } from '../canvas/claimed.js';
+import { onPress } from '../shared/on-press.js';
 import type { Box } from './marquee.component.js';
 
 type MarqueeOptions = {
   readonly editor: Editor;
-  readonly model: ModuleModel;
   readonly drawn: WritableGrain<Box | undefined>;
 };
 
@@ -20,30 +18,39 @@ type Edges = Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom'>;
 const touches = (a: Edges, b: Edges) =>
   a.left <= b.right && a.right >= b.left && a.top <= b.bottom && a.bottom >= b.top;
 
+/** What a rectangle can choose on each side, and the attribute naming each. */
+const sides = {
+  front: { selector: '[data-handle]', name: 'handle', parts: 'controls' },
+  back: { selector: '[data-chip]', name: 'chip', parts: 'nodes' },
+} as const;
+
 /**
- * Dragging from bare panel draws a rectangle, and what it touches is chosen, but
- * for what is locked. With Shift, Cmd or Ctrl that adds to what was chosen. A
- * mere click lets go of everything.
+ * Dragging from bare canvas or panel draws a rectangle, and what it touches is
+ * chosen: controls on the front, nodes on the back, but for what is locked. With
+ * Shift, Cmd or Ctrl that adds to what was chosen. A mere click lets go of
+ * everything.
  */
-export const marquee = ({ editor, model, drawn }: MarqueeOptions) =>
+export const marquee = ({ editor, drawn }: MarqueeOptions) =>
   createDirective<HTMLElement>((surface) => {
     const press = (down: PointerEvent) => {
-      // A control or its handle is nearer than the surface, and has its own use.
-      if (!(down.target instanceof Element) || down.target.closest(CLAIMED) !== surface) return;
+      // What is pressed on has its own use for it.
+      if (down.target instanceof Element && down.target.closest(CLAIMED)) return undefined;
       down.preventDefault();
 
       const { shiftKey, metaKey, ctrlKey } = down;
       const adds = shiftKey || metaKey || ctrlKey;
       const kept = adds ? editor.chosen() : [];
+      const { selector, name, parts } = sides[editor.side()];
 
       const touched = (area: Edges) => {
         const ids = new Set(
-          [...surface.querySelectorAll<HTMLElement>('[data-handle]')]
-            .filter((handle) => touches(area, handle.getBoundingClientRect()))
-            .map((handle) => handle.dataset['handle']),
+          [...surface.querySelectorAll<HTMLElement>(selector)]
+            .filter((found) => touches(area, found.getBoundingClientRect()))
+            .map((found) => found.dataset[name]),
         );
 
-        return model.controls().filter((control) => ids.has(control.id()) && !control.locked());
+        const all = editor.model()[parts]();
+        return all.filter((part) => ids.has(part.id()) && !part.locked());
       };
 
       let dragged = false;
@@ -59,14 +66,12 @@ export const marquee = ({ editor, model, drawn }: MarqueeOptions) =>
           bottom: Math.max(down.clientY, clientY),
         };
 
-        // Found on screen, drawn in the zoomed canvas.
         const origin = surface.getBoundingClientRect();
-        const scale = scaleOf(surface);
         drawn.set({
-          left: (area.left - origin.left) / scale,
-          top: (area.top - origin.top) / scale,
-          width: (area.right - area.left) / scale,
-          height: (area.bottom - area.top) / scale,
+          left: area.left - origin.left,
+          top: area.top - origin.top,
+          width: area.right - area.left,
+          height: area.bottom - area.top,
         });
         editor.choose([...new Set([...kept, ...touched(area)])]);
       };

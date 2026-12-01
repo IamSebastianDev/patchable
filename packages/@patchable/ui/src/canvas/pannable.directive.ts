@@ -8,9 +8,10 @@ const ZOOM_SPEED = 0.01;
 
 /**
  * Makes an element a design canvas: drag empty space or scroll to move about,
- * pinch or scroll with Ctrl or ⌘ to zoom towards the pointer.
+ * pinch or scroll with Ctrl or ⌘ to zoom towards the pointer. Without `drags`, a
+ * drag is left to whatever else wants it.
  */
-export const pannable = (camera: Camera) =>
+export const pannable = (camera: Camera, { drags = true } = {}) =>
   createDirective<HTMLElement>((canvas) => {
     const lifetime = new AbortController();
     let release: (() => void) | undefined;
@@ -47,7 +48,7 @@ export const pannable = (camera: Camera) =>
     };
 
     const { signal } = lifetime;
-    canvas.addEventListener('pointerdown', drag, { signal });
+    if (drags) canvas.addEventListener('pointerdown', drag, { signal });
     canvas.addEventListener('wheel', scroll, { signal, passive: false });
 
     return () => {

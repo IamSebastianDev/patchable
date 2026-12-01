@@ -12,6 +12,16 @@ const drag = (element: Element, dx: number, dy: number) => {
   window.dispatchEvent(new PointerEvent('pointerup', at(100 + dx, 100 + dy)));
 };
 
+const space = (type: 'keydown' | 'keyup') =>
+  window.dispatchEvent(new KeyboardEvent(type, { key: ' ' }));
+
+/** Drags with Space held, which moves the canvas. */
+const pan = (element: Element, dx: number, dy: number) => {
+  space('keydown');
+  drag(element, dx, dy);
+  space('keyup');
+};
+
 /** Zooms about the top left corner of what is drawn. */
 const zoom = (stage: Element, deltaY: number) => {
   const [front, back] = ['[data-module="draft"]', '[data-board]'].map((selector) =>
@@ -23,11 +33,11 @@ const zoom = (stage: Element, deltaY: number) => {
   );
 };
 
-test('moves the canvas when its empty space is dragged', () => {
+test('moves the canvas when dragged with Space held', () => {
   const { part } = mountWorkshop();
   const before = rect(panel());
 
-  drag(part('stage'), 40, 25);
+  pan(part('stage'), 40, 25);
 
   expect([rect(panel()).x - before.x, rect(panel()).y - before.y]).toEqual([40, 25]);
 });
@@ -88,7 +98,7 @@ test('draws the wire in hand where the pointer is while zoomed', () => {
 
 test('keeps the view on a flip', () => {
   const { part } = mountWorkshop();
-  drag(part('stage'), 30, 10);
+  pan(part('stage'), 30, 10);
   const front = rect(panel());
 
   part('flip').click();

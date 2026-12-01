@@ -105,12 +105,13 @@ or drop it on nothing to unplug; Delete unplugs a focused input.
 `Workshop({ editor })` arranges a module's panel on the front and wires its nodes
 on the back, with an inspector, the file actions and the spec as JSON beside it.
 
-A click on bare canvas or panel, or Escape, deselects.
+A click on bare canvas or panel, or Escape, deselects. Space held and dragged moves
+the canvas, as scrolling does.
 
 Shift, Cmd or Ctrl with a click chooses several, which move, delete and take a
-colour or size together. Dragging from bare panel draws a rectangle that chooses
-what it touches, added to what is chosen with Shift, Cmd or Ctrl; the canvas is
-moved by dragging beside the panel or by scrolling. Dragging snaps controls and nodes into line, with guides; hold Alt to place
+colour or size together. Dragging from bare canvas or panel draws a rectangle that
+chooses what it touches, controls on the front and nodes on the back, added to
+what is chosen with Shift, Cmd or Ctrl. Dragging snaps controls and nodes into line, with guides; hold Alt to place
 freely.
 
 Modules are imported and exported as JSON files, under Source. A file that is not

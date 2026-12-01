@@ -1,7 +1,7 @@
 import { derived, type Grain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 
-/** A rectangle on the panel, in panel pixels. */
+/** A rectangle on the canvas, in screen pixels from its top left corner. */
 export type Box = {
   readonly left: number;
   readonly top: number;

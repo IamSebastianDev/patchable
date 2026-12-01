@@ -12,6 +12,9 @@ import type { WorkshopProps } from './workshop-props.js';
 import { Board } from '../board/board.component.js';
 import { createCamera } from '../canvas/create-camera.js';
 import { pannable } from '../canvas/pannable.directive.js';
+import { hand } from '../canvas/hand.directive.js';
+import { marquee } from './marquee.directive.js';
+import { Marquee, type Box } from './marquee.component.js';
 import { layoutModel, type ModelLayout } from '../layout/layout-model.js';
 import type { Point } from '../layout/point.js';
 import { deselects } from './deselects.directive.js';
@@ -50,6 +53,8 @@ const takeFocus = ({ currentTarget }: Event) => {
 export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>) => {
   const { side, removeSelected } = editor;
   const camera = createCamera();
+  /** The rectangle being drawn to choose with, while one is. */
+  const drawn = grain<Box | undefined>(undefined);
   const menu = stageMenu({ editor, bench });
   const patched = bench && benchPatching(bench, camera.view);
 
@@ -154,11 +159,13 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
       <div class="flex min-w-0 flex-1 flex-col" ${stopsOnChange}>
         <div class="relative min-h-0 flex-1">
           <div
-            class="bg-textured absolute inset-0 cursor-grab touch-none overflow-hidden outline-none select-none active:cursor-grabbing"
+            class="bg-textured data-[hand=true]:cursor-grab data-[hand=true]:active:cursor-grabbing data-[hand=true]:**:cursor-[inherit]! absolute inset-0 touch-none overflow-hidden outline-none select-none"
             style="${texture}"
             tabindex="0"
             data-part="stage"
-            ${pannable(camera)}
+            ${pannable(camera, { drags: false })}
+            ${hand(camera)}
+            ${marquee({ editor, drawn })}
             ${droppable(editor)}
             ${deselects(editor)}
             ${on('pointerdown', takeFocus)}
@@ -169,7 +176,7 @@ export const Stage = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>
               ${$each(derived(editor.model, (model) => [model])).$as(drawing)}
             </div>
           </div>
-          ${ShortcutLegend({ shortcuts: workshopShortcutList })}
+          ${Marquee({ drawn })} ${ShortcutLegend({ shortcuts: workshopShortcutList })}
           <button
             type="button"
             class="tool absolute right-3 bottom-3"
