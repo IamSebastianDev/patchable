@@ -8,8 +8,13 @@
   }
 
   & .site-module-results {
+    display: grid;
+    align-content: start;
+    /* A gap rather than margins, so filtered out groups leave no space behind. */
+    gap: 0.85rem;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scroll-padding-block-end: 2rem;
     padding: 0.85rem 0.55rem 1rem 0.85rem;
     scrollbar-gutter: stable;
   }
@@ -17,10 +22,6 @@
   & .site-module-group {
     display: grid;
     gap: 0.35rem;
-
-    & + & {
-      margin-block-start: 0.85rem;
-    }
 
     & h2 {
       display: flex;
@@ -71,6 +72,9 @@
     }
 
     &[data-current='true'] {
+      /* The list opens on the current module, with a row to spare below it. */
+      scroll-initial-target: nearest;
+      scroll-snap-align: end;
       color: var(--aurora-accent-text);
       background: color-mix(in srgb, var(--aurora-accent) 12%, transparent);
       font-weight: 600;
@@ -200,30 +204,32 @@
     }
   }
 
-  & button {
-    padding-inline: 0.25rem;
-    cursor: pointer;
-    color: var(--aurora-accent-text);
-    font-size: 0.75rem;
-
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
-  }
-
-  &
-    :is(
-      input[type='search']:focus-visible,
-      fieldset label:has(:focus-visible),
-      button:focus-visible
-    ) {
+  & :is(input[type='search']:focus-visible, fieldset label:has(:focus-visible)) {
     outline: 2px solid var(--aurora-accent);
     outline-offset: 1px;
   }
 }
 
+:is(.site-module-filters, .site-module-empty) button {
+  padding-inline: 0.25rem;
+  cursor: pointer;
+  color: var(--aurora-accent-text);
+  font-size: 0.75rem;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--aurora-accent);
+    outline-offset: 1px;
+  }
+}
+
+/* Shown by the filter rules once nothing matches. */
 .site-module-empty {
+  display: none;
   margin: 0.35rem 0.3rem;
   padding: 0.65rem;
   border: 1px dashed var(--aurora-border);

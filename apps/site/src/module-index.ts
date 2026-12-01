@@ -2,6 +2,8 @@ import { moduleHeights } from '@patchable/spec';
 import * as v from 'valibot';
 import type { readModules } from './read-modules';
 
+export type ModuleIndexItem = v.InferOutput<typeof ModuleIndexSchema>['items'][number];
+
 export const ModuleIndexSchema = v.object({
   selected: v.optional(v.string()),
   items: v.array(

@@ -31,7 +31,10 @@ export default defineConfig({
       root: '/docs',
       path: '/docs/first-patch',
       label: 'Patching your first rack',
-      children: firstPatchLessons.map(({ path, title }) => ({ path, label: title })),
+      children: firstPatchLessons.map(({ path, title }) => ({
+        path,
+        label: title,
+      })),
     },
     {
       root: '/docs',
@@ -102,8 +105,12 @@ export default defineConfig({
       layout: () => import('./src/components/modules.layout'),
       slots: {
         sidebar: {
-          client: true,
+          client: false,
           component: () => import('./src/components/module-sidebar.component'),
+        },
+        filters: {
+          client: true,
+          component: () => import('./src/catalog/module-filters.component'),
         },
       },
     },

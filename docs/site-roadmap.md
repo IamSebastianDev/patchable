@@ -60,7 +60,7 @@ patch, and look up the jacks they used without leaving the site for instructions
 
 ## 3. Make the catalog easy to browse
 
-- [ ] **Modules** — Make the existing sidebar search and category and height
+- [x] **Modules** — Make the existing sidebar search and category and height
   filters narrow the overview grid as well. Show the same match count in both
   views and provide a clear way back from zero results.
 - [ ] **Modules** — Add creator as a browse option using the creator metadata in
