@@ -38,7 +38,7 @@ at present.
 | A new colour name   | `packages/@patchable/spec/src/look/colors.ts`, `ui/src/theme/colors.css` | Yes       |
 
 Try as much as you can in the workshop first. Existing finishes are `machined`,
-`gilt` and `porcelain`. A custom mark can start as an
+`gilt`, `porcelain` and `lacquered`. A custom mark can start as an
 `image` or a `line` before it earns a decal shape of its own.
 
 ## Adding a finish
@@ -79,7 +79,7 @@ and lines without a colour), `--color-knob`, `--color-knob-highlight`,
 A knob's `cap` colour arrives as the `--color-knob` tokens. `porcelain` keeps its
 skirt in separate variables so that a cap tints only the top.
 
-If the finish ignores the module colour entirely, as `gilt` does, hide the colour
+If the finish keeps its own panel, as `gilt` and `porcelain` do, hide the colour
 row in `ui/src/inspector/forms/module-form.component.ts`.
 
 **Keep out of a finish** anything one module wants and another might not. Dotted

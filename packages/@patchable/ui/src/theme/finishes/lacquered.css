@@ -1,0 +1,145 @@
+/*
+ * Lacquered: a flat painted panel in whatever colour the module names, with
+ * solid moulded plastic knobs and bright metal jack nuts, as on a hand built
+ * module. No grain, brushing or knurled metal on the plastic. Only how things
+ * are drawn; colours are tokens, so every module colour and cap carries through.
+ */
+
+/* A coat of lacquer: no more than a faint sheen over the flat colour. */
+section[data-finish='lacquered'] {
+  background-image: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--color-light) 9%, transparent),
+    transparent 40%,
+    transparent 75%,
+    color-mix(in srgb, var(--color-shade) 8%, transparent)
+  );
+}
+
+/*
+ * One moulding in a single colour: a grip with shallow flutes, standing on the
+ * panel, and a flat top.
+ */
+[data-finish='lacquered'] .knob-dial {
+  border: 0;
+  background: repeating-conic-gradient(
+    var(--color-knob) 0 12deg,
+    color-mix(in srgb, var(--color-knob) 80%, var(--color-shade)) 18deg,
+    var(--color-knob) 24deg
+  );
+  box-shadow:
+    0 0 0 1px var(--color-knob-edge),
+    2px 4px 4px color-mix(in srgb, var(--color-shade) 45%, transparent);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--knob) * 0.13);
+    border-radius: 50%;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-knob) 80%, var(--color-knob-highlight)),
+      var(--color-knob) 50%
+    );
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shade) 40%, transparent);
+  }
+}
+
+[data-finish='lacquered'] .knob-pointer {
+  inset: calc(var(--knob) * 0.13);
+
+  &::after {
+    width: calc(var(--knob) * 0.09);
+    height: calc(var(--knob) * 0.3);
+  }
+}
+
+/* A round plated nut with a raised collar, and the hole through it. */
+[data-finish='lacquered'] .jack-socket {
+  background: radial-gradient(
+    circle closest-side,
+    var(--color-jack-hole) 36%,
+    var(--color-jack-ring) 40% 44%,
+    var(--color-light) 50%,
+    var(--color-jack-shade) 60%,
+    var(--color-jack-ring) 64%,
+    var(--color-jack) 68% 94%,
+    var(--color-jack-shade)
+  );
+  box-shadow: var(--contact-shadow);
+}
+
+/* A plain moulded cap, shining along one side. */
+[data-finish='lacquered'] .slider-cap {
+  background: linear-gradient(
+    var(--color-knob-highlight),
+    var(--color-knob) 35%,
+    var(--color-knob) 70%,
+    var(--color-knob-edge)
+  );
+  box-shadow: 1px 3px 4px color-mix(in srgb, var(--color-shade) 45%, transparent);
+}
+
+/* A plastic collar, and a glossy dome in it. */
+[data-finish='lacquered'] .push {
+  border-color: var(--color-jack-ring);
+  box-shadow: 1px 2px 4px color-mix(in srgb, var(--color-shade) 40%, transparent);
+}
+
+[data-finish='lacquered'] .push-cap {
+  width: 24px;
+  height: 24px;
+  background:
+    radial-gradient(
+      ellipse 32% 22% at 38% 26%,
+      color-mix(in srgb, var(--color-light) 75%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      circle at 40% 35%,
+      var(--color-knob),
+      var(--color-knob) 55%,
+      var(--color-knob-edge)
+    );
+}
+
+/* A clear cap stays clear, whatever the dome above is made of. */
+[data-finish='lacquered'] .push[data-clear='true'] .push-cap {
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--color-light) 75%, transparent),
+    color-mix(in srgb, var(--color-light) 20%, transparent) 55%,
+    color-mix(in srgb, var(--color-light) 40%, transparent)
+  );
+}
+
+/* A moulded paddle in a black slot. */
+[data-finish='lacquered'] .switch::before {
+  inset: 9px 7px;
+  border-color: var(--color-jack-ring);
+}
+
+[data-finish='lacquered'] .switch-tip,
+[data-finish='lacquered'] .switch[data-on='true'] .switch-tip {
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--color-light),
+    var(--color-knob-highlight) 25%,
+    var(--color-knob) 70%,
+    var(--color-knob-edge)
+  );
+  box-shadow: 1px 2px 3px color-mix(in srgb, var(--color-shade) 45%, transparent);
+}
+
+/* A plastic lens standing out of the panel. */
+[data-finish='lacquered'] .led-lamp {
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      color-mix(in srgb, var(--color-light) 70%, transparent) 0 10%,
+      transparent 30%
+    ),
+    color-mix(in srgb, var(--led) 35%, var(--color-jack-hole));
+}

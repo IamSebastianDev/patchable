@@ -60,7 +60,9 @@ A `line` is printed from an SVG path, so rings, frames and curves are all it. A
 button or slider with a `lamp` naming an LED shows that LED's light inside
 itself, a button with a clear cap. A `bipolar` LED takes a second colour below
 zero. The `gilt` finish is a black panel printed in gold, and `porcelain` a white
-one with dark plates, fluted black knobs and charcoal linework.
+one with dark plates, fluted black knobs and charcoal linework. Neither takes the
+module's colour. `lacquered` does: a flat painted panel with moulded plastic knobs
+and plated jack nuts.
 
 An LED may sit `behind` a decal, image or line, which then is thin pale material
 in that shape: the LED is a soft pool of light seen only through it, and several
@@ -178,8 +180,8 @@ sets the panel tokens for each on `[data-color]`.
 
 A finish says how a panel and its hardware are drawn: a style sheet in
 `theme/finishes`, scoped to `[data-finish]`, which changes no layout and takes its
-colours from the tokens. `machined`, the default, and
-`print` are drawn; `lit` is accepted but still looks plain.
+colours from the tokens. There are `machined`, the default, `gilt`, `porcelain` and
+`lacquered`.
 
 On the board, pointing at a wire, or at a pin with wires, fades all the others.
 
