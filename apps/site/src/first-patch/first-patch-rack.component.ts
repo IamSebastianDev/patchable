@@ -97,8 +97,8 @@ export default ({ lesson }: { readonly lesson: string }) => {
         </button>
         <div class="first-patch-tools" hidden="${selected !== 'making-sound'}">
           <label>
-            Source
-            <select ${followsSource} ${on('change', changeSource)}>
+            <span>Source</span>
+            <select title="Source" ${followsSource} ${on('change', changeSource)}>
               <option value="">Unpatched</option>
               ${sources.map(([module, jack, name]) => html`<option value="${module}.${jack}">${name}</option>`)}
             </select>
@@ -107,17 +107,21 @@ export default ({ lesson }: { readonly lesson: string }) => {
         <button
           type="button"
           class="first-patch-button"
+          data-shape="icon"
           data-part="reset-lesson"
+          title="Reset example"
           ${on('click', reset)}
         >
-          ${Icon({ src: RotateCcw, size: 16 })} Reset example
+          ${Icon({ src: RotateCcw, size: 16 })}
         </button>
         <button
           type="button"
           class="first-patch-button"
+          data-shape="icon"
+          title="Export patch"
           ${on('click', () => download(lessonPatchFile({ name: `First patch ${selected}`, patch: rack.patch() })))}
         >
-          ${Icon({ src: Download, size: 16 })} Export patch
+          ${Icon({ src: Download, size: 16 })}
         </button>
       </div>
       ${RackCase({ rack })}

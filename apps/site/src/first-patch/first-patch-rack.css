@@ -8,10 +8,10 @@
     var(--color-canvas);
 
   & .first-patch-actions {
-    @apply border-line bg-surface flex flex-wrap items-center gap-2 border-b p-2;
+    @apply border-line bg-surface @container flex items-center gap-2 border-b p-2;
 
     & [data-part='power'] {
-      @apply min-w-32;
+      @apply min-w-32 shrink-0;
     }
     & [data-part='power'] span {
       @apply inline-flex items-center gap-2;
@@ -24,17 +24,21 @@
       @apply ml-auto;
     }
     & .first-patch-tools {
-      @apply flex items-center px-2;
+      @apply flex min-w-0 flex-1 items-center;
 
       &[hidden] {
         display: none;
       }
     }
+    /* In a bar too narrow for both, the menu keeps its room and the word goes. */
+    & label > span {
+      @apply hidden @sm:inline;
+    }
     & label {
-      @apply text-panel-ink flex items-center gap-2 text-sm font-semibold;
+      @apply text-panel-ink flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold;
     }
     & select {
-      @apply border-button-edge bg-button text-panel-ink hover:border-accent min-h-9 rounded-md border px-3 text-sm;
+      @apply border-button-edge bg-button text-panel-ink hover:border-accent min-h-9 max-w-40 min-w-0 flex-1 rounded-md border px-3 text-sm;
     }
   }
 
