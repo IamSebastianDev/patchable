@@ -3,6 +3,7 @@ import { type PartTexts, withParts } from '../parts/with-parts.js';
 import { baaahCode } from './baaah-code.js';
 import { baaahTriangleCode } from './baaah-triangle-code.js';
 import { flock } from './flock.js';
+import { sheepy } from './sheepy-parts.js';
 
 const parts: PartTexts = {
   oct: ['Octave', "The footage, from 32' to 1/16', an octave to a step. 8' is a low C."],
@@ -20,15 +21,7 @@ const parts: PartTexts = {
   even_out: ['Even', 'The fundamental with its even overtones, full but mellow.'],
 };
 
-/* Parts of one sort, so that the panel below reads as where each of them is. */
-const felt = (id: string, text: string, x: number, y: number, size = 4) =>
-  ({ id, kind: 'label', text, x, y, size, style: 'felt' }) as const;
-
-const jack = (id: string, dir: 'in' | 'out', x: number, y: number) =>
-  ({ id, kind: 'jack', dir, x, y }) as const;
-
-const decal = <const Extra>(id: string, x: number, y: number, extra: Extra) =>
-  ({ id, kind: 'decal', x, y, locked: true, color: 'chalk', ...extra }) as const;
+const { felt, jack, decal } = sheepy;
 
 const mug = (id: string, x: number, y: number, size: number) =>
   decal(id, x, y, { shape: 'mug', size });

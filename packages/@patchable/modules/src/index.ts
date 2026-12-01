@@ -45,3 +45,4 @@ export { tnySlew } from './tny/tny-slew.js';
 export { tnySwitch } from './tny/tny-switch.js';
 export { tnyRnd } from './tny/tny-rnd.js';
 export { baaah } from './sheepy-tunes/baaah.js';
+export { baaam } from './sheepy-tunes/baaam.js';
