@@ -36,6 +36,7 @@ export { ioMidi } from './io-systems/io-midi.js';
 export { wakes } from './standard/wakes.js';
 export { grundtonSequencer } from './grundton/grundton-sequencer.js';
 export { iterRetis } from './opus-machima/iter-retis.js';
+export { cinisAcris } from './opus-machima/cinis-acris.js';
 export { oneUMult } from './one-u/one-u-mult.js';
 export { oneUAtt } from './one-u/one-u-att.js';
 export { oneURnd } from './one-u/one-u-rnd.js';
