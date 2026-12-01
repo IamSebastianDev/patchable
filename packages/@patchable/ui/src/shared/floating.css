@@ -1,0 +1,35 @@
+@reference '../theme/theme.css';
+
+/* The browser follows the anchor through scrolling, panning, and zooming. */
+[data-floating] {
+  position: fixed;
+  inset: auto;
+  position-area: bottom;
+  position-try-fallbacks: flip-block;
+  position-visibility: anchors-visible;
+  margin: --spacing(1);
+}
+
+[data-floating='inline'] {
+  position-area: right;
+  position-try-fallbacks: flip-inline;
+}
+
+[data-floating='aside'] {
+  position-area: left span-all;
+  right: anchor(--palette left);
+  position-try-fallbacks: --floating-below;
+  margin: --spacing(3);
+}
+
+/* Palette cards share an outside edge while staying level with their own entry. */
+[data-part='palette'] {
+  anchor-name: --palette;
+  anchor-scope: --palette;
+}
+
+@position-try --floating-below {
+  inset: auto;
+  position-area: bottom;
+  margin: --spacing(1);
+}

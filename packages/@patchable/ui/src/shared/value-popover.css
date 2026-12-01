@@ -2,10 +2,7 @@
 @reference '../theme/theme.css';
 
 .value-popover {
-  @apply border-button-edge bg-readout text-readout-ink m-0 cursor-text rounded-md border px-1.5 py-1 shadow-lg;
-  position: fixed;
-  inset: auto;
-  translate: -50% 0;
+  @apply border-button-edge bg-readout text-readout-ink cursor-text rounded-md border px-1.5 py-1 shadow-lg;
 }
 
 .value-input {

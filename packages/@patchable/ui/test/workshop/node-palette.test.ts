@@ -46,7 +46,10 @@ test('narrows by name or by what a part does, and says when nothing matches', as
 });
 
 test('tells about a node and its ports beside the list, and adds it on a click', async () => {
-  const { part, find, node } = await mounted();
+  const { part, find, node, search } = await mounted();
+  // Give the palette room for a card outside either column of entries.
+  part('palette').style.cssText = 'position: fixed; left: 500px; top: 80px; width: 200px';
+  search('slew');
   const card = find('[data-card="slew"]');
 
   expect(card.textContent).toContain('Smooths sudden changes');
@@ -58,6 +61,9 @@ test('tells about a node and its ports beside the list, and adds it on a click',
   ]);
   part('insert-slew').dispatchEvent(new PointerEvent('pointerenter'));
   await expect.poll(() => card.matches(':popover-open')).toBe(true);
+  expect(card.getBoundingClientRect().right).toBeLessThan(
+    part('palette').getBoundingClientRect().left,
+  );
 
   part('insert-slew').click();
   expect(node('slew1')?.type).toBe('slew');

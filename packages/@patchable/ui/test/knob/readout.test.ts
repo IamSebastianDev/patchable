@@ -37,6 +37,28 @@ test('sets the value to what is typed, kept within its range', async () => {
   expect([tune(), field().value]).toEqual([2000, '2000']);
 });
 
+test('anchors the readout to its knob through zoom and a transformed ancestor', async () => {
+  const { dial } = mountRack();
+  const host = document.body.querySelector<HTMLElement>(':scope > div')!;
+  host.style.zoom = '0.8';
+  host.style.transform = 'translate(40px, 30px) scale(0.9)';
+  await userEvent.hover(dial());
+  await expect.poll(shown).toBe(true);
+
+  const anchor = field().closest('[popover]')!.parentElement!;
+  const box = field().closest('[popover]')!;
+  await expect
+    .poll(() => {
+      const control = anchor.getBoundingClientRect();
+      const popover = box.getBoundingClientRect();
+      return Math.abs(popover.x + popover.width / 2 - control.x - control.width / 2);
+    })
+    .toBeLessThan(1);
+  expect(box.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+    anchor.getBoundingClientRect().bottom,
+  );
+});
+
 test.each([
   [undefined, '0,5', 0, 0.5],
   ['note', 'c#2', 0, 13],
