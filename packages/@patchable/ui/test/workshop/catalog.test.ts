@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(52);
+  expect(panels).toHaveLength(53);
   const titled = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="IO Code"]'),
   )!;
@@ -99,6 +99,18 @@ test('finds modules by their tags', async () => {
   await expect.poll(() => names()).toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Weaves']);
   search('xnor');
   await expect.poll(() => names()).toEqual(['Grundton Logic']);
+  search('level detector');
+  await expect.poll(() => names()).toEqual(['Grundton Comparator']);
+});
+
+test('opens Comparator from the catalog in the Workshop', async () => {
+  const workshop = await asked();
+  search('comparator');
+  await expect.poll(() => names()).toEqual(['Grundton Comparator']);
+  results().querySelector<HTMLButtonElement>('[data-pick="Grundton Comparator"]')!.click();
+  await expect.poll(() => workshop.editor.spec().name).toBe('Grundton Comparator');
+  expect(workshop.control('threshold')).toMatchObject({ min: -1, max: 1, default: 0 });
+  expect(workshop.editor.spec().hp).toBe(4);
 });
 
 test('opens Logic from the catalog in the Workshop', async () => {

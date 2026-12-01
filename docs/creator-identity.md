@@ -218,6 +218,16 @@ rule at 250, with the inputs at 278 and their names at 301, matching the Amp.
 An input is high only above 0.5; unpatched inputs are low and outputs are 0 or 1.
 With B unpatched, OR and XOR pass A through; NOR and XNOR invert it.
 
+Grundton Comparator uses the same plain 4 HP panel without lamps. Its Threshold
+knob runs from -1 to +1, displayed as a number in signal units. CV adds to it
+without clamping, so the effective threshold can exceed that range. In and CV
+are zero when unpatched. Gate is 1 strictly above the effective threshold and 0
+at or below it; Inverse is its complement. With the default threshold of zero,
+an unpatched signal starts low. A negative threshold makes that zero signal high.
+The comparison is per sample in module firmware, with no stored gate state, so
+powering on compares the current inputs again. Adjustable hysteresis is deferred.
+Gate and Inverse sit above the rule; the inputs and their names share Logic's row.
+
 Most Grundton modules are to stay basic: one job and few knobs.
 
 Besides them there are blank panels of 4, 6 and 8 HP, printed plain, which take no
