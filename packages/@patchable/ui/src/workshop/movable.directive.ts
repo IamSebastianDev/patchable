@@ -10,6 +10,8 @@ export type Drag = {
   readonly scale: number;
   /** Alt is held: put it exactly where the pointer says. */
   readonly free: boolean;
+  /** Shift is held: keep its shape. */
+  readonly proportional: boolean;
 };
 
 type Options = {
@@ -32,10 +34,11 @@ export const movable = ({ onGrab, onDrag, onDrop }: Options) =>
 
       // The pointer moves on screen, the element in the zoomed canvas.
       const scale = scaleOf(element);
-      const dragged = ({ clientX, clientY, altKey }: PointerEvent) => ({
+      const dragged = ({ clientX, clientY, altKey, shiftKey }: PointerEvent) => ({
         by: { x: (clientX - down.clientX) / scale, y: (clientY - down.clientY) / scale },
         scale,
         free: altKey,
+        proportional: shiftKey,
       });
 
       const move = (event: PointerEvent) => onDrag(dragged(event));

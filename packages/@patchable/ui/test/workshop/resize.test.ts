@@ -43,6 +43,18 @@ test('stretches a decal into a rectangle', async () => {
   expect([decal().style.width, decal().style.height]).toEqual(['88px', '48px']);
 });
 
+test('keeps the shape of a stretched decal while Shift is held', async () => {
+  const { editor } = await withDecal();
+  grip()!.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  window.dispatchEvent(new PointerEvent('pointerup', at(124, 100)));
+  await Promise.resolve();
+
+  grip()!.dispatchEvent(new PointerEvent('pointerdown', at(100, 100)));
+  window.dispatchEvent(new PointerEvent('pointerup', { ...at(148, 100), shiftKey: true }));
+
+  expect(editor.spec().controls.at(-1)).toMatchObject({ size: 192, height: 96 });
+});
+
 test('shows the grip only on the selected one', async () => {
   const { editor } = await withDecal();
 
