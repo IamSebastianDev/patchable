@@ -247,7 +247,7 @@
   }
 }
 
-.site-module-download {
+.site-module-action {
   padding: 0.45rem 0.8rem;
   border: 1px solid color-mix(in srgb, var(--aurora-accent) 55%, var(--aurora-border));
   border-radius: 0.45rem;

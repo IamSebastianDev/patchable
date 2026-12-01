@@ -81,10 +81,8 @@ search finds related material in both sections.
 
 - [x] **Open in Workshop** — Open an identical owned module or an editable copy. Reuse
   the Workshop's unsaved-changes prompt so opening from the site preserves
-  the reader's current work.
-- [x] **Download JSON** — When a module outside the standard catalog is
-  published, offer its validated Workshop JSON on the detail page. Standard
-  modules use **Open in Workshop** for editing.
+  the reader's current work. Use this action for standard and community modules;
+  JSON exports are available in the Workshop.
 - [x] **Getting started** — Once **Open in Workshop** is in, replace the
   instructions to download a module's JSON and open it by hand.
 - [ ] **Try it** — Offer a live panel beside the existing Workshop test rail for

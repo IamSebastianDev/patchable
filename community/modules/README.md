@@ -3,7 +3,8 @@
 Add Workshop exports here as `<module-name>.json` and open a pull request. Use
 lowercase, hyphenated filenames. No registry or TypeScript changes are needed.
 The site validates the files and includes accepted modules in its catalog on
-the next deployment. Readers can download the JSON or open it in the Workshop.
+the next deployment. Readers open modules in the Workshop to play, edit, save,
+or export their JSON.
 
 Describe what the module does, how to patch it, and any credits in the pull
 request. Test the exported file by importing it into the Studio first.

@@ -66,9 +66,9 @@ and `community/patches`. See [Contributing](CONTRIBUTING.md) and the
 [Create a module](apps/site/docs/docs/create-a-module.md) and
 [Share a patch](apps/site/docs/docs/share-a-patch.md) guides.
 
-`apps/site` is a static site built with Aurora. It generates a page and a
-downloadable JSON file for each module in `standardModules`. The site validates
-each file with the same reader the workshop uses.
+`apps/site` is a static site built with Aurora. It generates catalog pages and
+the module JSON URLs used by **Open in Workshop** for standard and community
+modules. The site validates each file with the same reader the Workshop uses.
 
 ```sh
 npm run build

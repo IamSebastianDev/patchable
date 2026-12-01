@@ -82,7 +82,8 @@ credits, and reading any custom firmware. Passing the checks does not merge a
 contribution automatically.
 
 After the PR is accepted, merged, and deployed, the module appears in the site's
-**Modules** catalog. Its page offers **Open in Workshop** and **Download JSON**.
+**Modules** catalog. Its page offers **Open in Workshop**, where readers can
+play, edit, save, or export the module's JSON.
 Readers can open it, save it to their library, and use it in a rack.
 
 ## When the existing UI is not enough
