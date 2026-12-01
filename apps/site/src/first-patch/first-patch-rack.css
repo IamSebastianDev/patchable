@@ -34,9 +34,16 @@
     @apply min-h-0 flex-1 overflow-auto px-4 pt-2 pb-14;
     background: none;
 
-    /* Centred while there is room, and still reachable from the top when there isn't. */
+    container-type: size;
+
+    /*
+     * Sized to the room the stage leaves, down to where lettering can still be read
+     * and up to bigger knobs and jacks in a large window. Centred while there is
+     * room, and still reachable from the top when there isn't.
+     */
     & > .rack {
       margin-block: auto;
+      zoom: clamp(0.6, min(100cqw / var(--case-width), 100cqh / var(--case-height)), 1.4);
     }
   }
 

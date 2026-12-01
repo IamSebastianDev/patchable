@@ -12,6 +12,8 @@ afterEach(() => {
 
 const showLesson = (lesson = 'utilities') => {
   const host = document.createElement('div');
+  // The page gives a lesson a column of a definite height to fill.
+  host.style.cssText = 'display: flex; flex-direction: column; height: 700px';
   document.body.replaceChildren(host);
   // Aurora hydrates Markdown children as an HTML fragment, after the parent node exists.
   const children = $unsafeHtml(`<div data-aurora-content>
@@ -117,12 +119,26 @@ test('resets the rack without leaving the step', async () => {
   );
 });
 
-test('shrinks the rack so it shares the screen with its instructions', async () => {
-  const host = showLesson('sequencing');
-  const rack = () => host.querySelector<HTMLElement>('[data-part="stage"] > .rack')!;
-  const layout = () => host.querySelector<HTMLElement>('.first-patch-workspace')!.dataset['layout'];
-  await vi.waitFor(() => expect(layout()).toBe('below'));
-  expect(Number(rack().style.zoom)).toBeLessThan(1);
+/** Where a lesson put its instructions, relative to its rack. */
+const place = (host: HTMLElement) => {
+  const box = (selector: string) => host.querySelector(selector)!.getBoundingClientRect();
+  const rack = box('.first-patch-rack');
+  const card = box('.first-patch-instructions');
+  return card.top >= rack.bottom ? 'below' : card.left >= rack.right ? 'beside' : 'overlapping';
+};
+
+test('puts instructions below a wide rack, shrunk to fit, and beside a narrow one', async () => {
+  const wide = showLesson('sequencing');
+  await vi.waitUntil(() => wide.querySelector('[data-part="stage"] > .rack') !== null);
+  expect(place(wide)).toBe('below');
+  const { zoom } = getComputedStyle(wide.querySelector('[data-part="stage"] > .rack')!);
+  expect(Number(zoom)).toBeLessThan(1);
+
+  dispose?.();
+  const narrow = showLesson('utilities');
+  narrow.style.width = '900px';
+  await vi.waitUntil(() => narrow.querySelector('[data-part="stage"] > .rack') !== null);
+  expect(place(narrow)).toBe('beside');
 });
 
 test('keeps panels where the cables expect them on a docs page', async () => {

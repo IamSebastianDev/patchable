@@ -2,14 +2,26 @@ import { combined, derived, grain } from '@grainular/grains';
 import { $each, html, mounted, on, type Fragment } from '@grainular/nord';
 import { Icon } from '@patchable/ui';
 import { ArrowLeft, ArrowRight } from 'lucide';
+import * as v from 'valibot';
+import { firstPatchExamples } from './first-patch-examples';
+import { FirstPatchLessonSchema } from './first-patch-lesson-schema';
 import FirstPatchRack from './first-patch-rack.component';
-import { fitsLesson } from './fits-lesson.directive';
 import './first-patch-lesson.css';
 
 type Props = {
   lesson: string;
   next: { path: string; label: string; title: string };
   children: Fragment;
+};
+
+/**
+ * The size a lesson's case is drawn at: 15px to a width unit and one full row, in a
+ * hairline frame. The stylesheet lays the page out from it, so the first paint is final.
+ */
+const caseSize = (lesson: string) => {
+  // Every lesson's patch says how big its case is.
+  const { hp } = firstPatchExamples[v.parse(FirstPatchLessonSchema, lesson)].size!;
+  return `--case-width: ${hp * 15 + 2}px; --case-height: 382px`;
 };
 
 /** The rack is created once. Step changes only affect the instruction panel below it. */
@@ -50,7 +62,7 @@ export default ({ lesson, next, children }: Props) => {
   };
 
   return html`
-    <div class="first-patch-workspace" ${fitsLesson()}>
+    <div class="first-patch-workspace" style="${caseSize(lesson)}">
       ${FirstPatchRack({ lesson })}
       <div class="first-patch-instructions">
         <div class="first-patch-steps application-content" ${panels}>${children}</div>
