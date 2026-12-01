@@ -65,7 +65,7 @@ export const settingsDialog = createDialog<undefined, true>(() => {
         <span data-part="version">Version ${version} · ${BUILD_COMMIT}</span>
         <a
           class="text-panel-ink hover:text-accent underline underline-offset-2"
-          href="${siteUrl}/docs/create-a-module"
+          href="${siteUrl}/docs/first-module"
           target="_blank"
           rel="noopener"
           title="Open the module guide in a new tab"

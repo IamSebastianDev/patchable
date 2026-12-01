@@ -1,2 +1,5 @@
 /downloads/*
   Access-Control-Allow-Origin: *
+
+/guides/*
+  Access-Control-Allow-Origin: *

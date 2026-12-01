@@ -54,4 +54,4 @@ outputs makes a passive multiple.
 Labels, lines and decals are controls too. Images are carried inside the file, so
 opening someone's module asks nothing of any server.
 
-[Create a module](/docs/create-a-module) walks through building one.
+[Build your first module](/docs/first-module) walks through making one.

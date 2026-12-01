@@ -39,12 +39,15 @@ export default defineConfig({
     },
     {
       root: '/docs',
+      path: '/docs/first-module',
+      label: 'Build your first module',
+      children: [{ path: '/docs/first-module/share', label: 'Share your module' }],
+    },
+    {
+      root: '/docs',
       path: '/docs/community',
       label: 'Community',
-      children: [
-        { path: '/docs/create-a-module', label: 'Create a module' },
-        { path: '/docs/share-a-patch', label: 'Share a patch' },
-      ],
+      children: [{ path: '/docs/share-a-patch', label: 'Share a patch' }],
     },
     {
       root: '/docs',

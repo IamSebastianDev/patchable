@@ -1,0 +1,136 @@
+{
+  "name": "First Filter",
+  "label": "FILTER",
+  "description": "A low-pass filter with a CV input.",
+  "category": "Filters",
+  "creator": "Patchable",
+  "hp": 6,
+  "controls": [
+    {
+      "kind": "knob",
+      "id": "cutoff",
+      "x": 45,
+      "y": 90,
+      "name": "Cutoff",
+      "description": "Where the filter starts to cut, in Hz.",
+      "min": 80,
+      "max": 8000,
+      "default": 800,
+      "curve": "exp",
+      "size": 48,
+      "format": "hz"
+    },
+    {
+      "kind": "knob",
+      "id": "res",
+      "x": 45,
+      "y": 164,
+      "name": "Resonance",
+      "description": "Emphasises the sound around the cutoff.",
+      "min": 0,
+      "max": 18,
+      "default": 4,
+      "size": 30
+    },
+    {
+      "kind": "knob",
+      "id": "amount",
+      "x": 45,
+      "y": 224,
+      "name": "CV amount",
+      "description": "How far the CV moves the cutoff, in cents: 1200 is an octave.",
+      "min": 0,
+      "max": 4800,
+      "default": 2400,
+      "size": 30
+    },
+    {
+      "kind": "jack",
+      "id": "cv",
+      "x": 45,
+      "y": 280,
+      "name": "CV",
+      "description": "A voltage that moves the cutoff, such as an LFO or envelope.",
+      "dir": "in"
+    },
+    {
+      "kind": "jack",
+      "id": "in",
+      "x": 24,
+      "y": 336,
+      "name": "In",
+      "description": "The sound to filter.",
+      "dir": "in"
+    },
+    {
+      "kind": "jack",
+      "id": "out",
+      "x": 66,
+      "y": 336,
+      "name": "Out",
+      "description": "The filtered sound.",
+      "dir": "out"
+    },
+    {
+      "kind": "label",
+      "id": "label1",
+      "x": 45,
+      "y": 125,
+      "text": "Cutoff"
+    },
+    {
+      "kind": "label",
+      "id": "label2",
+      "x": 45,
+      "y": 192,
+      "text": "Res"
+    },
+    {
+      "kind": "label",
+      "id": "label3",
+      "x": 45,
+      "y": 252,
+      "text": "Amount"
+    },
+    {
+      "kind": "label",
+      "id": "label4",
+      "x": 45,
+      "y": 304,
+      "text": "CV"
+    },
+    {
+      "kind": "label",
+      "id": "label5",
+      "x": 24,
+      "y": 360,
+      "text": "In"
+    },
+    {
+      "kind": "label",
+      "id": "label6",
+      "x": 66,
+      "y": 360,
+      "text": "Out"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "filter",
+      "type": "biquadFilter"
+    },
+    {
+      "id": "depth",
+      "type": "gain"
+    }
+  ],
+  "wires": [
+    ["in", "filter.in"],
+    ["filter.out", "out"],
+    ["cutoff", "filter.frequency"],
+    ["res", "filter.Q"],
+    ["cv", "depth.in"],
+    ["amount", "depth.gain"],
+    ["depth.out", "filter.detune"]
+  ]
+}

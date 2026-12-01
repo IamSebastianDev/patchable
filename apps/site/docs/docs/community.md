@@ -12,9 +12,9 @@ modules and patches are files, and sharing them happens in the open on
 
 ## Share your work
 
-- [Create a module](/docs/create-a-module): build and test it in the Workshop,
-  export its JSON, and open a pull request. Accepted modules appear in the
-  [catalog](/modules).
+- [Share your module](/docs/first-module/share): export its JSON and open a pull
+  request. Accepted modules appear in the [catalog](/modules). New to making
+  one? [Build your first module](/docs/first-module).
 - [Share a patch](/docs/share-a-patch): send a link to someone, or contribute a
   patch file.
 

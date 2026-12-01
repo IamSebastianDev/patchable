@@ -99,7 +99,7 @@ external module is listed, its JSON imports successfully in the Workshop.
 
 ## 5. Document the Workshop and add patch recipes
 
-- [ ] **Docs** — Add a Workshop guide that builds one small module end to end.
+- [x] **Docs** — Add a Workshop guide that builds one small module end to end.
   Cover choosing nodes, wiring them to panel controls, testing the module,
   saving it to the library, and exporting and importing JSON. Use the existing
   module design and creator identity guides as source material.
@@ -115,7 +115,7 @@ recipes using modules from the standard catalog.
 
 ## 6. Publish a module via GitHub
 
-- [x] **Docs** — The Create a module guide covers Workshop exports, JSON-only PRs,
+- [x] **Docs** — The Share your module guide covers Workshop exports, JSON-only PRs,
   the community directories, local checks and previews, and publication after deployment.
 - [x] **Contribution terms** — The guide and contribution instructions state the
   AGPL licence, attribution, and keeping names and artwork one's own.

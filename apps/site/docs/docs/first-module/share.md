@@ -1,54 +1,29 @@
 ---
-title: Create a module
-description: Build a module in the Workshop, test it, and contribute its JSON through a pull request.
+title: Share your module
+description: Check a module built in the Workshop and contribute its JSON through a pull request.
 layout: docs
 ---
 
-# Create a module
+# Share your module
 
-Build your module in the [Workshop](https://rack.patchable.cv/workshop), export
-its JSON, and submit a pull request with the file in
-`community/modules/<module-name>.json`. For patches, see [Share a patch](/docs/share-a-patch); for what is in the file,
+Export your module's JSON from the
+[Workshop](https://rack.patchable.cv/workshop) and submit a pull request with the
+file in `community/modules/<module-name>.json`. Haven't made one yet? Start with
+[Build your first module](/docs/first-module). For patches, see
+[Share a patch](/docs/share-a-patch); for what is in the file,
 [Module files](/docs/framework/modules).
 
 Use lowercase, hyphenated filenames. A normal contribution changes only the JSON
 files it adds or updates. You do not need to convert a module to TypeScript,
 register it in code, or open an issue before submitting it.
 
-## Start in the Workshop
+## Before you share
 
-Use Google Chrome. Open **Workshop**, choose **New module** on the side rail,
-and select **Blank module**. You can also start from a catalog module; give your
-version its own name before saving it.
-
-With nothing selected, **Properties** shows the module's settings. Set its name,
-creator, description, category, tags, width, and height. Choose a name you can
-keep: saved work refers to modules by name. Describe what it does in musical
-terms, and give each jack and playable control a useful name and description.
-
-## Build the panel and its behaviour
-
-On the front, use **Design** to add jacks, knobs, buttons, labels, and other
-parts. Select a part to edit its properties. Arrange it on the panel; use
-**Layers** to organize overlapping artwork. Labels and descriptions serve
-different purposes: a label is printed on the panel, while a description explains
-the part when someone looks it up.
-
-Flip the module to its back to add nodes and wire the controls to them. The node
-palette explains what each node does and what its ports take. Start with the
-existing nodes. A passive multiple can connect its input directly to several
-outputs without a node at all.
-
-Use the existing colour, finish, and control style options to give the module
-its character. Labels, lines, decals, and images can provide panel artwork.
-Images placed in the Workshop travel inside the exported JSON.
-
-## Try it before sharing
-
-Use **Run the module, or stop to edit it** to test it with the Workshop's rail.
-For an audio processor, patch a source such as **SAW** into the module and its
-output to **OUT**. Use **PITCH**, **GATE**, and **LFO** where appropriate. Start
-with the level low and listen as you change the controls.
+In **Properties**, give the module a name, creator, description, category, tags,
+width and height. Choose a name you can keep: saved work refers to modules by
+name. Describe what it does in musical terms, and give each jack and playable
+control a useful name and description. If you started from a catalog module,
+give your version its own name.
 
 Check more than the default setting. Try the ends of each control's range,
 unpatched inputs, and the modulation the module is meant to accept. Make sure
@@ -57,8 +32,7 @@ For a module that needs several other modules, also test it in a rack.
 
 Open **Source** and resolve the errors in **Problems**. Then choose **Export**
 under **File**. Import that JSON again with **Source → Import…** and test the
-imported version. This is the file other people will receive. Save it to your
-library if you want to keep using it locally.
+imported version. This is the file other people will receive.
 
 ## Open a pull request
 

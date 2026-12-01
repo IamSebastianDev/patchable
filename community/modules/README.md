@@ -13,5 +13,5 @@ Community modules use the existing controls, styles, and themes. A module PR
 must not change the UI. If the UI needs extending, open an issue before doing
 that work; the proposed extension and the module receive closer review.
 
-See [Create a module](../../apps/site/docs/docs/create-a-module.md) for the full
+See [Share your module](../../apps/site/docs/docs/first-module/share.md) for the full
 workflow. Contributions follow the repository's [AGPL licence](../../LICENSE).

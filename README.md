@@ -63,7 +63,7 @@ enforced by commitlint through a lefthook `commit-msg` hook.
 
 Community modules and patches are contributed as JSON in `community/modules`
 and `community/patches`. See [Contributing](CONTRIBUTING.md) and the
-[Create a module](apps/site/docs/docs/create-a-module.md) and
+[Share your module](apps/site/docs/docs/first-module/share.md) and
 [Share a patch](apps/site/docs/docs/share-a-patch.md) guides.
 
 `apps/site` is a static site built with Aurora. It generates catalog pages and

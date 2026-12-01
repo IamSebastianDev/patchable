@@ -6,7 +6,7 @@ Build and test your work in the Studio, export its JSON, and open a pull request
 - Patches go in `community/patches/<patch-name>.patch.json`.
 
 No TypeScript conversion or code registration is needed. Follow
-[Create a module](apps/site/docs/docs/create-a-module.md) or
+[Share your module](apps/site/docs/docs/first-module/share.md) or
 [Share a patch](apps/site/docs/docs/share-a-patch.md).
 Both guides are also available on the [docs site](https://patchable.cv/docs).
 

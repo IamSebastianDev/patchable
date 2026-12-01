@@ -24,7 +24,7 @@ Use a patch file when custom sounds need to travel with it.
    file is needed.
 
 Patches name their modules; they do not carry the definitions. Include any new
-[community modules](/docs/create-a-module) in the same PR. Readers need those
+[community modules](/docs/first-module/share) in the same PR. Readers need those
 modules in their library before opening the patch.
 
 Contributions use the repository's [AGPL licence](https://github.com/IamSebastianDev/patchable/blob/main/LICENSE).

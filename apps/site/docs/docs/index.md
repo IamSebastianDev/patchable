@@ -35,5 +35,7 @@ this way before you can use them in a rack.
 
 ## Where to go next
 
+- [Build your first module](/docs/first-module) makes a small filter in the
+  Workshop.
 - [Community](/docs/community) is where modules and patches are shared.
 - [Framework](/docs/framework) describes how Patchable is put together.
