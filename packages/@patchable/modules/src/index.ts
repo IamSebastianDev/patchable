@@ -15,6 +15,7 @@ export { grundtonLfo } from './grundton/grundton-lfo.js';
 export { grundtonDelay } from './grundton/grundton-delay.js';
 export { grundtonReverb } from './grundton/grundton-reverb.js';
 export { grundtonClock } from './grundton/grundton-clock.js';
+export { grundtonLogic } from './grundton/grundton-logic.js';
 export { grundtonScope } from './grundton/grundton-scope.js';
 export { grundtonDrum } from './grundton/grundton-drum.js';
 export { weaves } from './standard/weaves.js';

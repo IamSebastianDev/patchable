@@ -10,6 +10,7 @@ import { oneUOut } from '../one-u/one-u-out.js';
 import { grundtonBlanks } from '../grundton/grundton-blanks.js';
 import { grundtonAttenuverter } from '../grundton/grundton-attenuverter.js';
 import { grundtonClock } from '../grundton/grundton-clock.js';
+import { grundtonLogic } from '../grundton/grundton-logic.js';
 import { chimes } from './chimes.js';
 import { pebbles } from './pebbles.js';
 import { mists } from './mists.js';
@@ -76,6 +77,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonAmp,
   grundtonMixer,
   grundtonAttenuverter,
+  grundtonLogic,
   grundtonDelay,
   grundtonReverb,
   chimes,
