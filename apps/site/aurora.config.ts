@@ -3,6 +3,7 @@ import '@patchable/ui/theme.css';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import './src/components/module-sidebar.css';
+import './src/not-found/not-found.css';
 import './src/components/site-footer.css';
 import './src/first-patch/lesson-index.css';
 import './src/landing.css';
@@ -63,6 +64,16 @@ export default defineConfig({
     {
       name: 'landing',
       layout: () => import('./src/components/landing.layout'),
+    },
+    {
+      name: 'not-found',
+      layout: () => import('./src/not-found/not-found.layout'),
+      slots: {
+        rack: {
+          client: true,
+          component: () => import('./src/not-found/not-found-rack.component'),
+        },
+      },
     },
     {
       name: 'modules',
