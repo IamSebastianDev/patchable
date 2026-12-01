@@ -38,7 +38,7 @@ const asked = async (workshop = mountWorkshop()) => {
 test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
-  expect(panels).toHaveLength(54);
+  expect(panels).toHaveLength(55);
   const titled = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="IO Code"]'),
   )!;
@@ -153,6 +153,7 @@ test('finds a whole line by its creator', async () => {
     .poll(() => names())
     .toEqual([
       'TNY ATT',
+      'TNY FDR',
       'TNY HOLD',
       'TNY MULT',
       'TNY QNT',

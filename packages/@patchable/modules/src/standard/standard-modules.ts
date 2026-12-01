@@ -42,6 +42,7 @@ import { grundtonAmp } from '../grundton/grundton-amp.js';
 import { tnyMult } from '../tny/tny-mult.js';
 import { tnySum } from '../tny/tny-sum.js';
 import { tnyAtt } from '../tny/tny-att.js';
+import { tnyFdr } from '../tny/tny-fdr.js';
 import { tnyHold } from '../tny/tny-hold.js';
 import { tnyQnt } from '../tny/tny-qnt.js';
 import { tnySlew } from '../tny/tny-slew.js';
@@ -94,6 +95,7 @@ export const standardModules: readonly ModuleSpec[] = [
   tnyMult,
   tnySum,
   tnyAtt,
+  tnyFdr,
   tnyHold,
   tnyQnt,
   tnySlew,
