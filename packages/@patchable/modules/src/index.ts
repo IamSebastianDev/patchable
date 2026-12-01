@@ -45,6 +45,7 @@ export { oneUOut } from './one-u/one-u-out.js';
 export { tnyMult } from './tny/tny-mult.js';
 export { tnySum } from './tny/tny-sum.js';
 export { tnyAtt } from './tny/tny-att.js';
+export { tnyFdr } from './tny/tny-fdr.js';
 export { tnyHold } from './tny/tny-hold.js';
 export { tnyQnt } from './tny/tny-qnt.js';
 export { tnySlew } from './tny/tny-slew.js';

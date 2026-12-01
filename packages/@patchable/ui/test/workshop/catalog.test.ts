@@ -158,6 +158,7 @@ test('finds a whole line by its creator', async () => {
     .poll(() => names())
     .toEqual([
       'TNY ATT',
+      'TNY FDR',
       'TNY HOLD',
       'TNY MULT',
       'TNY QNT',
