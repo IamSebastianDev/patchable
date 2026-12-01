@@ -46,6 +46,18 @@ test('gives a label a colour of its own', async () => {
   expect(style().color).toBe('rgb(185, 58, 47)');
 });
 
+test.each([
+  ['felt', 'Permanent Marker'],
+  ['hand', 'Caveat'],
+])('writes a %s label straight on the panel', async (look, face) => {
+  const { change, input } = await withLabel();
+
+  change(input('style'), look);
+
+  await expect.poll(() => style().fontFamily).toContain(face);
+  expect([style().backgroundImage, style().clipPath]).toEqual(['none', 'none']);
+});
+
 test('has no pin on the board', async () => {
   const { editor, all } = await withLabel();
   editor.flip();

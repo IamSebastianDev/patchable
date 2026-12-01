@@ -148,7 +148,9 @@ a `whole` number (which it also turns in), `percent`, `hz` or `time`.
 
 No control draws a name. A label is a placeable thing of its own: text, size,
 turn, colour, and a plate behind it, which is how the built-in modules mark
-outputs.
+outputs. Its style can instead be torn tape (`marker`, `biro`), a label maker's
+strip (`emboss`), fine print (`deco`), or written straight on the panel with a
+felt tip (`felt`) or by hand (`hand`).
 
 The workshop does not decide where modules are kept. It is given the saved ones
 and an `onSave`; it shows what is unsaved, saves from the rail or with Cmd or Ctrl

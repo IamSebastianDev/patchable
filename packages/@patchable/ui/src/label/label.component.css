@@ -70,3 +70,15 @@
   @apply font-deco normal-case;
   letter-spacing: 0.04em;
 }
+
+/*
+ * Written straight on the panel, as hand drawn artwork is. Twice the class, as
+ * above.
+ */
+.label.label[data-style='felt'] {
+  @apply font-marker tracking-wide normal-case;
+}
+
+.label.label[data-style='hand'] {
+  @apply font-biro font-bold tracking-normal normal-case;
+}
