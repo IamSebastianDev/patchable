@@ -73,6 +73,9 @@ export default defineConfig({
   },
   site: {
     title: 'Patchable',
+    url: 'https://patchable.cv',
+    // What a shared link shows, a patched rack beside the name.
+    image: '/og.png',
     logo: '/favicon.png',
     description: 'A modular synth and module workshop in your browser.',
     navigation: [
