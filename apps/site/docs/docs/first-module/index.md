@@ -15,6 +15,11 @@ Use Google Chrome and open the
 follow if you have patched a few; if not, start with
 [Patching your first rack](/docs/first-patch).
 
+This is what you are building:
+
+:::FirstFilter
+:::
+
 ## Steps
 
 1. [Start an empty module](/docs/first-module/start): open the Workshop, make a blank module and name it.

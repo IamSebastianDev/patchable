@@ -17,7 +17,7 @@ To get it as a file, open **Source** on the rail. **Problems** should say
 **None**. Press **Export** to download the module as JSON, and **Import…** to
 open that file again. This file is all someone else needs.
 
-[Open the finished filter in the Workshop](https://rack.patchable.cv/workshop?module=https%3A%2F%2Fpatchable.cv%2Fguides%2Ffirst-filter.json)
+[Open the finished filter in the Workshop](https://rack.patchable.cv/workshop?module=https%3A%2F%2Fpatchable.cv%2Fdownloads%2Fguides%2Ffirst-filter.json)
 to compare it with yours.
 
 ## Where to go next

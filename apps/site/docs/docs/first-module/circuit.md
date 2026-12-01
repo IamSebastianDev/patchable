@@ -34,4 +34,9 @@ control voltage swings only about 1 either way, which would be inaudible, so the
 `depth` gain multiplies it by what **Amount** says. At 2400, an LFO sweeps the
 cutoff two octaves above and below where the knob stands.
 
+When you are done, the back looks like this:
+
+:::FirstFilterBoard
+:::
+
 **Next:** [Try it](/docs/first-module/try-it)

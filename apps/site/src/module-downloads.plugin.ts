@@ -1,4 +1,5 @@
 import type { Plugin } from 'vite';
+import { guideModules } from './guides/guide-modules';
 import { readModules } from './read-modules';
 import { readCommunityPatches } from './read-community-patches';
 
@@ -6,6 +7,7 @@ import { readCommunityPatches } from './read-community-patches';
 export const moduleDownloads = () => {
   const files = new Map<string, string>([
     ...readModules().map(({ file }) => [`downloads/${file.name}`, file.text] as const),
+    ...guideModules.map(({ name, text }) => [`downloads/guides/${name}`, text] as const),
     ...readCommunityPatches().map(({ name, text }) => [`downloads/patches/${name}`, text] as const),
   ]);
 

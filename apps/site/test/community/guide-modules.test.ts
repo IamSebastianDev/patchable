@@ -1,10 +1,9 @@
-import { readFileSync } from 'node:fs';
 import { readModule } from '@patchable/editor';
 import { expect, test } from 'vitest';
+import { guideModules } from '../../src/guides/guide-modules';
 
 test('the finished filter of the first module guide opens without problems', () => {
-  const file = new URL('../../public/guides/first-filter.json', import.meta.url);
-  const { spec, issues } = readModule(readFileSync(file, 'utf8'));
+  const { spec, issues } = readModule(guideModules[0]!.text);
 
   expect([spec?.name, issues]).toEqual(['First Filter', []]);
 });

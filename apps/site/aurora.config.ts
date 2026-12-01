@@ -143,6 +143,16 @@ export default defineConfig({
       component: () => import('./src/first-patch/lesson-step.component'),
     },
     {
+      name: 'FirstFilter',
+      client: false,
+      component: () => import('./src/guides/first-filter.component'),
+    },
+    {
+      name: 'FirstFilterBoard',
+      client: false,
+      component: () => import('./src/guides/first-filter-board.component'),
+    },
+    {
       name: 'LandingRack',
       client: true,
       component: () => import('./src/components/landing-rack.component'),

@@ -269,6 +269,19 @@
   }
 }
 
+/* What a guide builds, shown before and while it is built. */
+.site-guide-module {
+  margin-block: 1.5rem;
+  padding-block: 1.1rem;
+  border: 1px solid var(--aurora-border);
+  border-radius: 0.7rem;
+
+  /* The panel prints its own title, which is no heading of the page. */
+  & [data-part='panel-title'] {
+    color: inherit;
+  }
+}
+
 .site-module-intro {
   display: grid;
   justify-items: start;
