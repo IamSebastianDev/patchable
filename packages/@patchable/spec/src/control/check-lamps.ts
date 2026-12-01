@@ -5,15 +5,14 @@ import { error } from '../validation/error.js';
 export const checkLamps = ({ controls }: ModuleSpec) => {
   const leds = new Set(controls.flatMap(({ id, kind }) => (kind === 'led' ? [id] : [])));
 
-  return controls.flatMap((control, index) =>
-    'lamp' in control && control.lamp !== undefined && !leds.has(control.lamp)
-      ? [
-          error(
-            'invalid-control',
-            `controls.${index}`,
-            `${control.id}: lamp "${control.lamp}" is not an LED.`,
-          ),
-        ]
-      : [],
-  );
+  return controls.flatMap((control, index) => {
+    if (!('lamp' in control) || control.lamp === undefined) return [];
+
+    return [control.lamp]
+      .flat()
+      .filter((id) => !leds.has(id))
+      .map((id) =>
+        error('invalid-control', `controls.${index}`, `${control.id}: lamp "${id}" is not an LED.`),
+      );
+  });
 };

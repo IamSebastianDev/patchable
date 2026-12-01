@@ -36,7 +36,7 @@ export const rackHost = ({ module, patching, power, probe }: Options): ControlHo
     distinct(derived(module.levels[led]!, (level) => Math.round(Math.abs(level) * 100) / 100));
 
   return {
-    ...lampsOf(module.spec, strength),
+    ...lampsOf({ spec: module.spec, glow: strength }),
     module: module.id,
     value: (control) => module.values[control.id()]!,
     glow: ({ id, behaviour, threshold }) => {

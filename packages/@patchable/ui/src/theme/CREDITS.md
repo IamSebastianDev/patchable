@@ -6,3 +6,4 @@ Bundled from the `@fontsource` packages, each of which carries its licence.
 - **Caveat**, copyright 2014 The Caveat Project Authors
   (https://github.com/googlefonts/caveat): SIL Open Font License 1.1.
 - **Poiret One**, by Denis Masharov: SIL Open Font License 1.1.
+- **IBM Plex Mono**, copyright IBM Corp.: SIL Open Font License 1.1.

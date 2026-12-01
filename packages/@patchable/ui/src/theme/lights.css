@@ -50,6 +50,10 @@
   --color-glow: #9dff3d;
 }
 
+[data-light='sage'] {
+  --color-glow: #b6cba8;
+}
+
 [data-light='teal'] {
   --color-glow: #2affd0;
 }

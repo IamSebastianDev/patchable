@@ -1,4 +1,4 @@
-/** The panel colours: eight from light to dark, then eight with more to say. */
+/** Neutral panel colours, followed by colours with more to say. */
 export const colors = [
   'chalk',
   'bone',
@@ -12,6 +12,7 @@ export const colors = [
   'rust',
   'mustard',
   'moss',
+  'sage',
   'teal',
   'cobalt',
   'plum',
