@@ -13,6 +13,17 @@ test('is short while closed, with nearly nothing low about it', async () => {
   expect(rises(0, 0.05)).toBeGreaterThan(3000);
 });
 
-test('rings on while the gate holds it open', async () => {
+test('rings on when the gate is high as it is struck', async () => {
   expect((await hit({ open_in: 1 })).peak(0.2, 0.3)).toBeGreaterThan(0.05);
+});
+
+// A sequencer's beat is a pulse of a few milliseconds, gone long before the hat.
+test('stays open after a short pulse at the gate', async () => {
+  const { peak } = await strike(baaamTss, {
+    out: 'hats_out',
+    into: { open_in: 1 },
+    until: { open_in: 0.02 },
+  });
+
+  expect(peak(0.2, 0.3)).toBeGreaterThan(0.05);
 });

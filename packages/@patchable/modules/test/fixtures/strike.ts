@@ -8,10 +8,15 @@ type Strike = {
   readonly knobs?: Readonly<Record<string, number>>;
   /** The steady voltage at each patched jack, besides the trigger. */
   readonly into?: Readonly<Record<string, number>>;
+  /** When, in seconds, what is patched goes low again. Left out, never. */
+  readonly until?: Readonly<Record<string, number>>;
 };
 
 /** A drum struck once, and a second of what came out of it. */
-export const strike = async (drum: ModuleSpec, { out, knobs = {}, into = {} }: Strike) => {
+export const strike = async (
+  drum: ModuleSpec,
+  { out, knobs = {}, into = {}, until = {} }: Strike,
+) => {
   const context = new OfflineAudioContext(1, RATE, RATE);
   const module = instantiate(drum, context);
   Object.entries(knobs).forEach(([knob, value]) => module.set(knob, value));
@@ -19,6 +24,8 @@ export const strike = async (drum: ModuleSpec, { out, knobs = {}, into = {} }: S
     const inlet = module.inlet(jack);
     inlet.occupy();
     const source = new ConstantSourceNode(context, { offset });
+    const low = until[jack];
+    if (low !== undefined) source.offset.setValueAtTime(0, low);
     source.connect(inlet.node);
     source.start();
   });

@@ -1,7 +1,8 @@
 /**
  * Both hats as one program: six square waves out of tune with each other, and
- * noise, cut high. The gate says which of two decays it rings by, as it goes, so
- * that closing it chokes an open hat.
+ * noise, cut high. The Open gate is looked at as the hat is struck, and says which
+ * of two decays that hit rings by, so that even a short pulse opens it. The next
+ * closed hit chokes an open one.
  */
 export const baaamTssCode = `// @p1 Tune
 // @p2 Metal
@@ -28,7 +29,14 @@ state.phases = state.phases ?? PARTIALS.map(() => 0);
 return () => {
   const jack = rising(0, inputs[0]);
   const button = rising(1, inputs[5]);
-  if (jack || button) state.rising = true;
+  if (jack || button) {
+    state.rising = true;
+    state.since = 0;
+    state.open = false;
+  }
+  // A moment's grace, for a gate that arrives a little after the trigger.
+  state.since = (state.since ?? 0) + 1;
+  if (state.since < 0.005 * sampleRate && inputs[2] > 0.5) state.open = true;
 
   let level = state.level ?? 0;
   if (state.rising) {
@@ -38,7 +46,7 @@ return () => {
       state.rising = false;
     }
   } else {
-    const time = inputs[2] > 0.5 ? clamp(p[2], 0.05, 4) : clamp(p[3], 0.01, 1);
+    const time = state.open ? clamp(p[2], 0.05, 4) : clamp(p[3], 0.01, 1);
     level *= Math.exp(-FALL / (time * sampleRate));
   }
   state.level = level;
