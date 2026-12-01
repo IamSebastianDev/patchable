@@ -60,8 +60,8 @@ Packages live in `packages/@patchable/*`, apps in `apps/*`. Shared TypeScript co
 enforced by commitlint through a lefthook `commit-msg` hook.
 
 Studio and the site ship together through a Changesets Release PR. User-facing
-changes include a [changeset](CONTRIBUTING.md#release-notes); only a merged Release
-PR can deploy production. [Releasing](docs/releasing.md) covers setup and retries.
+changes include a [changeset](CONTRIBUTING.md#release-notes); merging the Release PR
+deploys production. [Releasing](docs/releasing.md) covers setup and retries.
 
 ## Site
 
