@@ -152,15 +152,9 @@
     }
   }
 
-  & select {
-    inline-size: 100%;
-    min-block-size: 2.2rem;
-    padding-inline: 0.55rem;
-    border: 1px solid var(--aurora-border);
-    border-radius: 0.5rem;
-    color: var(--aurora-text);
-    background: var(--aurora-background);
-    font-size: 0.8rem;
+  /* The studio's select, as tall as the search field above it. */
+  & select.input {
+    min-block-size: 2.5rem;
   }
 
   & input[type='search'] {
@@ -215,12 +209,7 @@
     }
   }
 
-  &
-    :is(
-      input[type='search']:focus-visible,
-      select:focus-visible,
-      fieldset label:has(:focus-visible)
-    ) {
+  & :is(input[type='search']:focus-visible, fieldset label:has(:focus-visible)) {
     outline: 2px solid var(--aurora-accent);
     outline-offset: 1px;
   }
