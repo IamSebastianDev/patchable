@@ -19,14 +19,14 @@ test('leaves a panel plain without that finish', () => {
   expect(getComputedStyle(panel).backgroundImage).toBe('none');
 });
 
-test('moulds a lacquered panel in the module colour', async () => {
+test('paints a moulded panel in the module colour', async () => {
   const { editor, find } = mountWorkshop();
-  await expect.poll(() => find('[data-finish-pick="lacquered"]')).toBeTruthy();
+  await expect.poll(() => find('[data-finish-pick="moulded"]')).toBeTruthy();
   find('[data-colors="color"] [data-swatch="moss"]').click();
 
-  find('[data-finish-pick="lacquered"]').click();
+  find('[data-finish-pick="moulded"]').click();
 
-  expect(editor.spec().finish).toBe('lacquered');
+  expect(editor.spec().finish).toBe('moulded');
   expect(find('[data-colors="color"]').checkVisibility()).toBe(true);
   await expect
     .poll(() => getComputedStyle(find('section[data-module]')).backgroundColor)

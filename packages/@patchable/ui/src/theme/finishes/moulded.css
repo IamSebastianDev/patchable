@@ -1,12 +1,12 @@
 /*
- * Lacquered: a flat painted panel in whatever colour the module names, with
+ * Moulded: a flat painted panel in whatever colour the module names, with
  * solid moulded plastic knobs and bright metal jack nuts, as on a hand built
  * module. No grain, brushing or knurled metal on the plastic. Only how things
  * are drawn; colours are tokens, so every module colour and cap carries through.
  */
 
-/* A coat of lacquer: no more than a faint sheen over the flat colour. */
-section[data-finish='lacquered'] {
+/* A coat of paint: no more than a faint sheen over the flat colour. */
+section[data-finish='moulded'] {
   background-image: linear-gradient(
     155deg,
     color-mix(in srgb, var(--color-light) 9%, transparent),
@@ -20,7 +20,7 @@ section[data-finish='lacquered'] {
  * One moulding in a single colour: a grip with shallow flutes, standing on the
  * panel, and a flat top.
  */
-[data-finish='lacquered'] .knob-dial {
+[data-finish='moulded'] .knob-dial {
   border: 0;
   background: repeating-conic-gradient(
     var(--color-knob) 0 12deg,
@@ -45,7 +45,7 @@ section[data-finish='lacquered'] {
   }
 }
 
-[data-finish='lacquered'] .knob-pointer {
+[data-finish='moulded'] .knob-pointer {
   inset: calc(var(--knob) * 0.13);
 
   &::after {
@@ -55,7 +55,7 @@ section[data-finish='lacquered'] {
 }
 
 /* A round plated nut with a raised collar, and the hole through it. */
-[data-finish='lacquered'] .jack-socket {
+[data-finish='moulded'] .jack-socket {
   background: radial-gradient(
     circle closest-side,
     var(--color-jack-hole) 36%,
@@ -70,7 +70,7 @@ section[data-finish='lacquered'] {
 }
 
 /* A plain moulded cap, shining along one side. */
-[data-finish='lacquered'] .slider-cap {
+[data-finish='moulded'] .slider-cap {
   background: linear-gradient(
     var(--color-knob-highlight),
     var(--color-knob) 35%,
@@ -81,12 +81,12 @@ section[data-finish='lacquered'] {
 }
 
 /* A plastic collar, and a glossy dome in it. */
-[data-finish='lacquered'] .push {
+[data-finish='moulded'] .push {
   border-color: var(--color-jack-ring);
   box-shadow: 1px 2px 4px color-mix(in srgb, var(--color-shade) 40%, transparent);
 }
 
-[data-finish='lacquered'] .push-cap {
+[data-finish='moulded'] .push-cap {
   width: 24px;
   height: 24px;
   background:
@@ -104,7 +104,7 @@ section[data-finish='lacquered'] {
 }
 
 /* A clear cap stays clear, whatever the dome above is made of. */
-[data-finish='lacquered'] .push[data-clear='true'] .push-cap {
+[data-finish='moulded'] .push[data-clear='true'] .push-cap {
   width: 26px;
   height: 26px;
   background: radial-gradient(
@@ -116,13 +116,13 @@ section[data-finish='lacquered'] {
 }
 
 /* A moulded paddle in a black slot. */
-[data-finish='lacquered'] .switch::before {
+[data-finish='moulded'] .switch::before {
   inset: 9px 7px;
   border-color: var(--color-jack-ring);
 }
 
-[data-finish='lacquered'] .switch-tip,
-[data-finish='lacquered'] .switch[data-on='true'] .switch-tip {
+[data-finish='moulded'] .switch-tip,
+[data-finish='moulded'] .switch[data-on='true'] .switch-tip {
   background: radial-gradient(
     circle at 35% 30%,
     var(--color-light),
@@ -134,7 +134,7 @@ section[data-finish='lacquered'] {
 }
 
 /* A plastic lens standing out of the panel. */
-[data-finish='lacquered'] .led-lamp {
+[data-finish='moulded'] .led-lamp {
   background:
     radial-gradient(
       circle at 35% 28%,

@@ -38,7 +38,7 @@ at present.
 | A new colour name   | `packages/@patchable/spec/src/look/colors.ts`, `ui/src/theme/colors.css` | Yes       |
 
 Try as much as you can in the workshop first. Existing finishes are `machined`,
-`gilt`, `porcelain` and `lacquered`. A custom mark can start as an
+`gilt`, `porcelain` and `moulded`. A custom mark can start as an
 `image` or a `line` before it earns a decal shape of its own.
 
 ## Adding a finish
@@ -274,7 +274,7 @@ Split and March.
 
 | Decision          | Organic Ambiance                                              |
 | ----------------- | ------------------------------------------------------------- |
-| Character         | A lacquered black plate with a picture drawn in gold          |
+| Character         | A moulded black plate with a picture drawn in gold          |
 | Panel and ink     | The `gilt` finish, which keeps its panel black                 |
 | Hardware          | Gold jacks and white topped black knobs, as the finish has them |
 | Colour use        | Gold and black; colour only comes as light behind the picture |
