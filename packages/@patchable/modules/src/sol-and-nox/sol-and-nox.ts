@@ -6,27 +6,27 @@ import { coreCode } from './core-code.js';
 const parts: PartTexts = {
   pitch_a: [
     'Sol pitch',
-    'With nothing at Sol V/Oct, six octaves from C1 in semitones. Otherwise an octave or so either side of it. Under Tweak, Sol’s fine tuning.',
+    'With nothing at Sol V/Oct, six octaves from C1 in semitones. Otherwise an octave or so either side of it. On the second layer, Sol’s fine tuning.',
   ],
   pitch_b: [
     'Nox pitch',
-    'An octave or so either side of Sol, or of its own V/Oct. In sync, up to three octaves above. Under Tweak, Nox’s fine tuning.',
+    'An octave or so either side of Sol, or of its own V/Oct. In sync, up to three octaves above. On the second layer, Nox’s fine tuning.',
   ],
   width_a: [
     'Sol width',
-    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes. Under Tweak, the width PWM moves around and FM holds.',
+    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes. On the second layer, the width PWM moves around and FM holds.',
   ],
   width_b: [
     'Nox width',
-    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes. Under Tweak, the width PWM moves around and FM holds.',
+    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes. On the second layer, the width PWM moves around and FM holds.',
   ],
   lfo: [
     'LFO',
-    'In chorus and sync, how far the LFO moves Nox; under Tweak, how fast it runs. In PWM and FM, how fast it runs.',
+    'In chorus and sync, how far the LFO moves Nox; on the second layer, how fast it runs. In PWM and FM, how fast it runs.',
   ],
   tweak: [
-    'Tweak',
-    'While down, the pitch, width and LFO knobs set a second thing each. A knob takes over once it moves.',
+    'Layer',
+    'Switches the pitch, width and LFO knobs between their first and second settings. A knob takes over once it moves.',
   ],
   mode: ['Mode', 'Steps through chorus, PWM, FM and hard sync.'],
   mix_a_ramp: ['Sol ramp level', 'How much ramp is in the Sol output.'],
@@ -95,8 +95,10 @@ const panel: Control[] = [
   ]),
   { kind: 'button', id: 'mode', x: 145, y: 128, size: 20, shape: 'square' },
   { kind: 'label', id: 'mode_name', text: 'Mode', x: 145, y: 150, size: 7 },
-  { kind: 'button', id: 'tweak', x: 185, y: 128, size: 20, shape: 'square', mode: 'toggle' },
-  { kind: 'label', id: 'tweak_name', text: 'Tweak', x: 185, y: 150, size: 7 },
+  { kind: 'button', id: 'tweak', x: 185, y: 128, size: 20, shape: 'square' },
+  { kind: 'label', id: 'tweak_name', text: 'Layer', x: 185, y: 150, size: 7 },
+  { kind: 'led', id: 'layer_1', x: 178, y: 107, size: 8, color: 'moss', essential: true },
+  { kind: 'led', id: 'layer_2', x: 192, y: 107, size: 8, color: 'signal', essential: true },
   ...modes.flatMap((text, index): Control[] => {
     const x = 105 + index * 40;
 
@@ -130,6 +132,7 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     ...oscillators.flatMap((side) =>
       waves.map((wave) => ({ id: `level_${side}_${wave}`, type: 'gain', params: { gain: 0 } })),
     ),
+    { id: 'layers', type: 'chooser', params: { count: 2 } },
     { id: 'fade', type: 'crossfade' },
   ],
   wires: [
@@ -143,7 +146,10 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     ['width_b', 'brain.p4'],
     ['lfo', 'brain.p5'],
     ['modes.out', 'brain.p6'],
-    ['tweak', 'brain.p7'],
+    ['tweak', 'layers.a'],
+    ['layers.out', 'brain.p7'],
+    ['layers.lamp1', 'layer_1'],
+    ['layers.lamp2', 'layer_2'],
 
     ['mode', 'modes.a'],
     ...modes.map((_, index): [string, string] => [`modes.lamp${index + 1}`, `mode_${index + 1}`]),
