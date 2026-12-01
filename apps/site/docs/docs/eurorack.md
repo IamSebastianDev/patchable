@@ -95,4 +95,5 @@ one clock to both a melody and a drum.
 Colored cables are a habit, not a rule. Read the jack labels to confirm what each
 connection does.
 
-Next, put it to work in [Patching your first rack](/docs/first-patch).
+Next, learn your way around in [Using the Studio](/docs/studio), or go straight
+to [Patching your first rack](/docs/first-patch).

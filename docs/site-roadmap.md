@@ -163,8 +163,8 @@ instruments without returning to the catalog overview.
   concept. Include an audible result, a suggested control or cable change, and
   an explanation of what changes in the signal. Use scopes and meters where
   they help explain a concept. Provide reset and explicit audio start/stop.
-- [ ] **Docs** — Add rack controls, shortcuts, troubleshooting, and browser
-  audio and MIDI setup guides as the corresponding functionality becomes
+- [ ] **Docs** — Using the Studio covers rack controls, shortcuts, MIDI and first
+  troubleshooting. Add browser audio setup guides as the corresponding functionality becomes
   available. Link them from the relevant learning material.
 - [ ] **Reference** — Document the module definition schema, panel controls,
   jacks, DSP primitives, firmware, signal conventions, and patch file format.

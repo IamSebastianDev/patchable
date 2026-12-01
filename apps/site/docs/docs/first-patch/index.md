@@ -46,6 +46,7 @@ control voltages, and mustard cables carry gates.
 settings you've reached as a patch file that opens in the
 [Studio](https://rack.patchable.cv). The examples are independent of your Studio,
 so experimenting here changes nothing saved in your library.
+[Using the Studio](/docs/studio) shows what to do with it there.
 
 [MICRO](/modules/micro) handles power and output throughout these lessons. It's
 a community module by IO Systems: open its catalog page in the Workshop and save

@@ -15,18 +15,18 @@ while moving cables.
 
 1. [How Eurorack works](/docs/eurorack) explains cases, power, jacks, and what
    travels down a cable.
-2. [Patching your first rack](/docs/first-patch) is a course of playable
+2. [Using the Studio](/docs/studio) shows how to build, power, save and record a
+   rack of your own.
+3. [Patching your first rack](/docs/first-patch) is a course of playable
    lessons, from a single tone to an evolving melody.
 
-Already at home with modular synths? Go straight to the lessons, or to the
-Studio.
+Already at home with modular synths?
+[Open the Rack](https://rack.patchable.cv) and start patching. It works best in
+Google Chrome.
 
-## The Studio
+## Modules
 
-[Open the Rack](https://rack.patchable.cv) to build your own patches in the
-Studio. It works best in Google Chrome.
-
-The standard modules are already in its module picker. Under
+The standard modules are already in the Studio's module picker. Under
 [All modules](/modules) you can see what each module's jacks and controls do.
 **Open in Workshop** opens one for editing. If the same module is already in your
 library, the Workshop opens that entry; otherwise it opens a copy you can save.

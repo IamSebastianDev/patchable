@@ -22,7 +22,10 @@ export default defineConfig({
       root: '/docs',
       path: '/docs',
       label: 'Getting started',
-      children: [{ path: '/docs/eurorack', label: 'How Eurorack works' }],
+      children: [
+        { path: '/docs/eurorack', label: 'How Eurorack works' },
+        { path: '/docs/studio', label: 'Using the Studio' },
+      ],
     },
     {
       root: '/docs',
