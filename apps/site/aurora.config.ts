@@ -1,6 +1,6 @@
 import { defineConfig } from '@grainular/aurora';
 import '@patchable/ui/theme.css';
-import '@patchable/ui/tool.css';
+import '@patchable/ui/select.css';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import './src/components/module-sidebar.css';

@@ -153,7 +153,7 @@
   }
 
   /* The studio's select, as tall as the search field above it. */
-  & select.input {
+  & select.select {
     min-block-size: 2.5rem;
   }
 

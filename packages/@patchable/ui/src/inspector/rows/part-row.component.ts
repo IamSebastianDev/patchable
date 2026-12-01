@@ -2,6 +2,7 @@ import { derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
 import type { ControlModel } from '@patchable/editor';
 import { Row } from './row.component.js';
+import '../../select/select.css';
 
 type PartRowProps = {
   readonly name: string;
@@ -29,7 +30,7 @@ export const PartRow = ({ name, value, sources }: PartRowProps) => {
 
   return Row({
     name,
-    input: html`<select class="input" data-field="${name}" ${on('change', pick)}>
+    input: html`<select class="select" data-field="${name}" ${on('change', pick)}>
       <option>none</option>
       ${$each(sources).$as(option)}
     </select>`,

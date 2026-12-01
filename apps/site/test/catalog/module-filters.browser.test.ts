@@ -3,7 +3,7 @@ import { html, mount } from '@grainular/nord';
 import { grundtonOscillator } from '@patchable/modules';
 import { afterEach, expect, test, vi } from 'vitest';
 import '@patchable/ui/theme.css';
-import '@patchable/ui/tool.css';
+import '@patchable/ui/select.css';
 import '../../src/site.css';
 import '../../src/components/module-sidebar.css';
 import ModuleFilters from '../../src/catalog/module-filters.component';

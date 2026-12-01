@@ -1,0 +1,48 @@
+/* The dropdown of forms and filters, drawn with the browser's customisable select. */
+@reference '../theme/theme.css';
+
+select.select {
+  appearance: base-select;
+  @apply border-line bg-button text-panel-ink hover:border-button-edge open:border-button-edge focus:border-accent min-h-8 w-full cursor-pointer items-center gap-3 rounded-md border px-2.5 py-1 text-xs outline-none;
+
+  &::picker(select) {
+    appearance: base-select;
+    inline-size: anchor-size(width);
+    max-block-size: min(22rem, 55dvh);
+    @apply border-button-edge bg-surface text-panel-ink my-1 overflow-y-auto rounded-md border p-1 shadow-lg;
+  }
+
+  &::picker-icon {
+    content: '';
+    @apply text-muted size-1.5 shrink-0 border-e border-b border-current;
+    rotate: 45deg;
+    translate: 0 -1px;
+  }
+
+  &:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 1px;
+  }
+
+  & option {
+    @apply min-h-7 cursor-pointer gap-2 rounded-sm px-2 py-1 text-xs;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      @apply bg-button;
+    }
+
+    &:checked {
+      @apply bg-accent/10;
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--color-muted);
+      outline-offset: -1px;
+    }
+
+    &::checkmark {
+      @apply text-accent order-last ms-auto;
+    }
+  }
+}

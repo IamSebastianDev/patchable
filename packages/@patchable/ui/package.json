@@ -20,6 +20,10 @@
       "source": "./src/sidebar/sidebar.component.css",
       "default": "./dist/sidebar/sidebar.component.css"
     },
+    "./select.css": {
+      "source": "./src/select/select.css",
+      "default": "./dist/select/select.css"
+    },
     "./tool.css": {
       "source": "./src/workshop/workshop.component.css",
       "default": "./dist/workshop/workshop.component.css"

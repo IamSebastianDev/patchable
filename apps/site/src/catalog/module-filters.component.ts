@@ -61,7 +61,7 @@ export default ({ base }: { base: string }) => {
       </label>
       <label>
         <span class="sr-only">Filter by creator</span>
-        <select class="input" name="creator">
+        <select class="select" name="creator">
           <option value="">All creators</option>
           ${creators.map((creator) => html`<option value="${creator}">${creator}</option>`)}
         </select>
