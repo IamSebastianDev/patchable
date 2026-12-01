@@ -1,14 +1,16 @@
 @reference '@patchable/ui/theme.css';
 
 /* The rack theme adds Preflight after Aurora. Let Aurora style the docs and the
- * header and sidebar brand shared by both sections. */
+ * header and sidebar brand shared by both sections. Racks and module previews keep
+ * Preflight: their cables are placed by a layout that counts on no default margins,
+ * so a heading's would shift every panel out from under them. */
 @layer base {
   :root:has(.aurora-sidebar .aurora-navigation),
   .aurora-app:has(.aurora-sidebar) :is(.aurora-header, .aurora-brand) {
     &,
-    & *,
-    & ::before,
-    & ::after,
+    & *:not(:where([data-rack-case], [data-rack-case] *, .catalog-preview, .catalog-preview *)),
+    & :not(:where([data-rack-case] *, .catalog-preview *))::before,
+    & :not(:where([data-rack-case] *, .catalog-preview *))::after,
     & ::backdrop,
     & ::file-selector-button,
     & ::placeholder {

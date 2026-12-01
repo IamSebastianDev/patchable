@@ -1,0 +1,24 @@
+@reference '@patchable/ui/theme.css';
+
+.first-patch-index {
+  @apply mx-0 mt-4 mb-0 grid list-none gap-3 p-0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+
+  /* Aurora spaces list items apart, which would offset cards in the grid. */
+  & li {
+    @apply m-0 grid p-0;
+  }
+  & a {
+    @apply border-line bg-surface text-panel-ink hover:border-accent grid grid-cols-[auto_1fr] content-start items-center gap-x-3 gap-y-2 rounded-xl border p-4 no-underline;
+
+    &:focus-visible {
+      @apply outline-accent outline-2 outline-offset-2;
+    }
+  }
+  & span {
+    @apply bg-accent/15 text-accent grid size-7 place-items-center rounded-full text-sm font-bold;
+  }
+  & small {
+    @apply text-muted col-span-2 text-sm leading-relaxed;
+  }
+}

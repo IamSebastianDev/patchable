@@ -38,13 +38,20 @@ landing page into the studio, and report a problem.
 
 ## 2. Get from the demo to a first patch
 
-- [ ] **Docs** — Make Getting started the entry to a hands-on First patch guide.
-  Start with a blank rack and walk through power, an oscillator, and stereo
-  output. Give the reader a sound to listen for at each step and a short check
-  for what to do if the rack stays silent.
+- [x] **Docs** — Make Getting started the entry to a hands-on First patch guide.
+  Begin with power, output, and utilities, then make sounds and shape them with
+  filtering and modulation. Build toward a sequenced bassline and an evolving
+  generative patch using more of the catalog. Use playable on-page racks with
+  explicit audio start/stop and reset, and let only one example play at a time.
+  Add hands-on lessons on sequencing, shared clocks, and quantizing, with
+  explicit cable connections for readers to make. A custom layout keeps one
+  rack and short Markdown steps on screen together, with Back and Next preserving
+  the patch, the side navigation retained, and no heading outline. Export the
+  current lesson rack as a patch to keep playing in the Studio.
+  Give readers changes to try, sounds to listen for, and silence checks.
 - [ ] **Docs** — Add a Patch basics page covering audio, CV, gates, and clocks.
   Link to it from the first patch at the point each signal type is introduced.
-- [ ] **Modules** — Explain that catalog modules are already in the rack's module
+- [x] **Modules** — Explain that catalog modules are already in the rack's module
   picker. Link the First patch guide directly to the modules it uses.
 
 **Done when** someone can go from the landing page to the guide, wire an audible

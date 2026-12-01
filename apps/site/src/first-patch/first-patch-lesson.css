@@ -1,0 +1,146 @@
+@reference '@patchable/ui/theme.css';
+@import './first-patch-button.css';
+
+.application-shell:has(.first-patch-layout) {
+  padding-block-start: var(--aurora-header-height);
+  padding-inline-start: var(--aurora-sidebar-offset);
+}
+
+/* A lesson is one screen: only the instructions and a rack too big for it scroll. */
+.first-patch-layout {
+  @apply mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-3 p-3;
+  block-size: calc(100dvh - var(--aurora-header-height));
+  min-block-size: 34rem;
+
+  & > .aurora-component {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+}
+
+.first-patch-lesson-header {
+  @apply flex flex-wrap items-baseline justify-between gap-x-4 px-1;
+
+  & a {
+    @apply text-muted hover:text-accent text-xs font-semibold tracking-widest uppercase no-underline;
+  }
+  & h1 {
+    @apply text-panel-ink m-0 text-xl font-bold tracking-tight;
+    order: -1;
+  }
+}
+
+/* Which of the two shapes it takes is measured, as it hangs on the rack's size. */
+.first-patch-workspace {
+  @apply grid min-h-0 min-w-0 flex-1 gap-3;
+  grid-template: minmax(0, 1fr) clamp(11rem, 32%, 14rem) / minmax(0, 1fr);
+
+  &[data-layout='beside'] {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) 20rem;
+
+    & .first-patch-pager {
+      @apply flex-wrap;
+    }
+    & .first-patch-progress {
+      @apply basis-full;
+      order: -1;
+    }
+  }
+}
+
+.first-patch-instructions {
+  @apply border-line bg-surface flex min-h-0 min-w-0 flex-col gap-2 rounded-xl border p-3;
+}
+
+.first-patch-progress {
+  @apply flex min-w-0 flex-1 flex-col items-center gap-0.5;
+
+  & > span {
+    @apply text-muted text-xs tabular-nums;
+  }
+}
+
+.first-patch-marks {
+  @apply flex w-full max-w-80 justify-center gap-1.5;
+
+  /* A thin bar with a tall hit area around it. */
+  & button {
+    @apply h-5 max-w-12 min-w-2 flex-1 cursor-pointer border-0 bg-transparent p-0;
+
+    &::before {
+      content: '';
+      @apply bg-line block h-1 rounded-full;
+    }
+    &[data-state='done']::before {
+      @apply bg-accent/50;
+    }
+    &[data-state='current']::before {
+      @apply bg-accent;
+    }
+    &:hover::before {
+      @apply bg-accent;
+    }
+  }
+}
+
+/* Room for a usual step, so the buttons below stay put from one to the next. */
+.first-patch-steps {
+  @apply text-panel-ink min-h-0 min-w-0 flex-1 overflow-y-auto px-1 text-sm leading-relaxed;
+  view-transition-name: lesson-instruction;
+
+  & [data-tutorial-step][data-active='false'] {
+    display: none;
+  }
+  &:not([data-ready]) [data-tutorial-step]:not(:first-child) {
+    display: none;
+  }
+  /* Hidden Markdown siblings still match Aurora's flow-spacing selector. */
+  & [data-aurora-content] > [data-tutorial-step] {
+    margin-block: 0;
+  }
+  & .first-patch-step {
+    max-inline-size: 68ch;
+  }
+  & h2 {
+    @apply mt-0 mb-2 text-lg font-bold;
+  }
+  & p {
+    @apply my-2;
+  }
+}
+
+.first-patch-pager {
+  @apply border-line flex items-center justify-between gap-3 border-t pt-3;
+}
+
+:root:has(.first-patch-layout) {
+  view-transition-name: none;
+}
+::view-transition-old(lesson-instruction) {
+  animation: lesson-leave 140ms ease-in both;
+}
+::view-transition-new(lesson-instruction) {
+  animation: lesson-enter 180ms ease-out both;
+}
+@keyframes lesson-leave {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+@keyframes lesson-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(lesson-instruction),
+  ::view-transition-old(lesson-instruction),
+  ::view-transition-new(lesson-instruction) {
+    animation: none;
+  }
+}
+
+.aurora-app:has(.first-patch-layout) > .site-footer {
+  display: none;
+}

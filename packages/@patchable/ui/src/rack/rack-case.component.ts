@@ -17,7 +17,7 @@ export const RackCase = ({ rack }: RackCaseProps) => {
   const { front, follows, probing } = createCaseFront({ rack });
 
   return html`
-    <div class="font-rack text-panel-ink relative min-w-0" data-rack-case>
+    <div class="font-rack text-panel-ink relative isolate min-w-0" data-rack-case>
       <div class="bg-textured flex overflow-x-auto p-3" data-part="stage" ${follows}>
         <div class="rack relative mx-auto flex flex-none" data-case="${caseStyle}">
           ${CaseFrame({ size, screws, caseStyle, children: front() })}

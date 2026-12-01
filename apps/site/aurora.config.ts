@@ -4,10 +4,12 @@ import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import './src/components/module-sidebar.css';
 import './src/components/site-footer.css';
+import './src/first-patch/lesson-index.css';
 import './src/landing.css';
 import { moduleDownloads } from './src/module-downloads.plugin';
 import './src/site.css';
 import { studioUrl } from './src/studio-url';
+import { firstPatchLessons } from './src/first-patch/first-patch-lessons';
 
 export default defineConfig({
   content: 'docs/**/*.md',
@@ -16,6 +18,15 @@ export default defineConfig({
   },
   navigation: [
     { root: '/docs', path: '/docs', label: 'Getting started' },
+    {
+      root: '/docs',
+      path: '/docs/first-patch',
+      label: 'First patch',
+      children: firstPatchLessons.map(({ path, title }) => ({
+        path,
+        label: title,
+      })),
+    },
     { root: '/docs', path: '/docs/create-a-module', label: 'Create a module' },
     { root: '/docs', path: '/docs/share-a-patch', label: 'Share a patch' },
     { root: '/modules', path: '/modules', label: 'All modules' },
@@ -45,7 +56,14 @@ export default defineConfig({
     ],
   },
   layouts: [
-    { name: 'landing', layout: () => import('./src/components/landing.layout') },
+    {
+      name: 'first-patch',
+      layout: () => import('./src/first-patch/first-patch.layout'),
+    },
+    {
+      name: 'landing',
+      layout: () => import('./src/components/landing.layout'),
+    },
     {
       name: 'modules',
       layout: () => import('./src/components/modules.layout'),
@@ -59,11 +77,30 @@ export default defineConfig({
   ],
   components: [
     {
+      name: 'FirstPatchLesson',
+      client: true,
+      component: () => import('./src/first-patch/first-patch-lesson.component'),
+    },
+    {
+      name: 'LessonIndex',
+      client: false,
+      component: () => import('./src/first-patch/lesson-index.component'),
+    },
+    {
+      name: 'LessonStep',
+      client: false,
+      component: () => import('./src/first-patch/lesson-step.component'),
+    },
+    {
       name: 'LandingRack',
       client: true,
       component: () => import('./src/components/landing-rack.component'),
     },
-    { name: 'Shelf', client: false, component: () => import('./src/components/shelf.component') },
+    {
+      name: 'Shelf',
+      client: false,
+      component: () => import('./src/components/shelf.component'),
+    },
     {
       name: 'ModulePage',
       client: false,

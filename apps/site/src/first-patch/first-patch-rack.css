@@ -1,0 +1,59 @@
+@reference '@patchable/ui/theme.css';
+@import './first-patch-button.css';
+
+/* The bench the example sits on: its transport above, its extras below. */
+.first-patch-rack {
+  @apply border-line flex min-h-0 min-w-0 flex-col overflow-clip rounded-xl border;
+  background: radial-gradient(circle, var(--color-line) 1px, transparent 1.5px) center / 1rem 1rem
+    var(--color-canvas);
+
+  & .first-patch-actions {
+    @apply border-line bg-surface flex flex-wrap items-center gap-2 border-b p-2;
+
+    & [data-part='power'] {
+      @apply min-w-32;
+    }
+    & [data-part='power'] span {
+      @apply inline-flex items-center gap-2;
+    }
+    & span[data-show='false'] {
+      display: none;
+    }
+    /* Reset and export keep to the far side, whether or not a lesson has tools. */
+    & [data-part='reset-lesson'] {
+      @apply ml-auto;
+    }
+    & .first-patch-tools {
+      @apply flex items-center px-2;
+
+      &[hidden] {
+        display: none;
+      }
+    }
+    & label {
+      @apply text-panel-ink flex items-center gap-2 text-sm font-semibold;
+    }
+    & select {
+      @apply border-button-edge bg-button text-panel-ink hover:border-accent min-h-9 rounded-md border px-3 text-sm;
+    }
+  }
+
+  /* The case takes what the toolbar leaves; a rack too big for that scrolls here. */
+  & [data-rack-case] {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+  /* Cables hang below the case, and the stage clips whatever it can't hold. */
+  & [data-part='stage'] {
+    @apply min-h-0 flex-1 overflow-auto px-4 pt-2 pb-14;
+    background: none;
+
+    /* Centred while there is room, and still reachable from the top when there isn't. */
+    & > .rack {
+      margin-block: auto;
+    }
+  }
+
+  & noscript {
+    @apply text-muted m-0 block p-3 text-sm;
+  }
+}

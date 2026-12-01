@@ -1,0 +1,186 @@
+{
+  "name": "MICRO",
+  "category": "Utility",
+  "tags": ["power", "supply", "output", "speakers", "pan", "volume", "limiter", "compact"],
+  "creator": "IO Systems",
+  "hp": 2,
+  "controls": [
+    {
+      "kind": "label",
+      "id": "title",
+      "x": 15,
+      "y": 20,
+      "text": "MICRO",
+      "size": 7
+    },
+    {
+      "kind": "jack",
+      "id": "output",
+      "x": 15,
+      "y": 173.5,
+      "dir": "in",
+      "style": "black",
+      "name": "Audio",
+      "description": "Patch audio here to hear it through your speakers or headphones. The OUT label marks the way out of the rack."
+    },
+    {
+      "kind": "socket",
+      "id": "socket1",
+      "x": 15,
+      "y": 337.5,
+      "type": "usb-c",
+      "turn": 90
+    },
+    {
+      "kind": "led",
+      "id": "led1",
+      "x": 15,
+      "y": 147.5,
+      "color": "chalk"
+    },
+    {
+      "kind": "led",
+      "id": "power_led",
+      "x": 15,
+      "y": 300,
+      "behaviour": "gate",
+      "threshold": 0,
+      "color": "chalk",
+      "essential": true
+    },
+    {
+      "kind": "switch",
+      "id": "power",
+      "x": 15,
+      "y": 251,
+      "options": ["off", "on"],
+      "name": "Power",
+      "description": "Switches MICRO and the modules connected to its power headers on or off."
+    },
+    {
+      "kind": "label",
+      "id": "label1",
+      "x": 15,
+      "y": 233,
+      "text": "ON"
+    },
+    {
+      "kind": "label",
+      "id": "label2",
+      "x": 15,
+      "y": 275,
+      "text": "OFF"
+    },
+    {
+      "kind": "label",
+      "id": "label3",
+      "x": 15,
+      "y": 197,
+      "text": "OUT"
+    },
+    {
+      "kind": "line",
+      "id": "line1",
+      "x": 15,
+      "y": 216,
+      "d": "M-15 0H15",
+      "width": 1,
+      "color": "chalk"
+    },
+    {
+      "kind": "knob",
+      "id": "pan",
+      "x": 15,
+      "y": 54,
+      "min": -1,
+      "max": 1,
+      "default": 0,
+      "size": 20,
+      "name": "Pan",
+      "description": "Moves the mono input between the left and right speakers. Centered by default."
+    },
+    {
+      "kind": "label",
+      "id": "label4",
+      "x": 15,
+      "y": 77.5,
+      "text": "PAN"
+    },
+    {
+      "kind": "knob",
+      "id": "volume",
+      "x": 15,
+      "y": 99.5,
+      "min": 0,
+      "max": 1,
+      "default": 0.2,
+      "curve": "square",
+      "size": 20,
+      "name": "Volume",
+      "description": "Sets the listening level. Start low and raise it slowly."
+    },
+    {
+      "kind": "label",
+      "id": "label5",
+      "x": 15,
+      "y": 123,
+      "text": "VLM"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "supply1",
+      "type": "supply",
+      "x": 69,
+      "y": 270,
+      "params": {
+        "capacity": 1200,
+        "headers": 20
+      }
+    },
+    {
+      "id": "gain1",
+      "type": "gain",
+      "x": 75,
+      "y": 117.5
+    },
+    {
+      "id": "pan1",
+      "type": "pan",
+      "x": 75,
+      "y": 33
+    },
+    {
+      "id": "channelmerger1",
+      "type": "channelMerger",
+      "x": 233.5,
+      "y": 33
+    },
+    {
+      "id": "destination1",
+      "type": "destination",
+      "x": 273,
+      "y": 117.5
+    },
+    {
+      "id": "limiter1",
+      "type": "limiter",
+      "x": 273,
+      "y": 33
+    }
+  ],
+  "wires": [
+    ["supply1.load", "power_led"],
+    ["power", "supply1.on"],
+    ["output", "gain1.in"],
+    ["volume", "gain1.gain"],
+    ["gain1.out", "led1"],
+    ["gain1.out", "pan1.in"],
+    ["pan", "pan1.pan"],
+    ["pan1.left", "channelmerger1.left"],
+    ["pan1.right", "channelmerger1.right"],
+    ["channelmerger1.out", "limiter1.in"],
+    ["limiter1.out", "destination1.in"]
+  ],
+  "description": "A 2 HP power supply and mono speaker output with volume, stereo pan, and limiting. Supplies 1200 mA across 20 power headers."
+}
