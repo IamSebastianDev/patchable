@@ -54,7 +54,7 @@ const modes = ['chorus', 'pwm', 'fm', 'sync'];
 /** Two oscillators in the manner of the Juno, the second one leaning on the first. */
 export const solAndNox: ModuleSpec = withParts(parts)({
   name: 'Sol and Nox',
-  creator: 'Patchable',
+  creator: 'Solstice',
   description:
     'Two Juno style oscillators with ramp, pulse and sub, chorus, PWM, FM and hard sync. Adapted from Castor & Pollux by Winterbloom.',
   category: 'Sources',
