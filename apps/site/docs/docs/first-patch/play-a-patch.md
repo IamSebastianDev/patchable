@@ -26,13 +26,15 @@ Sweep Filter **Cutoff** while the phrase plays. Add a little **Res** for a sharp
 :::LessonStep{title="Change how notes land"}
 Lengthen Envelope **D** (Decay), raise **S** (Sustain), or soften **A** (Attack). Then change Sequencer **Tempo**.
 
-**Listen for:** short plucks becoming longer notes, with the same pitch pattern moving at another pace. Return Amp Level 1 to zero if a continuous tone leaks through.
+**Listen for:** short plucks becoming longer notes, with the same pitch pattern moving at another pace.
 :::
 
 :::LessonStep{title="Keep an instrument, change a connection"}
-Try Oscillator **Square → Filter In** in place of Saw, or change which sequencer steps rest.
+Try **Oscillator Sqr → Filter In** in place of Saw, or change which sequencer steps rest.
 
-Export a version you like. If it goes silent, reset to the original bassline.
+**Export patch** keeps a version you like.
 
-Next, keep the idea of musical control signals and give them a different voice: a resonator ringing through reverb.
+If it goes silent, check the lit pads and VLM. **Reset example** restores the original bassline.
+
+Next, give several instruments one shared clock.
 :::

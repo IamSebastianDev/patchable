@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Play the demo rack, then build your first audible patch from a blank rack.
+description: Play the demo rack, then learn to patch with a course of playable lessons.
 layout: docs
 ---
 
@@ -18,9 +18,9 @@ On a larger screen, the Patchable home page has a live demo rack. Flip **Power**
 
 Explore [First patch](/docs/first-patch), a series of lessons with playable
 racks here on the site. Get power and output ready, make a sound, and shape it
-with filters and modulation. Then play a sequenced bassline and an evolving
-melody. Patch sequences, shared clocks, and quantizers yourself, and export your
-version to keep playing in the Studio. Each lesson has changes
+with filters and modulation. Patch a sequenced bassline, shared clocks, and a
+quantizer yourself, then grow an evolving melody and export your version to keep
+playing in the Studio. Each lesson has changes
 to try, sounds to listen for, and a way back if something stays silent.
 
 ## Use a module from the site

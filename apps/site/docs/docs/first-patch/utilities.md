@@ -6,7 +6,7 @@ lesson: utilities
 ---
 
 :::LessonStep{title="Start quietly"}
-[MICRO](/modules/micro), the narrow left panel, supplies power and speaker output. The oscillator is a prepared test tone.
+[MICRO](/modules/micro), the narrow left panel, supplies power and speaker output. The [oscillator](/modules/grundton-oscillator) is a prepared test tone.
 
 Keep your speakers or headphones low, then choose **Start audio**. Use Google Chrome.
 

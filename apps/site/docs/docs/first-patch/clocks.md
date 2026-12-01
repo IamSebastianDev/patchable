@@ -46,7 +46,7 @@ A clock says when to advance; reset says where to begin again.
 :::LessonStep{title="Check the rhythm"}
 If the drum is silent, check its Gate cable, Mixer channel 2, and Main level. Press Drum **Hit** to check its audio path.
 
-Reset removes your timing cables and restores the internally clocked melody. Export keeps your version.
+**Export patch** keeps your version. **Reset example** removes your timing cables and restores the internally clocked melody.
 
 Next, let chance choose pitches and a quantizer turn them into notes.
 :::

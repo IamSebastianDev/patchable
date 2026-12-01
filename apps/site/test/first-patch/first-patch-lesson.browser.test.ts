@@ -98,26 +98,20 @@ test('allows every step without completing a patch and offers the next lesson at
   await vi.waitFor(() => expect(back.disabled).toBe(true));
 });
 
-test('keeps the source menu and cable in sync across steps and a reset', async () => {
+test('resets the rack without leaving the step', async () => {
   const host = showLesson('making-sound');
   await vi.waitUntil(() => host.querySelector('.first-patch-steps[data-ready]') !== null);
-  const select = host.querySelector<HTMLSelectElement>('select')!;
-  expect(select.value).toBe('oscillator.sine');
-  const path = () => host.querySelector('[data-cable="micro.output"]')?.getAttribute('d');
-  const original = path();
-  select.value = 'noise.pink';
-  select.dispatchEvent(new Event('change', { bubbles: true }));
-  await vi.waitFor(() => expect(path()).not.toBe(original));
+  const knob = () =>
+    [...host.querySelectorAll<HTMLButtonElement>('button')].find(
+      (button) => button.textContent?.trim() === 'Frequency',
+    )!;
+  const before = knob().getAttribute('style');
+  knob().dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+  await vi.waitFor(() => expect(knob().getAttribute('style')).not.toBe(before));
 
   host.querySelector<HTMLButtonElement>('button[data-part="step-forward"]')!.click();
-  await vi.waitFor(() =>
-    expect(host.querySelectorAll<HTMLElement>('[data-tutorial-step]')[1]?.dataset['active']).toBe(
-      'true',
-    ),
-  );
-  expect(select.value).toBe('noise.pink');
   host.querySelector<HTMLButtonElement>('[data-part="reset-lesson"]')!.click();
-  await vi.waitFor(() => expect(select.value).toBe('oscillator.sine'));
+  await vi.waitFor(() => expect(knob().getAttribute('style')).toBe(before));
   expect(host.querySelectorAll<HTMLElement>('[data-tutorial-step]')[1]?.dataset['active']).toBe(
     'true',
   );

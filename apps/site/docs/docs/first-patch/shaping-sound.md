@@ -6,9 +6,11 @@ lesson: shaping-sound
 ---
 
 :::LessonStep{title="Hear the voice through a filter"}
-Choose **Start audio**. The ready audio path is **Oscillator Saw → Filter In → Filter Low → MICRO OUT**.
+Choose **Start audio**. The ready audio path is **[Oscillator](/modules/grundton-oscillator) Saw → Filter In**, then **Filter Low → MICRO OUT**.
 
 [Grundton Filter](/modules/grundton-filter) removes and emphasizes parts of the saw. The [LFO](/modules/grundton-lfo) is connected to its CV input, but the CV amount starts at zero.
+
+**Listen for:** a steady, rounded buzz at one pitch.
 :::
 
 :::LessonStep{title="Sculpt the tone"}
@@ -42,5 +44,9 @@ Pull the cable from Filter CV and reconnect **LFO x1.3 → Filter CV**.
 
 **Listen for:** the sweep running 1.3 times as fast. Both LFO outputs exist at once, ready to control different destinations.
 
-If the patch goes silent, lower Res, raise Cutoff, or reset. Next, turn this continuous voice into notes.
+**Export patch** keeps your sweep.
+
+If the patch goes silent, lower Res, raise Cutoff, or choose **Reset example**.
+
+Next, turn this continuous voice into notes.
 :::

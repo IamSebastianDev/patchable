@@ -8,7 +8,7 @@
     var(--color-canvas);
 
   & .first-patch-actions {
-    @apply border-line bg-surface @container flex items-center gap-2 border-b p-2;
+    @apply border-line bg-surface flex items-center gap-2 border-b p-2;
 
     & [data-part='power'] {
       @apply min-w-32 shrink-0;
@@ -19,26 +19,9 @@
     & span[data-show='false'] {
       display: none;
     }
-    /* Reset and export keep to the far side, whether or not a lesson has tools. */
+    /* Reset and export keep to the far side, away from the transport. */
     & [data-part='reset-lesson'] {
       @apply ml-auto;
-    }
-    & .first-patch-tools {
-      @apply flex min-w-0 flex-1 items-center;
-
-      &[hidden] {
-        display: none;
-      }
-    }
-    /* In a bar too narrow for both, the menu keeps its room and the word goes. */
-    & label > span {
-      @apply hidden @sm:inline;
-    }
-    & label {
-      @apply text-panel-ink flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold;
-    }
-    & select {
-      @apply border-button-edge bg-button text-panel-ink hover:border-accent min-h-9 max-w-40 min-w-0 flex-1 rounded-md border px-3 text-sm;
     }
   }
 

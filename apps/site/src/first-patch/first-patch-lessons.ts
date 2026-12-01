@@ -27,6 +27,12 @@ export const firstPatchLessons = [
     description: 'Connect pitch, gates, and envelopes to turn the voice into separate notes.',
   },
   {
+    id: 'bassline',
+    path: '/docs/first-patch/play-a-patch',
+    title: 'Perform a bassline',
+    description: 'Play the completed voice with note changes, filter sweeps, and envelope shapes.',
+  },
+  {
     id: 'clocks',
     path: '/docs/first-patch/clocks',
     title: 'Clock a rhythm',
@@ -38,12 +44,6 @@ export const firstPatchLessons = [
     title: 'Quantize a melody',
     description:
       'Put a scale between random voltages and an oscillator, then compare steps and slides.',
-  },
-  {
-    id: 'bassline',
-    path: '/docs/first-patch/play-a-patch',
-    title: 'Perform a bassline',
-    description: 'Play the completed voice with note changes, filter sweeps, and envelope shapes.',
   },
   {
     id: 'garden',

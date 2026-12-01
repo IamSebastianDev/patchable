@@ -6,7 +6,7 @@ lesson: sequencing
 ---
 
 :::LessonStep{title="Start with a drone"}
-Choose **Start audio**. The oscillator, filter, and [Amp](/modules/grundton-amp) are connected to MICRO. The control cables are yours to patch.
+Choose **Start audio**. The [oscillator](/modules/grundton-oscillator), [filter](/modules/grundton-filter), and [Amp](/modules/grundton-amp) are connected to MICRO. The control cables are yours to patch.
 
 **Listen for:** a quiet, continuous bass tone, even though the [Sequencer](/modules/grundton-sequencer) lights are moving. The [Envelope](/modules/grundton-envelope) isn't controlling it yet.
 :::
@@ -50,9 +50,9 @@ Filter's CV amount is already above zero. Every note now opens the filter as wel
 :::
 
 :::LessonStep{title="Keep your bassline"}
-Use **Export patch** to keep your cables and settings.
+**Export patch** keeps your cables and settings.
 
-If it's silent, check that some pads are on, Envelope Out reaches Amp CV 1, and VLM is above zero. Turning Level 1 up briefly should restore a drone. Reset returns to the starting drone with only its audio cables.
+If it's silent, check that some pads are on, Envelope Out reaches Amp CV 1, and VLM is above zero. Turning Level 1 up briefly should restore a drone. **Reset example** returns to the starting drone with only its audio cables.
 
-Next, give several instruments one shared clock.
+Next, perform the finished bassline.
 :::

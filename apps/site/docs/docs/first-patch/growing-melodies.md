@@ -14,7 +14,7 @@ Choose **Start audio**. [TNY RND](/modules/tny-rnd) sends pitch through [QNT](/m
 :::LessonStep{title="Choose a different world of notes"}
 Change QNT **Scale**, then slow RND **BPM** for space between strikes or speed it up for overlapping notes.
 
-**Listen for:** a different collection of notes and a different density. Reset restores the starting settings, but won't repeat the same random melody.
+**Listen for:** a different collection of notes and a different density. **Reset example** restores the starting settings, but won't repeat the same random melody.
 :::
 
 :::LessonStep{title="Change the material"}
@@ -36,9 +36,9 @@ Increase Reverb **Size** and **Mix**, then lower Mix again.
 :::
 
 :::LessonStep{title="Take your version with you"}
-Choose **Export patch** to keep your current patch. Save [MICRO](/modules/micro) from its catalog page to your Studio library before opening it there.
+**Export patch** keeps your current patch. Save [MICRO](/modules/micro) from its catalog page to your Studio library before opening it there.
 
 Try another voice for the same pitch generator, or keep the resonator and give it a fixed sequence. The [module catalog](/modules) is there when you need another job done.
 
-If it goes silent, reset and start audio again.
+If it goes silent, choose **Reset example**, then **Start audio** again.
 :::

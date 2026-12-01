@@ -6,7 +6,7 @@ lesson: quantizing
 ---
 
 :::LessonStep{title="Hear unquantized pitch"}
-Choose **Start audio**. **[TNY RND](/modules/tny-rnd) Step → Oscillator V/Oct** and **Oscillator Tri → MICRO OUT** are ready. [TNY QNT](/modules/tny-qnt) isn't in the pitch path yet.
+Choose **Start audio**. **[TNY RND](/modules/tny-rnd) Step → Oscillator V/Oct** and **[Oscillator](/modules/grundton-oscillator) Tri → MICRO OUT** are ready. [TNY QNT](/modules/tny-qnt) isn't in the pitch path yet.
 
 **Listen for:** random pitch jumps that don't necessarily land on familiar notes. RND chooses voltages without knowing musical scales.
 :::
@@ -44,5 +44,9 @@ Replace QNT IN's cable with **RND Soft → QNT IN** and raise RND **Lag**.
 
 **Listen for:** steps between allowed notes as a gliding voltage crosses their boundaries. Compare **RND Soft → Oscillator V/Oct** directly for unquantized slides, then restore QNT's path.
 
-If pitch stops changing, check QNT IN and OUT. Reset restores the original direct Step connection.
+**Export patch** keeps your melody.
+
+If pitch stops changing, check QNT IN and OUT. **Reset example** restores the original direct Step connection.
+
+Next, let those notes strike a resonator and ring through reverb.
 :::

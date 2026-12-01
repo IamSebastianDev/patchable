@@ -9,15 +9,6 @@ import { lessonPatchFile } from './lesson-patch-file';
 import { FirstPatchLessonSchema } from './first-patch-lesson-schema';
 import './first-patch-rack.css';
 
-const sources = [
-  ['oscillator', 'sine', 'Sine'],
-  ['oscillator', 'tri', 'Triangle'],
-  ['oscillator', 'saw', 'Saw'],
-  ['oscillator', 'sq', 'Square'],
-  ['noise', 'white', 'White noise'],
-  ['noise', 'pink', 'Pink noise'],
-] as const;
-
 /** A page can contain several experiments, with only one heard at a time. */
 let stopActive: (() => void) | undefined;
 
@@ -35,29 +26,6 @@ export default ({ lesson }: { readonly lesson: string }) => {
     stop();
     rack.replace(patch);
   };
-  const chooseSource = (module: string, jack: string) =>
-    rack.plug({
-      from: { module, jack },
-      to: { module: 'micro', jack: 'output' },
-    });
-  const source = derived(rack.cables, (cables) => {
-    const from = cables.find(({ to }) => to.module === 'micro' && to.jack === 'output')?.from;
-    return from ? `${from.module}.${from.jack}` : '';
-  });
-  const changeSource = ({ target }: Event) => {
-    if (!(target instanceof HTMLSelectElement)) return;
-    const chosen = sources.find(([module, jack]) => `${module}.${jack}` === target.value);
-    if (chosen) return chooseSource(chosen[0], chosen[1]);
-    rack.unplug({ module: 'micro', jack: 'output' });
-  };
-  const followsSource = mounted<HTMLSelectElement>((select) => {
-    const show = (next: string) => {
-      select.value = next;
-    };
-    show(source());
-    return source.subscribe(show);
-  });
-
   // A lesson can leave through Aurora navigation, a full page load, or a hidden tab.
   // All three release its audio; coming back always needs another explicit start.
   const lifetime = mounted(() => {
@@ -95,15 +63,6 @@ export default ({ lesson }: { readonly lesson: string }) => {
           >
           <span data-show="${rack.powered}">${Icon({ src: Square, size: 16 })} Stop audio</span>
         </button>
-        <div class="first-patch-tools" hidden="${selected !== 'making-sound'}">
-          <label>
-            <span>Source</span>
-            <select title="Source" ${followsSource} ${on('change', changeSource)}>
-              <option value="">Unpatched</option>
-              ${sources.map(([module, jack, name]) => html`<option value="${module}.${jack}">${name}</option>`)}
-            </select>
-          </label>
-        </div>
         <button
           type="button"
           class="first-patch-button"
