@@ -1,8 +1,10 @@
 /**
  * What moves the three lamps behind the sky. None of it is in the hardware, and
  * nothing of it reaches the sound.
+ * The small stars breathe on their own, every other one against the rest.
  */
-export const lightsCode = `// Three lamps, each moved by something else the oscillators do.
+export const lightsCode = `// Three lamps, each moved by something else the oscillators do, and a slow
+// breath for the small stars.
 
 // @in1 Sol
 // @in2 Nox
@@ -12,12 +14,14 @@ export const lightsCode = `// Three lamps, each moved by something else the osci
 // @out1 Beat
 // @out2 Wobble
 // @out3 Note
+// @out4 Breath
 
 let beat = 0;
 let usualPitch;
 let usualWidth;
 let note;
 let flare = 0;
+let time = 0;
 
 // The share of the way a value moves towards another each sample.
 const share = (seconds) => 1 - Math.exp(-1 / (seconds * sampleRate));
@@ -45,5 +49,10 @@ return () => {
   out[0] = lit(0.4 + 2 * beat);
   out[1] = lit(45 * Math.abs(inputs[2] - usualPitch) + 3 * Math.abs(inputs[3] - usualWidth));
   out[2] = flare;
+
+  // Once in seven seconds, between 0.2 and 0.7. In steps, so that the stars are
+  // only redrawn a few times a second.
+  time = (time + 1 / (7 * sampleRate)) % 1;
+  out[3] = Math.round((0.45 + 0.25 * Math.sin(2 * Math.PI * time)) * 40) / 40;
 };
 `;

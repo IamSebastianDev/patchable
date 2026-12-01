@@ -74,6 +74,9 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     { id: 'layers', type: 'chooser', params: { count: 2 } },
     { id: 'fade', type: 'crossfade' },
     { id: 'lights', type: 'firmware', code: lightsCode },
+    // The breath turned upside down, for the stars that breathe against it.
+    { id: 'against', type: 'gain', params: { gain: -1 } },
+    { id: 'dusk', type: 'constantSource', params: { offset: 0.9 } },
   ],
   wires: [
     ['voct_a', 'brain.in1'],
@@ -125,5 +128,16 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     ['lights.out1', 'sky_beat'],
     ['lights.out2', 'sky_wobble'],
     ['lights.out3', 'sky_note'],
+
+    // Every other small star breathes in while the rest breathe out.
+    ['lights.out4', 'against.in'],
+    ...Array.from({ length: 10 }, (_, index): [string, string][] =>
+      index % 2
+        ? [
+            ['against.out', `glow_${index + 1}`],
+            ['dusk.out', `glow_${index + 1}`],
+          ]
+        : [['lights.out4', `glow_${index + 1}`]],
+    ).flat(),
   ],
 });
