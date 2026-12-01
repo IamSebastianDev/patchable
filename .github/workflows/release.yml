@@ -1,0 +1,179 @@
+name: Release
+
+on:
+  pull_request:
+    branches: [main]
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      release_pr:
+        description: Merged Release PR number to retry (uses its original merge commit)
+        required: true
+        type: string
+
+permissions: {}
+
+# Keep both applications together even when another release or retry is requested.
+concurrency:
+  group: production-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged == true &&
+       github.event.pull_request.head.ref == 'changeset-release/main' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      commit: ${{ steps.candidate.outputs.commit }}
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Resolve the merged Release PR
+        id: candidate
+        uses: actions/github-script@v9
+        env:
+          RELEASE_PR: ${{ inputs.release_pr || github.event.pull_request.number }}
+        with:
+          script: |
+            const { releaseCommit } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release/release-commit.mjs`);
+            const { data: pullRequest } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: Number(process.env.RELEASE_PR),
+            });
+            const repository = `${context.repo.owner}/${context.repo.repo}`;
+            core.setOutput('commit', releaseCommit({ pullRequest, repository }));
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.candidate.outputs.commit }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Read the version and bundled release notes
+        id: release
+        run: node scripts/release/prepare-release.mjs
+
+      - name: Check and build the exact release commit
+        run: npm run check
+        env:
+          BUILD_COMMIT: ${{ steps.candidate.outputs.commit }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: studio-${{ steps.candidate.outputs.commit }}
+          path: apps/studio/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          overwrite: true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-${{ steps.candidate.outputs.commit }}
+          path: apps/site/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          overwrite: true
+
+      - name: Require Cloudflare rollout to be complete
+        env:
+          AUTOMATIC_DEPLOYMENTS_DISABLED: ${{ vars.CLOUDFLARE_AUTOMATIC_DEPLOYMENTS_DISABLED }}
+        run: |
+          if [ "$AUTOMATIC_DEPLOYMENTS_DISABLED" != "true" ]; then
+            echo '::error::Disable automatic production deployments for both Cloudflare projects, then set CLOUDFLARE_AUTOMATIC_DEPLOYMENTS_DISABLED=true. See docs/releasing.md.'
+            exit 1
+          fi
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - run: node scripts/release/prepare-release.mjs
+
+      - name: Create or reuse the product tag and GitHub release
+        uses: actions/github-script@v9
+        env:
+          RELEASE_COMMIT: ${{ needs.prepare.outputs.commit }}
+          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
+        with:
+          script: |
+            const { readFileSync } = await import('node:fs');
+            const { publishRelease } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/release/publish-release.mjs`);
+            await publishRelease({
+              github,
+              repository: context.repo,
+              commit: process.env.RELEASE_COMMIT,
+              tag: process.env.RELEASE_TAG,
+              notes: readFileSync('.release-notes.md', 'utf8'),
+            });
+
+  deploy:
+    needs: [prepare, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    environment:
+      name: production
+      url: ${{ matrix.url }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: studio
+            url: https://rack.patchable.cv
+          - app: site
+            url: https://patchable.cv
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ matrix.app }}-${{ needs.prepare.outputs.commit }}
+          path: apps/${{ matrix.app }}/dist
+
+      - name: Deploy the checked application build
+        working-directory: apps/${{ matrix.app }}
+        run: npm exec --no -- wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

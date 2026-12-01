@@ -59,6 +59,10 @@ built types, so build before linting a fresh checkout.
 Packages live in `packages/@patchable/*`, apps in `apps/*`. Shared TypeScript configs are in `packages/@repository/configs`. Commits follow [Conventional Commits](https://www.conventionalcommits.org/),
 enforced by commitlint through a lefthook `commit-msg` hook.
 
+Studio and the site ship together through a Changesets Release PR. User-facing
+changes include a [changeset](CONTRIBUTING.md#release-notes); only a merged Release
+PR can deploy production. [Releasing](docs/releasing.md) covers setup and retries.
+
 ## Site
 
 Community modules and patches are contributed as JSON in `community/modules`

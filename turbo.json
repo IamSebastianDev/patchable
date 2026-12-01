@@ -13,5 +13,6 @@
       "persistent": true
     }
   },
-  "globalDependencies": ["vitest.chrome.ts", "community/**/*.json"]
+  "globalDependencies": ["vitest.chrome.ts", "community/**/*.json"],
+  "globalEnv": ["BUILD_COMMIT"]
 }

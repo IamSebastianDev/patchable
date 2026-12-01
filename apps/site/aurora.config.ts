@@ -3,6 +3,7 @@ import '@patchable/ui/theme.css';
 import '@patchable/ui/select.css';
 import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
+import { version } from './package.json';
 import './src/components/module-sidebar.css';
 import './src/components/site-footer.css';
 import { firstModuleLessons } from './src/guides/first-module-lessons';
@@ -17,7 +18,7 @@ import { studioUrl } from './src/studio-url';
 export default defineConfig({
   content: 'docs/**/*.md',
   page: {
-    head: '<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />',
+    head: `<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" /><meta name="application-version" content="${version}" />`,
   },
   navigation: [
     {
