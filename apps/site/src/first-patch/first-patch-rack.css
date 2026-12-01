@@ -1,5 +1,5 @@
 @reference '@patchable/ui/theme.css';
-@import './first-patch-button.css';
+@import '../lesson/lesson-button.css';
 
 /* The bench the example sits on: its transport above, its extras below. */
 .first-patch-rack {

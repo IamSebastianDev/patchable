@@ -20,12 +20,13 @@ This is what you are building:
 :::FirstFilter
 :::
 
-## Steps
+## The three parts
 
-1. [Start an empty module](/docs/first-module/start): open the Workshop, make a blank module and name it.
-2. [Put the parts on the panel](/docs/first-module/panel): add the knobs, jacks and labels, and set their ranges.
-3. [Add the circuit](/docs/first-module/circuit): flip the module over, add two nodes and wire them.
-4. [Try it](/docs/first-module/try-it): run the module on the test rail and listen to what each part does.
-5. [Save it and check the file](/docs/first-module/save): describe the parts, keep the module and export it.
+1. [Lay out the panel](/docs/first-module/panel): name the module, add its parts and set their ranges.
+2. [Add the circuit](/docs/first-module/circuit): flip it over, add two nodes and wire them.
+3. [Try it and keep it](/docs/first-module/finish): listen to it, describe it, save and export it.
 
-**Next:** [Start an empty module](/docs/first-module/start)
+Each part keeps a picture of the module beside the steps, as it should look by
+then. **Next step** and **Back** move through them.
+
+**Start:** [Lay out the panel](/docs/first-module/panel)

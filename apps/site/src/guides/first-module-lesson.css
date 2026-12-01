@@ -1,0 +1,11 @@
+@reference '@patchable/ui/theme.css';
+
+.first-module-stage {
+  @apply border-line min-h-0 min-w-0 overflow-auto rounded-xl border;
+  place-content: safe center;
+
+  /* The panel prints its own title, which is no heading of the page. */
+  & [data-part='panel-title'] {
+    color: inherit;
+  }
+}

@@ -1,7 +1,7 @@
 @reference '@patchable/ui/theme.css';
 
 /* One button for the whole lesson, with its label in words the text can refer to. */
-.first-patch-button {
+.lesson-button {
   @apply border-button-edge bg-button text-panel-ink inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-1.5 text-sm font-semibold no-underline;
 
   &:hover {

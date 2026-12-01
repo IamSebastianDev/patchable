@@ -40,7 +40,7 @@ const showLesson = (lesson = 'utilities') => {
 
 test('advances Markdown steps without recreating the rack or resetting a changed knob', async () => {
   const host = showLesson();
-  await vi.waitUntil(() => host.querySelector('.first-patch-steps[data-ready]') !== null);
+  await vi.waitUntil(() => host.querySelector('.lesson-steps[data-ready]') !== null);
   const panels = [...host.querySelectorAll<HTMLElement>('[data-tutorial-step]')];
   expect(panels.map((panel) => getComputedStyle(panel).display !== 'none')).toEqual([
     true,
@@ -67,7 +67,7 @@ test('advances Markdown steps without recreating the rack or resetting a changed
 
 test('allows every step without completing a patch and offers the next lesson at the end', async () => {
   const host = showLesson();
-  await vi.waitUntil(() => host.querySelector('.first-patch-steps[data-ready]') !== null);
+  await vi.waitUntil(() => host.querySelector('.lesson-steps[data-ready]') !== null);
   const back = host.querySelector<HTMLButtonElement>('button[data-part="step-back"]')!;
   expect(back.disabled).toBe(true);
   expect(host.textContent).toContain('Step 1 of 3');
@@ -102,7 +102,7 @@ test('allows every step without completing a patch and offers the next lesson at
 
 test('resets the rack without leaving the step', async () => {
   const host = showLesson('making-sound');
-  await vi.waitUntil(() => host.querySelector('.first-patch-steps[data-ready]') !== null);
+  await vi.waitUntil(() => host.querySelector('.lesson-steps[data-ready]') !== null);
   const knob = () =>
     [...host.querySelectorAll<HTMLButtonElement>('button')].find(
       (button) => button.textContent?.trim() === 'Frequency',
@@ -123,7 +123,7 @@ test('resets the rack without leaving the step', async () => {
 const place = (host: HTMLElement) => {
   const box = (selector: string) => host.querySelector(selector)!.getBoundingClientRect();
   const rack = box('.first-patch-rack');
-  const card = box('.first-patch-instructions');
+  const card = box('.lesson-instructions');
   return card.top >= rack.bottom ? 'below' : card.left >= rack.right ? 'beside' : 'overlapping';
 };
 
@@ -148,7 +148,7 @@ test('keeps panels where the cables expect them on a docs page', async () => {
     'beforeend',
     '<aside class="aurora-sidebar"><nav class="aurora-navigation"></nav></aside>',
   );
-  await vi.waitUntil(() => host.querySelector('.first-patch-steps[data-ready]') !== null);
+  await vi.waitUntil(() => host.querySelector('.lesson-steps[data-ready]') !== null);
   const slot = host.querySelector<HTMLElement>('[data-slot="micro"]')!;
   expect(slot.querySelector('section')!.offsetTop).toBe(0);
 });

@@ -53,7 +53,7 @@ export default ({ lesson }: { readonly lesson: string }) => {
       <div class="first-patch-actions">
         <button
           type="button"
-          class="first-patch-button"
+          class="lesson-button"
           data-part="power"
           data-tone="primary"
           ${on('click', rack.toggleAll)}
@@ -65,7 +65,7 @@ export default ({ lesson }: { readonly lesson: string }) => {
         </button>
         <button
           type="button"
-          class="first-patch-button"
+          class="lesson-button"
           data-shape="icon"
           data-part="reset-lesson"
           title="Reset example"
@@ -75,7 +75,7 @@ export default ({ lesson }: { readonly lesson: string }) => {
         </button>
         <button
           type="button"
-          class="first-patch-button"
+          class="lesson-button"
           data-shape="icon"
           title="Export patch"
           ${on('click', () => download(lessonPatchFile({ name: `First patch ${selected}`, patch: rack.patch() })))}

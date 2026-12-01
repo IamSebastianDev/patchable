@@ -17,8 +17,8 @@ export default ({ content, meta }: AuroraLayoutProps) => {
 
   return html`
     ${Navigation()}
-    <main class="first-patch-layout" data-aurora-transition-content>
-      <header class="first-patch-lesson-header">
+    <main class="lesson-layout" data-aurora-transition-content>
+      <header class="lesson-header">
         <a href="/docs/first-patch"
           >Your first rack · Lesson ${index + 1} of ${firstPatchLessons.length}</a
         >

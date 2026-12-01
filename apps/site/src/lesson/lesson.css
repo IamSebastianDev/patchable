@@ -1,13 +1,13 @@
 @reference '@patchable/ui/theme.css';
-@import './first-patch-button.css';
+@import './lesson-button.css';
 
-.application-shell:has(.first-patch-layout) {
+.application-shell:has(.lesson-layout) {
   padding-block-start: var(--aurora-header-height);
   padding-inline-start: var(--aurora-sidebar-offset);
 }
 
 /* A lesson is one screen: only the instructions and a rack too big for it scroll. */
-.first-patch-layout {
+.lesson-layout {
   @apply mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-3 p-3;
   block-size: calc(100dvh - var(--aurora-header-height));
   min-block-size: 34rem;
@@ -17,7 +17,7 @@
   }
 }
 
-.first-patch-lesson-header {
+.lesson-header {
   @apply flex flex-wrap items-baseline justify-between gap-x-4 px-1;
 
   & a {
@@ -34,7 +34,7 @@
  * decides that from the case's width. `--beside` is far below zero while the two
  * can't share a line and far above while they can, which gives each its height.
  */
-.first-patch-workspace {
+.lesson-workspace {
   @apply flex min-h-0 min-w-0 flex-1 flex-wrap content-start gap-3;
   container-type: inline-size;
   /* The stage's width: the case in its padding and border, and room for the toolbar. */
@@ -44,33 +44,33 @@
     --beside: calc((100cqw - var(--rack-room) - 20.75rem) * 999);
     --below: clamp(11rem, 32%, 14rem);
   }
-  & > .first-patch-rack {
+  & > :first-child {
     flex: 999 1 var(--rack-room);
     block-size: clamp(100% - var(--below) - 0.75rem, var(--beside), 100%);
   }
-  & > .first-patch-instructions {
+  & > .lesson-instructions {
     flex: 1 1 20rem;
     block-size: clamp(var(--below), var(--beside), 100%);
   }
 }
 
-.first-patch-instructions {
+.lesson-instructions {
   @apply border-line bg-surface flex min-h-0 min-w-0 flex-col gap-2 rounded-xl border p-3;
   container-type: inline-size;
 }
 
 /* In a narrow card the marks take a line of their own, above Back and Next. */
 @container (width < 24rem) {
-  .first-patch-pager {
+  .lesson-pager {
     @apply flex-wrap;
   }
-  .first-patch-pager > .first-patch-progress {
+  .lesson-pager > .lesson-progress {
     @apply basis-full;
     order: -1;
   }
 }
 
-.first-patch-progress {
+.lesson-progress {
   @apply flex min-h-9.5 min-w-0 flex-1 flex-col items-center gap-0.5;
 
   & > span {
@@ -78,7 +78,7 @@
   }
 }
 
-.first-patch-marks {
+.lesson-marks {
   @apply flex w-full max-w-80 justify-center gap-1.5;
 
   /* A thin bar with a tall hit area around it. */
@@ -102,7 +102,7 @@
 }
 
 /* Room for a usual step, so the buttons below stay put from one to the next. */
-.first-patch-steps {
+.lesson-steps {
   @apply text-panel-ink min-h-0 min-w-0 flex-1 overflow-y-auto px-1 text-sm leading-relaxed;
 
   & [data-tutorial-step][data-active='false'] {
@@ -126,10 +126,10 @@
   }
 }
 
-.first-patch-pager {
+.lesson-pager {
   @apply border-line flex items-center justify-between gap-3 border-t pt-3;
 }
 
-.aurora-app:has(.first-patch-layout) > .site-footer {
+.aurora-app:has(.lesson-layout) > .site-footer {
   display: none;
 }

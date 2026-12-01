@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defaultClientConditions } from 'vite';
 import './src/components/module-sidebar.css';
 import './src/components/site-footer.css';
+import { firstModuleLessons } from './src/guides/first-module-lessons';
 import { firstPatchLessons } from './src/first-patch/first-patch-lessons';
 import './src/first-patch/lesson-index.css';
 import './src/landing.css';
@@ -42,11 +43,7 @@ export default defineConfig({
       path: '/docs/first-module',
       label: 'Build your first module',
       children: [
-        { path: '/docs/first-module/start', label: 'Start an empty module' },
-        { path: '/docs/first-module/panel', label: 'Put the parts on the panel' },
-        { path: '/docs/first-module/circuit', label: 'Add the circuit' },
-        { path: '/docs/first-module/try-it', label: 'Try it' },
-        { path: '/docs/first-module/save', label: 'Save it and check the file' },
+        ...firstModuleLessons.map(({ path, title }) => ({ path, label: title })),
         { path: '/docs/first-module/share', label: 'Share your module' },
       ],
     },
@@ -98,6 +95,10 @@ export default defineConfig({
       layout: () => import('./src/first-patch/first-patch.layout'),
     },
     {
+      name: 'first-module',
+      layout: () => import('./src/guides/first-module.layout'),
+    },
+    {
       name: 'landing',
       layout: () => import('./src/components/landing.layout'),
     },
@@ -140,17 +141,17 @@ export default defineConfig({
     {
       name: 'LessonStep',
       client: false,
-      component: () => import('./src/first-patch/lesson-step.component'),
+      component: () => import('./src/lesson/lesson-step.component'),
+    },
+    {
+      name: 'FirstModuleLesson',
+      client: true,
+      component: () => import('./src/guides/first-module-lesson.component'),
     },
     {
       name: 'FirstFilter',
       client: false,
       component: () => import('./src/guides/first-filter.component'),
-    },
-    {
-      name: 'FirstFilterBoard',
-      client: false,
-      component: () => import('./src/guides/first-filter-board.component'),
     },
     {
       name: 'LandingRack',
