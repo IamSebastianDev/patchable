@@ -53,41 +53,55 @@ const run = async ({ out, set = {}, hold = {}, presses = 0 }: Run) => {
 const cycles = (samples: Float32Array) =>
   samples.reduce((count, value, at) => count + Number(value > 0 && (samples[at - 1] ?? 1) <= 0), 0);
 
+/** One wave of Sol alone, at full level. */
+const only = (wave: string) => ({ mix_a_ramp: 0, [`mix_a_${wave}`]: 1 });
+
 const loudness = (samples: Float32Array) =>
   Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
 
 test('sweeps from C1 by its knob while nothing is at V/Oct', async () => {
-  expect(cycles(await run({ out: 'ramp_a', set: { pitch_a: 0 } }))).toBeCloseTo(33, -1);
-  expect(cycles(await run({ out: 'ramp_a', set: { pitch_a: 0.5 } }))).toBeCloseTo(262, -1);
+  expect(cycles(await run({ out: 'out_a', set: { pitch_a: 0 } }))).toBeCloseTo(33, -1);
+  expect(cycles(await run({ out: 'out_a', set: { pitch_a: 0.5 } }))).toBeCloseTo(262, -1);
 });
 
 test('plays middle C at 0 V/Oct, and an octave up at 1', async () => {
-  expect(cycles(await run({ out: 'ramp_a', hold: { voct_a: 0 } }))).toBeCloseTo(262, -1);
-  expect(cycles(await run({ out: 'ramp_a', hold: { voct_a: 1 } }))).toBeCloseTo(523, -1);
+  expect(cycles(await run({ out: 'out_a', hold: { voct_a: 0 } }))).toBeCloseTo(262, -1);
+  expect(cycles(await run({ out: 'out_a', hold: { voct_a: 1 } }))).toBeCloseTo(523, -1);
 });
 
 test('has the sub an octave under the ramp', async () => {
-  expect(cycles(await run({ out: 'sub_a', hold: { voct_a: 0 } }))).toBeCloseTo(131, -1);
+  expect(cycles(await run({ out: 'out_a', set: only('sub'), hold: { voct_a: 0 } }))).toBeCloseTo(
+    131,
+    -1,
+  );
 });
 
 test('has Nox follow Sol, by knob or by jack', async () => {
-  expect(cycles(await run({ out: 'ramp_b', set: { lfo: 0 } }))).toBeCloseTo(262, -1);
-  expect(cycles(await run({ out: 'ramp_b', set: { lfo: 0 }, hold: { voct_a: 1 } }))).toBeCloseTo(
+  expect(cycles(await run({ out: 'out_b', set: { lfo: 0 } }))).toBeCloseTo(262, -1);
+  expect(cycles(await run({ out: 'out_b', set: { lfo: 0 }, hold: { voct_a: 1 } }))).toBeCloseTo(
     523,
     -1,
   );
   expect(
-    cycles(await run({ out: 'ramp_b', set: { lfo: 0 }, hold: { voct_a: 1, voct_b: 0 } })),
+    cycles(await run({ out: 'out_b', set: { lfo: 0 }, hold: { voct_a: 1, voct_b: 0 } })),
   ).toBeCloseTo(262, -1);
 });
 
 test('is silent at the pulse with no width, and sounds in the middle', async () => {
-  expect(loudness(await run({ out: 'pulse_a', set: { width_a: 0 } }))).toBeLessThan(0.05);
-  expect(loudness(await run({ out: 'pulse_a', set: { width_a: 0.5 } }))).toBeGreaterThan(0.8);
+  expect(loudness(await run({ out: 'out_a', set: { ...only('pulse'), width_a: 0 } }))).toBeLessThan(
+    0.05,
+  );
+  expect(
+    loudness(await run({ out: 'out_a', set: { ...only('pulse'), width_a: 0.5 } })),
+  ).toBeGreaterThan(0.8);
 });
 
 test('holds Nox to the pitch of Sol in hard sync, whatever its knob', async () => {
-  const synced = await run({ out: 'ramp_b', set: { pitch_b: 0.4, lfo: 0 }, presses: 3 });
+  const synced = await run({
+    out: 'out_b',
+    set: { pitch_b: 0.4, lfo: 0, mix_b_ramp: 1 },
+    presses: 3,
+  });
   // Fifteen periods of Sol are 2752 samples, near enough to a whole number.
   const same = synced
     .slice(0, 4000)

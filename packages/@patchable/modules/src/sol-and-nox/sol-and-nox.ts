@@ -41,12 +41,6 @@ const parts: PartTexts = {
   out_a: ['Sol', 'Sol’s ramp, pulse and sub at their levels.'],
   out_b: ['Nox', 'Nox’s ramp, pulse and sub at their levels.'],
   mix: ['Mix', 'Sol and Nox, as Crossfade has them.'],
-  ramp_a: ['Sol ramp', 'Sol’s ramp alone, at full level.'],
-  pulse_a: ['Sol pulse', 'Sol’s pulse alone, at full level.'],
-  sub_a: ['Sol sub', 'Sol’s sub alone, at full level.'],
-  ramp_b: ['Nox ramp', 'Nox’s ramp alone, at full level.'],
-  pulse_b: ['Nox pulse', 'Nox’s pulse alone, at full level.'],
-  sub_b: ['Nox sub', 'Nox’s sub alone, at full level.'],
 };
 
 const oscillators = ['a', 'b'] as const;
@@ -89,19 +83,13 @@ const knobs: readonly KnobPlace[] = [
 ];
 
 const jacks = [
-  { id: 'voct_a', text: 'V/Oct', dir: 'in', x: 30, y: 278 },
-  { id: 'width_cv_a', text: 'Width', dir: 'in', x: 75, y: 278 },
-  { id: 'out_a', text: 'Sol', dir: 'out', x: 120, y: 278 },
-  { id: 'mix', text: 'Mix', dir: 'out', x: 165, y: 278 },
-  { id: 'out_b', text: 'Nox', dir: 'out', x: 210, y: 278 },
-  { id: 'width_cv_b', text: 'Width', dir: 'in', x: 255, y: 278 },
-  { id: 'voct_b', text: 'V/Oct', dir: 'in', x: 300, y: 278 },
-  { id: 'ramp_a', text: 'Ramp', dir: 'out', x: 30, y: 331 },
-  { id: 'pulse_a', text: 'Pulse', dir: 'out', x: 75, y: 331 },
-  { id: 'sub_a', text: 'Sub', dir: 'out', x: 120, y: 331 },
-  { id: 'sub_b', text: 'Sub', dir: 'out', x: 210, y: 331 },
-  { id: 'pulse_b', text: 'Pulse', dir: 'out', x: 255, y: 331 },
-  { id: 'ramp_b', text: 'Ramp', dir: 'out', x: 300, y: 331 },
+  { id: 'width_cv_a', text: 'Width', dir: 'in', x: 30, y: 278 },
+  { id: 'width_cv_b', text: 'Width', dir: 'in', x: 300, y: 278 },
+  { id: 'voct_a', text: 'V/Oct', dir: 'in', x: 30, y: 331 },
+  { id: 'out_a', text: 'Sol', dir: 'out', x: 98, y: 331 },
+  { id: 'mix', text: 'Mix', dir: 'out', x: 165, y: 331 },
+  { id: 'out_b', text: 'Nox', dir: 'out', x: 232, y: 331 },
+  { id: 'voct_b', text: 'V/Oct', dir: 'in', x: 300, y: 331 },
 ] as const;
 
 const panel: Control[] = [
@@ -183,7 +171,6 @@ export const solAndNox: ModuleSpec = withParts(parts)({
 
     ...oscillators.flatMap((side) =>
       waves.flatMap((wave, index): [string, string][] => [
-        [`core_${side}.out${index + 1}`, `${wave}_${side}`],
         [`core_${side}.out${index + 1}`, `level_${side}_${wave}.in`],
         [`mix_${side}_${wave}`, `level_${side}_${wave}.gain`],
         [`level_${side}_${wave}.out`, `out_${side}`],
