@@ -57,5 +57,5 @@ Don't format by hand or run a formatter yourself: the git hooks format what is c
 - Skip ARIA attributes.
 - Directives are the home for DOM behaviour such as turning and patching.
 - Enhance what HTML already does instead of rebuilding it: start from the native element, such as `dialog`, `details`, `input` or `button`, and add what is missing with a directive.
-- Express state and change with attributes and CSS rather than JavaScript control flow: set `hidden`, `disabled` or a `data-*` attribute and let a selector respond. Reach for `$if` or `$each` only when the elements themselves have to differ.
+- Express state and change with attributes and CSS rather than JavaScript control flow: set a `data-*` attribute and let a selector respond. Don't use native attributes for our own logic. Reach for `$if` or `$each` only when the elements themselves have to differ.
 
