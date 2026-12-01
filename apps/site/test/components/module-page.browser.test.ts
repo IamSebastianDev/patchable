@@ -43,9 +43,22 @@ test('marks on the panel the part whose entry is pointed at or focused', async (
   await userEvent.hover(find(`[data-ref="${input}"]`));
   await expect.poll(shown).toEqual([input]);
 
-  await userEvent.unhover(find(`[data-ref="${input}"]`));
-  find(`[data-ref="${control}"]`).focus();
+  // On the title, so that no entry is pointed at.
+  await userEvent.hover(find('h1'));
+  await expect.poll(shown).toEqual([]);
+
+  // A click focuses an entry, which holds while nothing else is pointed at.
+  await userEvent.click(find(`[data-ref="${control}"]`));
+  await userEvent.hover(find(`[data-ref="${input}"]`));
+  await expect.poll(shown).toEqual([input]);
+  await userEvent.hover(find('h1'));
   await expect.poll(shown).toEqual([control]);
+
+  // The keyboard goes first, wherever the pointer rests.
+  await userEvent.hover(find(`[data-ref="${input}"]`));
+  await userEvent.tab();
+  const tabbed = document.activeElement?.getAttribute('data-ref');
+  await expect.poll(shown).toEqual([tabbed]);
 });
 
 const named = (selector: string, key: string) =>

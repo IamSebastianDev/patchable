@@ -2,17 +2,26 @@ import { createDirective } from '@grainular/nord';
 
 const events = ['pointerover', 'pointerout', 'focusin', 'focusout'] as const;
 
-/** Shows the mark of each part whose entry is pointed at or focused, and no other. */
+/**
+ * Which entry is being looked at, the first there is of these. The keyboard goes
+ * before a pointer that may only be resting where the page scrolled to.
+ */
+const looks = ['[data-ref]:focus-visible', '[data-ref]:hover', '[data-ref]:focus'];
+
+/**
+ * Shows the mark of that one part. Only ever one: each fades the panel around
+ * it, another's part included.
+ */
 const pointOut = () => {
-  const looked = new Set(
-    [...document.querySelectorAll<HTMLElement>('[data-ref]:is(:hover, :focus)')].map(
-      (entry) => entry.dataset['ref'],
-    ),
-  );
+  const entry = looks
+    .map((selector) => document.querySelector<HTMLElement>(selector))
+    .find(Boolean);
 
   document
     .querySelectorAll<HTMLElement>('[data-mark]')
-    .forEach((mark) => mark.toggleAttribute('data-shown', looked.has(mark.dataset['mark'])));
+    .forEach((mark) =>
+      mark.toggleAttribute('data-shown', mark.dataset['mark'] === entry?.dataset['ref']),
+    );
 };
 
 /**
