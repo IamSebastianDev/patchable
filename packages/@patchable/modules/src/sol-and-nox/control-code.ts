@@ -6,7 +6,8 @@
  * - A cable is known to be there, so there is no guessing it from a voltage near 0.
  * - 0 at a pitch jack is middle C, as elsewhere in a rack, rather than C1. The
  *   knobs alone keep the hardware's range, from C1.
- * - What the hardware's button held down reaches has knobs of its own.
+ * - What the hardware reaches with its button held down is behind a button that
+ *   stays down, as a mouse cannot hold one and turn a knob.
  * - The settings editor's options stay at their factory values.
  */
 export const controlCode = `/*
@@ -35,17 +36,13 @@ export const controlCode = `/*
 // @in2 Nox V/Oct
 // @in3 Sol width CV
 // @in4 Nox width CV
-// @in5 Sol fine
-// @in6 Nox fine
-// @in7 Sol centre
-// @in8 Nox centre
 // @p1 Sol pitch
 // @p2 Nox pitch
 // @p3 Sol width
 // @p4 Nox width
 // @p5 LFO
 // @p6 Mode
-// @p7 Rate
+// @p7 Tweak
 // @out1 Sol pitch
 // @out2 Nox pitch
 // @out3 Sol width
@@ -75,9 +72,9 @@ const notched = (knob) => {
 };
 
 // Chorus and sync move Nox alone, by the LFO knob; FM moves both, by their width.
-const depth = (mode, second, amount) => {
+const depth = (mode, second, amount, lfoKnob) => {
   if (mode === FM) return amount;
-  return second && mode !== PWM ? p[4] : 0;
+  return second && mode !== PWM ? lfoKnob : 0;
 };
 
 // Fine tuning, modulation and the limits of seven octaves come last, for both.
@@ -102,12 +99,42 @@ const width = (mode, knob, cv, centre, lfo) => {
   return duty(code(centre) + Math.floor(1920 * (direct / 4095) * lfo));
 };
 
+/*
+ * Five knobs with two settings each, in the order of p: both pitches, both widths
+ * and the LFO. Under Tweak they set both fine tunings, both pulse centres and the
+ * LFO's rate. A knob sets only the layer it is on, once it moves; the other holds.
+ * Until something moves, the plain layer stands where the knobs do, and the
+ * tweaks as the hardware starts: no fine tuning, centred pulses, 0.2 Hz.
+ */
+const tweaks = [0.5, 0.5, 0.5, 0.5, 0.2 / 6];
+const was = [0, 0, 0, 0, 0];
+let plain;
+
+const turn = () => {
+  const first = plain === undefined;
+  if (first) plain = [p[0], p[1], p[2], p[3], p[4]];
+
+  const tweaking = p[6] > 0.5;
+  for (let knob = 0; knob < 5; knob += 1) {
+    if (!first && p[knob] !== was[knob]) {
+      keep.plain ??= plain.slice();
+      keep.tweaks ??= tweaks.slice();
+      (tweaking ? keep.tweaks : keep.plain)[knob] = p[knob];
+    }
+    was[knob] = p[knob];
+  }
+};
+
 return () => {
+  turn();
+  const [pitchA, pitchB, widthA, widthB, lfoKnob] = keep.plain ?? plain;
+  const [tuneA, tuneB, centreA, centreB, rateKnob] = keep.tweaks ?? tweaks;
+
   const mode = clamp(Math.round(p[5]), CHORUS, SYNC);
 
-  // A triangle from 1 to -1 and back. Its rate has a knob of its own, except
-  // where the LFO knob sets it and the width knobs set how deep it goes.
-  const rate = mode === PWM || mode === FM ? p[4] * 6 : p[6];
+  // A triangle from 1 to -1 and back, its rate set under Tweak, except where the
+  // LFO knob sets it and the width knobs set how deep it goes.
+  const rate = 6 * (mode === PWM || mode === FM ? lfoKnob : rateKnob);
   state.phase = ((state.phase ?? 0) + rate / sampleRate) % 1;
   const lfo = -1 + Math.abs(-2 + 4 * state.phase);
 
@@ -115,12 +142,12 @@ return () => {
   const widthCvB = clamp(inputs[3], 0, 1);
 
   // Sol: with nothing at its jack the knob sweeps six octaves in semitones.
-  const coarse = KNOBS_FROM + Math.round(p[0] * 72) / 12;
-  const pitched = MIDDLE_C + inputs[0] + notched(p[0]);
+  const coarse = KNOBS_FROM + Math.round(pitchA * 72) / 12;
+  const pitched = MIDDLE_C + inputs[0] + notched(pitchA);
   const sol = finish(
     patched[0] ? pitched : coarse,
-    inputs[4],
-    depth(mode, false, p[2] + widthCvA),
+    0.4 * tuneA - 0.2,
+    depth(mode, false, widthA + widthCvA, lfoKnob),
     lfo,
   );
 
@@ -129,12 +156,17 @@ return () => {
   const cv = patched[1] ? inputs[1] : inputs[0];
   const base = heard ? MIDDLE_C + cv : sol;
   // In sync its knob only goes up, by as much as three octaves.
-  const offset = mode === SYNC ? 3 * p[1] : notched(p[1]);
-  const nox = finish(base + offset, inputs[5], depth(mode, true, p[3] + widthCvB), lfo);
+  const offset = mode === SYNC ? 3 * pitchB : notched(pitchB);
+  const nox = finish(
+    base + offset,
+    0.4 * tuneB - 0.2,
+    depth(mode, true, widthB + widthCvB, lfoKnob),
+    lfo,
+  );
 
   out[0] = sol;
   out[1] = nox;
-  out[2] = width(mode, p[2], widthCvA, inputs[6], lfo);
-  out[3] = width(mode, p[3], widthCvB, inputs[7], lfo);
+  out[2] = width(mode, widthA, widthCvA, centreA, lfo);
+  out[3] = width(mode, widthB, widthCvB, centreB, lfo);
 };
 `;

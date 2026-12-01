@@ -6,26 +6,28 @@ import { coreCode } from './core-code.js';
 const parts: PartTexts = {
   pitch_a: [
     'Sol pitch',
-    'With nothing at Sol V/Oct, six octaves from C1 in semitones. Otherwise an octave or so either side of it.',
+    'With nothing at Sol V/Oct, six octaves from C1 in semitones. Otherwise an octave or so either side of it. Under Tweak, Sol’s fine tuning.',
   ],
   pitch_b: [
     'Nox pitch',
-    'An octave or so either side of Sol, or of its own V/Oct. In sync, up to three octaves above.',
+    'An octave or so either side of Sol, or of its own V/Oct. In sync, up to three octaves above. Under Tweak, Nox’s fine tuning.',
   ],
   width_a: [
     'Sol width',
-    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes.',
+    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes. Under Tweak, the width PWM moves around and FM holds.',
   ],
   width_b: [
     'Nox width',
-    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes.',
+    'Pulse width, silent at the very ends. In PWM and FM, how deep the LFO goes. Under Tweak, the width PWM moves around and FM holds.',
   ],
-  lfo: ['LFO', 'In chorus and sync, how far the LFO moves Nox. In PWM and FM, how fast it runs.'],
-  rate: ['Rate', 'How fast the LFO runs in chorus and sync, in Hz.'],
-  tune_a: ['Sol fine', 'Fine tuning, a fifth of an octave either way.'],
-  tune_b: ['Nox fine', 'Fine tuning, a fifth of an octave either way.'],
-  centre_a: ['Sol centre', 'In PWM, the width the LFO moves around. In FM, the pulse width.'],
-  centre_b: ['Nox centre', 'In PWM, the width the LFO moves around. In FM, the pulse width.'],
+  lfo: [
+    'LFO',
+    'In chorus and sync, how far the LFO moves Nox; under Tweak, how fast it runs. In PWM and FM, how fast it runs.',
+  ],
+  tweak: [
+    'Tweak',
+    'While down, the pitch, width and LFO knobs set a second thing each. A knob takes over once it moves.',
+  ],
   mode: ['Mode', 'Steps through chorus, PWM, FM and hard sync.'],
   mix_a_ramp: ['Sol ramp level', 'How much ramp is in the Sol output.'],
   mix_a_pulse: ['Sol pulse level', 'How much pulse is in the Sol output.'],
@@ -53,8 +55,6 @@ type KnobPlace = {
   readonly x: number;
   readonly y: number;
   readonly size?: number;
-  readonly min?: number;
-  readonly max?: number;
   readonly default?: number;
 };
 
@@ -64,15 +64,10 @@ type KnobPlace = {
  */
 const knobs: readonly KnobPlace[] = [
   { id: 'pitch_a', text: 'Sol', x: 45, y: 66, size: 48 },
-  { id: 'lfo', text: 'LFO', x: 130, y: 66 },
-  { id: 'rate', text: 'Rate', x: 200, y: 66, max: 6, default: 0.2 },
+  { id: 'lfo', text: 'LFO', x: 165, y: 66 },
   { id: 'pitch_b', text: 'Nox', x: 285, y: 66, size: 48 },
-  { id: 'width_a', text: 'Width', x: 30, y: 128 },
-  { id: 'centre_a', text: 'Centre', x: 75, y: 128 },
-  { id: 'tune_a', text: 'Fine', x: 120, y: 128, min: -0.2, max: 0.2, default: 0 },
-  { id: 'tune_b', text: 'Fine', x: 210, y: 128, min: -0.2, max: 0.2, default: 0 },
-  { id: 'centre_b', text: 'Centre', x: 255, y: 128 },
-  { id: 'width_b', text: 'Width', x: 300, y: 128 },
+  { id: 'width_a', text: 'Width', x: 45, y: 128 },
+  { id: 'width_b', text: 'Width', x: 285, y: 128 },
   { id: 'mix_a_ramp', text: 'Ramp', x: 30, y: 180 },
   { id: 'mix_a_pulse', text: 'Pulse', x: 75, y: 180, default: 0 },
   { id: 'mix_a_sub', text: 'Sub', x: 120, y: 180, default: 0 },
@@ -94,14 +89,14 @@ const jacks = [
 
 const panel: Control[] = [
   { kind: 'label', id: 'title', text: 'Sol and Nox', x: 165, y: 16, size: 14 },
-  ...knobs.flatMap(
-    ({ id, text, x, y, size = 24, min = 0, max = 1, default: start = 0.5 }): Control[] => [
-      { kind: 'knob', id, x, y, size, min, max, default: start },
-      { kind: 'label', id: `${id}_name`, text, x, y: y + size / 2 + 10, size: 7 },
-    ],
-  ),
-  { kind: 'button', id: 'mode', x: 165, y: 128, size: 20, shape: 'square' },
-  { kind: 'label', id: 'mode_name', text: 'Mode', x: 165, y: 150, size: 7 },
+  ...knobs.flatMap(({ id, text, x, y, size = 24, default: start = 0.5 }): Control[] => [
+    { kind: 'knob', id, x, y, size, min: 0, max: 1, default: start },
+    { kind: 'label', id: `${id}_name`, text, x, y: y + size / 2 + 10, size: 7 },
+  ]),
+  { kind: 'button', id: 'mode', x: 145, y: 128, size: 20, shape: 'square' },
+  { kind: 'label', id: 'mode_name', text: 'Mode', x: 145, y: 150, size: 7 },
+  { kind: 'button', id: 'tweak', x: 185, y: 128, size: 20, shape: 'square', mode: 'toggle' },
+  { kind: 'label', id: 'tweak_name', text: 'Tweak', x: 185, y: 150, size: 7 },
   ...modes.flatMap((text, index): Control[] => {
     const x = 105 + index * 40;
 
@@ -115,9 +110,6 @@ const panel: Control[] = [
     { kind: 'label', id: `${id}_name`, text, x, y: y + 23, size: 7, plate: dir === 'out' },
   ]),
 ];
-
-/** The knobs that reach the brain as signals, as it has no values left for them. */
-const signals = ['tune_a', 'tune_b', 'centre_a', 'centre_b'] as const;
 
 /** Two oscillators in the manner of the Juno, the second one leaning on the first. */
 export const solAndNox: ModuleSpec = withParts(parts)({
@@ -134,7 +126,6 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     { id: 'brain', type: 'firmware', code: controlCode },
     { id: 'core_a', type: 'firmware', code: coreCode },
     { id: 'core_b', type: 'firmware', code: coreCode },
-    ...signals.map((id) => ({ id: `${id}_signal`, type: 'constantSource' })),
     { id: 'modes', type: 'chooser', params: { count: modes.length } },
     ...oscillators.flatMap((side) =>
       waves.map((wave) => ({ id: `level_${side}_${wave}`, type: 'gain', params: { gain: 0 } })),
@@ -146,17 +137,13 @@ export const solAndNox: ModuleSpec = withParts(parts)({
     ['voct_b', 'brain.in2'],
     ['width_cv_a', 'brain.in3'],
     ['width_cv_b', 'brain.in4'],
-    ...signals.flatMap((id, index): [string, string][] => [
-      [id, `${id}_signal.offset`],
-      [`${id}_signal.out`, `brain.in${index + 5}`],
-    ]),
     ['pitch_a', 'brain.p1'],
     ['pitch_b', 'brain.p2'],
     ['width_a', 'brain.p3'],
     ['width_b', 'brain.p4'],
     ['lfo', 'brain.p5'],
     ['modes.out', 'brain.p6'],
-    ['rate', 'brain.p7'],
+    ['tweak', 'brain.p7'],
 
     ['mode', 'modes.a'],
     ...modes.map((_, index): [string, string] => [`modes.lamp${index + 1}`, `mode_${index + 1}`]),

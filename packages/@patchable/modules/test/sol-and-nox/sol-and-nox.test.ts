@@ -110,6 +110,32 @@ test('holds Nox to the pitch of Sol in hard sync, whatever its knob', async () =
   expect(same.length).toBeGreaterThan(3800);
 });
 
+/** What the fine tuning does to Sol: the knob is turned with Tweak down, or not. */
+const turned = async (tweak: number) => {
+  const context = new OfflineAudioContext(1, RATE * 2, RATE);
+  const module = instantiate(solAndNox, context);
+  module.set('tweak', tweak);
+  module.connect('out_a', context.destination);
+  await module.ready;
+
+  const suspended = context.suspend(1024 / RATE);
+  const rendering = context.startRendering();
+  await suspended;
+  module.set('pitch_a', 1);
+  await context.resume();
+  const samples = (await rendering).getChannelData(0).slice(RATE);
+  module.dispose();
+
+  return samples;
+};
+
+// The knob starts at C4. Turned all the way, it is C7 plainly, and under Tweak a
+// fifth of an octave above where it was.
+test('gives a knob its second setting under Tweak, leaving the first', async () => {
+  expect(cycles(await turned(0))).toBeCloseTo(2093, -2);
+  expect(cycles(await turned(1))).toBeCloseTo(301, -1);
+});
+
 test.each([0, 1, 2, 3])('puts out only numbers in mode %i, at the extremes', async (presses) => {
   const mix = await run({
     out: 'mix',
