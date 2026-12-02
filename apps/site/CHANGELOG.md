@@ -1,5 +1,17 @@
 # @patchable/site
 
+## 0.5.0
+
+### Minor Changes
+
+- a9d5d8d: Add Nada Instruments Dewdrops, a Beads-inspired stereo texture instrument with reversible grains, attenurandomizers, clocked and gated seeding, four recording qualities, freeze, delay and reverb. Its 14 HP panel follows Beads’ control layout, with Seed hold gestures and separate lamps and symbols in the coloured mix-control wells.
+
+### Patch Changes
+
+- 03325d8: Add quick references with patching ideas for the built-in modules and MICRO.
+- bb465e6: Show creator-written Markdown and control details in module quick references and on module pages.
+- fd83cb7: Make module references easier to read and open them from the module browser.
+
 ## 0.4.0
 
 ### Minor Changes
