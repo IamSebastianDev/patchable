@@ -137,6 +137,11 @@ const printing: ModuleSpec['controls'] = [
 export const wakes: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Wakes',
   name: 'Wakes',
+  manual: `## Getting started
+
+Patch a sound to **In** and take **BP2**, **LP2**, or **LP4** to an output. Adjust **Freq** and **Res** to shape the sound.
+
+Patch modulation to the CV inputs to animate the filter. **LP4 > VCA** passes the four-pole output through an amplifier; patch a signal to **Gain CV** to open it.`,
   creator: 'Nada Instruments',
   description: 'A resonant filter: band pass, low pass and an amplified low pass.',
   label: '',

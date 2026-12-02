@@ -30,6 +30,11 @@ const parts: PartTexts = {
 export const grundtonClock: ModuleSpec = withParts(parts)({
   id: 'Grundton:Clock',
   name: 'Clock',
+  manual: `## Getting started
+
+Patch **x1** to a sequencer or other clock input, then set **Tempo**. The divided outputs give slower pulses from the same clock.
+
+Use **Reset** to restart the count and bring divisions back into step.`,
   creator: 'Grundton',
   description: 'Clock with one tempo knob and four divisions.',
   category: 'Clock',

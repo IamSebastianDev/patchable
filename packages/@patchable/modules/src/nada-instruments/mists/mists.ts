@@ -61,6 +61,11 @@ const caps = ['signal', 'teal', 'mustard', 'cobalt'] as const;
 export const mists: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Mists',
   name: 'Mists',
+  manual: `## Getting started
+
+Patch audio or CV into a numbered input and take its output onward. Set **Gain**, or patch an envelope to the matching CV input to control it.
+
+Use **Curve** and **Offset** to shape the response. **Out 4** carries the mix of all four channels.`,
   creator: 'Nada Instruments',
   description: 'Four amplifiers for audio and CV, with a mix of all of them at the last output.',
   label: '',

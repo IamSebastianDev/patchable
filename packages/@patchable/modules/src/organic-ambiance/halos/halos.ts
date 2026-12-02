@@ -57,6 +57,11 @@ const sides = ['l', 'r'] as const;
 export const halos: ModuleSpec = withParts(parts)({
   id: 'Organic Ambiance:Halos',
   name: 'Halos',
+  manual: `## Getting started
+
+Patch audio to **In L** and optionally **In R**, then connect the stereo outputs. Choose a **Mode**, set **Mix**, and shape the space with **Decay**, **Size**, and **Tone**.
+
+Raise **Shimmer** and choose an **Interval** for pitched tails. **Freeze** holds the late field; **Clear** empties it. Patch **Send** to **Return** and raise **Regen** to explore the external feedback loop.`,
   creator: 'Organic Ambiance',
   description: 'Four stereo spaces with shimmer, freeze and an explicit regeneration loop.',
   category: 'Effects',

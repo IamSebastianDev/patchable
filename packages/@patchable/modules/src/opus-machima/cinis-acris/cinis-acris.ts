@@ -69,6 +69,11 @@ const parts: PartTexts = {
 export const cinisAcris: ModuleSpec = withParts(parts)({
   id: 'Opus Machima:Cinis-Acris',
   name: 'Cinis-Acris',
+  manual: `## Getting started
+
+Patch audio to **In** and take **Out I**, **II**, or **III** to hear one, two, or three stages of clipping. The signal moves upward through the stages.
+
+Turn each **Drive** up for saturation or down to attenuate. **Bypass** is an unchanged copy of the input; using an intermediate output does not break the cascade.`,
   creator: 'Opus Machima',
   category: 'Effects',
   description:

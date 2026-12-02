@@ -73,6 +73,11 @@ const jacks = [
 export const grundtonBurst: ModuleSpec = withParts(parts)({
   id: 'Grundton:Burst',
   name: 'Burst',
+  manual: `## Getting started
+
+Send a trigger to **Trigger**, or press **Hit**, and patch **Pulse** to a voice or sequencer. Set **Count**, **Rate**, and **Width** to shape the burst.
+
+**Active** stays high throughout the burst. A new trigger restarts it; **Reset** stops it. Count and rate CV are sampled when the burst starts.`,
   creator: 'Grundton',
   description:
     'Turns a trigger into one pulse or a finite burst, with count, rate and width control.',

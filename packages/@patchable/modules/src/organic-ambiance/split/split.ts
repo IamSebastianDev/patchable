@@ -116,6 +116,11 @@ const patching: Control[] = [
 export const split: ModuleSpec = withParts(parts)({
   id: 'Organic Ambiance:Split',
   name: 'Split',
+  manual: `## Getting started
+
+Patch **Pitch** to an oscillator and **Gate** to an envelope. Set the seven note knobs and turn on the steps you want to hear.
+
+Use **Tempo** for its own clock, or patch an external **Clock**. **Reset** returns the sequence to the first step.`,
   creator: 'Organic Ambiance',
   description: 'A seven step sequencer that plays only the notes switched on.',
   label: 'split',

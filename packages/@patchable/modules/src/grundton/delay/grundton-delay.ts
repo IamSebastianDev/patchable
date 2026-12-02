@@ -60,6 +60,11 @@ const jack = { size: 7, color: 'chalk' } as const;
 export const grundtonDelay: ModuleSpec = withParts(parts)({
   id: 'Grundton:Delay',
   name: 'Delay',
+  manual: `## Getting started
+
+Patch a sound to **In** and **Out** to the next module. Set **Time** between echoes, **Repeat** for feedback, and **Mix** for the dry/wet balance.
+
+Patch a clock to **Sync** to set the echo interval from its pulses.`,
   creator: 'Grundton',
   description: 'Echoes: how far apart, how many, and how loud.',
   category: 'Effects',

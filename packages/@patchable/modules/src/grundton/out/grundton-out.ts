@@ -13,6 +13,11 @@ const parts: PartTexts = {
 export const grundtonOut: ModuleSpec = withParts(parts)({
   id: 'Grundton:Out',
   name: 'Out',
+  manual: `## Getting started
+
+Patch audio to **Left** and, for stereo, **Right**. With Right unpatched, the left input is heard on both sides.
+
+Bring **Volume** up gradually and use **Pan** to position the sound. The output includes limiting.`,
   creator: 'Grundton',
   description: 'Stereo speaker output with pan and limiting.',
   category: 'Utility',

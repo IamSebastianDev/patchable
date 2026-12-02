@@ -24,6 +24,11 @@ const parts: PartTexts = {
 export const baaamSnr: ModuleSpec = withParts(parts)({
   id: 'Sheepy Tunes:BÄÄÄM SNR',
   name: 'BÄÄÄM SNR',
+  manual: `## Getting started
+
+Patch **Snare** to a mixer or output. Press **Bonk** or send a pulse to **Trigger**.
+
+Blend head and wires with **Snap**; shape the head with **Tune** and **Body**, and the wires with **Tone** and **Decay**.`,
   creator: 'Sheepy Tunes',
   description: 'Snare drum, mixed from a tuned head and its wires of noise.',
   label: '',

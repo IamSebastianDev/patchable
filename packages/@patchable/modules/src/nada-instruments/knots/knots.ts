@@ -52,6 +52,11 @@ const plate = (id: string, y: number, height: number) =>
 export const knots: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Knots',
   name: 'Knots',
+  manual: `## Getting started
+
+Use the first section to copy one signal to three destinations. Patch two signals to the **Add** inputs to get their sum at both Sum outputs.
+
+The **Average** section combines three inputs at one third each. Try it for blending modulation sources.`,
   creator: 'Nada Instruments',
   description: 'Copies one signal to three, adds two, and averages three.',
   label: '',

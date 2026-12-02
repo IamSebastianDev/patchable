@@ -11,6 +11,11 @@ const widths = [4, 6, 8];
 const blank = (hp: number): ModuleSpec => ({
   id: `Grundton:Blank ${hp}HP`,
   name: `Blank ${hp}HP`,
+  manual: `## Getting started
+
+Place this blank in an unused space to fill a gap in the rack.
+
+It has no inputs, outputs, or power requirements.`,
   creator: 'Grundton',
   description: `A blank panel, ${hp} HP wide, to fill a gap.`,
   category: 'Utility',

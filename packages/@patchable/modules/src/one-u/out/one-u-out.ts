@@ -15,6 +15,11 @@ const parts: PartTexts = {
 export const oneUOut: ModuleSpec = withParts(parts)({
   id: '1U:OUT',
   name: 'OUT',
+  manual: `## Getting started
+
+Patch audio to **Left** and, for stereo, **Right**. With Right unpatched, Left is heard on both sides.
+
+Bring **Level** up gradually. The output includes limiting.`,
   creator: '1U',
   description: 'Stereo output to the speakers, with a limiter.',
   label: 'OUT',

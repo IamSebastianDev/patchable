@@ -10,6 +10,11 @@ export const tnySum: ModuleSpec = withParts({
 })({
   id: 'TNY:SUM',
   name: 'SUM',
+  manual: `## Getting started
+
+Patch two signals to **A** and **B** and take their sum from **Out**.
+
+The inputs are added at unity gain; lower them beforehand if the result is too strong.`,
   creator: 'TNY',
   description: 'Adds two audio or CV signals at unity gain. Passive.',
   label: '',

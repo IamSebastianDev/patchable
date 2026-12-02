@@ -45,6 +45,11 @@ export const tnyRnd: ModuleSpec = withParts({
 })({
   id: 'TNY:RND',
   name: 'RND',
+  manual: `## Getting started
+
+Patch **Step** or **Soft** to a modulation destination and set **Tempo**. Step jumps to each value; Soft glides between the same values.
+
+Set **Lag** for the glide, or patch an external **Clock** to replace the internal one. **Gate** pulses on each beat.`,
   creator: 'TNY',
   description: 'A random voltage on every beat, stepped and smoothed.',
   label: '',

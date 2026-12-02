@@ -14,6 +14,11 @@ const parts: PartTexts = {
 export const oneUMult: ModuleSpec = withParts(parts)({
   id: '1U:MULT',
   name: 'MULT',
+  manual: `## Getting started
+
+Patch a signal to **In** and take the three copies to different destinations.
+
+Use it for audio, modulation, gates, or clocks when one source needs to feed several inputs.`,
   creator: '1U',
   description: 'Splits one signal into three passive outputs.',
   label: 'MULT',

@@ -13,6 +13,11 @@ export const tnyFdr: ModuleSpec = withParts({
   description: 'Attenuates one audio or CV signal with a tactile fader.',
   category: 'Utility',
   tags: ['attenuator', 'fader', 'gain'],
+  manual: `## Getting started
+
+Patch a signal to **In**, take **Out** onward, and move **Level** to set its strength.
+
+Use it for a hands-on level control over audio or CV.`,
   creator: 'TNY',
   hp: 2,
   color: 'aluminium',

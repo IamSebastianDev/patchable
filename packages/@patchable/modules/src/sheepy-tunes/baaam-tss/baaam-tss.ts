@@ -24,6 +24,11 @@ const parts: PartTexts = {
 export const baaamTss: ModuleSpec = withParts(parts)({
   id: 'Sheepy Tunes:BÄÄÄM TSS',
   name: 'BÄÄÄM TSS',
+  manual: `## Getting started
+
+Patch **Hats** to a mixer or output. Press **Bonk** or send a pulse to **Trigger**.
+
+Set **Metal**, **Tone**, and **Tune** for the character. A high **Open gate** when struck selects the Open decay; otherwise the Closed decay is used.`,
   creator: 'Sheepy Tunes',
   description: 'Hi-hat with open and closed decays, which a gate picks between.',
   label: '',

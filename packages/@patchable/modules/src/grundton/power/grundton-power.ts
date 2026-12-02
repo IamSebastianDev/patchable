@@ -23,6 +23,11 @@ const whilePowered = { behaviour: 'gate', threshold: 0 } as const;
 export const grundtonPower: ModuleSpec = {
   id: 'Grundton:Power',
   name: 'Power',
+  manual: `## Getting started
+
+Switch **Power** on to power the modules connected to this supply. Look behind the rack to inspect or change the power connections.
+
+The supply has a finite current and header capacity; the rack’s power settings show its load.`,
   creator: 'Grundton',
   description: `Power supply for modules in the rack: ${CAPACITY} mA, ${HEADERS} headers.`,
   category: 'Power',

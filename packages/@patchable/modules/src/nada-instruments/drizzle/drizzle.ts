@@ -167,6 +167,11 @@ const sides = ['l', 'r'] as const;
 export const drizzle: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Drizzle',
   name: 'Drizzle',
+  manual: `## Getting started
+
+Patch a sound to **In L** and connect the stereo outputs. Turn **Density** away from the centre to make grains, then explore **Position**, **Size**, **Pitch**, and **Texture**.
+
+Press **Freeze** to hold the input. **Select** moves the Blend knob between mix, spread, feedback, and reverb; a trigger at **Trig** can start individual grains.`,
   creator: 'Nada Instruments',
   description: 'A granular texture maker for what is played into it, with freeze and reverb.',
   label: '',

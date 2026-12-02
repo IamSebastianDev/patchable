@@ -47,6 +47,11 @@ const jacks = [
 export const grundtonDrum: ModuleSpec = withParts(parts)({
   id: 'Grundton:Drum',
   name: 'Drum',
+  manual: `## Getting started
+
+Patch **Out** to a mixer or output. Press **Hit** or send a gate to **Gate in**, then choose a drum with **Sound**.
+
+Shape the hit with **Tune**, **Attack**, and **Decay**. **Thru** passes the incoming gate to another drum.`,
   creator: 'Grundton',
   description: 'One drum voice with eight sounds, attack and decay.',
   category: 'Drums',

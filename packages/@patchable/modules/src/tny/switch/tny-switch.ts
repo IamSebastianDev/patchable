@@ -16,6 +16,11 @@ export const tnySwitch: ModuleSpec = withParts({
 })({
   id: 'TNY:SWITCH',
   name: 'SWITCH',
+  manual: `## Getting started
+
+Patch up to four signals to the numbered inputs and a clock to **Step**. Each pulse advances to the next input, which appears at **Out**.
+
+An unpatched input produces a rest. Try switching between modulation sources or pitch voltages.`,
   creator: 'TNY',
   description: 'Steps through four inputs with each pulse.',
   label: '',

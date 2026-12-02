@@ -37,6 +37,11 @@ const level = {
 export const grundtonMixer: ModuleSpec = withParts(parts)({
   id: 'Grundton:Mixer',
   name: 'Mixer',
+  manual: `## Getting started
+
+Patch up to four signals into the numbered inputs and take **Out** to the next module. Set each channel’s level, then adjust **Main**.
+
+Use it to combine voices or modulation signals; reduce levels if their sum is too strong.`,
   creator: 'Grundton',
   description: 'Mixes four signals, each with its own level.',
   category: 'Utility',

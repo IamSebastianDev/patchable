@@ -37,6 +37,11 @@ const name = { kind: 'label', size: 7, color: 'chalk' } as const;
 export const grundtonScope: ModuleSpec = withParts(parts)({
   id: 'Grundton:Scope',
   name: 'Scope',
+  manual: `## Getting started
+
+Patch a signal to **In A** to see it, and optionally another to **In B**. Use **Scale A** and **Scale B** to fit them on screen.
+
+Adjust **Time** and **Trigger** to hold a repeating wave still. The **Thru** jacks pass the signals onward unchanged.`,
   creator: 'Grundton',
   description: 'Two channel oscilloscope for seeing what a patch is doing.',
   category: 'Utility',

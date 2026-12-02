@@ -167,6 +167,11 @@ const voices = [1, 2, 3] as const;
 export const pebbles: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Pebbles',
   name: 'Pebbles',
+  manual: `## Getting started
+
+Patch a **T** output to a voice’s trigger and an **X** output to its pitch or another CV destination. Set **Rate**, **Rhythm**, **Spread**, and **Steps** to shape what comes out.
+
+Enable the rhythm or voltage loop and turn **Déjà vu** towards the middle to catch a repeating pattern; turn further to shuffle it. External clocks can drive the rhythms and voltages.`,
   creator: 'Nada Instruments',
   description: 'Random rhythms and voltages, shaped, and caught in a loop or shuffled.',
   label: '',

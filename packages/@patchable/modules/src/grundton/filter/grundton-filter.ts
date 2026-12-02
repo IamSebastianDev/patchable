@@ -79,6 +79,11 @@ const jack = { size: 7, color: 'chalk' } as const;
 export const grundtonFilter: ModuleSpec = withParts(parts)({
   id: 'Grundton:Filter',
   name: 'Filter',
+  manual: `## Getting started
+
+Patch an oscillator or other sound to **In**, then take **Low** or **Band** to an amplifier. Sweep **Cutoff** and raise **Resonance** to emphasize it.
+
+Patch an envelope or LFO to **CV** and set its amount. At high resonance the filter can sing; **V/Oct** sets its pitch and **Ping** strikes it.`,
   creator: 'Grundton',
   description: 'Resonant filter that sings by itself and rings when pinged.',
   category: 'Filters',

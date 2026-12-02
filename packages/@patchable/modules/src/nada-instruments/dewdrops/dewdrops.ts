@@ -146,6 +146,21 @@ export const dewdrops: ModuleSpec = withParts({ ...parts, ...amounts })({
   creator: 'Nada Instruments',
   description:
     'A stereo texture synthesizer with reversible grains, attenurandomizers, freeze, clocked delay, and reverb. Inspired by Beads.',
+  manual: `## First patch
+
+1. Patch a sound into **In L** and connect **Out L** and **Out R** to your output.
+2. Turn **Dry/wet** towards wet, then turn **Density** left of noon for a regular stream of grains.
+3. Move **Time** through the recording and try **Size**, **Shape**, and **Pitch** to reshape it.
+
+## Hold a moment
+
+Press **Freeze** to hold the recording while the grains continue to explore it. Release it to record again. A gate at **Freeze CV** can hold it too.
+
+## Add movement
+
+The four small knobs beneath Time, Size, Shape, and Pitch are attenurandomizers. With nothing patched into their CV inputs, turn them away from noon to vary each new grain. Patch a signal into an input to use it as modulation instead.
+
+**Try a delay:** turn Size fully clockwise. Tap **Seed** to set its tempo and add Feedback for repeats.`,
   label: '',
   category: 'Effects',
   tags: ['granular', 'freeze', 'delay', 'reverb', 'random'],

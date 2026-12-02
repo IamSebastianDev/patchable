@@ -133,6 +133,11 @@ const choosers = [
 export const chimes: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Chimes',
   name: 'Chimes',
+  manual: `## Getting started
+
+Patch **Odd** and/or **Even** to an output, then send a pulse to **Strum** or sound to **In**. Choose a resonator with **Model**.
+
+Set **Pitch**, **Structure**, **Brightness**, **Damping**, and **Position** to shape the ringing. **Voices** chooses how many notes can ring at once.`,
   creator: 'Nada Instruments',
   description: 'A resonator: a bar, a bell or strings that ring when plucked or fed with sound.',
   label: '',

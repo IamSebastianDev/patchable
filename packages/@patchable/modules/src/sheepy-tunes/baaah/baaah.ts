@@ -63,6 +63,11 @@ const footage = (
 export const baaah: ModuleSpec = withParts(parts)({
   id: 'Sheepy Tunes:BÄÄÄH',
   name: 'BÄÄÄH',
+  manual: `## Getting started
+
+Patch a waveform to an output and set **Octave** and **Tune**. Patch pitch to **V/Oct 1**, with a second pitch source at **V/Oct 2** if wanted.
+
+Use **PWM** to change the square wave, **FM** for pitch modulation, or **Sync** to restart the wave from another signal.`,
   creator: 'Sheepy Tunes',
   description: 'Oscillator with sine, triangle, saw, square and even outputs, FM and hard sync.',
   label: '',

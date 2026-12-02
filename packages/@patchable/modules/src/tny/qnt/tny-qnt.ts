@@ -75,6 +75,11 @@ export const tnyQnt: ModuleSpec = withParts({
 })({
   id: 'TNY:QNT',
   name: 'QNT',
+  manual: `## Getting started
+
+Patch a pitch voltage to **In** and **Out** to an oscillator’s V/Oct input. Choose a **Scale** to constrain the notes.
+
+Turn **Bias** or patch **Bias CV** to move through the scale.`,
   creator: 'TNY',
   description: 'Snaps pitch voltages to one of eleven scales.',
   label: '',

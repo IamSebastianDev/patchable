@@ -11,6 +11,11 @@ export const tnyMult: ModuleSpec = withParts({
 })({
   id: 'TNY:MULT',
   name: 'MULT',
+  manual: `## Getting started
+
+Patch a signal to **In** and take the three copies to different destinations.
+
+Use it to share audio, modulation, gates, or clocks.`,
   creator: 'TNY',
   description: 'Copies one audio, CV or gate signal to three outputs. Passive.',
   label: '',

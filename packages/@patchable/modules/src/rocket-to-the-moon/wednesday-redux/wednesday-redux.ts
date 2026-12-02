@@ -224,6 +224,11 @@ const values = ['x', 'y', 'density', 'tempo', 'way', 'scale', 'ticks', 'beats'];
 export const wednesdayRedux: ModuleSpec = withParts(parts)({
   id: 'Rocket to the Moon:Wednesday Redux',
   name: 'Wednesday Redux',
+  manual: `## Getting started
+
+Patch **Note** to an oscillator’s V/Oct input and **Gate** to an envelope. Choose a **Way** and **Scale**, then turn **X**, **Y**, and **!** to shape the pattern.
+
+Set Tempo or provide an external **Clock**. Ticks and beats determine the loop; **Reset**, **Tick**, **Beat**, and **Loop** help synchronize other modules.`,
   creator: 'Rocket to the Moon',
   description:
     'Generative sequencer, a tribute to Tuesday by This is Not Rocket Science, with algorithms adapted from its open firmware.',
