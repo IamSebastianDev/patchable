@@ -7,7 +7,10 @@ export const readModules = () => {
   const slugs = new Set<string>();
   const names = new Set<string>();
   const files = [
-    ...standardModules.map((definition) => ({ file: moduleFile(definition), contributed: false })),
+    ...standardModules.map((definition) => ({
+      file: moduleFile(definition),
+      contributed: false,
+    })),
     ...readCommunityFiles('modules').map((file) => ({ file, contributed: true })),
   ];
 
@@ -17,9 +20,10 @@ export const readModules = () => {
 
     if (!spec) throw new Error(`${file.name}: ${issues.map(({ message }) => message).join(' ')}`);
     if (slugs.has(slug)) throw new Error(`Duplicate site module slug: ${slug}`);
-    if (names.has(spec.name)) throw new Error(`Duplicate module name: ${spec.name}`);
+    const identity = spec.id;
+    if (names.has(identity)) throw new Error(`Duplicate module name: ${spec.name}`);
     slugs.add(slug);
-    names.add(spec.name);
+    names.add(identity);
 
     return { slug, spec, file, contributed };
   });

@@ -235,6 +235,8 @@ test('refuses an invalid link without replacing the module', async () => {
 
 test('asks before bringing in unfamiliar firmware, and keeps work if declined', async () => {
   const coded = {
+    id: 'Test:External firmware',
+    creator: 'Test',
     name: 'External firmware',
     controls: [],
     nodes: [{ id: 'dsp', type: 'firmware', code: 'out[0] = 0.123456789;' }],

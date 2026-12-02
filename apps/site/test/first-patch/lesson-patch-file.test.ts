@@ -13,7 +13,7 @@ test.each(Object.entries(firstPatchExamples))(
 
     expect(file.name).toBe(`${name}.patch.json`);
     expect(read.rack.modules.map(({ source }) => read.modules[source])).toEqual(
-      patch.modules.map(({ spec }) => spec.name),
+      patch.modules.map(({ spec }) => spec.id),
     );
     expect(read.rack.cables).toEqual(patch.cables);
     expect(read.rack.modules.every((module) => !('spec' in module))).toBe(true);
@@ -41,5 +41,5 @@ test('exports the edited rack rather than the lesson starting state', () => {
 
   expect(read.rack.modules.find(({ id }) => id === 'oscillator')?.values['freq']).toBe(330);
   expect(read.rack.cables[0]?.from).toEqual({ module: 'noise', jack: 'pink' });
-  expect(read.modules['MICRO']).toBe('MICRO');
+  expect(read.modules['IO Systems:MICRO']).toBe('IO Systems:MICRO');
 });

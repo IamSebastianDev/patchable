@@ -27,6 +27,8 @@ type Settings = Omit<Extract<Control, { kind: 'led' }>, 'id' | 'kind'>;
 const mountLamp = (settings: Settings) => {
   const level = grain(0);
   const spec: ModuleSpec = {
+    creator: 'Test',
+    id: 'Test:Lamp',
     name: 'Lamp',
     controls: [{ id: 'lamp', kind: 'led', ...settings }],
     nodes: [],

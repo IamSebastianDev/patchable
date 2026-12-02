@@ -6,7 +6,7 @@ const sound = v.object({ name: v.string(), rate: v.number(), data: v.string() })
 /** The format used by Studio exports and contributed patch files. */
 export const PatchFileSchema = v.object({
   patchable: v.literal('patch'),
-  version: v.literal(2),
+  version: v.picklist([2, 3]),
   name: v.string(),
   rack: KeptRackSchema,
   modules: v.record(v.string(), v.string()),

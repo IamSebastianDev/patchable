@@ -146,7 +146,7 @@ starts and ends 1.5 in from the edges therefore carries on into the module besid
 it. Pebbles needs three jack rows and departs from the grid, which is fine when a
 module has no room to keep it.
 
-The source is the clearest reference: `packages/@patchable/modules/src/standard/`,
+The source is the clearest reference: `packages/@patchable/modules/src/nada-instruments/`,
 files `wakes.ts`, `drizzle.ts`, `weaves.ts`, `chimes.ts` and `pebbles.ts`.
 
 ## Grundton
@@ -345,18 +345,19 @@ they show that stage's signal level.
 
 ## Putting a module into the app
 
-1. A file in `modules/src/standard/`, exported from `modules/src/index.ts` and listed
-   in `standard-modules.ts`. Set `creator`, `category` and `tags`: the other words
-   it is searched by.
+1. Put each module in `modules/src/<creator>/<module>/`, export it from
+   `modules/src/index.ts` and list it in `standard-modules.ts`. Give it a stable
+   `id` of `Creator:Module Name`, a name without the creator, and set `creator`,
+   `category` and `tags` for discovery.
 2. Give its parts names and descriptions with `withParts`.
 3. Everything listed there is checked to build. Add a test of its own in
-   `modules/test/standard/` for what it does.
+   `modules/test/` for what it does.
 4. `npm run check`.
 5. Look at it on the Modules page, and in a rack beside its siblings, powered and
    not.
 
-Renaming a built-in removes it from saved racks and patches, since they know it by
-name. We do not write migrations for this.
+Keep the module's ID stable when changing its display name: saved racks and patches
+use the ID to find it.
 
 ## Things that bit us
 

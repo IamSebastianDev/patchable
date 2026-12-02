@@ -24,7 +24,14 @@ const shownHost: ControlHost = {
 
 /** The part itself, on a patch of panel in the module's colour and finish. */
 const sample = (editor: Editor) => (part: Part) => {
-  const spec = { name: 'sample', controls: [partGuide[part].sample], nodes: [], wires: [] };
+  const spec = {
+    id: 'Patchable:sample',
+    name: 'sample',
+    creator: 'Patchable',
+    controls: [partGuide[part].sample],
+    nodes: [],
+    wires: [],
+  };
   const control = createModel({ spec, manifests }).controls()[0]!;
   const color = flattened(derived(editor.model, (model) => model.color));
   const finish = flattened(derived(editor.model, (model) => model.finish));

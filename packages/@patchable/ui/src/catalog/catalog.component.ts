@@ -128,14 +128,17 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
     <figure class="catalog-card" data-selected="${isShown?.(item) ?? false}">
       <div class="catalog-panel">${preview(item.spec)}</div>
       <figcaption class="catalog-details">
-        <button
-          type="button"
-          class="catalog-pick"
-          data-pick="${item.spec.name}"
-          ${on('click', () => onPick(item))}
-        >
-          ${item.spec.name}
-        </button>
+        <div>
+          <button
+            type="button"
+            class="catalog-pick"
+            data-pick="${item.spec.name}"
+            ${on('click', () => onPick(item))}
+          >
+            ${item.spec.name}
+          </button>
+          <p class="text-muted text-xs">${item.spec.creator}</p>
+        </div>
         <p class="catalog-description">${item.spec.description ?? ''}</p>
         <div class="catalog-meta">
           <span

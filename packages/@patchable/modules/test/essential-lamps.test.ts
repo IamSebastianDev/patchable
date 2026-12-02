@@ -1,7 +1,5 @@
 import { expect, test } from 'vitest';
-import * as library from '../src/index.js';
-
-const specs = Object.values(library).flat();
+import { standardModules as specs } from '../src/index.js';
 
 // What is picked on such a module can only be read from its lamps.
 test('keeps lit, in performance mode, every lamp that shows what a button picked', () => {

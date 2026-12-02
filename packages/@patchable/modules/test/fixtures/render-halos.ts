@@ -1,5 +1,5 @@
 import { instantiate, patch } from '@patchable/runtime';
-import { halos } from '../../src/organic-ambiance/halos.js';
+import { halos } from '../../src/organic-ambiance/halos/halos.js';
 
 type Options = {
   readonly seconds?: number;

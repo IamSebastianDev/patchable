@@ -66,7 +66,14 @@ test('names and describes a jack that has both', () => {
     name: 'Sine',
     description: 'Smooth.',
   } as const;
-  const spec: ModuleSpec = { name: 'Tone', controls: [jack], nodes: [], wires: [] };
+  const spec: ModuleSpec = {
+    id: 'Test:Tone',
+    name: 'Tone',
+    creator: 'Test',
+    controls: [jack],
+    nodes: [],
+    wires: [],
+  };
 
   expect(jackTooltip(spec, jack)).toBe('Sine · Signal out\nSmooth.');
 });

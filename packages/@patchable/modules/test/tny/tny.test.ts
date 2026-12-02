@@ -1,14 +1,14 @@
 import { instantiate } from '@patchable/runtime';
 import { isUtility, needsPower, type ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { tnyAtt } from '../../src/tny/tny-att.js';
-import { tnyHold } from '../../src/tny/tny-hold.js';
-import { tnyMult } from '../../src/tny/tny-mult.js';
-import { tnyQnt } from '../../src/tny/tny-qnt.js';
-import { tnyRnd } from '../../src/tny/tny-rnd.js';
-import { tnySlew } from '../../src/tny/tny-slew.js';
-import { tnySwitch } from '../../src/tny/tny-switch.js';
-import { tnySum } from '../../src/tny/tny-sum.js';
+import { tnyAtt } from '../../src/tny/att/tny-att.js';
+import { tnyHold } from '../../src/tny/hold/tny-hold.js';
+import { tnyMult } from '../../src/tny/mult/tny-mult.js';
+import { tnyQnt } from '../../src/tny/qnt/tny-qnt.js';
+import { tnyRnd } from '../../src/tny/rnd/tny-rnd.js';
+import { tnySlew } from '../../src/tny/slew/tny-slew.js';
+import { tnySwitch } from '../../src/tny/switch/tny-switch.js';
+import { tnySum } from '../../src/tny/sum/tny-sum.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
 type Patch = {

@@ -203,9 +203,9 @@ opens released.
 
 ## Panel and identity
 
-The [implemented panel](../../packages/@patchable/modules/src/organic-ambiance/halos-panel.ts)
+The [implemented panel](../../packages/@patchable/modules/src/organic-ambiance/halos/halos-panel.ts)
 uses native controls and the existing theme. Its
-[module graph](../../packages/@patchable/modules/src/organic-ambiance/halos.ts)
+[module graph](../../packages/@patchable/modules/src/organic-ambiance/halos/halos.ts)
 connects those controls to the audio engine.
 
 Use Organic Ambiance's dark gilt finish and existing theme tokens. Halos has an

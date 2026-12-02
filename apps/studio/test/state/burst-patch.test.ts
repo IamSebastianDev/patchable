@@ -20,7 +20,7 @@ test.each([
   'keeps Burst settings $count/$rate/$width and six cables, releasing the manual pad',
   (settings) => {
     const rack = createRack({ patch: starter, openAudio });
-    const id = rack.add({ spec: grundtonBurst, source: 'builtin:Grundton Burst' });
+    const id = rack.add({ spec: grundtonBurst, source: 'builtin:Grundton:Burst' });
     const burst = rack.modules().find((module) => module.id === id)!;
     Object.entries(settings).forEach(([name, value]) => burst.values[name]!.set(value));
     burst.values['hit']!.set(1);
@@ -37,7 +37,7 @@ test.each([
     const file = patchFile({
       name: 'Burst fill',
       rack: toKept(rack.patch()),
-      modules: { 'builtin:Grundton Burst': 'Grundton Burst' },
+      modules: { 'builtin:Grundton:Burst': 'Grundton:Burst' },
     });
     const read = readPatchFile(file.text)!;
     const restored = createRack({ patch: fromKept(read.rack), openAudio });

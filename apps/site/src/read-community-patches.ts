@@ -5,7 +5,7 @@ import { readModules } from './read-modules';
 
 /** Validate exports and dependencies before making contributed patches downloadable. */
 export const readCommunityPatches = () => {
-  const known = new Set(readModules().map(({ spec }) => spec.name));
+  const known = new Set(readModules().map(({ spec }) => spec.id));
 
   return readCommunityFiles('patches').map((file) => {
     const patch = v.parse(PatchFileSchema, JSON.parse(file.text));

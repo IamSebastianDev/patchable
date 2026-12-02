@@ -13,6 +13,7 @@ export const saveModule = async () => {
 
   // As it is now: it may be changed again while it is being written.
   const spec = editor.spec();
+  editor.quietly(() => editor.model().id.set(spec.id));
   const text = JSON.stringify(spec);
   const id = await library.save({ id: editor.saved().id, spec });
   editor.markSaved({ id, text });

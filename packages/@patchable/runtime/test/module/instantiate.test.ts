@@ -114,7 +114,9 @@ test('pulls the pitch by what drifts it, and lets go again', async () => {
 test('sends 1 while a button is down and 0 while it is up', async () => {
   const context = offline();
   const keyed: ModuleSpec = {
+    id: 'Test:Key',
     name: 'Key',
+    creator: 'Test',
     controls: [
       { id: 'key', kind: 'button' },
       { id: 'out', kind: 'jack', dir: 'out' },
@@ -133,7 +135,9 @@ test('sends 1 while a button is down and 0 while it is up', async () => {
 test('shapes a gate with an envelope', async () => {
   const context = offline();
   const shaped: ModuleSpec = {
+    id: 'Test:Shaped',
     name: 'Shaped',
+    creator: 'Test',
     controls: [
       { id: 'key', kind: 'button', default: true },
       { id: 'out', kind: 'jack', dir: 'out' },

@@ -44,7 +44,9 @@ test('warns when two controls set one target', () => {
 
 test('lets buttons and gate jacks patch like any signal', () => {
   const spec = {
+    id: 'Test:x',
     name: 'x',
+    creator: 'Test',
     controls: [
       { id: 'push', kind: 'button' },
       { id: 'trig', kind: 'jack', dir: 'in', gate: true },

@@ -5,6 +5,8 @@ import { createRack } from '../../src/rack/create-rack.js';
 
 /** A tone out of a jack. */
 const tone: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Tone',
   name: 'Tone',
   controls: [{ id: 'out', kind: 'jack', dir: 'out' }],
   nodes: [{ id: 'osc', type: 'oscillator' }],

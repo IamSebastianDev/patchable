@@ -61,9 +61,9 @@ export const ModuleDetails = (props: ModuleDetailsProps) => {
       <div class="grid flex-1 basis-72 content-start gap-4">
         <header class="grid gap-1.5">
           <h2 class="text-base font-bold">${spec.name}</h2>
+          <p class="text-muted text-xs">${spec.creator}</p>
           <p class="text-muted text-xs">
-            ${spec.creator ? `${spec.creator} · ` : ''}${spec.category || 'Uncategorized'} · ${size}
-            · ${power} · ${origin}
+            ${spec.category || 'Uncategorized'} · ${size} · ${power} · ${origin}
           </p>
           <p class="text-sm leading-relaxed">${spec.description ?? ''}</p>
           <p class="text-muted text-xs" data-part="tags" hidden="${!spec.tags?.length}">

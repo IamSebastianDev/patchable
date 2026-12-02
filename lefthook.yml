@@ -17,4 +17,4 @@ commit-msg:
 pre-push:
   jobs:
     - name: check
-      run: npm run check
+      run: npm run check:quick

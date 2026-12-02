@@ -15,6 +15,8 @@ export const supplyOf = ({ name, capacity, headers, hp }: Rating): ModuleSpec =>
   const x = (hp * 15) / 2;
 
   return {
+    creator: 'Test',
+    id: `Test:${name}`,
     name,
     label: 'PSU',
     category: 'Power',

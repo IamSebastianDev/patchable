@@ -4,6 +4,8 @@ import { expect, test } from 'vitest';
 import { mountRack } from '../fixtures/mount-rack.js';
 
 const chooser: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Chooser',
   name: 'Chooser',
   controls: [
     { id: 'way', kind: 'switch', options: ['a', 'b'], labels: ['Rand', 'Walk'] },

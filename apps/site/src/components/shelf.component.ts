@@ -35,6 +35,7 @@ export default () => {
                 </div>
                 <div class="site-module-caption">
                   <span>${spec.name}</span>
+                  <small>${spec.creator}</small>
                   <small
                     >${spec.category || 'Uncategorized'} · ${spec.hp ?? DEFAULT_HP} HP ·
                     ${(spec.height ?? '3u').toUpperCase()}</small

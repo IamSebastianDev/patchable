@@ -4,6 +4,8 @@ import { expect, test } from 'vitest';
 import { createBench } from '../../src/bench/create-bench.js';
 
 const through: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Through',
   name: 'Through',
   controls: [
     { id: 'in', kind: 'jack', dir: 'in' },

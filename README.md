@@ -30,11 +30,13 @@ there, with its pitch or level.
 The app keeps your modules, patches and preferences in the browser's IndexedDB
 (`apps/studio/src/storage`). Modules and patches are saved when you say; the rack
 you are working on and which module is open are kept as they change. A rack names
-library modules rather than copying them, and says so when one has changed.
+library modules by identity rather than copying them, and says so when one has changed.
 Nothing leaves the machine; export a module to move it elsewhere.
 
-A patch file or a link names the modules of a patch and does not carry them. Opened
+A patch file or a link identifies the modules of a patch and does not carry them. Opened
 where one is not to be had, it is left out, and said. Sounds go along in a file.
+Version 2 patches can still be opened, but their old built-in module references no
+longer resolve.
 
 The Modules page can link a folder of module files, such as a checked out
 repository. The `.json` files directly in it are offered beside your own, each

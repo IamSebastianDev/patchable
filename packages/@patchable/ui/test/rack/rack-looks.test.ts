@@ -9,6 +9,8 @@ import { stillRack } from '../fixtures/still-rack.js';
 
 /** Everything a rack draws besides knobs and jacks, with looks of its own. */
 const spec: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Poster',
   name: 'Poster',
   color: 'bone',
   finish: 'porcelain',

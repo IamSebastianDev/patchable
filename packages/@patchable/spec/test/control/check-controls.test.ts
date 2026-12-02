@@ -9,7 +9,14 @@ test.each([
   { id: 's', kind: 'switch', options: ['a', 'b'], labels: ['A'] },
   { id: 's', kind: 'switch', options: ['a', 'b'], default: 'c' },
 ])('rejects the inconsistent control %j', (control) => {
-  const spec = { name: 'x', controls: [control], nodes: [], wires: [] };
+  const spec = {
+    id: 'Test:x',
+    name: 'x',
+    creator: 'Test',
+    controls: [control],
+    nodes: [],
+    wires: [],
+  };
 
   expect(codes(spec)).toEqual(['invalid-control']);
 });

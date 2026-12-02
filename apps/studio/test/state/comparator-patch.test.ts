@@ -16,7 +16,7 @@ test.each([-0.5, 0, 0.5])(
   'keeps Comparator threshold %s and all four cables in a patch file',
   (threshold) => {
     const rack = createRack({ patch: starter, openAudio });
-    const id = rack.add({ spec: grundtonComparator, source: 'builtin:Grundton Comparator' });
+    const id = rack.add({ spec: grundtonComparator, source: 'builtin:Grundton:Comparator' });
     rack
       .modules()
       .find((module) => module.id === id)!
@@ -32,7 +32,7 @@ test.each([-0.5, 0, 0.5])(
     const file = patchFile({
       name: 'Comparator rhythm',
       rack: toKept(rack.patch()),
-      modules: { 'builtin:Grundton Comparator': 'Grundton Comparator' },
+      modules: { 'builtin:Grundton:Comparator': 'Grundton:Comparator' },
     });
     const read = readPatchFile(file.text)!;
     const restored = createRack({ patch: fromKept(read.rack), openAudio });

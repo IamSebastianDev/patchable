@@ -14,14 +14,15 @@ export const toSpec = (model: ModuleModel): ModuleSpec => {
   const { height, tags } = model;
 
   return {
+    id: model.id() || `${creator()}:${name()}`,
     name: name(),
+    creator: creator(),
     ...present({
       label: label(),
       description: description(),
       category: category(),
       // With the last tag gone, there is no list of them.
       tags: tags()?.length ? tags() : undefined,
-      creator: creator(),
       hp: hp(),
       // An emptied choice is a full module again.
       height: height() || undefined,
