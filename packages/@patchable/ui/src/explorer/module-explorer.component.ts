@@ -6,6 +6,7 @@ import { ModulePreview } from '../catalog/module-preview.component.js';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import type { ModuleChoice } from '../rack/module-choice.js';
+import { QuickReference } from '../rack/quick-reference.component.js';
 import { ModuleDetails, type ModuleActions } from './module-details.component.js';
 import './explorer.css';
 import { FolderBar } from './folder-bar.component.js';
@@ -28,6 +29,7 @@ type ModuleExplorerProps = ModuleActions & {
 export const ModuleExplorer = (props: ModuleExplorerProps) => {
   const { choices, racked, draw, usedBy, onDelete, folder } = props;
   const picked = grain('');
+  const reference = grain(false);
   // The first on the shelf, which goes by name, until one is picked, and again
   // once the picked one is gone.
   const shown = derived(
@@ -55,6 +57,7 @@ export const ModuleExplorer = (props: ModuleExplorerProps) => {
       ...props,
       choice,
       draw: draw(choice.spec),
+      onReference: () => reference.set(true),
       racked: derived(racked, (all) => all.filter(({ source }) => source === choice.source).length),
       onDelete: (gone) => void remove(gone),
     });
@@ -76,9 +79,11 @@ export const ModuleExplorer = (props: ModuleExplorerProps) => {
       <aside
         class="border-line bg-surface max-h-1/2 shrink-0 overflow-y-auto border-t p-4 lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l"
         data-part="details"
+        hidden="${reference}"
       >
         ${$each(derived(shown, (choice) => (choice ? [choice] : []))).$as(details)}
       </aside>
+      ${$each(derived(combined([shown, reference]), ([choice, open]) => (open && choice ? [choice] : []))).$as(({ spec }) => QuickReference({ spec, onClose: () => reference.set(false) }))}
     </main>
   `;
 };

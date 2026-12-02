@@ -15,6 +15,7 @@ export type ModuleActions = {
 
 type ModuleDetailsProps = ModuleActions & {
   readonly choice: ModuleChoice;
+  readonly onReference: () => void;
   /** How many mA it draws. */
   readonly draw: number;
   /** How many of it are in the rack. */
@@ -27,11 +28,13 @@ const section = (title: string, parts: readonly Part[]) => html`
     <dl class="explorer-parts">
       ${parts.map(
         ({ name, about, description }) =>
-          html`<dt>${name}</dt>
+          html`<div>
+            <dt>${name}</dt>
             <dd>
               <p class="text-panel-ink m-0" hidden="${!description}">${description ?? ''}</p>
               ${about}
-            </dd>`,
+            </dd>
+          </div>`,
       )}
     </dl>
   </section>
@@ -39,7 +42,7 @@ const section = (title: string, parts: readonly Part[]) => html`
 
 /** Everything about one module, and what can be done with it. */
 export const ModuleDetails = (props: ModuleDetailsProps) => {
-  const { choice, draw, racked, onAdd, onOpen, onExport, onDelete } = props;
+  const { choice, draw, racked, onAdd, onOpen, onExport, onDelete, onReference } = props;
   const { spec, custom, linked = false } = choice;
   // One of the library, which can be opened as itself and deleted.
   const saved = custom && !linked;
@@ -73,6 +76,9 @@ export const ModuleDetails = (props: ModuleDetailsProps) => {
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" class="tool" data-action="add" ${on('click', () => onAdd(choice))}>
             Add to rack
+          </button>
+          <button type="button" class="tool" data-action="reference" ${on('click', onReference)}>
+            Quick reference
           </button>
           <button
             type="button"

@@ -22,9 +22,12 @@
 }
 
 .explorer-parts {
-  @apply m-0 grid gap-x-3 gap-y-1 text-xs;
-  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  @apply font-reading m-0 grid gap-3 text-sm leading-relaxed;
   overflow-wrap: anywhere;
+
+  & > div {
+    @apply grid gap-1;
+  }
 
   & dt {
     @apply font-bold;

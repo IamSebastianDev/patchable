@@ -39,8 +39,7 @@ export const QuickReference = ({ spec, onClose }: Props) => {
   return html`
     <aside class="quick-reference" data-part="quick-reference" data-chrome>
       <header class="reference-header">
-        <div class="min-w-0">
-          <p class="reference-eyebrow">Quick reference</p>
+        <div class="reference-identity">
           <h2>${spec.name}</h2>
           <p class="reference-maker">${spec.creator}</p>
         </div>

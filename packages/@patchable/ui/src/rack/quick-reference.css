@@ -6,19 +6,19 @@
 }
 
 .reference-header {
-  @apply border-line flex items-start justify-between gap-4 border-b px-5 py-4;
+  @apply border-line flex items-center justify-between gap-3 border-b px-5 py-2;
 
   & h2 {
     @apply text-panel-ink m-0 text-lg leading-tight font-semibold break-words;
   }
 }
 
-.reference-eyebrow {
-  @apply text-muted mb-1 text-xs font-semibold tracking-wider uppercase;
+.reference-identity {
+  @apply flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5;
 }
 
 .reference-maker {
-  @apply text-muted mt-1 text-sm;
+  @apply text-muted text-sm break-words;
 }
 
 .reference-content {
