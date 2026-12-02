@@ -13,6 +13,7 @@ export const ModuleSpecSchema = v.strictObject({
   name: v.pipe(v.string(), v.minLength(1)),
   label: v.optional(v.string()),
   description: v.optional(v.string()),
+  manual: v.optional(v.string()),
   category: v.optional(v.string()),
   // Other words it is to be found by, such as `vca`.
   tags: v.optional(v.array(v.string())),

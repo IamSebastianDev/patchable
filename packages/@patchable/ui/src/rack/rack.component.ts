@@ -27,6 +27,7 @@ import { takesIncoming } from './takes-incoming.directive.js';
 import { sectionPicking } from '../sidebar/section-picking.js';
 import { rackShortcuts } from './rack-shortcuts.directive.js';
 import { caseGeometry } from './case-geometry.js';
+import { QuickReference } from './quick-reference.component.js';
 import { RackSidebar, type SidebarSection } from './rack-sidebar.component.js';
 import type { EditedRack } from './edited-rack.js';
 import type { ModuleChoice } from './module-choice.js';
@@ -54,6 +55,10 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
   const shown = grain<SidebarSection>('setup');
   // The module picked out in the list.
   const focused = grain<string | undefined>(undefined);
+  const reference = grain<string | undefined>(undefined);
+  const referenced = derived(combined([modules, reference]), ([all, id]) =>
+    all.filter((module) => module.id === id),
+  );
 
   /** Picks a module out and brings the middle of it to the middle of the stage. */
   const onFocus = (id: string, from: HTMLElement) => {
@@ -213,6 +218,7 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
   const openFor = menuFor({
     rack,
     onEdit,
+    onReference: reference.set,
     onRowKind: (row) => void convertRow(row),
     behind: () => side() === 'back',
     addModule: (at) => void addModule(at),
@@ -326,6 +332,7 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
         </div>
       </div>
       ${CableProbe({ at: probing.cable, reading: rack.reading })}
+      ${$each(referenced).$as(({ spec }) => QuickReference({ spec, onClose: () => reference.set(undefined) }))}
       ${RackSidebar({ rack, files: loading, picked, focused, onFocus, onHover, shown })}
       ${$contextMenu(menu)}
     </main>

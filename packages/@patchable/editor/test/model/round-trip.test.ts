@@ -56,3 +56,9 @@ test('offers a grain for every setting of a node, and a port for every port', ()
   expect(Object.keys(node('amp').ports)).toEqual(['in', 'gain', 'out']);
   expect(node('amp').ports['out']).toMatchObject({ role: 'source', type: 'sig' });
 });
+
+test('keeps the quick reference through validation and editing', () => {
+  const spec = { ...oscillator, manual: '# Patch ideas\n\nTry **FM**.' };
+  expect(validate(spec).issues).toEqual([]);
+  expect(toSpec(modelOf(spec).model)).toEqual(spec);
+});

@@ -29,6 +29,7 @@
 
 @theme {
   --font-rack: ui-monospace, Menlo, monospace;
+  --font-reading: system-ui, sans-serif;
 
   /* Handwriting on tape. See `CREDITS.md` beside this file. */
   --font-marker: 'Permanent Marker', cursive;

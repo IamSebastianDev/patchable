@@ -14,6 +14,7 @@ type Options = {
   readonly addModule: (at?: Place) => void;
   readonly onEdit: (id: string) => void;
   readonly onShow: (id: string) => void;
+  readonly onReference: (id: string) => void;
   readonly turnOver: () => void;
   readonly fitView: () => void;
   readonly resetView: () => void;
@@ -59,6 +60,7 @@ export const menuFor = (options: Options) => {
         [
           { label: 'Duplicate', run: () => rack.duplicate(id) },
           { label: 'Reset knobs', run: () => rack.reset(id) },
+          { label: 'Quick Reference', run: () => options.onReference(id) },
           { label: 'Show in list', run: () => options.onShow(id) },
           { label: 'Open in workshop', run: () => options.onEdit(id) },
         ],

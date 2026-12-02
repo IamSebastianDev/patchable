@@ -59,3 +59,9 @@ test('says nothing more once let go', () => {
 
   expect(seen).toEqual([]);
 });
+
+test('reports changes to the quick reference', () => {
+  const { model, seen } = watched();
+  model.manual.set('# Patch ideas');
+  expect(seen.at(-1)?.manual).toBe('# Patch ideas');
+});
