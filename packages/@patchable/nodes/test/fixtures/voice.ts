@@ -1,5 +1,7 @@
 /** Uses every node type once, the way a small synth voice would. */
 export const voice = {
+  id: 'Test:Voice',
+  creator: 'Test',
   name: 'Voice',
   controls: [
     { id: 'tune', kind: 'knob', min: 20, max: 2000, curve: 'exp', default: 110 },

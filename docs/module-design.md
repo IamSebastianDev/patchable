@@ -62,7 +62,7 @@ Useful pieces:
 
 ## Check it
 
-1. A test of what it does, rendered offline, in `modules/test/standard/`. For a new
+1. A test of what it does, rendered offline, in `modules/test/`. For a new
    node, also in `nodes/test/`.
 2. `npm run check`.
 3. Look at it on the Modules page, beside its siblings, and powered in a rack.

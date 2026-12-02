@@ -24,14 +24,17 @@ export default ({ base, filters }: { base: string; filters: ReturnType<typeof ht
                 <h2>${name}</h2>
                 <ul>
                   ${modules.map(
-                    ({ slug, name: moduleName }) => html`
+                    ({ slug, name: moduleName, creator }) => html`
                       <li data-module="${slug}">
                         <a
                           class="aurora-navigation-link"
                           data-current="${slug === selected}"
                           href="${base}modules/${slug}"
                         >
-                          ${moduleName}
+                          <span class="site-module-link-label">
+                            <span>${moduleName}</span>
+                            <small>${creator}</small>
+                          </span>
                         </a>
                       </li>
                     `,

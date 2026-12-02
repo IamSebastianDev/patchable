@@ -56,7 +56,7 @@ export const Sidebar = (props: SidebarProps) => {
   /** Saves what is open as a module of its own, leaving the one it came from. */
   const saveCopy = async () => {
     const spec = editor.spec();
-    editor.start({ ...spec, name: `${spec.name} copy` });
+    editor.start({ ...spec, id: '', name: `${spec.name} copy` });
     await onSave();
   };
   const broken = derived(editor.issues, (issues) =>

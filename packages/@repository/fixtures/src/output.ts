@@ -7,6 +7,8 @@ import type { ModuleSpec } from '@patchable/spec';
  * The volume starts low, because an oscillator arrives at full scale.
  */
 export const output: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Output',
   name: 'Output',
   label: 'OUT',
   category: 'Utility',

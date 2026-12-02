@@ -1,4 +1,5 @@
 import type { RackPatch } from '@patchable/rack';
+import { standardModules } from '@patchable/modules';
 import { screwHeads } from '@patchable/spec';
 
 type Options = {
@@ -8,17 +9,21 @@ type Options = {
 
 /** Studio patch files carry the current settings and cables, with modules named separately. */
 export const lessonPatchFile = ({ name, patch }: Options) => {
-  const modules = patch.modules.map(({ spec, source = spec.name, values = {}, ...module }) => ({
-    ...module,
-    source,
-    values,
-  }));
+  const builtIn = new Set(standardModules.map(({ id }) => id));
+  const sourceOf = (id: string) => (builtIn.has(id) ? `builtin:${id}` : id);
+  const modules = patch.modules.map(
+    ({ spec, source = sourceOf(spec.id), values = {}, ...module }) => ({
+      ...module,
+      source,
+      values,
+    }),
+  );
   const names = Object.fromEntries(
-    patch.modules.map(({ spec, source = spec.name }) => [source, spec.name]),
+    patch.modules.map(({ spec, source = sourceOf(spec.id) }) => [source, spec.id]),
   );
   const file = {
     patchable: 'patch',
-    version: 2,
+    version: 3,
     name,
     rack: { ...patch, screws: patch.screws ?? screwHeads[0], modules },
     modules: names,

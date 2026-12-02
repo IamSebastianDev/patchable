@@ -18,12 +18,13 @@ export type WireModel = {
  * when something is added or removed.
  */
 export type ModuleModel = {
+  readonly id: WritableGrain<string>;
   readonly name: WritableGrain<string>;
   readonly label: WritableGrain<string | undefined>;
   readonly description: WritableGrain<string | undefined>;
   readonly category: WritableGrain<string | undefined>;
   readonly tags: WritableGrain<string[] | undefined>;
-  readonly creator: WritableGrain<string | undefined>;
+  readonly creator: WritableGrain<string>;
   readonly hp: WritableGrain<number | undefined>;
   readonly color: WritableGrain<Color | undefined>;
   readonly finish: WritableGrain<Finish | undefined>;

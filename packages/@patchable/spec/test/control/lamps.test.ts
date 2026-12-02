@@ -15,14 +15,18 @@ test('accepts one lamp or several, and checks every reference', () => {
   expect(v.safeParse(ControlSchema, { kind: 'button', id: 'pad', lamp: [] }).success).toBe(false);
   expect(
     checkLamps({
+      id: 'Test:Lights',
       name: 'Lights',
+      creator: 'Test',
       controls: [...controls, { kind: 'button', id: 'pad', lamp: ['red', 'blue'] }],
       nodes: [],
       wires: [],
     }),
   ).toEqual([]);
   const issues = checkLamps({
+    id: 'Test:Lights',
     name: 'Lights',
+    creator: 'Test',
     controls: [...controls, { kind: 'button', id: 'pad', lamp: ['red', 'missing'] }],
     nodes: [],
     wires: [],

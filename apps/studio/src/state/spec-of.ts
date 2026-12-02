@@ -1,4 +1,5 @@
 import { existingModules } from '@patchable/editor';
+import { builtInSource } from '@patchable/modules';
 import { folder } from './folder.js';
 import { library } from './library.js';
 
@@ -10,7 +11,7 @@ export const knownSpecs = () => [...existingModules, ...own().map(({ spec }) => 
 
 /** The module a source stands for now, if there still is one. */
 export const specOf = (source: string) =>
-  existingModules.find((spec) => source === `builtin:${spec.name}`) ??
+  existingModules.find((spec) => source === builtInSource(spec)) ??
   own().find(({ id }) => id === source)?.spec;
 
 /** When a module of your own last changed; built-ins never do. */

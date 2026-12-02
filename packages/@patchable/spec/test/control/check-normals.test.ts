@@ -2,7 +2,14 @@ import { expect, test } from 'vitest';
 import { codes } from '../fixtures/codes.js';
 
 const jack = (id: string, options: object = {}) => ({ id, kind: 'jack', dir: 'in', ...options });
-const withControls = (...controls: object[]) => ({ name: 'x', controls, nodes: [], wires: [] });
+const withControls = (...controls: object[]) => ({
+  id: 'Test:x',
+  name: 'x',
+  creator: 'Test',
+  controls,
+  nodes: [],
+  wires: [],
+});
 
 test('accepts one input normalled to another', () => {
   expect(codes(withControls(jack('l'), jack('r', { normal: 'l' })))).toEqual([]);

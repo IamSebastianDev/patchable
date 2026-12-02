@@ -6,6 +6,8 @@ import type { ModuleSpec } from '@patchable/spec';
  * order is that of the rail, top to bottom.
  */
 export const benchSpec: ModuleSpec = {
+  creator: 'Patchable',
+  id: 'Patchable:Test bench',
   name: 'Test bench',
   controls: [
     { id: 'sine_name', kind: 'label', text: 'Sine' },

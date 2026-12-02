@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { foundHere } from '../../src/share/found-here.js';
 
 const module = (id: string, source: string) => ({ id, source, values: {} });
-const here = (source: string, name: string) => ({ source, spec: { name } });
+const here = (source: string, name: string) => ({ source, spec: { id: name, name } });
 
 const rack = {
   screws: 'knurled' as const,
@@ -49,4 +49,34 @@ test('leaves out what is not here, names it, and empties its header', () => {
   expect(found.rack.modules.map(({ id }) => id)).toEqual(['psu']);
   expect(found.rack.wired).toEqual({ psu: ['', ''] });
   expect(found.missing).toEqual(['Drone Box', 'Tuesday']);
+});
+
+test('matches a shared module by its identity and refuses ambiguous names', () => {
+  const sameName = [
+    { source: 'one', spec: { id: '1U:MULT', name: 'MULT' } },
+    { source: 'two', spec: { id: 'TNY:MULT', name: 'MULT' } },
+  ];
+  const asked = { ...rack, modules: [module('mult', 'remote')] };
+  expect(
+    foundHere({ rack: asked, names: { remote: 'TNY:MULT' }, here: sameName }).rack.modules[0]
+      ?.source,
+  ).toBe('two');
+  expect(foundHere({ rack: asked, names: { remote: 'MULT' }, here: sameName }).missing).toEqual([
+    'MULT',
+  ]);
+});
+
+test('leaves old built-in sources unresolved', () => {
+  const asked = { ...rack, modules: [module('osc', 'builtin:Grundton Oscillator')] };
+  const found = foundHere({
+    rack: asked,
+    names: { 'builtin:Grundton Oscillator': 'Grundton Oscillator' },
+    here: [
+      {
+        source: 'builtin:Grundton:Oscillator',
+        spec: { id: 'Grundton:Oscillator', name: 'Oscillator' },
+      },
+    ],
+  });
+  expect(found.rack.modules).toEqual([]);
 });

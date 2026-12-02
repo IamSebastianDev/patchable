@@ -87,6 +87,8 @@ test('picks another from the shelf, and deletes it only once confirmed', async (
 
 test("goes by a part's name and description where it has them", () => {
   const spec: ModuleSpec = {
+    creator: 'Test',
+    id: 'Test:Named',
     name: 'Named',
     controls: [
       {

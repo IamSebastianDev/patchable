@@ -9,8 +9,8 @@ test.each([
   ['My Filter', 'my-filter.json'],
   ['VCO #2 (beta)', 'vco-2-beta.json'],
   ['✳︎', 'module.json'],
-])('names the file of "%s" %s', (name, file) => {
-  expect(moduleFile({ ...everything, name }).name).toBe(file);
+])('names the file of "%s" %s', (id, file) => {
+  expect(moduleFile({ ...everything, id }).name).toBe(file);
 });
 
 test('reads back what it writes', () => {
@@ -36,7 +36,7 @@ test('exports the module as it is, and imports it again', () => {
 
   expect(editor.importModule(file.text)).toEqual([]);
 
-  expect(file.name).toBe('mine.json');
+  expect(file.name).toBe('test-oscillator.json');
   expect(editor.spec().name).toBe('Mine');
 });
 

@@ -10,6 +10,20 @@ test('accepts a complete module', () => {
   expect(validate(vcf)).toEqual({ ok: true, spec: vcf, issues: [] });
 });
 
+test.each([undefined, '', '   '])('requires a creator (%j)', (creator) => {
+  const result = validate({ ...vcf, creator });
+  expect(result.ok).toBe(false);
+  expect(result.issues).toEqual(
+    expect.arrayContaining([expect.objectContaining({ path: 'creator' })]),
+  );
+});
+
+test.each([undefined, '', '   '])('requires a module ID (%j)', (id) => {
+  const result = validate({ ...vcf, id });
+  expect(result.ok).toBe(false);
+  expect(result.issues).toEqual(expect.arrayContaining([expect.objectContaining({ path: 'id' })]));
+});
+
 test('reports shape errors with a path', () => {
   const result = validate({ ...vcf, controls: [{ id: 'k', kind: 'knob' }] });
 

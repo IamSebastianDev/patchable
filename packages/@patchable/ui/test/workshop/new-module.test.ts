@@ -39,15 +39,18 @@ test('starts a blank module', async () => {
 
   await expect.poll(() => editor.spec().name).toBe('Untitled');
   expect(all('[data-handle]')).toHaveLength(0);
+  expect(editor.issues()).toEqual([expect.objectContaining({ path: 'creator' })]);
+  editor.model().creator.set('A maker');
+  expect(editor.issues()).toEqual([]);
   await expect.poll(dialog, SLOW).toBeNull();
 });
 
 test('starts from an existing module', async () => {
   const { editor, all } = await asked();
 
-  choose('TNY SUM');
+  choose('SUM');
 
-  await expect.poll(() => editor.spec().name).toBe('TNY SUM');
+  await expect.poll(() => editor.spec().name).toBe('SUM');
   expect(all('[data-handle]').map((node) => node.dataset['handle'])).toEqual([
     'maker_strip',
     'maker',

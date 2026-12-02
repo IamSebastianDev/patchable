@@ -2,6 +2,8 @@ import { expect, test } from 'vitest';
 import { instantiate } from '../../src/module/instantiate.js';
 
 const spec = {
+  id: 'Test:runtime',
+  creator: 'Test',
   name: 'Modes',
   controls: [
     { id: 'mode', kind: 'switch', options: ['saw', 'square', 'noise'], default: 'square' },

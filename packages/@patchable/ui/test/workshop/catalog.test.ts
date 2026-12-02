@@ -39,10 +39,11 @@ test('shows the actual panels and useful descriptions', async () => {
   await asked();
   const panels = [...results().querySelectorAll('section[data-module="preview"]')];
   const titled = panels.find((panel) =>
-    panel.closest('.catalog-card')?.querySelector('[data-pick="IO Code"]'),
+    panel.closest('.catalog-card')?.querySelector('[data-pick="Code"]'),
   )!;
   expect(titled.querySelector('[data-part="panel-title"]')?.textContent.trim()).toBe('IO CODE');
   expect(titled.closest('[inert]')).not.toBeNull();
+  expect(titled.closest('.catalog-card')?.textContent).toContain('IO Systems');
   const wide = panels.find((panel) =>
     panel.closest('.catalog-card')?.querySelector('[data-pick="Drizzle"]'),
   )!;
@@ -71,16 +72,16 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   search('oscillator');
   await expect
     .poll(() => names())
-    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Sol and Nox', 'Weaves']);
+    .toEqual(['BÄÄÄH', 'Mine', 'Oscillator', 'Sol and Nox', 'Weaves']);
   view('category');
   await expect
     .poll(() => inCategory('Sources'))
-    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Sol and Nox', 'Weaves']);
+    .toEqual(['BÄÄÄH', 'Mine', 'Oscillator', 'Sol and Nox', 'Weaves']);
   expect(inCategory('Modulation')).toEqual([]);
   chip('category', 'Sources').click();
   await expect
     .poll(() => names())
-    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Mine', 'Sol and Nox', 'Weaves']);
+    .toEqual(['BÄÄÄH', 'Mine', 'Oscillator', 'Sol and Nox', 'Weaves']);
   view('custom');
   await expect.poll(() => names()).toEqual(['Mine']);
   view('name');
@@ -88,34 +89,30 @@ test('browses alphabetically, by category, or among saved modules', async () => 
   chip('height', '1u').click();
   await expect.poll(() => names()).toEqual(['Sequencer 8x']);
   chip('category', 'Sources').click();
-  await expect
-    .poll(() => names())
-    .toEqual(['1U ATT', '1U MULT', '1U OUT', '1U RND', '1U SLEW', 'Sequencer 8x']);
+  await expect.poll(() => names()).toEqual(['ATT', 'MULT', 'OUT', 'RND', 'Sequencer 8x', 'SLEW']);
 });
 
 test('finds modules by their tags', async () => {
   await asked();
 
   search('vca');
-  await expect.poll(() => names()).toEqual(['Grundton Amp', 'Mists']);
+  await expect.poll(() => names()).toEqual(['Amp', 'Mists']);
   search('vco');
-  await expect
-    .poll(() => names())
-    .toEqual(['BÄÄÄH', 'Grundton Oscillator', 'Sol and Nox', 'Weaves']);
+  await expect.poll(() => names()).toEqual(['BÄÄÄH', 'Oscillator', 'Sol and Nox', 'Weaves']);
   search('xnor');
-  await expect.poll(() => names()).toEqual(['Grundton Logic']);
+  await expect.poll(() => names()).toEqual(['Logic']);
   search('level detector');
-  await expect.poll(() => names()).toEqual(['Grundton Comparator']);
+  await expect.poll(() => names()).toEqual(['Comparator']);
   search('ratchet');
-  await expect.poll(() => names()).toEqual(['Grundton Burst']);
+  await expect.poll(() => names()).toEqual(['Burst']);
 });
 
 test('opens Burst from the catalog in the Workshop', async () => {
   const workshop = await asked();
   search('pulse generator');
-  await expect.poll(() => names()).toEqual(['Grundton Burst']);
-  results().querySelector<HTMLButtonElement>('[data-pick="Grundton Burst"]')!.click();
-  await expect.poll(() => workshop.editor.spec().name).toBe('Grundton Burst');
+  await expect.poll(() => names()).toEqual(['Burst']);
+  results().querySelector<HTMLButtonElement>('[data-pick="Burst"]')!.click();
+  await expect.poll(() => workshop.editor.spec().name).toBe('Burst');
   expect(workshop.control('count')).toMatchObject({ min: 1, max: 16, default: 4, format: 'whole' });
   expect(workshop.editor.spec().hp).toBe(4);
 });
@@ -123,9 +120,9 @@ test('opens Burst from the catalog in the Workshop', async () => {
 test('opens Comparator from the catalog in the Workshop', async () => {
   const workshop = await asked();
   search('comparator');
-  await expect.poll(() => names()).toEqual(['Grundton Comparator']);
-  results().querySelector<HTMLButtonElement>('[data-pick="Grundton Comparator"]')!.click();
-  await expect.poll(() => workshop.editor.spec().name).toBe('Grundton Comparator');
+  await expect.poll(() => names()).toEqual(['Comparator']);
+  results().querySelector<HTMLButtonElement>('[data-pick="Comparator"]')!.click();
+  await expect.poll(() => workshop.editor.spec().name).toBe('Comparator');
   expect(workshop.control('threshold')).toMatchObject({ min: -1, max: 1, default: 0 });
   expect(workshop.editor.spec().hp).toBe(4);
 });
@@ -133,9 +130,9 @@ test('opens Comparator from the catalog in the Workshop', async () => {
 test('opens Logic from the catalog in the Workshop', async () => {
   const workshop = await asked();
   search('logic');
-  await expect.poll(() => names()).toEqual(['Grundton Logic']);
-  results().querySelector<HTMLButtonElement>('[data-pick="Grundton Logic"]')!.click();
-  await expect.poll(() => workshop.editor.spec().name).toBe('Grundton Logic');
+  await expect.poll(() => names()).toEqual(['Logic']);
+  results().querySelector<HTMLButtonElement>('[data-pick="Logic"]')!.click();
+  await expect.poll(() => workshop.editor.spec().name).toBe('Logic');
   expect(workshop.editor.spec().hp).toBe(4);
   expect(workshop.editor.spec().controls.filter(({ kind }) => kind === 'switch')).toEqual([]);
   expect(
@@ -156,17 +153,7 @@ test('finds a whole line by its creator', async () => {
   search('tny');
   await expect
     .poll(() => names())
-    .toEqual([
-      'TNY ATT',
-      'TNY FDR',
-      'TNY HOLD',
-      'TNY MULT',
-      'TNY QNT',
-      'TNY RND',
-      'TNY SLEW',
-      'TNY SUM',
-      'TNY SWITCH',
-    ]);
+    .toEqual(['ATT', 'FDR', 'HOLD', 'MULT', 'QNT', 'RND', 'SLEW', 'SUM', 'SWITCH']);
 });
 
 test('distinguishes an empty collection from no matching results', async () => {

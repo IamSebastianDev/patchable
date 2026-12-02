@@ -21,6 +21,8 @@ const standing = (id: string, spec: ModuleSpec): RackModule => ({
 });
 
 const railSpec: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Bench',
   name: 'Bench',
   controls: [
     { id: 'sine_name', kind: 'label', text: 'Sine' },

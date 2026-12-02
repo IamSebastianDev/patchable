@@ -26,7 +26,7 @@ const chipFor =
 export default ({ base }: { base: string }) => {
   const { items, selected } = readData('moduleIndex', ModuleIndexSchema);
   const categories = [...new Set(items.map(({ category }) => category))].toSorted();
-  const creators = [...new Set(items.map(({ creator }) => creator).filter(Boolean))].toSorted();
+  const creators = [...new Set(items.map(({ creator }) => creator))].toSorted();
   const filters = grain(noFilters);
   const count = derived(filters, (values) =>
     countLabel(items.filter(matchModules(values)).length, items.length),

@@ -3,7 +3,9 @@ import { checkStencils } from '../../src/control/check-stencils.js';
 import type { ModuleSpec } from '../../src/module/module-schema.js';
 
 const module = (behind: string): ModuleSpec => ({
+  id: 'Test:Stencil',
   name: 'Stencil',
+  creator: 'Test',
   controls: [
     { id: 'shape', kind: 'decal', shape: 'circle' },
     { id: 'knob', kind: 'knob', min: 0, max: 1, default: 0 },

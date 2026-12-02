@@ -51,6 +51,7 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
   const { name, label, description, category, tags, creator, hp, color, finish, height } = spec;
 
   return {
+    id: create(spec.id),
     name: create(name),
     label: create(label),
     description: create(description),

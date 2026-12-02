@@ -18,7 +18,7 @@ const slug = (name: string) =>
 
 export const patchFile = ({ name, rack, modules, sounds = {} }: Written) => {
   const carried = Object.keys(sounds).length > 0 ? { sounds } : {};
-  const file = { patchable: 'patch', version: 2, name, rack, modules, ...carried };
+  const file = { patchable: 'patch', version: 3, name, rack, modules, ...carried };
 
   return { name: `${slug(name)}.patch.json`, text: `${JSON.stringify(file, null, 2)}\n` };
 };

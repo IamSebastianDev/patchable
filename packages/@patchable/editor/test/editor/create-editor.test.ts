@@ -62,8 +62,12 @@ test('starts over from a blank or an existing module, on its front', () => {
 
   editor.start(blankModule);
 
-  expect(editor.spec()).toEqual(blankModule);
-  expect([editor.issues(), editor.side(), editor.selection()]).toEqual([[], 'front', undefined]);
+  expect(editor.spec()).toEqual({ ...blankModule, id: ':Untitled' });
+  expect(editor.issues()).toEqual([expect.objectContaining({ path: 'creator' })]);
+  expect([editor.side(), editor.selection()]).toEqual(['front', undefined]);
+  editor.model().creator.set('A maker');
+  expect(editor.issues()).toEqual([]);
+  expect(editor.spec().id).toBe('A maker:Untitled');
 });
 
 test('starts from a copy, leaving the original alone', () => {

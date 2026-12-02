@@ -11,7 +11,7 @@ export const ModuleIndexSchema = v.object({
       slug: v.string(),
       name: v.string(),
       category: v.string(),
-      creator: v.string(),
+      creator: v.pipe(v.string(), v.minLength(1)),
       height: v.picklist(moduleHeights),
       searchable: v.string(),
     }),
@@ -24,7 +24,7 @@ export const moduleIndex = (modules: ReturnType<typeof readModules>) => {
 
   return modules
     .map(({ slug, spec }) => {
-      const { name, label, description, creator = '', tags = [], height = '3u' } = spec;
+      const { name, label, description, creator, tags = [], height = '3u' } = spec;
       const category = spec.category || 'Uncategorized';
 
       return {

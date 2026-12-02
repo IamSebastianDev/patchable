@@ -12,8 +12,9 @@ an error rather than silently ignored.
 
 ## What it says about itself
 
-`name` is required, and saved racks and patches know the module by it. `creator`,
-`category`, `tags` and `description` are how it is found. `hp` is its width and
+`id`, `name` and `creator` are required. Modules have a stable `id` such as
+`Grundton:Oscillator`, which saved racks and patches use to identify them.
+`creator`, `category`, `tags` and `description` are how a module is found. `hp` is its width and
 `height` is `3u` or `1u`. `color` and `finish` set its looks.
 
 ## Three lists
@@ -29,7 +30,9 @@ Either end names a control, or a node and one of its ports:
 
 ```json
 {
+  "id": "A maker:Quiet",
   "name": "Quiet",
+  "creator": "A maker",
   "hp": 4,
   "controls": [
     { "kind": "jack", "id": "in", "dir": "in", "x": 30, "y": 280 },

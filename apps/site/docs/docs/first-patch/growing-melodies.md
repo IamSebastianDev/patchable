@@ -6,7 +6,7 @@ lesson: garden
 ---
 
 :::LessonStep{title="Let the patch choose notes"}
-Choose **Start audio**. [TNY RND](/modules/tny-rnd) sends pitch through [QNT](/modules/tny-qnt) to [Chimes](/modules/chimes); its Gate strikes Chimes Strum. Chimes Odd reaches MICRO through [Reverb](/modules/grundton-reverb).
+Choose **Start audio**. [TNY RND](/modules/tny-rnd) sends pitch through [QNT](/modules/tny-qnt) to [Chimes](/modules/nada-instruments-chimes); its Gate strikes Chimes Strum. Chimes Odd reaches MICRO through [Reverb](/modules/grundton-reverb).
 
 **Listen for:** a changing melody with overlapping bell-like notes. The beat is regular; the pitches are chosen as it plays.
 :::
