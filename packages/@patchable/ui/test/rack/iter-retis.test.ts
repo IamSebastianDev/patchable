@@ -23,7 +23,7 @@ const mounted = () => {
       ...rack
         .find('[data-module="iter"]')
         .querySelectorAll<HTMLButtonElement>('[data-part="button"]'),
-    ].find((part) => part.textContent.trim() === name)!;
+    ].find((part) => part.querySelector('.sr-only')?.textContent?.trim() === name)!;
   return { ...rack, values, levels, button };
 };
 

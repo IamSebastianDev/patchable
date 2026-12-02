@@ -12,6 +12,7 @@ import { controlSizes } from '../layout/control-sizes.js';
 
 type KnobProps = {
   readonly name: Grain<string>;
+  readonly description: Grain<string | undefined>;
   readonly value: WritableGrain<number>;
   readonly range: Grain<Range>;
   /** Where a double click turns it back to. */
@@ -33,7 +34,7 @@ const plain = grain<KnobStyle | undefined>(undefined);
 const SWEEP = 270;
 
 export const Knob = (props: KnobProps) => {
-  const { name, value, range, initial, style, size, format, look = plain } = props;
+  const { name, description, value, range, initial, style, size, format, look = plain } = props;
   const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
@@ -64,7 +65,7 @@ export const Knob = (props: KnobProps) => {
         <span class="knob-body" style="${rotation}"></span>
         <span class="knob-pointer" style="${rotation}"></span>
       </button>
-      ${ValuePopover({ name, value, range, format, part: 'knob-value' })}
+      ${ValuePopover({ name, description, value, range, format, part: 'knob-value' })}
     </div>
   `;
 };
