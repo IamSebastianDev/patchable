@@ -83,6 +83,6 @@ test('shows the creator’s Markdown as a quick reference', () => {
 });
 
 test('omits the quick reference when there is no manual', () => {
-  render();
+  render({ ...grundtonFilter, manual: undefined });
   expect(document.querySelector('.site-module-manual')).toBeNull();
 });
