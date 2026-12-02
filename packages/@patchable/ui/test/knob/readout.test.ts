@@ -20,6 +20,29 @@ test('floats the value by a knob only while it is pointed at or in use', async (
   await expect.poll(shown).toBe(true);
 });
 
+test('does not open a readout when the pointer passes over a knob', async () => {
+  const { dial } = mountRack();
+  await userEvent.hover(dial());
+  expect(shown()).toBe(false);
+  await userEvent.unhover(dial());
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  expect(shown()).toBe(false);
+});
+
+test('dismisses the readout after turning, while keeping the knob ready for keys', async () => {
+  const { dial } = mountRack();
+  await userEvent.hover(dial());
+  dial().dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientY: 200 }));
+  window.dispatchEvent(new PointerEvent('pointermove', { clientY: 150 }));
+  window.dispatchEvent(new PointerEvent('pointerup', { clientY: 150 }));
+  await userEvent.unhover(dial());
+  await expect.poll(shown).toBe(false);
+  expect(document.activeElement).toBe(dial());
+
+  await userEvent.keyboard('{ArrowUp}');
+  await expect.poll(shown).toBe(true);
+});
+
 test('sets the value to what is typed, kept within its range', async () => {
   const { dial, tune } = mountRack();
   await userEvent.hover(dial());

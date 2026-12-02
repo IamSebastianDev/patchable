@@ -65,6 +65,6 @@ test('says what is drawn only while its readout is pointed at', async () => {
   await Promise.resolve();
   find('[data-slot="psu"] [data-part="meter"]').dispatchEvent(new PointerEvent('pointerenter'));
 
-  expect(reading().matches(':popover-open')).toBe(true);
+  await expect.poll(() => reading().matches(':popover-open')).toBe(true);
   expect(reading().textContent.trim()).toBe('60/200');
 });

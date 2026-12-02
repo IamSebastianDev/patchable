@@ -33,6 +33,7 @@ export { pebbles } from './nada-instruments/pebbles/pebbles.js';
 export { mists } from './nada-instruments/mists/mists.js';
 export { knots } from './nada-instruments/knots/knots.js';
 export { drizzle } from './nada-instruments/drizzle/drizzle.js';
+export { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 export { grundtonSampler } from './grundton/sampler/grundton-sampler.js';
 export { ioMidi } from './io-systems/midi/io-midi.js';
 export { wakes } from './nada-instruments/wakes/wakes.js';
