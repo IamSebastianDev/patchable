@@ -1,5 +1,16 @@
 # @patchable/studio
 
+## 0.4.0
+
+### Minor Changes
+
+- 5ab7c21: Add Halos, an 18 HP stereo reverb with four spaces, filtered shimmer, Freeze/Clear, and explicit self-patching.
+
+### Patch Changes
+
+- 87ef48e: Show names and descriptions when hovering or focusing knobs and buttons in the rack.
+- d9dcc40: Show module names with their creators and give built-in modules stable identities. Older patches open without their built-in modules.
+
 ## 0.3.0
 
 ### Minor Changes
