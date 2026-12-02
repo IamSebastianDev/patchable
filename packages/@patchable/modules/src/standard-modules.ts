@@ -22,6 +22,7 @@ import { pebbles } from './nada-instruments/pebbles/pebbles.js';
 import { mists } from './nada-instruments/mists/mists.js';
 import { knots } from './nada-instruments/knots/knots.js';
 import { drizzle } from './nada-instruments/drizzle/drizzle.js';
+import { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 import { ioCode } from './io-systems/code/io-code.js';
 import { ioMidi } from './io-systems/midi/io-midi.js';
 import { grundtonDelay } from './grundton/delay/grundton-delay.js';
@@ -98,6 +99,7 @@ export const standardModules: readonly ModuleSpec[] = [
   mists,
   knots,
   drizzle,
+  dewdrops,
   grundtonScope,
   grundtonOut,
   tnyMult,

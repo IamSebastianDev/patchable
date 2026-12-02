@@ -149,7 +149,7 @@ test('finds a whole line by its creator', async () => {
   search('nada');
   await expect
     .poll(() => names())
-    .toEqual(['Chimes', 'Drizzle', 'Knots', 'Mists', 'Pebbles', 'Wakes', 'Weaves']);
+    .toEqual(['Chimes', 'Dewdrops', 'Drizzle', 'Knots', 'Mists', 'Pebbles', 'Wakes', 'Weaves']);
   search('tny');
   await expect
     .poll(() => names())
