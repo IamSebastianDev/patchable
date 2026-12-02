@@ -24,6 +24,17 @@ type Guide = {
 
 /** Each node type as it is introduced to someone. The type asks for every one. */
 export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
+  diffuseReverb: {
+    title: 'Stereo diffuse reverb',
+    group: 'Effects',
+    description:
+      'Four stereo spaces with freeze, continuous size and decay, and a recirculation insert.',
+  },
+  pitchShift: {
+    title: 'Stereo pitch shift',
+    group: 'Effects',
+    description: 'Transposes stereo audio by semitones, crossfading when its interval changes.',
+  },
   oscillator: {
     title: 'Oscillator',
     group: 'Sources',

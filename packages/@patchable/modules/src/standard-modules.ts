@@ -1,3 +1,4 @@
+import { halos } from './organic-ambiance/halos/halos.js';
 import type { ModuleSpec } from '@patchable/spec';
 import { grundtonEnvelope } from './grundton/envelope/grundton-envelope.js';
 import { sequencer8x } from './one-u/sequencer-8x/sequencer-8x.js';
@@ -90,6 +91,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonComparator,
   grundtonDelay,
   grundtonReverb,
+  halos,
   cinisAcris,
   chimes,
   pebbles,

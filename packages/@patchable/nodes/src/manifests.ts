@@ -1,3 +1,5 @@
+export { pitchShift } from './pitch-shift/pitch-shift.manifest.js';
+export { diffuseReverb } from './diffuse-reverb/diffuse-reverb.manifest.js';
 // Entry point without browser types.
 export { biquadFilter } from './biquad-filter/biquad-filter.manifest.js';
 export { channelMerger } from './channel-merger/channel-merger.manifest.js';

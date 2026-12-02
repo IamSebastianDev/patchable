@@ -1,3 +1,5 @@
+import { pitchShift } from './pitch-shift/pitch-shift.manifest.js';
+import { diffuseReverb } from './diffuse-reverb/diffuse-reverb.manifest.js';
 import type { ManifestRegistry } from '@patchable/spec';
 import { biquadFilter } from './biquad-filter/biquad-filter.manifest.js';
 import { channelMerger } from './channel-merger/channel-merger.manifest.js';
@@ -54,6 +56,8 @@ import { random } from './random/random.manifest.js';
 
 /** Every node type this package implements, keyed by type. */
 export const manifests = {
+  pitchShift,
+  diffuseReverb,
   oscillator,
   noise,
   limiter,
