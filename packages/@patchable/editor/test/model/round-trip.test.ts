@@ -10,6 +10,12 @@ test.each([oscillator, output, everything])('gives $name back as it was', (spec)
   expect(toSpec(modelOf(spec).model)).toEqual(spec);
 });
 
+test('preserves a module identity while editing its name', () => {
+  const { model } = modelOf({ ...oscillator, id: 'Maker:Oscillator' });
+  model.name.set('Renamed');
+  expect(toSpec(model).id).toBe('Maker:Oscillator');
+});
+
 test('leaves out what a spec leaves out', () => {
   const [, level] = toSpec(modelOf(everything).model).controls;
 

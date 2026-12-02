@@ -38,7 +38,7 @@ test('exports the module as a file named after it', async () => {
 
   part('export').click();
 
-  expect(saved.map(({ name }) => name)).toEqual(['oscillator.json']);
+  expect(saved.map(({ name }) => name)).toEqual(['test-oscillator.json']);
   expect(JSON.parse(await saved[0]!.blob.text())).toEqual(editor.spec());
 });
 

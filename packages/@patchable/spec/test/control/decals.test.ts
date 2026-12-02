@@ -5,7 +5,9 @@ import { manifests } from '../fixtures/manifests.js';
 const validate = createValidator(manifests);
 const decal = { id: 'dot', kind: 'decal', shape: 'circle', size: 30, turn: 45 };
 const module = (extra: object) => ({
+  id: 'Test:Printed',
   name: 'Printed',
+  creator: 'Test',
   controls: [decal],
   nodes: [],
   wires: [],

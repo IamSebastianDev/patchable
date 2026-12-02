@@ -1,4 +1,5 @@
 import type { ModuleSpec } from '@patchable/spec';
+import { builtInSource } from '@patchable/modules';
 
 type Mounted = {
   readonly id: string;
@@ -14,7 +15,7 @@ type Mounted = {
 export const mounted = ({ id, spec, x, row = 0, values = {} }: Mounted) => ({
   id,
   spec,
-  source: `builtin:${spec.name}`,
+  source: builtInSource(spec),
   at: { row, x },
   values,
 });

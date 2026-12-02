@@ -6,7 +6,7 @@ lesson: clocks
 ---
 
 :::LessonStep{title="Hear the independent melody"}
-Choose **Start audio**. [Sequencer](/modules/grundton-sequencer) already plays [Chimes](/modules/chimes) with its internal timing.
+Choose **Start audio**. [Sequencer](/modules/grundton-sequencer) already plays [Chimes](/modules/nada-instruments-chimes) with its internal timing.
 
 [Drum](/modules/grundton-drum) reaches [Mixer](/modules/grundton-mixer) channel 2, but nothing strikes it yet. The [Clock](/modules/grundton-clock) isn't connected.
 

@@ -1,6 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 
-/** A file name that any system takes, made from the name of the module. */
+/** A file name that any system takes, made from the module's identity. */
 const slug = (name: string) =>
   name
     // An accented letter keeps its letter.
@@ -11,6 +11,6 @@ const slug = (name: string) =>
     .replaceAll(/^-|-$/g, '') || 'module';
 
 export const moduleFile = (spec: ModuleSpec) => ({
-  name: `${slug(spec.name)}.json`,
+  name: `${slug(spec.id)}.json`,
   text: `${JSON.stringify(spec, null, 2)}\n`,
 });

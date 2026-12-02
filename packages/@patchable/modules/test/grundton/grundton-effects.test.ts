@@ -1,8 +1,8 @@
 import { instantiate } from '@patchable/runtime';
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { grundtonDelay } from '../../src/grundton/grundton-delay.js';
-import { grundtonReverb } from '../../src/grundton/grundton-reverb.js';
+import { grundtonDelay } from '../../src/grundton/delay/grundton-delay.js';
+import { grundtonReverb } from '../../src/grundton/reverb/grundton-reverb.js';
 import { offline, SAMPLE_RATE } from '../fixtures/offline.js';
 
 /** A second of what an effect makes of a hundredth of a second of 1. */

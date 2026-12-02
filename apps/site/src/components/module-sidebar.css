@@ -89,6 +89,16 @@
       outline-offset: -2px;
     }
   }
+
+  & .site-module-link-label {
+    display: grid;
+    min-inline-size: 0;
+
+    & small {
+      color: var(--aurora-text-muted);
+      font: 0.7rem / 1.35 var(--aurora-font-mono);
+    }
+  }
 }
 
 .site-module-filters {

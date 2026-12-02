@@ -1,5 +1,5 @@
 import { combined, derived } from '@grainular/grains';
-import { grundtonPower } from '@patchable/modules';
+import { builtInSource, grundtonPower } from '@patchable/modules';
 import { announce, type PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
@@ -48,7 +48,7 @@ const contents = (id: string | undefined) => {
   if (found) return fromKept(found.rack);
 
   // A new rack comes with a supply.
-  const source = `builtin:${grundtonPower.name}`;
+  const source = builtInSource(grundtonPower);
   const unit = { id: 'psu', spec: grundtonPower, source, at: { row: 0, x: 0 } };
 
   return { modules: [unit], cables: [], screws: rack.screws(), caseStyle: rack.caseStyle() };
@@ -66,7 +66,7 @@ const written = () => {
   const current = saved.patches().find((patch) => patch.id === session().patch);
   const patch = rack.patch();
   const modules = Object.fromEntries(
-    patch.modules.map(({ source = '', spec }) => [source, spec.name]),
+    patch.modules.map(({ source = '', spec }) => [source, spec.id]),
   );
 
   return { name: current?.name ?? 'Patch', rack: toKept(patch), modules };

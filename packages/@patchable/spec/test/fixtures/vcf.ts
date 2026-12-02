@@ -2,7 +2,9 @@ import type { ModuleSpec } from '../../src/module/module-schema.js';
 
 /** A complete filter module that every check accepts. */
 export const vcf: ModuleSpec = {
+  id: 'Test:VCF',
   name: 'VCF',
+  creator: 'Test',
   hp: 12,
   controls: [
     { id: 'cutoff', kind: 'knob', min: 30, max: 16000, curve: 'exp', default: 480 },

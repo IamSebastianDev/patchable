@@ -2,6 +2,8 @@ import { expect, test } from 'vitest';
 import { instantiate } from '../../src/module/instantiate.js';
 
 const spec = {
+  id: 'Test:runtime',
+  creator: 'Test',
   name: 'Detect',
   controls: [
     { id: 'hit', kind: 'button' },

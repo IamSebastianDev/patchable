@@ -8,6 +8,8 @@ import { NumberSchema } from '../shared/number-schema.js';
 import { WireSchema } from '../wire/wire-schema.js';
 
 export const ModuleSpecSchema = v.strictObject({
+  // A stable identity, independent of how the module is displayed.
+  id: v.pipe(v.string(), v.regex(/\S/, 'Enter a module ID.')),
   name: v.pipe(v.string(), v.minLength(1)),
   label: v.optional(v.string()),
   description: v.optional(v.string()),
@@ -15,7 +17,7 @@ export const ModuleSpecSchema = v.strictObject({
   // Other words it is to be found by, such as `vca`.
   tags: v.optional(v.array(v.string())),
   // Whose it is: a maker, a person or a line of modules.
-  creator: v.optional(v.string()),
+  creator: v.pipe(v.string(), v.regex(/\S/, 'Enter a creator.')),
   // Panel width in horizontal pitch units.
   hp: v.optional(v.pipe(NumberSchema, v.integer(), v.minValue(1))),
 

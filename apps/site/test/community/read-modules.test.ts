@@ -10,7 +10,12 @@ vi.mock('../../src/read-community-files', () => ({
 beforeEach(() => vi.mocked(readCommunityFiles).mockReturnValue([]));
 
 test('includes an exported community module and its original JSON download', () => {
-  const spec = { ...grundtonOscillator, name: 'Community Oscillator', creator: 'A contributor' };
+  const spec = {
+    ...grundtonOscillator,
+    id: 'A contributor:Community Oscillator',
+    name: 'Community Oscillator',
+    creator: 'A contributor',
+  };
   const file = { name: 'community-oscillator.json', text: JSON.stringify(spec) };
   vi.mocked(readCommunityFiles).mockReturnValue([file]);
 
@@ -19,6 +24,13 @@ test('includes an exported community module and its original JSON download', () 
   expect(module?.spec.name).toBe(spec.name);
   expect(module?.contributed).toBe(true);
   expect(module?.file).toEqual(file);
+});
+
+test('uses module identities to distinguish built-ins with the same name', () => {
+  const modules = readModules();
+  expect(modules.find(({ slug }) => slug === '1u-mult')?.spec.id).toBe('1U:MULT');
+  expect(modules.find(({ slug }) => slug === 'tny-mult')?.spec.id).toBe('TNY:MULT');
+  expect(modules.find(({ slug }) => slug === 'nada-instruments-chimes')?.spec.name).toBe('Chimes');
 });
 
 test('refuses module JSON that introduces unsupported UI fields', () => {

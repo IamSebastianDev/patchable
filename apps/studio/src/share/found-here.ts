@@ -5,7 +5,10 @@ type Asked = {
   /** What the modules of the rack are called, by their source. */
   readonly names: Readonly<Record<string, string>>;
   /** The modules there are here. */
-  readonly here: readonly { readonly source: string; readonly spec: { readonly name: string } }[];
+  readonly here: readonly {
+    readonly source: string;
+    readonly spec: { readonly name: string; readonly id: string };
+  }[];
 };
 
 /**
@@ -17,8 +20,12 @@ type Asked = {
 export const foundHere = ({ rack, names, here }: Asked) => {
   const sources = new Set(here.map(({ source }) => source));
   const nameOf = (source: string) => names[source] ?? source.replace(/^builtin:/, '');
-  const sourceHere = (source: string) =>
-    sources.has(source) ? source : here.find(({ spec }) => spec.name === nameOf(source))?.source;
+  const sourceHere = (source: string) => {
+    if (sources.has(source)) return source;
+    if (source.startsWith('builtin:')) return undefined;
+    const matches = here.filter(({ spec }) => spec.id === nameOf(source));
+    return matches.length === 1 ? matches[0]?.source : undefined;
+  };
 
   const sought = rack.modules.map((module) => ({ module, source: sourceHere(module.source) }));
   const modules = sought.flatMap(({ module, source }) => (source ? [{ ...module, source }] : []));

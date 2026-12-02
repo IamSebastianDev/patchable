@@ -9,14 +9,14 @@ vi.mock('../../src/read-community-files', () => ({
 
 const patch = {
   patchable: 'patch',
-  version: 2,
+  version: 3,
   name: 'Community patch',
   rack: {
     screws: 'knurled',
-    modules: [{ id: 'osc', source: 'builtin:Grundton Oscillator', values: {} }],
+    modules: [{ id: 'osc', source: 'builtin:Grundton:Oscillator', values: {} }],
     cables: [],
   },
-  modules: { 'builtin:Grundton Oscillator': grundtonOscillator.name },
+  modules: { 'builtin:Grundton:Oscillator': grundtonOscillator.id },
 };
 
 beforeEach(() => vi.mocked(readCommunityFiles).mockReturnValue([]));

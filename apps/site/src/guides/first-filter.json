@@ -1,4 +1,5 @@
 {
+  "id": "Patchable:First Filter",
   "name": "First Filter",
   "label": "FILTER",
   "description": "A low-pass filter with a CV input.",

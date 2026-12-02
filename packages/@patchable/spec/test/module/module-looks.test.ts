@@ -4,7 +4,7 @@ import { colors } from '../../src/look/colors.js';
 import { finishes } from '../../src/look/finishes.js';
 import { ModuleSpecSchema } from '../../src/module/module-schema.js';
 
-const bare = { name: 'Bare', controls: [], nodes: [], wires: [] };
+const bare = { id: 'Test:Bare', name: 'Bare', creator: 'Test', controls: [], nodes: [], wires: [] };
 const passes = (looks: object) => v.safeParse(ModuleSpecSchema, { ...bare, ...looks }).success;
 
 test('takes any listed colour or finish, or none', () => {

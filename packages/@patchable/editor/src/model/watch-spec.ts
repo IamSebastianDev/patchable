@@ -30,6 +30,7 @@ export const watchSpec = (model: ModuleModel) => {
   const { height, tags } = model;
 
   const changes = combined([
+    model.id,
     name,
     label,
     description,

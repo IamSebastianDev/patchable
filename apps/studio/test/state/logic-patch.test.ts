@@ -14,7 +14,7 @@ const openAudio = () => ({
 
 test('keeps all eight Logic connections in a patch file alongside existing modules', () => {
   const rack = createRack({ patch: starter, openAudio });
-  const id = rack.add({ spec: grundtonLogic, source: 'builtin:Grundton Logic' });
+  const id = rack.add({ spec: grundtonLogic, source: 'builtin:Grundton:Logic' });
   const connections = [
     cable('clock.slow', `${id}.a`),
     cable('drift.slow', `${id}.b`),
@@ -30,7 +30,7 @@ test('keeps all eight Logic connections in a patch file alongside existing modul
   const file = patchFile({
     name: 'Logic rhythm',
     rack: toKept(rack.patch()),
-    modules: { 'builtin:Grundton Logic': 'Grundton Logic' },
+    modules: { 'builtin:Grundton:Logic': 'Grundton:Logic' },
   });
   const read = readPatchFile(file.text)!;
   const restored = createRack({ patch: fromKept(read.rack), openAudio });

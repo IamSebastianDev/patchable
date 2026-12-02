@@ -52,6 +52,7 @@ const render = async () => {
           spec: {
             ...grundtonOscillator,
             name: item.name,
+            creator: item.creator,
             category: item.category,
             height: item.height,
           },
@@ -68,6 +69,22 @@ const render = async () => {
   await vi.waitUntil(() => host.querySelector('input[type="search"]') !== null);
   return host;
 };
+
+test('shows each module name and creator in the sidebar and shelf', async () => {
+  const host = await render();
+  const sidebar = host.querySelector('[data-module="oscillator"] .site-module-link-label')!;
+  const card = host.querySelector('.site-shelf [data-module="oscillator"] .site-module-caption')!;
+  expect([...sidebar.children].map((element) => element.textContent?.trim())).toEqual([
+    'Oscillator',
+    'Grundton',
+  ]);
+  expect([...card.children].slice(0, 2).map((element) => element.textContent?.trim())).toEqual([
+    'Oscillator',
+    'Grundton',
+  ]);
+  expect(getComputedStyle(sidebar.querySelector('small')!).display).not.toBe('none');
+  expect(getComputedStyle(card.querySelector('small')!).display).not.toBe('none');
+});
 
 test('filters the static list and grid by stylesheet, and clears the native form', async () => {
   const host = await render();

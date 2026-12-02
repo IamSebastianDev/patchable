@@ -1,7 +1,14 @@
 import { expect, test } from 'vitest';
 import { codes } from '../fixtures/codes.js';
 
-const withNode = (node: object) => ({ name: 'x', controls: [], nodes: [node], wires: [] });
+const withNode = (node: object) => ({
+  id: 'Test:x',
+  name: 'x',
+  creator: 'Test',
+  controls: [],
+  nodes: [node],
+  wires: [],
+});
 
 test.each(['nope', 'constructor', '__proto__'])('rejects the node type %s', (type) => {
   expect(codes(withNode({ id: 'n', type }))).toEqual(['unknown-node-type']);

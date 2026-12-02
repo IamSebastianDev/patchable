@@ -5,6 +5,8 @@ import { createRack } from '../../src/rack/create-rack.js';
 
 /** A tone into a lamp. */
 const blinker: ModuleSpec = {
+  creator: 'Test',
+  id: 'Test:Blinker',
   name: 'Blinker',
   controls: [{ id: 'lamp', kind: 'led' }],
   nodes: [{ id: 'osc', type: 'oscillator' }],

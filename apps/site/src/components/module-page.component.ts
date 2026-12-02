@@ -56,15 +56,9 @@ export default () => {
           <a class="site-module-back" href="${base}modules">← All modules</a>
           <h1>${spec.name}</h1>
           <ul class="site-module-meta">
-            ${
-              creator
-                ? html`<li>
-                    <a href="${base}modules${filterSearch({ ...noFilters, creator })}"
-                      >${creator}</a
-                    >
-                  </li>`
-                : null
-            }
+            <li>
+              <a href="${base}modules${filterSearch({ ...noFilters, creator })}">${creator}</a>
+            </li>
             ${metadata.map((item) => html`<li>${item}</li>`)}
           </ul>
           ${spec.description ? html`<p>${spec.description}</p>` : null}
