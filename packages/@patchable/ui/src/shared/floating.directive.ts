@@ -1,6 +1,9 @@
 import { mounted } from '@grainular/nord';
 import './floating.css';
 
+/** Wait for the pointer to settle before opening a hint. */
+const HOVER_DELAY = 500;
+
 /** Long enough to cross from the control to its popover. */
 const LINGER = 200;
 
@@ -14,9 +17,11 @@ export const floating = mounted<HTMLElement>((box) => {
   box.style.setProperty('position-anchor', name);
   box.dataset['floating'] = box.dataset['axis'] ?? 'block';
   let pointed = false;
+  let entering: ReturnType<typeof setTimeout> | undefined;
   let leaving: ReturnType<typeof setTimeout> | undefined;
 
   const show = () => {
+    clearTimeout(entering);
     clearTimeout(leaving);
     if (box.isConnected && !box.matches(':popover-open')) box.showPopover();
   };
@@ -24,16 +29,18 @@ export const floating = mounted<HTMLElement>((box) => {
     if (box.isConnected && box.matches(':popover-open')) box.hidePopover();
   };
   const leave = () => {
+    clearTimeout(entering);
     clearTimeout(leaving);
     leaving = setTimeout(() => {
-      if (!pointed && !anchor.matches(':focus-within')) hide();
+      if (!pointed && !anchor.matches(':focus-visible, :has(:focus-visible)')) hide();
     }, LINGER);
   };
   anchor.addEventListener(
     'pointerenter',
     () => {
       pointed = true;
-      show();
+      clearTimeout(leaving);
+      entering = setTimeout(show, HOVER_DELAY);
     },
     { signal },
   );
@@ -47,8 +54,10 @@ export const floating = mounted<HTMLElement>((box) => {
   );
   anchor.addEventListener('focusin', show, { signal });
   anchor.addEventListener('focusout', leave, { signal });
+  anchor.addEventListener('keydown', show, { signal });
 
   return () => {
+    clearTimeout(entering);
     clearTimeout(leaving);
     hide();
     lifetime.abort();
