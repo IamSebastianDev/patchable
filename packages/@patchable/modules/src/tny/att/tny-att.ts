@@ -10,6 +10,11 @@ export const tnyAtt: ModuleSpec = withParts({
 })({
   id: 'TNY:ATT',
   name: 'ATT',
+  manual: `## Getting started
+
+Patch a signal to **In** and take **Out** onward. Turn **Gain** right to pass it, left to invert it, or to the centre to silence it.
+
+Try reducing or inverting an envelope before sending it to a filter.`,
   creator: 'TNY',
   description: 'Attenuates or inverts one audio or CV signal.',
   label: '',

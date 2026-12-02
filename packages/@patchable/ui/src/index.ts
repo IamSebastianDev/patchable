@@ -33,3 +33,4 @@ export { valueFrom } from './shared/value-from.directive.js';
 export { createDialog } from './dialog/create-dialog.js';
 export { openDialog } from './dialog/open-dialog.js';
 export { confirmDialog } from './dialog/confirm.dialog.js';
+export { Markdown } from './shared/markdown.component.js';

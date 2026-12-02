@@ -25,6 +25,11 @@ const label = { kind: 'label', size: 7, color: 'chalk' } as const;
 export const grundtonAttenuverter: ModuleSpec = withParts(parts)({
   id: 'Grundton:Attenuverter',
   name: 'Attenuverter',
+  manual: `## Getting started
+
+Patch a signal to **In A** and take **Out A** to its destination. Turn **Amount A** right to pass it, left to invert it, or to the centre to silence it.
+
+Channel B works independently. Try inverting an envelope before sending it to a filter.`,
   creator: 'Grundton',
   description: 'Two attenuverters: each scales a signal, or turns it upside down.',
   category: 'Utility',

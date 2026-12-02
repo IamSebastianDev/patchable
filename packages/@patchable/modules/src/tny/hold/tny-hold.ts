@@ -10,6 +10,11 @@ export const tnyHold: ModuleSpec = withParts({
 })({
   id: 'TNY:HOLD',
   name: 'HOLD',
+  manual: `## Getting started
+
+Patch a changing signal to **In**, pulses to **Trigger**, and **Out** to a modulation destination.
+
+Each rising trigger captures the input and holds that value until the next trigger. Try noise as the input for stepped randomness.`,
   creator: 'TNY',
   description: 'Samples one signal on each rising trigger and holds it between triggers.',
   label: '',

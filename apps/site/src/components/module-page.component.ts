@@ -2,7 +2,7 @@ import { readData } from '@grainular/aurora';
 import { context } from '@grainular/aurora/runtime';
 import { html } from '@grainular/nord';
 import { DEFAULT_HP, ModuleSpecSchema } from '@patchable/spec';
-import { describeModule, ModulePreview } from '@patchable/ui';
+import { describeModule, Markdown, ModulePreview } from '@patchable/ui';
 import * as v from 'valibot';
 import { filterSearch } from '../catalog/filter-search';
 import { noFilters } from '../catalog/module-filter-values';
@@ -68,6 +68,14 @@ export default () => {
           ${ModulePreview({ spec, most: 1, within: 240, marked: true })}
         </div>
         <div class="site-module-parts">
+          ${
+            spec.manual
+              ? html`<section class="site-module-manual">
+                  <h2>Quick Reference</h2>
+                  <div>${Markdown(spec.manual)}</div>
+                </section>`
+              : null
+          }
           ${section('Inputs', inputs)} ${section('Outputs', outputs)}
           ${section('Controls', controls)}
         </div>

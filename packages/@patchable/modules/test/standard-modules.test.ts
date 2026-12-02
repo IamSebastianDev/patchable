@@ -9,3 +9,7 @@ test.each(standardModules.map((spec) => [spec.name, spec] as const))(
     expect(() => instantiate(spec, offline())).not.toThrow();
   },
 );
+
+test('every built-in module has a quick reference', () => {
+  expect(standardModules.filter(({ manual }) => !manual?.trim()).map(({ id }) => id)).toEqual([]);
+});

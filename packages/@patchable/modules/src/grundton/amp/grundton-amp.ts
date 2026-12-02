@@ -17,6 +17,11 @@ const parts: PartTexts = {
 export const grundtonAmp: ModuleSpec = withParts(parts)({
   id: 'Grundton:Amp',
   name: 'Amp',
+  manual: `## Getting started
+
+Patch audio or CV into **In 1** and take **Out 1** onward. Set **Level 1**, or patch an envelope to **CV 1** to shape the level.
+
+The second channel works independently in the same way.`,
   creator: 'Grundton',
   description: 'Two voltage-controlled amplifiers.',
   category: 'Utility',

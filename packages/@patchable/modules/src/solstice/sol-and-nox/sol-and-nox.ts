@@ -55,6 +55,11 @@ const modes = ['chorus', 'pwm', 'fm', 'sync'];
 export const solAndNox: ModuleSpec = withParts(parts)({
   id: 'Solstice:Sol and Nox',
   name: 'Sol and Nox',
+  manual: `## Getting started
+
+Patch **Mix** to an output and raise the ramp, pulse, or sub levels for Sol and Nox. Use **Crossfade** to blend them and patch pitch to **Sol V/Oct**.
+
+Press **Mode** to explore chorus, PWM, FM, and sync. **Layer** reveals the second settings for pitch, width, and LFO; a knob takes over when moved.`,
   creator: 'Solstice',
   description:
     'Two Juno style oscillators with ramp, pulse and sub, chorus, PWM, FM and hard sync. Adapted from Castor & Pollux by Winterbloom.',

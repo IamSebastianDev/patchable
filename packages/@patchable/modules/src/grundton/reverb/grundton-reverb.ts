@@ -21,6 +21,11 @@ const jack = { size: 7, color: 'chalk' } as const;
 export const grundtonReverb: ModuleSpec = withParts(parts)({
   id: 'Grundton:Reverb',
   name: 'Reverb',
+  manual: `## Getting started
+
+Patch a sound to **In** and connect **Left** and **Right** to a stereo output. Set **Size** for the tail and **Mix** for the dry/wet balance.
+
+For a subtler room, start with a low Mix and raise it until the space sits behind the original sound.`,
   creator: 'Grundton',
   description: 'A room: how long it rings, and how much of it is heard.',
   category: 'Effects',

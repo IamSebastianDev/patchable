@@ -20,6 +20,7 @@ export const toSpec = (model: ModuleModel): ModuleSpec => {
     ...present({
       label: label(),
       description: description(),
+      manual: model.manual(),
       category: category(),
       // With the last tag gone, there is no list of them.
       tags: tags()?.length ? tags() : undefined,

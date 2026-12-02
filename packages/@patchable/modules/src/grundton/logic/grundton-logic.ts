@@ -42,6 +42,11 @@ const jacks = [
 export const grundtonLogic: ModuleSpec = withParts(parts)({
   id: 'Grundton:Logic',
   name: 'Logic',
+  manual: `## Getting started
+
+Patch gates to **A** and **B**, then choose an output to make a new rhythm. **AND** is high when both are high; **OR** when either is high; **XOR** when exactly one is high.
+
+The other three outputs are their inverses. An unpatched input is low.`,
   creator: 'Grundton',
   description: 'Combines two gates into AND, OR and XOR, with all three inverses alongside.',
   category: 'Utility',

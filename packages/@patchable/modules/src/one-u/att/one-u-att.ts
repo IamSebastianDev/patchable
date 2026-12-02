@@ -13,6 +13,11 @@ const parts: PartTexts = {
 export const oneUAtt: ModuleSpec = withParts(parts)({
   id: '1U:ATT',
   name: 'ATT',
+  manual: `## Getting started
+
+Patch a signal to **In** and take **Out** to its destination. Turn **Amount** right to pass it, left to invert it, or to the centre for silence.
+
+Try reducing an LFO before sending it to a pitch or filter input.`,
   creator: '1U',
   description: 'Attenuates or inverts a signal.',
   label: 'ATT',

@@ -24,6 +24,11 @@ const parts: PartTexts = {
 export const baaam: ModuleSpec = withParts(parts)({
   id: 'Sheepy Tunes:BÄÄÄM',
   name: 'BÄÄÄM',
+  manual: `## Getting started
+
+Patch **Kick** to a mixer or output. Press **Bonk** or send a pulse to **Trigger**.
+
+Set **Tune**, **Sweep**, **Sweep time**, and **Decay** for the body, then turn **Shape** from round to hard. The CV inputs can animate pitch, shape, decay, and gain.`,
   creator: 'Sheepy Tunes',
   description: 'Kick drum with a pitch sweep and a shaper from sine to square.',
   label: '',

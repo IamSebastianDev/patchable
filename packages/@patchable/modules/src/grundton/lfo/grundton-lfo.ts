@@ -18,6 +18,11 @@ const jack = { size: 7, color: 'chalk' } as const;
 export const grundtonLfo: ModuleSpec = withParts(parts)({
   id: 'Grundton:LFO',
   name: 'LFO',
+  manual: `## Getting started
+
+Patch **Out** to a modulation input, such as a filter CV, and adjust **Rate**. Use **Out 1.3** for a related sine that moves a little faster.
+
+Patch a voltage to **Rate CV** to change the speed of both waves.`,
   creator: 'Grundton',
   description: 'Two slow sines from one rate, the second 1.3 times as fast.',
   category: 'Modulation',

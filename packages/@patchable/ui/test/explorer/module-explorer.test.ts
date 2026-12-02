@@ -153,3 +153,22 @@ test('a module from a folder is only ever copied, and unlinking asks first', asy
 
   await expect.poll(() => asked).toEqual(['refresh', 'unlink']);
 });
+
+test('opens the selected module’s quick reference and returns to its details', async () => {
+  explorer();
+  await vi.waitUntil(() => find('[data-details="Mine"]'));
+  find('[data-action="reference"]').click();
+  await expect
+    .poll(() => document.querySelector('[data-part="quick-reference"] h2')?.textContent)
+    .toBe('Mine');
+  expect(find('[data-part="details"]').hidden).toBe(true);
+
+  find('[data-pick="Oscillator"]').click();
+  await expect
+    .poll(() => document.querySelector('[data-part="quick-reference"] h2')?.textContent)
+    .toBe('Oscillator');
+  find('[data-part="close-reference"]').click();
+  await expect.poll(() => document.querySelector('[data-part="quick-reference"]')).toBeNull();
+  expect(find('[data-part="details"]').hidden).toBe(false);
+  expect(find('[data-details="Oscillator"]')).toBeTruthy();
+});

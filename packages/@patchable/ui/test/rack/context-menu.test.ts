@@ -38,6 +38,7 @@ test('offers what can be done with a module, and does what is chosen', async () 
   expect(items()).toEqual([
     'Duplicate',
     'Reset knobs',
+    'Quick Reference',
     'Show in list',
     'Open in workshop',
     'Unplug power',
@@ -90,4 +91,17 @@ test('greys out what cannot be done now', async () => {
   await expect.poll(items).toContain('Redo');
 
   expect([disabled('Undo'), disabled('Redo')]).toEqual([false, true]);
+});
+
+test('opens and closes a quick reference without blocking the rack', async () => {
+  const { find } = await rack();
+  at(find('[data-module="vco"] [data-part="panel-title"]'), 'contextmenu');
+  await expect.poll(items).toContain('Quick Reference');
+  choose('Quick Reference');
+
+  await expect.poll(() => find('[data-part="quick-reference"]')).toBeTruthy();
+  expect(find('[data-part="quick-reference"]').textContent).toContain('Inputs');
+  expect(dialog()).toBeNull();
+  find('[data-part="close-reference"]').click();
+  await expect.poll(() => document.querySelector('[data-part="quick-reference"]')).toBeNull();
 });

@@ -4,6 +4,7 @@
   "category": "Utility",
   "tags": ["power", "supply", "output", "speakers", "pan", "volume", "limiter", "compact"],
   "creator": "IO Systems",
+  "manual": "## Getting started\n\nSwitch **Power** on to power the modules connected to MICRO. Look behind the rack to inspect or change the power connections.\n\nPatch a mono signal to **Audio**, then bring **Volume** up gradually. Use **Pan** to position it between the speakers. The output includes limiting.",
   "hp": 2,
   "controls": [
     {

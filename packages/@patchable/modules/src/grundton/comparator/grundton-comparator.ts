@@ -39,6 +39,11 @@ return () => {
 export const grundtonComparator: ModuleSpec = withParts(parts)({
   id: 'Grundton:Comparator',
   name: 'Comparator',
+  manual: `## Getting started
+
+Patch an LFO, envelope, or audio signal to **In** and set **Threshold**. **Gate** goes high when the signal rises above it.
+
+Use **Inverse** for the opposite state, or patch modulation to **Threshold CV** to move the switching point.`,
   creator: 'Grundton',
   description: 'Turns CV or audio above an adjustable threshold into a gate and its inverse.',
   category: 'Utility',

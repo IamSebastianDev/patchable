@@ -58,6 +58,11 @@ const jacks = [
 export const ioCode: ModuleSpec = withParts(parts)({
   id: 'IO Systems:Code',
   name: 'Code',
+  manual: `## Getting started
+
+Patch **Out 1** to an output and press **Hit** to hear the supplied voice. An external trigger at **In 1** plays it too.
+
+Open the module in the Workshop to change its firmware. P1–P4 and the two inputs and outputs are available to your code.`,
   creator: 'IO Systems',
   description: 'A voice you write: its sound is code, edited in the workshop.',
   label: 'IO CODE',

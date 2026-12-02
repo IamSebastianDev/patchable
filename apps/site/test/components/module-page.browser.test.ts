@@ -2,6 +2,7 @@ import { withPageData } from '@grainular/aurora/runtime';
 import { html, mount } from '@grainular/nord';
 import { grundtonFilter } from '@patchable/modules';
 import { describeModule } from '@patchable/ui';
+import type { ModuleSpec } from '@patchable/spec';
 import { afterEach, expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import '@patchable/ui/theme.css';
@@ -15,13 +16,13 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
-const render = () => {
+const render = (spec: ModuleSpec = grundtonFilter) => {
   const host = document.createElement('div');
   document.body.append(host);
   dispose = withPageData(
     {
       path: '/modules/filter',
-      data: { module: grundtonFilter, filename: 'grundton-filter.json' },
+      data: { module: spec, filename: 'grundton-filter.json' },
     },
     () => mount(() => html`${ModulePage()}${PointOutParts()}`, { to: host }),
   );
@@ -67,4 +68,21 @@ const named = (selector: string, key: string) =>
 test('has a mark for every entry of the reference', () => {
   render();
   expect(named('[data-ref]', 'ref')).toEqual(named('[data-mark]', 'mark'));
+});
+
+test('shows the creator’s Markdown as a quick reference', () => {
+  render({
+    ...grundtonFilter,
+    manual: '# Patch idea\n\nTry **FM** and ~~noise~~.\n\n<script>alert(1)</script>',
+  });
+  const manual = find('.site-module-manual');
+  expect(manual.querySelector('h1')?.textContent).toBe('Patch idea');
+  expect(manual.querySelector('strong')?.textContent).toBe('FM');
+  expect(manual.querySelector('del')?.textContent).toBe('noise');
+  expect(manual.querySelector('script')).toBeNull();
+});
+
+test('omits the quick reference when there is no manual', () => {
+  render({ ...grundtonFilter, manual: undefined });
+  expect(document.querySelector('.site-module-manual')).toBeNull();
 });

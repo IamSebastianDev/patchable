@@ -34,6 +34,7 @@ export const watchSpec = (model: ModuleModel) => {
     name,
     label,
     description,
+    model.manual,
     category,
     tags,
     creator,

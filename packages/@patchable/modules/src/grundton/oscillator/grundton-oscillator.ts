@@ -26,6 +26,11 @@ const waves = [
 export const grundtonOscillator: ModuleSpec = withParts(parts)({
   id: 'Grundton:Oscillator',
   name: 'Oscillator',
+  manual: `## Getting started
+
+Patch a waveform output to an amplifier or output. Set **Frequency** and **Tune**, or patch a sequencer or keyboard to **V/Oct**.
+
+Try **Sine** for a pure tone, **Triangle** for a softer tone, or **Saw** and **Square** for brighter sounds. Patch modulation to **FM** and raise its amount to animate the pitch.`,
   creator: 'Grundton',
   description: 'Oscillator with sine, triangle, saw and square outputs.',
   category: 'Sources',

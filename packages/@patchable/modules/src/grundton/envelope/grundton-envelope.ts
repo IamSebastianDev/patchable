@@ -102,6 +102,11 @@ const jack = { size: 7, color: 'chalk' } as const;
 export const grundtonEnvelope: ModuleSpec = withParts(parts)({
   id: 'Grundton:Envelope',
   name: 'Envelope',
+  manual: `## Getting started
+
+Send a gate to **Gate** and patch **Out** to an amplifier’s CV input. Set **Attack**, **Decay**, **Sustain**, and **Release** to shape each note.
+
+Raise **Bounce** to make the envelope spring back after falling. **Hit** sends a pulse on each bounce.`,
   creator: 'Grundton',
   description: 'ADSR envelope that can bounce like a dropped ball.',
   category: 'Modulation',

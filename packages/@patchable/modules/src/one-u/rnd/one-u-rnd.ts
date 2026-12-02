@@ -13,6 +13,11 @@ const parts: PartTexts = {
 export const oneURnd: ModuleSpec = withParts(parts)({
   id: '1U:RND',
   name: 'RND',
+  manual: `## Getting started
+
+Patch a pulse to **Trig** and send **Step** to a modulation or pitch input. Each pulse takes a new random value and holds it.
+
+**Noise** provides continuous white noise independently of the sampled output.`,
   creator: '1U',
   description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',

@@ -4,6 +4,10 @@ Community modules are contributed as JSON in `community/modules`. Use the
 existing UI; if it needs extending, open an issue first and agree on the platform
 work before implementing it. See [Share your module](../apps/site/docs/docs/first-module/share.md).
 
+Creators can add a quick reference in the Workshop as Markdown. It travels with the
+module; right-click the module in the rack and choose Quick Reference to read it
+alongside its inputs, outputs and controls. The module page on the site shows it too.
+
 A quick guide. For how a line of modules gets its look, see
 [Giving a creator an identity](creator-identity.md).
 

@@ -31,6 +31,11 @@ const parts: PartTexts = {
 export const sequencer8x: ModuleSpec = withParts(parts)({
   id: '1U:Sequencer 8x',
   name: 'Sequencer 8x',
+  manual: `## Getting started
+
+Patch **Pitch** to an oscillator and **Gate** to an envelope. Set the eight note knobs and enable the steps you want to sound.
+
+Use **Tempo** for its own clock, or patch a clock to advance one step per pulse.`,
   creator: '1U',
   label: 'SEQUENCER 8x',
   description: 'Minimal 1u 8 step sequencer',

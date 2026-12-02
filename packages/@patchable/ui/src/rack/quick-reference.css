@@ -1,0 +1,120 @@
+@reference '../theme/theme.css';
+
+/* A reading surface beside the instrument, with controls grouped for scanning. */
+.quick-reference {
+  @apply bg-surface border-line font-reading flex max-h-1/2 min-h-0 w-full flex-col border-t lg:max-h-none lg:w-96 lg:border-t-0 lg:border-l;
+}
+
+.reference-header {
+  @apply border-line flex items-center justify-between gap-3 border-b px-5 py-2;
+
+  & h2 {
+    @apply text-panel-ink m-0 text-lg leading-tight font-semibold break-words;
+  }
+}
+
+.reference-identity {
+  @apply flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5;
+}
+
+.reference-maker {
+  @apply text-muted text-sm break-words;
+}
+
+.reference-content {
+  @apply min-h-0 overflow-y-auto;
+}
+
+.reference-intro {
+  @apply grid gap-4 px-5 py-5 text-sm leading-relaxed break-words;
+}
+
+.reference-intro[hidden],
+.quick-reference-markdown[hidden] {
+  display: none;
+}
+
+.reference-overview {
+  @apply text-panel-ink m-0 text-base leading-relaxed;
+}
+
+.reference-section {
+  @apply border-line border-t;
+
+  & summary {
+    @apply text-panel-ink flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-sm font-semibold select-none;
+  }
+
+  & summary::before {
+    content: '›';
+    @apply text-muted inline-block text-lg leading-none;
+  }
+
+  &[open] > summary::before {
+    transform: rotate(90deg);
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & dl {
+    @apply m-0 px-5 pb-2;
+  }
+}
+
+.reference-count {
+  @apply text-muted ml-auto text-xs font-normal;
+}
+
+.reference-entry {
+  @apply border-line grid gap-1 border-t py-4 break-words;
+
+  & dt {
+    @apply text-panel-ink text-sm font-semibold;
+  }
+  & dd {
+    @apply m-0 grid gap-1;
+  }
+}
+
+.reference-description {
+  @apply text-panel-ink m-0 text-sm leading-relaxed;
+}
+.reference-detail {
+  @apply text-muted m-0 text-xs leading-relaxed;
+}
+
+.quick-reference-markdown {
+  @apply grid gap-3 leading-relaxed break-words;
+
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6 {
+    @apply text-panel-ink font-semibold;
+  }
+
+  & ul {
+    @apply list-disc pl-5;
+  }
+  & ol {
+    @apply list-decimal pl-5;
+  }
+  & a {
+    @apply text-accent underline;
+  }
+  & pre {
+    @apply overflow-x-auto;
+  }
+  & table {
+    @apply w-full text-left;
+  }
+  & th,
+  & td {
+    @apply border-line border p-1;
+  }
+  & blockquote {
+    @apply border-line border-l-2 pl-3;
+  }
+}

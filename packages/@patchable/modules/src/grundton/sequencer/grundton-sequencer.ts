@@ -39,6 +39,11 @@ const turned = { kind: 'knob', x: 135, size: 28, format: 'whole', cap: 'chalk' }
 export const grundtonSequencer: ModuleSpec = withParts(parts)({
   id: 'Grundton:Sequencer',
   name: 'Sequencer',
+  manual: `## Getting started
+
+Patch **CV** to an oscillator’s V/Oct input and **Gate** to an envelope. Set the faders for pitches and the pads for sounding steps.
+
+Set **Tempo** and **Length** for the internal loop. Patch **Clock** to follow another rhythm and **Reset** to return to the start.`,
   creator: 'Grundton',
   description: 'Eight-step sequencer with a fader and a pad for each step.',
   category: 'Sources',

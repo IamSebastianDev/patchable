@@ -40,6 +40,11 @@ const pad = { kind: 'button', y: 228, shape: 'square', cap: 'chalk', color: 'cha
 export const grundtonSampler: ModuleSpec = withParts(parts)({
   id: 'Grundton:Sampler',
   name: 'Sampler',
+  manual: `## Getting started
+
+Load a sound on the display, or patch audio to **In** and press **Rec** to record. Press **Play** or send a trigger to **Trig**.
+
+Set **Start**, **Length**, and **Tune**, then choose once, loop, or reverse with **Mode**. Pitch and start can also be controlled by CV.`,
   creator: 'Grundton',
   description: 'Sampler: load or record a sound, and play it once, looped or backwards.',
   category: 'Sources',

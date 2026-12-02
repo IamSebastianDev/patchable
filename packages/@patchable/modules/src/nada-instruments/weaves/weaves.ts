@@ -126,6 +126,11 @@ const rows = pitched.map((model, index) => ({ model, other: noisy[index]!, y: 30
 export const weaves: ModuleSpec = withParts(parts)({
   id: 'Nada Instruments:Weaves',
   name: 'Weaves',
+  manual: `## Getting started
+
+Patch **Out** or **Aux** to an output. With **Drone** on, choose a pitched or noise model and turn **Harmonics**, **Timbre**, and **Morph** to explore it.
+
+Turn Drone off and send a pulse to **Trig** for struck sounds. Patch pitch to **V/Oct** and use the CV inputs and their amount knobs for movement.`,
   creator: 'Nada Instruments',
   description: 'A macro oscillator with sixteen ways of making a sound.',
   label: '',

@@ -13,6 +13,11 @@ const parts: PartTexts = {
 export const oneUSlew: ModuleSpec = withParts(parts)({
   id: '1U:SLEW',
   name: 'SLEW',
+  manual: `## Getting started
+
+Patch a changing voltage to **In** and take **Out** to its destination. Raise **Time** to smooth both rises and falls.
+
+Try it between a sequencer and an oscillator for pitch glide.`,
   creator: '1U',
   description: 'Smooths rising and falling voltages.',
   label: 'SLEW',

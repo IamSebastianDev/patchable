@@ -17,6 +17,11 @@ export const tnySlew: ModuleSpec = withParts({
 })({
   id: 'TNY:SLEW',
   name: 'SLEW',
+  manual: `## Getting started
+
+Patch a changing voltage to **In** and take **Out** to its destination. Set **Rise** and **Fall** to smooth upward and downward changes separately.
+
+Try it between a sequencer and an oscillator for pitch glide.`,
   creator: 'TNY',
   description: 'Slows the rises and falls of one signal.',
   label: '',

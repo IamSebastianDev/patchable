@@ -46,6 +46,11 @@ const outputs = rows.flatMap(({ y, jacks }) =>
 export const ioMidi: ModuleSpec = withParts(parts)({
   id: 'IO Systems:MIDI',
   name: 'MIDI',
+  manual: `## Getting started
+
+Connect a MIDI device or use the computer keyboard. Patch **Pitch** to an oscillator’s V/Oct input and **Gate** to an envelope or voice.
+
+Use **Velocity**, **Bend**, **Mod**, and the selected **CC** to add expression. **Clock** follows the device’s MIDI clock.`,
   creator: 'IO Systems',
   description: 'Plays the rack from a MIDI device or the computer’s keys.',
   label: 'IO MIDI',

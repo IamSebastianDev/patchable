@@ -118,6 +118,11 @@ const printing: ModuleSpec['controls'] = [
 export const swell: ModuleSpec = withParts(parts)({
   id: 'Organic Ambiance:Swell',
   name: 'Swell',
+  manual: `## Getting started
+
+Patch a phase output to a modulation input and set **Rate**. The four outputs are the same sine wave at different phases.
+
+Try opposite phases, **0°** and **180°**, on two destinations. **Rate CV** changes their shared speed.`,
   creator: 'Organic Ambiance',
   description: 'A slow sine LFO in four phases, with a wave lit from behind.',
   label: 'swell',

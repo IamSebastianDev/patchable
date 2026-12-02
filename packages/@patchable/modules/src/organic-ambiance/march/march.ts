@@ -176,6 +176,11 @@ const patching: Control[] = [
 export const march: ModuleSpec = withParts(parts)({
   id: 'Organic Ambiance:March',
   name: 'March',
+  manual: `## Getting started
+
+Patch **Gate** to a drum trigger and turn on the steps you want to play. Each step’s knob sets its velocity.
+
+Use **Tempo** or patch an external **Clock**. **Velocity** carries the last hit’s level for a voice that accepts it, and **Reset** restarts the pattern.`,
   creator: 'Organic Ambiance',
   description: 'A 16 step drum sequencer for one voice, with a velocity for every step.',
   label: 'march',

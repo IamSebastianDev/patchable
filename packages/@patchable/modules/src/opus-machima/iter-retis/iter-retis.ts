@@ -125,6 +125,11 @@ const parts: PartTexts = {
 export const iterRetis: ModuleSpec = withParts(parts)({
   id: 'Opus Machima:Iter Retis',
   name: 'Iter Retis',
+  manual: `## Getting started
+
+Patch a channel’s **CV** and **Gate** to a voice. Use **Channel** to choose which of the four patterns the pads edit, and toggle pads to enable steps.
+
+Patch **Clock**, or press **Step** while Clock is unpatched. To edit pitches, press **Select**, choose a pad, turn **Tune**, then press Select again to apply the staged edits.`,
   creator: 'Opus Machima',
   description:
     'Four-channel 16-step matrix sequencer with staged pitch editing, manual stepping and held pitch through rests.',

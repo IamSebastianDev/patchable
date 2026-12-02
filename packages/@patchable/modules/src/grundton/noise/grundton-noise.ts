@@ -22,6 +22,11 @@ const name = { kind: 'label', x: 30, size: 7, color: 'chalk', plate: true } as c
 export const grundtonNoise: ModuleSpec = withParts(parts)({
   id: 'Grundton:Noise',
   name: 'Noise',
+  manual: `## Getting started
+
+Patch **White** or **Pink** to an amplifier, filter, or sample-and-hold. White is brighter; pink has more low-frequency weight.
+
+Use **Mix out** and the **Mix** knob to blend the two colours.`,
   creator: 'Grundton',
   description: 'White noise, pink noise and a mix of the two.',
   category: 'Sources',
