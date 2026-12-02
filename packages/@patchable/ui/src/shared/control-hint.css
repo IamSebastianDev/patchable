@@ -1,0 +1,30 @@
+@reference '../theme/theme.css';
+
+.control-hint {
+  @apply grid max-w-56 gap-1 text-left text-xs font-normal tracking-normal normal-case;
+}
+
+.control-hint-name {
+  @apply font-bold;
+}
+
+.control-hint-description {
+  @apply whitespace-pre-line;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.control-popover {
+  @apply border-button-edge bg-readout text-readout-ink pointer-events-none w-max rounded-md border px-2 py-1.5 shadow-lg;
+
+  &:popover-open {
+    @apply transition-hover;
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

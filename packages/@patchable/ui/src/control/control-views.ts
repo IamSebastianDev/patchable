@@ -65,7 +65,8 @@ const ranged = ({ control, at, host }: ViewProps<'knob' | 'slider'>) => {
   };
 };
 
-const knob = (props: ViewProps<'knob'>) => Knob({ ...ranged(props), look: props.control.style });
+const knob = (props: ViewProps<'knob'>) =>
+  Knob({ ...ranged(props), description: props.control.description, look: props.control.style });
 
 const slider = (props: ViewProps<'slider'>) =>
   Slider({ ...ranged(props), look: props.control.style, lamp: props.host.lamp?.(props.control) });
@@ -174,6 +175,7 @@ const button = ({ control, at, host }: ViewProps<'button'>) =>
   Button({
     ...host.push(control),
     name: controlName(control),
+    description: control.description,
     lamp: host.lamp?.(control),
     shape: control.shape,
     size: control.size,

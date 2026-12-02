@@ -3,6 +3,10 @@
 
 .value-popover {
   @apply border-button-edge bg-readout text-readout-ink cursor-text rounded-md border px-1.5 py-1 shadow-lg;
+
+  &:popover-open:has(.control-hint) {
+    @apply grid gap-1.5;
+  }
 }
 
 .value-input {
