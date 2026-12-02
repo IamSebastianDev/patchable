@@ -1,6 +1,8 @@
 import { html, type ComponentFragment } from '@grainular/nord';
 import type { NodeModel } from '@patchable/editor';
 import {
+  diffuseReverb,
+  pitchShift,
   clockDivider,
   drum,
   firmware,
@@ -68,6 +70,8 @@ export const nodeForms: Readonly<Record<NodeType, (node: NodeModel) => Component
   selector: settingsForm(selector),
   pan: settingsForm(pan),
   reverb: settingsForm(reverb),
+  diffuseReverb: settingsForm(diffuseReverb),
+  pitchShift: settingsForm(pitchShift),
   steps: settingsForm(steps),
   random: settingsForm(random),
   scope: settingsForm(scope),

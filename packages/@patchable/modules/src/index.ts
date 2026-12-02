@@ -1,3 +1,4 @@
+export { halos } from './organic-ambiance/halos.js';
 export { solAndNox } from './sol-and-nox/sol-and-nox.js';
 export { grundtonEnvelope } from './grundton/grundton-envelope.js';
 export { sequencer8x } from './one-u/sequencer-8x.js';

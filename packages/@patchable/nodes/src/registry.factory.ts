@@ -1,3 +1,5 @@
+import { createPitchShift } from './pitch-shift/pitch-shift.factory.js';
+import { createDiffuseReverb } from './diffuse-reverb/diffuse-reverb.factory.js';
 import { createBiquadFilter } from './biquad-filter/biquad-filter.factory.js';
 import { createChannelMerger } from './channel-merger/channel-merger.factory.js';
 import { createConstantSource } from './constant-source/constant-source.factory.js';
@@ -45,6 +47,8 @@ import { createSupply } from './supply/supply.factory.js';
 
 /** One factory per manifest. The type makes a missing one a compile error. */
 export const factories: Readonly<Record<NodeType, NodeFactory>> = {
+  pitchShift: createPitchShift,
+  diffuseReverb: createDiffuseReverb,
   oscillator: createOscillator,
   noise: createNoise,
   limiter: createLimiter,
