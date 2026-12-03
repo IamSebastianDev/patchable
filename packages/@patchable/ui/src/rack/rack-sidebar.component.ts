@@ -54,7 +54,7 @@ export const RackSidebar = (props: RackSidebarProps) => {
 
   return html`
     <aside
-      class="bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-80 lg:border-t-0 lg:border-l"
+      class="rack-sidebar bg-surface border-line flex max-h-1/2 min-h-0 w-full border-t lg:max-h-none lg:w-80 lg:border-t-0 lg:border-l"
       data-part="aside"
       data-folded="${sidebarFolded}"
       data-chrome

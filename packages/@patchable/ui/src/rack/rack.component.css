@@ -1,6 +1,12 @@
 /* The case, its rails and the things that sit around them. */
 @reference '../theme/theme.css';
 
+/* Closed groups only need their headings and rail below the canvas. Hidden
+ * sections keep their own open groups without holding this one at half height. */
+.rack-sidebar:not(:has([data-panel]:not([hidden]) details[open])) {
+  @apply max-lg:h-auto;
+}
+
 /*
  * Keep the moving rack on its own layer when panning or zooming. Let go of it for
  * a moment after a zoom, or it stays as blurred as it was stretched.
