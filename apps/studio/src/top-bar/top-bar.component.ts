@@ -10,6 +10,7 @@ import { preferences } from '../state/preferences.js';
 import { rack } from '../state/rack.js';
 import { themeChoice } from '../state/theme-choice.js';
 import { letterShortcut } from './letter-shortcut.directive.js';
+import { mediaKeys } from './media-keys.directive.js';
 import { openWhile } from './open-while.directive.js';
 import { settingsDialog } from './settings.dialog.js';
 import { ThemePicker } from './theme-picker.component.js';
@@ -51,6 +52,7 @@ export const TopBar = () => {
       class="flex min-w-0 flex-1 items-center justify-end gap-3 tracking-normal normal-case"
       ${letterShortcut('m', mute)}
       ${letterShortcut('n', themeChoice.toggleNight)}
+      ${mediaKeys({ powered, toggleAll })}
     >
       <!-- Ruled off, muted and slanted: a name, not one more way to somewhere. -->
       <span
