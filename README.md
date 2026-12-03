@@ -24,6 +24,10 @@ Five principles guide every decision on a feature.
 The record button in the top bar takes down what the rack plays while it is
 switched on, and downloads it as a WAV file.
 
+Media play/pause keys switch the rack on or off while the app has focus. Play
+switches it on; pause and stop switch it off. These act on the rack's power,
+so pausing ends a recording and playing starts the patch again.
+
 Resting the pointer on a jack or a cable in the rack probes it: a small live trace of the signal
 there, with its pitch or level.
 
