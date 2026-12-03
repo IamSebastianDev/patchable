@@ -38,6 +38,7 @@ import { sequencer8x } from './one-u/sequencer-8x/sequencer-8x.js';
 import { oneUSlew } from './one-u/slew/one-u-slew.js';
 import { cinisAcris } from './opus-machima/cinis-acris/cinis-acris.js';
 import { iterRetis } from './opus-machima/iter-retis/iter-retis.js';
+import { blank2Hp } from './organic-ambiance/blank-2hp/blank-2hp.js';
 import { halos } from './organic-ambiance/halos/halos.js';
 import { march } from './organic-ambiance/march/march.js';
 import { split } from './organic-ambiance/split/split.js';
@@ -119,5 +120,6 @@ export const standardModules: readonly ModuleSpec[] = [
   oneUSlew,
   oneUOut,
   grundtonPower,
+  blank2Hp,
   ...grundtonBlanks,
 ];

@@ -38,6 +38,7 @@ export { sequencer8x } from './one-u/sequencer-8x/sequencer-8x.js';
 export { oneUSlew } from './one-u/slew/one-u-slew.js';
 export { cinisAcris } from './opus-machima/cinis-acris/cinis-acris.js';
 export { iterRetis } from './opus-machima/iter-retis/iter-retis.js';
+export { blank2Hp } from './organic-ambiance/blank-2hp/blank-2hp.js';
 export { halos } from './organic-ambiance/halos/halos.js';
 export { march } from './organic-ambiance/march/march.js';
 export { split } from './organic-ambiance/split/split.js';
