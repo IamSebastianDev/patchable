@@ -3,6 +3,7 @@ import { $each, $if, createDirective, html, on } from '@grainular/nord';
 import type { Place } from '@patchable/spec';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { scaleOf } from '../shared/scale-of.js';
+import { hoverHints } from '../shared/hover-hints.js';
 import { RowButtons } from './row-buttons.component.js';
 import { cableAt } from '../cable/cable-at.js';
 import { CaseFrame } from './case-frame.component.js';
@@ -95,7 +96,7 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
     probing.probe();
     side.update((current) => (current === 'back' ? 'front' : 'back'));
   };
-  const onHover = (id?: string) => spot.set(id ? `module:${id}` : '');
+  const onHover = (id?: string) => spot.set(hoverHints.overlays() && id ? `module:${id}` : '');
 
   const world = derived(
     camera.view,

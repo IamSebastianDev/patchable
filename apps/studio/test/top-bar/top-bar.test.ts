@@ -2,6 +2,7 @@ import { mount } from '@grainular/nord';
 import '@patchable/ui/theme.css';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { version } from '../../package.json';
+import { database } from '../../src/state/database.js';
 import { preferences } from '../../src/state/preferences.js';
 import { rack } from '../../src/state/rack.js';
 import { resetData } from '../../src/state/reset-data.js';
@@ -59,6 +60,8 @@ beforeEach(() => {
   preferences.theme.set('dark');
   preferences.night.set(false);
   preferences.performanceMode.set(false);
+  preferences.tooltips.set(true);
+  preferences.hoverOverlays.set(true);
   preferences.heard.set(false);
   audio.powered.set(false);
   audio.recording.set(false);
@@ -232,5 +235,29 @@ test('turns performance mode on and off in the settings', async () => {
   part('performance-mode').click();
 
   expect(preferences.performanceMode()).toBe(false);
+  document.querySelector('dialog')?.close();
+});
+
+test.each([
+  ['tooltips', 'tooltips'],
+  ['hover-overlays', 'hoverOverlays'],
+] as const)('remembers the %s setting after the settings dialog closes', async (partName, name) => {
+  const setting = () => document.querySelector<HTMLInputElement>(`[data-part="${partName}"]`)!;
+  bar();
+  await expect.poll(() => part('settings')).toBeTruthy();
+  part('settings').click();
+  await vi.waitUntil(() => part(partName));
+  expect(setting().checked).toBe(true);
+
+  part(partName).click();
+  expect(preferences[name]()).toBe(false);
+  await expect.poll(() => database.get('state', 'preferences')).toMatchObject({ [name]: false });
+  document.querySelector('dialog')?.close();
+  part('settings').click();
+  await vi.waitUntil(() => part(partName));
+  expect(setting().checked).toBe(false);
+
+  part(partName).click();
+  expect(preferences[name]()).toBe(true);
   document.querySelector('dialog')?.close();
 });

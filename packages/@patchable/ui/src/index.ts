@@ -29,6 +29,7 @@ export type { ModuleFolder } from './explorer/module-folder.js';
 export { describeModule } from './explorer/describe-module.js';
 export { Icon } from './shared/icon.component.js';
 export { checkedWhen } from './shared/checked-when.directive.js';
+export { hoverHints } from './shared/hover-hints.js';
 export { valueFrom } from './shared/value-from.directive.js';
 export { createDialog } from './dialog/create-dialog.js';
 export { openDialog } from './dialog/open-dialog.js';

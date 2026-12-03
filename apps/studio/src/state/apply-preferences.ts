@@ -1,4 +1,4 @@
-import { legendOpen, sidebarFolded } from '@patchable/ui';
+import { hoverHints, legendOpen, sidebarFolded } from '@patchable/ui';
 import { preferences } from './preferences.js';
 import { rack } from './rack.js';
 import { showTheme } from './show-theme.js';
@@ -16,6 +16,11 @@ export const applyPreferences = () => {
   showTheme(preferences);
   showSpeed(preferences.performanceMode());
   preferences.performanceMode.subscribe(showSpeed);
+
+  hoverHints.tooltips.set(preferences.tooltips());
+  preferences.tooltips.subscribe(hoverHints.tooltips.set);
+  hoverHints.overlays.set(preferences.hoverOverlays());
+  preferences.hoverOverlays.subscribe(hoverHints.overlays.set);
 
   // As it was left, and from then on as it is left again.
   legendOpen.set(preferences.legend());

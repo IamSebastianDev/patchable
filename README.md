@@ -31,6 +31,10 @@ so pausing ends a recording and playing starts the patch again.
 Resting the pointer on a jack or a cable in the rack probes it: a small live trace of the signal
 there, with its pitch or level.
 
+Settings can turn off control popovers and the signal inspector, or hover
+highlighting, separately. Both choices are remembered in this browser; value
+editing remains available with keyboard focus.
+
 The app keeps your modules, patches and preferences in the browser's IndexedDB
 (`apps/studio/src/storage`). Modules and patches are saved when you say; the rack
 you are working on and which module is open are kept as they change. A rack names

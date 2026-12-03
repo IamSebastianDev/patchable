@@ -8,6 +8,7 @@ import { createSwing } from '../cable/create-swing.js';
 import { locateJacks } from '../jack/locate-jacks.js';
 import { createProbing } from '../probe/create-probing.js';
 import { probedAt } from '../probe/probed-at.js';
+import { hoverHints } from '../shared/hover-hints.js';
 import type { PlayedRack } from './played-rack.js';
 import { Slot } from './slot.component.js';
 import { isLit, type Spot } from './spotlight.js';
@@ -64,10 +65,14 @@ export const createCaseFront = (props: Around & { readonly rack: PlayedRack }) =
         ? `cable:${input}`
         : '';
 
-    spot.set(!busy && found && isPatched(found) ? found : '');
+    spot.set(hoverHints.overlays() && !busy && found && isPatched(found) ? found : '');
     // Any jack can be probed, patched or not, but not while something is dragged.
     const dragging = busy || event.buttons > 0;
-    probing.probe(dragging ? undefined : probedAt({ jack, input, cables: cables(), event }));
+    probing.probe(
+      !hoverHints.tooltips() || dragging
+        ? undefined
+        : probedAt({ jack, input, cables: cables(), event }),
+    );
   };
 
   const leave = () => {
@@ -82,8 +87,19 @@ export const createCaseFront = (props: Around & { readonly rack: PlayedRack }) =
     stage.addEventListener('pointermove', point, { signal });
     stage.addEventListener('pointerleave', leave, { signal });
     stage.addEventListener('pointerdown', () => probing.probe(), { signal });
+    const stopOverlays = hoverHints.overlays.subscribe((shown) => {
+      if (!shown) spot.set('');
+    });
+    const stopTooltips = hoverHints.tooltips.subscribe((shown) => {
+      if (!shown) probing.probe();
+    });
 
-    return () => lifetime.abort();
+    return () => {
+      stopOverlays();
+      stopTooltips();
+      leave();
+      lifetime.abort();
+    };
   });
 
   // A module's cables are let go before it, but their drawing is torn down a
