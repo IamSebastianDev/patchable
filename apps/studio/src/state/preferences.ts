@@ -17,6 +17,8 @@ export const preferences = {
   theme: grain(kept.theme),
   night: grain(kept.night),
   performanceMode: grain(kept.performanceMode),
+  tooltips: grain(kept.tooltips),
+  hoverOverlays: grain(kept.hoverOverlays),
   volume: grain(kept.volume),
   legend: grain(kept.legend),
   folded: grain(kept.folded),

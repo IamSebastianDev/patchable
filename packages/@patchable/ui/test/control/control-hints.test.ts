@@ -3,10 +3,11 @@ import { html, mount } from '@grainular/nord';
 import { createModel } from '@patchable/editor';
 import { manifests } from '@patchable/nodes';
 import { oscillator } from '@repository/fixtures';
-import { expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { controlView } from '../../src/control/control-view.js';
 import { designHost } from '../../src/control/design-host.js';
+import { hoverHints } from '../../src/shared/hover-hints.js';
 import '../../src/theme/theme.css';
 
 const controls = [
@@ -23,6 +24,8 @@ const controls = [
 ] as const;
 
 const shown = (element: Element) => element.matches(':popover-open') && element.checkVisibility();
+
+afterEach(() => hoverHints.tooltips.set(true));
 
 const setup = () => {
   const model = createModel({
@@ -88,4 +91,20 @@ test('opens a button hint when focused and dismisses it on blur', async () => {
   await expect.poll(() => shown(popover)).toBe(true);
   control.blur();
   await expect.poll(() => shown(popover)).toBe(false);
+});
+
+test('disables hints already open and keeps button presses working', async () => {
+  const { root, onDown, onUp } = setup();
+  const control = root.querySelector<HTMLElement>('[data-part="button"]')!;
+  const popover = control.querySelector<HTMLElement>('[popover]')!;
+  await userEvent.hover(control);
+  await expect.poll(() => shown(popover)).toBe(true);
+
+  hoverHints.tooltips.set(false);
+  expect(shown(popover)).toBe(false);
+  control.focus();
+  expect(shown(popover)).toBe(false);
+  await userEvent.click(control);
+  expect(onDown).toHaveBeenCalledOnce();
+  expect(onUp).toHaveBeenCalledOnce();
 });

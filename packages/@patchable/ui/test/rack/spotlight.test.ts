@@ -1,11 +1,39 @@
 import type { ModuleSpec } from '@patchable/spec';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { jackTooltip } from '../../src/jack/jack-tooltip.js';
+import { hoverHints } from '../../src/shared/hover-hints.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
 const over = (element: Element, type: string) =>
   element.dispatchEvent(new PointerEvent(type, { bubbles: type === 'pointermove' }));
+
+afterEach(() => hoverHints.overlays.set(true));
+
+test('turns off highlights while leaving signal inspection available', async () => {
+  const { jack, find, probes, cables } = mountRack();
+  cables.set([
+    { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'l' } },
+    { from: { module: 'vco', jack: 'out' }, to: { module: 'out', jack: 'r' } },
+  ]);
+  await expect.poll(() => jack('out', 'r')).toBeTruthy();
+  over(jack('out', 'r'), 'pointermove');
+  expect(probes.at(-1)).toBe('out.r');
+  await expect.poll(faded).toEqual(['true', 'false']);
+
+  hoverHints.overlays.set(false);
+  await expect.poll(faded).toEqual(['false', 'false']);
+  expect(probes.at(-1)).toBe('out.r');
+  over(jack('out', 'l'), 'pointermove');
+  expect(probes.at(-1)).toBe('out.l');
+  over(find('[data-entry="out"]'), 'pointerenter');
+  expect(find('[data-slot="vco"]').dataset['dimmed']).toBe('false');
+
+  hoverHints.overlays.set(true);
+  over(jack('out', 'r'), 'pointermove');
+  await expect.poll(faded).toEqual(['true', 'false']);
+  expect(probes.at(-1)).toBe('out.r');
+});
 
 /** Whether each cable that is in the case steps back. */
 const faded = () =>

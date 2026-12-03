@@ -1,4 +1,5 @@
 import { mounted } from '@grainular/nord';
+import { hoverHints } from './hover-hints.js';
 import './floating.css';
 
 /** Wait for the pointer to settle before opening a hint. */
@@ -12,6 +13,7 @@ export const floating = mounted<HTMLElement>((box) => {
   const lifetime = new AbortController();
   const { signal } = lifetime;
   const anchor = box.parentElement!;
+  const editable = Boolean(box.querySelector('input, select'));
   const name = `--floating-${crypto.randomUUID()}`;
   anchor.style.setProperty('anchor-name', name);
   box.style.setProperty('position-anchor', name);
@@ -23,6 +25,11 @@ export const floating = mounted<HTMLElement>((box) => {
   const show = () => {
     clearTimeout(entering);
     clearTimeout(leaving);
+    if (
+      !hoverHints.tooltips() &&
+      !(editable && anchor.matches(':focus-visible, :has(:focus-visible)'))
+    )
+      return;
     if (box.isConnected && !box.matches(':popover-open')) box.showPopover();
   };
   const hide = () => {
@@ -38,9 +45,9 @@ export const floating = mounted<HTMLElement>((box) => {
   anchor.addEventListener(
     'pointerenter',
     () => {
-      pointed = true;
+      pointed = hoverHints.tooltips();
       clearTimeout(leaving);
-      entering = setTimeout(show, HOVER_DELAY);
+      if (hoverHints.tooltips()) entering = setTimeout(show, HOVER_DELAY);
     },
     { signal },
   );
@@ -56,7 +63,17 @@ export const floating = mounted<HTMLElement>((box) => {
   anchor.addEventListener('focusout', leave, { signal });
   anchor.addEventListener('keydown', show, { signal });
 
+  // A changed setting also dismisses a hint that is already open or waiting.
+  const stop = hoverHints.tooltips.subscribe((shown) => {
+    if (shown) return;
+
+    pointed = false;
+    clearTimeout(entering);
+    if (!editable || !box.contains(document.activeElement)) hide();
+  });
+
   return () => {
+    stop();
     clearTimeout(entering);
     clearTimeout(leaving);
     hide();

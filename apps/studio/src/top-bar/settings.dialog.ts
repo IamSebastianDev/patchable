@@ -1,3 +1,4 @@
+import type { WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { checkedWhen, confirmDialog, createDialog, openDialog } from '@patchable/ui';
 import '@patchable/ui/tool.css';
@@ -19,12 +20,16 @@ const reset = async () => {
   if (sure) await resetData();
 };
 
+/** Each checkbox writes only the preference it represents. */
+const check =
+  (setting: WritableGrain<boolean>) =>
+  ({ target }: Event) => {
+    if (target instanceof HTMLInputElement) setting.set(target.checked);
+  };
+
 /** How hard the app works, and what it keeps. */
 export const settingsDialog = createDialog<undefined, true>(() => {
-  const { performanceMode } = preferences;
-  const check = ({ target }: Event) => {
-    if (target instanceof HTMLInputElement) performanceMode.set(target.checked);
-  };
+  const { performanceMode, tooltips, hoverOverlays } = preferences;
   return html`
     <div class="grid gap-4">
       <label class="flex cursor-pointer items-center gap-2 text-xs">
@@ -33,13 +38,40 @@ export const settingsDialog = createDialog<undefined, true>(() => {
           type="checkbox"
           data-part="performance-mode"
           ${checkedWhen(performanceMode)}
-          ${on('change', check)}
+          ${on('change', check(performanceMode))}
         />
         Performance mode
       </label>
       <span class="text-muted text-xs">
         For large racks: lights that only follow a signal stay dark, and animations are off. The
         sound stays the same.
+      </span>
+      <label class="flex cursor-pointer items-center gap-2 text-xs">
+        <input
+          class="accent-accent size-4 cursor-pointer"
+          type="checkbox"
+          data-part="tooltips"
+          ${checkedWhen(tooltips)}
+          ${on('change', check(tooltips))}
+        />
+        Show tooltips
+      </label>
+      <span class="text-muted text-xs">
+        Button and knob text and values, and the signal inspector. Value editing stays available
+        with keyboard focus.
+      </span>
+      <label class="flex cursor-pointer items-center gap-2 text-xs">
+        <input
+          class="accent-accent size-4 cursor-pointer"
+          type="checkbox"
+          data-part="hover-overlays"
+          ${checkedWhen(hoverOverlays)}
+          ${on('change', check(hoverOverlays))}
+        />
+        Show hover overlays
+      </label>
+      <span class="text-muted text-xs">
+        Highlight related cables and modules under the pointer.
       </span>
       <span class="text-muted border-line border-t pt-4 text-xs">
         Everything is kept in this browser only.

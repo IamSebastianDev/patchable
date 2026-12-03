@@ -11,6 +11,10 @@ export const PreferencesSchema = v.object({
   night: v.optional(v.boolean(), false),
   /** Whether lights and motion that are only for show are left out. */
   performanceMode: v.optional(v.boolean(), false),
+  /** Whether control popovers and the signal inspector appear on hover. */
+  tooltips: v.optional(v.boolean(), true),
+  /** Whether pointing at the rack highlights related cables and modules. */
+  hoverOverlays: v.optional(v.boolean(), true),
   /** How loud the rack is, from 0 to 1. */
   volume: v.optional(v.number(), 1),
   /** Whether the shortcut legend is open. */

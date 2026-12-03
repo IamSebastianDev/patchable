@@ -1,10 +1,27 @@
-import { expect, test } from 'vitest';
+import { afterEach, expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { parseValue } from '../../src/shared/parse-value.js';
+import { hoverHints } from '../../src/shared/hover-hints.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
 const field = () => document.querySelector<HTMLInputElement>('[data-part="knob-value"]')!;
 const shown = () => field().closest('[popover]')!.matches(':popover-open');
+
+afterEach(() => hoverHints.tooltips.set(true));
+
+test('leaves hover hints off while allowing a value to be edited with keyboard focus', async () => {
+  hoverHints.tooltips.set(false);
+  const { dial, tune } = mountRack();
+  await userEvent.hover(dial());
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  expect(shown()).toBe(false);
+
+  dial().focus();
+  await expect.poll(shown).toBe(true);
+  await userEvent.fill(field(), '880');
+  await userEvent.keyboard('{Enter}');
+  expect(tune()).toBe(880);
+});
 
 test('floats the value by a knob only while it is pointed at or in use', async () => {
   const { dial } = mountRack();
