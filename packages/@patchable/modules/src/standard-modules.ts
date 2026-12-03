@@ -20,7 +20,6 @@ import { grundtonReverb } from './grundton/reverb/grundton-reverb.js';
 import { grundtonSampler } from './grundton/sampler/grundton-sampler.js';
 import { grundtonScope } from './grundton/scope/grundton-scope.js';
 import { grundtonSequencer } from './grundton/sequencer/grundton-sequencer.js';
-import { grundtonStereoMixer } from './grundton/stereo-mixer/grundton-stereo-mixer.js';
 import { ioCode } from './io-systems/code/io-code.js';
 import { ioMidi } from './io-systems/midi/io-midi.js';
 import { chimes } from './nada-instruments/chimes/chimes.js';
@@ -43,6 +42,7 @@ import { halos } from './organic-ambiance/halos/halos.js';
 import { march } from './organic-ambiance/march/march.js';
 import { split } from './organic-ambiance/split/split.js';
 import { swell } from './organic-ambiance/swell/swell.js';
+import { mixrX2 } from './rocket-to-the-moon/mixr-x-2/mixr-x-2.js';
 import { wednesdayRedux } from './rocket-to-the-moon/wednesday-redux/wednesday-redux.js';
 import { baaah } from './sheepy-tunes/baaah/baaah.js';
 import { baaamSnr } from './sheepy-tunes/baaam-snr/baaam-snr.js';
@@ -88,6 +88,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonEnvelope,
   grundtonAmp,
   grundtonMixer,
+  mixrX2,
   grundtonAttenuverter,
   grundtonLogic,
   grundtonComparator,
@@ -118,6 +119,5 @@ export const standardModules: readonly ModuleSpec[] = [
   oneUSlew,
   oneUOut,
   grundtonPower,
-  grundtonStereoMixer,
   ...grundtonBlanks,
 ];

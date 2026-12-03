@@ -1,6 +1,5 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { grundtonPanel } from '../grundton-panel.js';
 
 const channels = [
   [1, 15],
@@ -35,17 +34,17 @@ const level = {
   min: 0,
   max: 1,
   default: 0.5,
-  size: 140,
+  size: 130,
+  style: 'upright',
 } as const;
 
 const pan = {
   kind: 'knob',
-  min: 0,
+  min: -1,
   max: 1,
-  default: 0.5,
+  default: 0,
   size: 20,
-  cap: 'chalk',
-  style: 'cap',
+  cap: 'signal',
 } as const;
 
 const mute = {
@@ -58,9 +57,9 @@ const mute = {
 } as const;
 
 /** Four voltage-controlled channels spread across a stereo field. */
-export const grundtonStereoMixer: ModuleSpec = withParts(parts)({
-  id: 'Grundton:Stereo Mixer',
-  name: 'Stereo Mixer',
+export const mixrX2: ModuleSpec = withParts(parts)({
+  id: 'Rocket to the Moon:Mixr x 2',
+  name: 'Mixr x 2',
   manual: `## Getting started
 
 Patch up to four signals into the numbered inputs and take
@@ -68,6 +67,9 @@ Patch up to four signals into the numbered inputs and take
 
 Adjust each channel's fader to set its level and use the pan
 knobs to position signals in the stereo field.
+
+Press a channel's mute button to silence it. Press it again
+to restore its level and pan, even while CV is patched.
 
 ## Modulation
 
@@ -78,23 +80,21 @@ modulate its level.
 
 Use **Main** to adjust the overall stereo output without
 changing the balance between individual channels.`,
-  creator: 'Grundton',
+  creator: 'Rocket to the Moon',
   description: 'Four-channel stereo mixer with voltage-controlled levels and individual panning.',
   category: 'Utility',
-  tags: ['mixer', 'stereo'],
+  tags: ['mixer', 'stereo', 'pan', 'volume', 'mute'],
   hp: 8,
-  color: 'graphite',
-  finish: 'machined',
+  color: 'coal',
+  finish: 'moulded',
 
   controls: [
-    ...grundtonPanel({ hp: 8, title: 'Stereo Mixer' }),
-
     ...channels.flatMap(([channel, x]) => [
       {
         kind: 'label',
         id: `name${channel}`,
         x,
-        y: 62,
+        y: 29,
         text: String(channel),
         size: 6,
         color: 'chalk',
@@ -103,34 +103,33 @@ changing the balance between individual channels.`,
         kind: 'jack',
         id: `in${channel}`,
         x,
-        y: 82,
+        y: 49,
         dir: 'in',
       } as const,
       {
         ...level,
         id: `level${channel}`,
         x,
-        y: 158,
-        size: 110,
+        y: 133,
       },
       {
         kind: 'jack',
         id: `cv${channel}`,
         x,
-        y: 224,
+        y: 221,
         dir: 'in',
       } as const,
       {
         ...mute,
         id: `mute${channel}`,
         x,
-        y: 256,
+        y: 255,
       },
       {
         ...pan,
         id: `pan${channel}`,
         x,
-        y: 288,
+        y: 291,
       },
     ]),
 
@@ -190,6 +189,7 @@ changing the balance between individual channels.`,
       color: 'chalk',
       plate: true,
     },
+    { kind: 'label', id: 'label1', x: 60, y: 12, text: 'mixr x 2', style: 'deco' },
   ],
 
   nodes: [
@@ -199,6 +199,9 @@ changing the balance between individual channels.`,
         type: 'gain',
         params: { gain: 0 },
       },
+      // The button subtracts from unity after level and CV, silencing both.
+      { id: `invert_mute${channel}`, type: 'gain', params: { gain: -1 } },
+      { id: `mute_ch${channel}`, type: 'gain', params: { gain: 1 } },
       {
         id: `pan_ch${channel}`,
         type: 'pan',
@@ -222,7 +225,10 @@ changing the balance between individual channels.`,
       [`level${channel}`, `ch${channel}.gain`],
       [`cv${channel}`, `ch${channel}.gain`],
 
-      [`ch${channel}.out`, `pan_ch${channel}.in`],
+      [`mute${channel}`, `invert_mute${channel}.in`],
+      [`invert_mute${channel}.out`, `mute_ch${channel}.gain`],
+      [`ch${channel}.out`, `mute_ch${channel}.in`],
+      [`mute_ch${channel}.out`, `pan_ch${channel}.in`],
       [`pan${channel}`, `pan_ch${channel}.pan`],
 
       [`pan_ch${channel}.left`, 'sum_left.in'],
@@ -234,8 +240,5 @@ changing the balance between individual channels.`,
 
     ['sum_left.out', 'left'],
     ['sum_right.out', 'right'],
-
-    ['sum_left.out', 'lamp_left'],
-    ['sum_right.out', 'lamp_right'],
   ],
 });
