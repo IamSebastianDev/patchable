@@ -164,7 +164,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
           .$empty(
             () =>
               html`<p class="text-muted py-3 text-xs">
-                ${search() || favorites() ? 'No matching patches.' : community ? 'No community patches published yet.' : 'No local patches yet.'}
+                ${derived(combined([search, favorites]), ([query, starred]) => (query || starred ? 'No matching patches.' : community ? 'No community patches published yet.' : 'No local patches yet.'))}
               </p>`,
           )}
       </section>

@@ -18,7 +18,9 @@ export const patchModules = ({ rack, names, here, published, origin }: Options) 
     const identity = names[source] ?? source;
     const exact = here.find((module) => module.source === source);
     const matches = here.filter(({ spec }) => spec.id === identity);
-    const spec = exact?.spec ?? (matches.length === 1 ? matches[0]?.spec : undefined);
+    const spec =
+      exact?.spec ??
+      (!source.startsWith('builtin:') && matches.length === 1 ? matches[0]?.spec : undefined);
     const offered = published.find(({ id }) => id === identity);
 
     return {

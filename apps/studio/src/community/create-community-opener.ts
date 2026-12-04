@@ -1,12 +1,12 @@
 import type { createPatches } from '../storage/create-patches.js';
 import { readPatchFile } from '../storage/patch-file.js';
 
+type Sounds = NonNullable<ReturnType<typeof readPatchFile>>['sounds'];
+
 type Options = {
   readonly patches: ReturnType<typeof createPatches>;
   readonly origin: string;
-  readonly takeSounds: (
-    sounds: NonNullable<ReturnType<typeof readPatchFile>>['sounds'],
-  ) => Promise<unknown>;
+  readonly takeSounds: (sounds: Sounds) => Promise<unknown>;
 };
 
 /** Opening again uses the saved copy, including the listener's edits and name. */

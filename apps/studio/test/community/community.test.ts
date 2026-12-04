@@ -107,3 +107,15 @@ test('module availability updates from the local library without fetching', () =
     patchModules({ ...options, here: [{ source: 'local-id', spec: grundtonOscillator }] })[0]?.spec,
   ).toBe(grundtonOscillator);
 });
+
+test('a legacy built-in reference stays missing when the patch resolver cannot open it', () => {
+  const source = 'builtin:old-name';
+  const modules = patchModules({
+    rack: { ...rack, modules: [{ id: 'one', source, values: {} }] },
+    names: { [source]: grundtonOscillator.id },
+    here: [{ source: 'builtin:Grundton:Oscillator', spec: grundtonOscillator }],
+    published: catalog.modules,
+    origin: 'https://patchable.cv',
+  });
+  expect(modules[0]?.spec).toBeUndefined();
+});

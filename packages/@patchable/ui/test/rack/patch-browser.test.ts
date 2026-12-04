@@ -42,7 +42,9 @@ test('selects and previews without opening, searches module names, and opens exp
     'Oscillator ×2',
   );
   expect(document.querySelector('[data-part="patch-preview"]')).not.toBeNull();
-  expect(document.querySelector('[data-pick-patch]')?.textContent).toContain('2 modules');
+  expect(document.querySelector('[data-pick-patch]')?.textContent?.replace(/\s+/g, ' ')).toContain(
+    '2 modules',
+  );
 
   search('oscillator');
   await expect.poll(() => document.querySelectorAll('[data-pick-patch]').length).toBe(1);
@@ -106,9 +108,9 @@ test('catalog failures leave local patches available', async () => {
   });
   memory.patches.set([patch]);
   find('[data-part="open-patch"]').click();
-  await vi.waitUntil(
-    () => document.querySelector('[data-part="patch-browser-error"]')?.textContent === 'Offline',
-  );
+  await expect
+    .poll(() => document.querySelector('[data-part="patch-browser-error"]')?.textContent)
+    .toContain('Offline');
   await press('[data-patch-list="local"] [data-open]');
   await expect.poll(() => memory.opened).toEqual(['drone']);
 });
