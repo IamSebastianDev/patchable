@@ -1,5 +1,19 @@
 # @patchable/studio
 
+## 0.6.0
+
+### Minor Changes
+
+- 79d2f97: Replace Grundton Stereo Mixer with Rocket to the Moon's Mixr x 2, using its new panel and working channel mute buttons. Panning now reaches both sides with a centered default. Replace saved references to Grundton:Stereo Mixer with Rocket to the Moon:Mixr x 2.
+- cd1260d: Add separate settings to disable tooltips and hover overlays, remembered in this browser.
+- da83b8a: Control rack power with media play/pause, play, pause and stop keys while Patchable has focus.
+- 098e8bc: Browse local and community patches in searchable tables with favorites, module dependencies and explicit module downloads. Opening a community patch keeps a local copy. Missing modules can be explicitly added to the browser library without connecting a folder.
+- 530d45d: Add Organic Ambiance's gilt Blank 2Hp panel to fill a 2 HP gap in the rack.
+
+### Patch Changes
+
+- bda7d8a: Shrink the rack sidebar on small screens when all groups in its visible section are collapsed, returning the space to the canvas.
+
 ## 0.5.0
 
 ### Minor Changes
