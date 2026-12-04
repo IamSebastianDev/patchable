@@ -1,5 +1,13 @@
 # @patchable/site
 
+## 0.6.0
+
+### Minor Changes
+
+- 79d2f97: Replace Grundton Stereo Mixer with Rocket to the Moon's Mixr x 2, using its new panel and working channel mute buttons. Panning now reaches both sides with a centered default. Replace saved references to Grundton:Stereo Mixer with Rocket to the Moon:Mixr x 2.
+- 098e8bc: Browse local and community patches in searchable tables with favorites, module dependencies and explicit module downloads. Opening a community patch keeps a local copy. Missing modules can be explicitly added to the browser library without connecting a folder.
+- 530d45d: Add Organic Ambiance's gilt Blank 2Hp panel to fill a 2 HP gap in the rack.
+
 ## 0.5.0
 
 ### Minor Changes
