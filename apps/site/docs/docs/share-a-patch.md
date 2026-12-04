@@ -33,5 +33,12 @@ Credit any sounds you include and make sure you have permission to redistribute 
 The build checks the file format and module dependencies. After review, merge,
 and deployment, the file is available at
 `https://patchable.cv/downloads/patches/<patch-name>.patch.json`.
-A dedicated Patches section is planned separately. [Patches and
+It also appears under **Community** in the Studio's **Open a patch** browser.
+Opening it keeps a local copy; opening it again uses that copy, including your
+edits. Readers can inspect its modules before opening and explicitly add any
+missing published modules to their browser library. A patch never downloads its
+module definitions automatically.
+
+Optional `creator`, `description` and `tags` fields in the exported JSON provide
+more detail and can be searched. A patch works without them. [Patches and
 storage](/docs/framework/patches) says more about what a patch holds.

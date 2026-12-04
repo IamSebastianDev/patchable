@@ -24,6 +24,17 @@ Use [Share a patch](/docs/share-a-patch) for the steps.
 
 ## Your library
 
+**Open a patch** has Local and Community tabs. Search by patch name, optional
+description or tags, or the modules a patch uses. Pick a table row to inspect its
+module dependencies without replacing the current rack. **Open** loads
+the patch; any unsaved rack changes are handled first.
+
+Favorites are kept in this browser. Your own patches can be renamed and deleted.
+Opening a community patch saves a local copy and reuses it on later opens. Required
+modules that are not available locally are marked. Where a published definition is
+available, its download button adds it to your browser's module library. Module
+downloads are always explicit; no folder connection is needed.
+
 The Studio keeps modules, patches and preferences in your browser's IndexedDB.
 Modules and patches are saved when you say; the rack you're working on and the
 open module are kept as they change. Nothing leaves your machine. Clearing the

@@ -9,10 +9,10 @@ type DialogBody<T, R> = (props: T, close: (value: R | null) => void) => Componen
 
 /** Makes a dialog out of its content. Everything around the content is shared. */
 export const createDialog =
-  <T, R>(body: DialogBody<T, R>) =>
+  <T, R>(body: DialogBody<T, R>, options: { readonly size?: 'wide' } = {}) =>
   ({ props, caption, close }: DialogController<T, R>) =>
     html`
-      <dialog ui-dialog ${connectDialog(() => close(null))}>
+      <dialog ui-dialog data-size="${options.size ?? 'small'}" ${connectDialog(() => close(null))}>
         <header>
           <h2>${caption}</h2>
           <button

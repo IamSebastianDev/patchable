@@ -1,0 +1,69 @@
+{
+  "patchable": "patch",
+  "version": 3,
+  "name": "Community Test Tone",
+  "creator": "Patchable",
+  "description": "A quiet 220 Hz sine tone for testing community patch loading. Open the patch and switch the rack on. Adjust Frequency on Oscillator and Volume on Out.",
+  "tags": ["test", "sine", "beginner"],
+  "rack": {
+    "screws": "knurled",
+    "size": {
+      "hp": 22,
+      "rows": 1
+    },
+    "autowire": true,
+    "modules": [
+      {
+        "id": "power",
+        "source": "builtin:Grundton:Power",
+        "values": {},
+        "at": {
+          "row": 0,
+          "x": 0
+        }
+      },
+      {
+        "id": "oscillator",
+        "source": "builtin:Grundton:Oscillator",
+        "values": {
+          "freq": 220,
+          "tune": 0,
+          "fm": 0
+        },
+        "at": {
+          "row": 0,
+          "x": 6
+        }
+      },
+      {
+        "id": "output",
+        "source": "builtin:Grundton:Out",
+        "values": {
+          "volume": 0.1,
+          "pan": 0
+        },
+        "at": {
+          "row": 0,
+          "x": 16
+        }
+      }
+    ],
+    "cables": [
+      {
+        "from": {
+          "module": "oscillator",
+          "jack": "sine"
+        },
+        "to": {
+          "module": "output",
+          "jack": "in_l"
+        }
+      }
+    ]
+  },
+  "modules": {
+    "builtin:Grundton:Power": "Grundton:Power",
+    "builtin:Grundton:Oscillator": "Grundton:Oscillator",
+    "builtin:Grundton:Out": "Grundton:Out"
+  }
+}

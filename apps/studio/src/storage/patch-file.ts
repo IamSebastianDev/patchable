@@ -7,6 +7,9 @@ type Written = {
   readonly rack: KeptRack;
   readonly modules: Readonly<Record<string, string>>;
   readonly sounds?: Readonly<Record<string, SoundText>>;
+  readonly creator?: string | undefined;
+  readonly description?: string | undefined;
+  readonly tags?: string[] | undefined;
 };
 
 /** A file name that any system takes, made from the name of the patch. */
@@ -16,11 +19,11 @@ const slug = (name: string) =>
     .replaceAll(/[^a-z0-9]+/g, '-')
     .replaceAll(/^-|-$/g, '') || 'patch';
 
-export const patchFile = ({ name, rack, modules, sounds = {} }: Written) => {
+export const patchFile = ({ sounds = {}, ...patch }: Written) => {
   const carried = Object.keys(sounds).length > 0 ? { sounds } : {};
-  const file = { patchable: 'patch', version: 3, name, rack, modules, ...carried };
+  const file = { patchable: 'patch', version: 3, ...patch, ...carried };
 
-  return { name: `${slug(name)}.patch.json`, text: `${JSON.stringify(file, null, 2)}\n` };
+  return { name: `${slug(patch.name)}.patch.json`, text: `${JSON.stringify(file, null, 2)}\n` };
 };
 
 const parse = (text: string) => {
@@ -39,7 +42,5 @@ export const readPatchFile = (text: string) => {
   const read = parse(text);
   if (!read?.success) return undefined;
 
-  const { rack, modules, sounds = {} } = read.output;
-
-  return { rack, modules, sounds };
+  return { ...read.output, sounds: read.output.sounds ?? {} };
 };

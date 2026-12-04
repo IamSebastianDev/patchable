@@ -1,0 +1,107 @@
+@reference '../theme/theme.css';
+
+.patch-browser {
+  @apply grid gap-3;
+}
+
+.patch-browser-content {
+  @apply flex min-h-0 min-w-0 flex-wrap items-stretch gap-4;
+}
+
+.patch-browser-lists {
+  @apply grid min-h-0 min-w-0 flex-1 basis-96 content-start gap-4 overflow-y-auto;
+  max-height: 65dvh;
+}
+
+.patch-browser-table-scroll {
+  @apply min-w-0 overflow-x-auto;
+}
+
+.patch-browser-tabs {
+  @apply border-line flex gap-1 border-b;
+
+  & button {
+    @apply text-muted hover:text-panel-ink cursor-pointer border-b-2 border-transparent px-4 py-2 text-xs;
+  }
+
+  & button[data-active='true'] {
+    @apply border-accent text-panel-ink;
+  }
+}
+
+.patch-browser-table {
+  @apply w-full table-fixed border-collapse text-left text-xs;
+
+  & th {
+    @apply text-muted border-line border-b px-4 py-3 font-normal;
+  }
+
+  & th:last-child {
+    @apply text-right;
+  }
+
+  & th button {
+    @apply hover:text-panel-ink cursor-pointer;
+  }
+
+  & th:nth-child(2) {
+    @apply text-right;
+  }
+
+  & td {
+    @apply border-line border-b px-4 py-3;
+  }
+}
+
+.patch-browser-item {
+  @apply hover:bg-button;
+
+  &[data-selected='true'] {
+    @apply bg-button;
+  }
+
+  & [data-favorite][data-shown='true'] {
+    @apply text-accent;
+  }
+}
+
+.patch-browser-name {
+  @apply wrap-break-word;
+}
+
+.patch-browser-module-column {
+  @apply w-20;
+}
+
+.patch-browser-action-column {
+  @apply w-44;
+}
+
+.patch-browser-count {
+  @apply text-muted text-right tabular-nums;
+}
+
+.patch-browser-actions {
+  @apply flex items-center justify-end gap-1;
+
+  & .tool {
+    @apply p-1.5;
+  }
+}
+
+.patch-browser-choice {
+  @apply text-panel-ink w-full cursor-pointer py-1 text-left;
+}
+
+.patch-browser-details {
+  @apply border-line min-h-0 min-w-0 max-w-sm flex-auto basis-80 overflow-y-auto border-l pl-4;
+  max-height: 65dvh;
+}
+
+.patch-modules {
+  @apply grid min-w-0 gap-4 wrap-anywhere;
+}
+
+.patch-module-row {
+  @apply border-line flex min-w-0 items-start gap-3 border-b py-2;
+}

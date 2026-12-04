@@ -8,7 +8,11 @@ html:has(dialog[ui-dialog]) {
 dialog[ui-dialog] {
   @apply bg-surface text-panel-ink border-line font-rack m-auto w-full max-w-sm rounded-lg border p-0;
 
-  & header {
+  &[data-size='wide'] {
+    @apply max-w-6xl;
+  }
+
+  & > header {
     @apply border-line flex items-center justify-between gap-4 border-b px-4 py-3;
 
     & h2 {

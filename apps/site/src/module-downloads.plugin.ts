@@ -2,10 +2,12 @@ import type { Plugin } from 'vite';
 import { guideModules } from './guides/guide-modules';
 import { readModules } from './read-modules';
 import { readCommunityPatches } from './read-community-patches';
+import { patchCatalog } from './patch-catalog';
 
 /** Serve the workshop files in development and emit the same files in the static build. */
 export const moduleDownloads = () => {
   const files = new Map<string, string>([
+    ['downloads/patches/index.json', JSON.stringify(patchCatalog())],
     ...readModules().map(({ file }) => [`downloads/${file.name}`, file.text] as const),
     ...guideModules.map(({ name, text }) => [`downloads/guides/${name}`, text] as const),
     ...readCommunityPatches().map(({ name, text }) => [`downloads/patches/${name}`, text] as const),
