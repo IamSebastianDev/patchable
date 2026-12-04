@@ -54,6 +54,29 @@ test('shows the actual panels and useful descriptions', async () => {
   expect(document.activeElement).toBe(input('search'));
 });
 
+test('switches between the current tiles and larger panels without resetting filters', async () => {
+  await asked();
+  const tile = results().querySelector('[data-pick="Oscillator"]')!.closest('.catalog-card')!;
+  const size = (value: string) =>
+    dialog()!.querySelector<HTMLInputElement>(`[data-tile-size="${value}"]`)!;
+  const panel = tile.querySelector<HTMLElement>('.catalog-preview')!;
+  const before = panel.getBoundingClientRect().height;
+  expect(size('small').checked).toBe(true);
+
+  size('large').click();
+  expect(size('large').checked).toBe(true);
+  expect(panel.getBoundingClientRect().height).toBeGreaterThan(before);
+  expect(tile.querySelector('.catalog-preview')).toBe(panel);
+  search('oscillator');
+  await expect.poll(() => names()).toContain('Oscillator');
+  expect(size('large').checked).toBe(true);
+  dialog()!.querySelector<HTMLButtonElement>('.catalog-clear')!.click();
+  expect(size('large').checked).toBe(true);
+
+  size('small').click();
+  expect(panel.getBoundingClientRect().height).toBeCloseTo(before);
+});
+
 test('browses alphabetically, by category, or among saved modules', async () => {
   const workshop = mountWorkshop();
   workshop.library.set([

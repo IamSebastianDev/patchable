@@ -2,10 +2,9 @@ import { readData } from '@grainular/aurora';
 import { context } from '@grainular/aurora/runtime';
 import { html } from '@grainular/nord';
 import { DEFAULT_HP, ModuleSpecSchema } from '@patchable/spec';
-import { describeModule, Markdown, ModulePreview } from '@patchable/ui';
+import { describeModule, Markdown, ModulePreview, noFilters } from '@patchable/ui';
 import * as v from 'valibot';
 import { filterSearch } from '../catalog/filter-search';
-import { noFilters } from '../catalog/module-filter-values';
 import { studioUrl } from '../studio-url';
 
 /** One module: its front, what it takes and gives, and the file to take away. */

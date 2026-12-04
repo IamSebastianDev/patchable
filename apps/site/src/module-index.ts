@@ -1,4 +1,5 @@
 import { moduleHeights } from '@patchable/spec';
+import { moduleFilterItem } from '@patchable/ui';
 import * as v from 'valibot';
 import type { readModules } from './read-modules';
 
@@ -13,6 +14,7 @@ export const ModuleIndexSchema = v.object({
       category: v.string(),
       creator: v.pipe(v.string(), v.minLength(1)),
       height: v.picklist(moduleHeights),
+      hp: v.number(),
       searchable: v.string(),
     }),
   ),
@@ -23,20 +25,6 @@ export const moduleIndex = (modules: ReturnType<typeof readModules>) => {
   const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
   return modules
-    .map(({ slug, spec }) => {
-      const { name, label, description, creator, tags = [], height = '3u' } = spec;
-      const category = spec.category || 'Uncategorized';
-
-      return {
-        slug,
-        name,
-        category,
-        creator,
-        height,
-        searchable: [name, label, description, creator, category, height, ...tags]
-          .join(' ')
-          .toLowerCase(),
-      };
-    })
+    .map(({ slug, spec }) => ({ slug, ...moduleFilterItem(spec) }))
     .toSorted((a, b) => collator.compare(a.name, b.name));
 };

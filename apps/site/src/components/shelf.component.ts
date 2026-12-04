@@ -4,7 +4,6 @@ import { html } from '@grainular/nord';
 import { DEFAULT_HP, ModuleSpecSchema } from '@patchable/spec';
 import { ModulePreview } from '@patchable/ui';
 import * as v from 'valibot';
-import { countLabel } from '../catalog/count-label';
 
 const Shelved = v.array(v.object({ slug: v.string(), spec: ModuleSpecSchema }));
 
@@ -15,12 +14,6 @@ export default () => {
 
   return html`
     <section class="site-module-shelf">
-      <p class="site-module-shelf-heading">
-        <output class="site-module-count"
-          ><span>${countLabel(modules.length, modules.length)}</span></output
-        >
-        in the catalog
-      </p>
       <p class="site-module-empty">
         No modules match your filters.
         <button type="reset" form="module-filters">Clear filters</button>

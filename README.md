@@ -54,6 +54,13 @@ Modules are grouped by who made them. [Giving a creator an identity](docs/creato
 says what goes into a line of its own. [Designing a module](docs/module-design.md) is the
 short guide to building one.
 
+Studio and the website share catalog search and a **Filters** popover for creator,
+category, height and width. Drag either end of **Width (HP)** to choose a range,
+or use the arrow keys while a handle is focused. **Clear filters** restores the
+whole catalog.
+The tile-size selector switches between the current small tiles and larger tiles
+with bigger panel previews, independently of the filters.
+
 **Open a patch** browses local and community patches in compact tables, with search,
 favorites and module counts. Community patches are published as
 static files by the site build. Opening one saves a local copy; opening it again

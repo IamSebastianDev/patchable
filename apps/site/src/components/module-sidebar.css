@@ -107,139 +107,32 @@
   padding: 1rem;
   border-block-end: 1px solid var(--aurora-border-subtle);
 
-  & .site-module-sidebar-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 0.75rem;
-
-    & a {
-      color: var(--aurora-text);
-      font-size: 0.9rem;
-      font-weight: 650;
-      text-decoration: none;
-
-      &:is([data-current='true'], :hover, :focus-visible) {
-        color: var(--aurora-accent-text);
-      }
-    }
-
-    & output {
-      color: var(--aurora-text-muted);
-      font: 0.72rem var(--aurora-font-mono);
-    }
-  }
-
-  & .site-module-search {
-    position: relative;
-    color: var(--aurora-text-muted);
-
-    &::before,
-    &::after {
-      position: absolute;
-      content: '';
-      pointer-events: none;
-    }
-
-    &::before {
-      inset-block-start: calc(50% - 0.42rem);
-      inset-inline-start: 0.75rem;
-      inline-size: 0.67rem;
-      aspect-ratio: 1;
-      border: 1.5px solid currentColor;
-      border-radius: 50%;
-    }
-
-    &::after {
-      inset-block-start: calc(50% + 0.12rem);
-      inset-inline-start: 1.26rem;
-      inline-size: 0.36rem;
-      block-size: 1.5px;
-      border-radius: 999px;
-      background: currentColor;
-      rotate: 45deg;
-    }
-  }
-
-  /* The studio's select, as tall as the search field above it. */
-  & select.select {
-    min-block-size: 2.5rem;
-  }
-
-  & input[type='search'] {
-    inline-size: 100%;
-    min-block-size: 2.5rem;
-    padding-inline: 0.65rem;
-    padding-inline-start: 2.15rem;
-    border: 1px solid var(--aurora-border);
-    border-radius: 0.5rem;
-    color: var(--aurora-text);
-    background: var(--aurora-background);
-    font-size: 0.85rem;
-  }
-
-  & fieldset {
-    display: flex;
-    flex-wrap: wrap;
+  & .module-filter-search-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'search search' 'filters size';
     align-items: center;
-    gap: 0.32rem;
-    min-inline-size: 0;
-
-    & label {
-      cursor: pointer;
-      padding: 0.2rem 0.55rem;
-      border: 1px solid var(--aurora-border);
-      border-radius: 0.38rem;
-      color: var(--aurora-text-muted);
-      font-size: 0.73rem;
-
-      &:hover {
-        color: var(--aurora-text);
-        background: var(--aurora-overlay);
-      }
-
-      &:has(:checked) {
-        border-color: color-mix(in srgb, var(--aurora-accent) 58%, var(--aurora-border));
-        color: var(--aurora-accent-text);
-        background: color-mix(in srgb, var(--aurora-accent) 12%, transparent);
-      }
-    }
   }
 
-  & .site-module-format-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.35rem;
-
-    & label {
-      font-family: var(--aurora-font-mono);
-    }
+  & .module-filters {
+    display: contents;
   }
-
-  & :is(input[type='search']:focus-visible, fieldset label:has(:focus-visible)) {
-    outline: 2px solid var(--aurora-accent);
-    outline-offset: 1px;
+  & .module-filter-search {
+    grid-area: search;
+  }
+  & .module-filter-toggle {
+    grid-area: filters;
+    justify-content: center;
+  }
+  & .catalog-tile-size {
+    grid-area: size;
   }
 }
 
-:is(.site-module-filters, .site-module-empty) button {
-  padding-inline: 0.25rem;
+.site-module-empty button {
   cursor: pointer;
   color: var(--aurora-accent-text);
-  font-size: 0.75rem;
-
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--aurora-accent);
-    outline-offset: 1px;
-  }
+  text-decoration: underline;
 }
 
 /* Shown by the filter rules once nothing matches. */
