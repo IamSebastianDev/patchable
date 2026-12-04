@@ -100,7 +100,7 @@ test('captures persistent controls, filters by module and supports recall, renam
   await expect.poll(() => find('[data-part="patch-name"]')).toBeTruthy();
   document.querySelector<HTMLInputElement>('[data-part="patch-name"]')!.value = 'Bass';
   find('[data-answer="save"]').click();
-  await expect.poll(() => find('[data-recall="preset-1"]')?.textContent).toBe('Bass');
+  await expect.poll(() => find('[data-recall="preset-1"]')?.textContent.trim()).toBe('Bass');
   find('[data-delete="preset-1"]').click();
   await expect.poll(() => find('[data-answer="confirm"]')).toBeTruthy();
   find('[data-answer="confirm"]').click();
