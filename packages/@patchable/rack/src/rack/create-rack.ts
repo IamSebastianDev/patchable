@@ -29,6 +29,7 @@ import { startEngine } from '../engine/start-engine.js';
 import type { PatchModule, RackPatch } from '../patch/rack-patch.js';
 import { createRackModule, type RackModule } from './create-rack-module.js';
 import { createValues } from './create-values.js';
+import { recallValues } from '../preset/recall-values.js';
 import { moduleDraw } from '../power/module-draw.js';
 import { plugHeader } from '../power/plug-header.js';
 import { plugIn } from '../power/plug-in.js';
@@ -399,6 +400,19 @@ export const createRack = (options: Options) => {
 
   const unpatch = () => cables.set([]);
 
+  /** Recalls panel settings in place, keeping cables and running audio intact. */
+  const recallPreset = (id: string, kept: Readonly<Record<string, number>>) => {
+    const module = modules().find((other) => other.id === id);
+    if (!module) return;
+
+    const { spec, values } = module;
+    history.act(() =>
+      Object.entries(recallValues({ spec, kept })).forEach(([name, value]) =>
+        values[name]?.set(value),
+      ),
+    );
+  };
+
   /** Swaps everything for another rack. */
   const replace = (next: RackPatch) => {
     const state = opened(next, options.samples);
@@ -528,6 +542,7 @@ export const createRack = (options: Options) => {
     replace,
     duplicate,
     reset,
+    recallPreset,
     unpatch,
     undo: history.undo,
     redo: history.redo,

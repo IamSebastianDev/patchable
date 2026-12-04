@@ -33,6 +33,8 @@ import { RackSidebar, type SidebarSection } from './rack-sidebar.component.js';
 import type { EditedRack } from './edited-rack.js';
 import type { ModuleChoice } from './module-choice.js';
 import type { PatchFiles } from './patch-files.js';
+import type { ModulePresets } from './presets/module-presets.js';
+import { presetOpener } from './presets/preset-opener.js';
 import '../workshop/workshop.component.css';
 import './night.css';
 
@@ -41,6 +43,7 @@ type RackProps = {
   /** What can be added to it. */
   readonly choices: Grain<readonly ModuleChoice[]>;
   readonly files: PatchFiles;
+  readonly presets?: ModulePresets;
   /** Takes a module to the workshop. */
   readonly onEdit: (module: string) => void;
 };
@@ -49,7 +52,7 @@ type RackProps = {
  * The rack: the case on a canvas, and what is set up about it beside it. It only
  * shows state and reports what the user does; it knows nothing about audio.
  */
-export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
+export const Rack = ({ rack, choices, files, presets, onEdit }: RackProps) => {
   const { modules, cables, size, screws, caseStyle } = rack;
   const camera = createCamera();
   // What the sidebar shows.
@@ -216,9 +219,11 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
   };
 
   const menu = grain<Menu | undefined>(undefined);
+  const onPresets = presetOpener({ rack, presets });
   const openFor = menuFor({
     rack,
     onEdit,
+    onPresets,
     onReference: reference.set,
     onRowKind: (row) => void convertRow(row),
     behind: () => side() === 'back',
@@ -334,7 +339,7 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
       </div>
       ${CableProbe({ at: probing.cable, reading: rack.reading })}
       ${$each(referenced).$as(({ spec }) => QuickReference({ spec, onClose: () => reference.set(undefined) }))}
-      ${RackSidebar({ rack, files: loading, picked, focused, onFocus, onHover, shown })}
+      ${RackSidebar({ rack, files: loading, picked, focused, onFocus, onHover, shown, onPresets })}
       ${$contextMenu(menu)}
     </main>
   `;

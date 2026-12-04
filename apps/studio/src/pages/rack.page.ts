@@ -4,6 +4,7 @@ import { changed } from '../state/changed.js';
 import { choices } from '../state/choices.js';
 import { patchFiles as files } from '../state/patch-files.js';
 import { rack } from '../state/rack.js';
+import { presets } from '../state/presets.js';
 
 /** Says once what has changed under the rack since it was last looked at. */
 const announce = () => {
@@ -17,5 +18,11 @@ const announce = () => {
 export const RackPage = () => {
   queueMicrotask(announce);
 
-  return Rack({ rack, choices, files, onEdit: (id) => void editModule(id) });
+  return Rack({
+    rack,
+    choices,
+    files,
+    presets,
+    onEdit: (id) => void editModule(id),
+  });
 };

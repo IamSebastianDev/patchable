@@ -8,9 +8,10 @@ import type { RackModule } from '../../src/panel/rack-module.js';
 import { Rack } from '../../src/rack/rack.component.js';
 import { createModules } from './modules.js';
 import { memoryPatches } from './patch-files.js';
+import type { ModulePresets } from '../../src/rack/presets/module-presets.js';
 
 /** Mounts a rack into the page and gives tests handles on what they look at. */
-export const mountRack = (also: Partial<PatchFiles> = {}) => {
+export const mountRack = (also: Partial<PatchFiles> = {}, presets?: ModulePresets) => {
   const built = createModules();
   const modules = grain<readonly RackModule[]>(built);
   const choices = grain([{ source: 'spare', spec: oscillator, custom: false }]);
@@ -57,6 +58,7 @@ export const mountRack = (also: Partial<PatchFiles> = {}) => {
     () =>
       Rack({
         choices,
+        ...(presets && { presets }),
         files: { ...memory.files, ...also },
         onEdit: (id) => void asked.push(`edit ${id}`),
         rack: {
@@ -114,6 +116,7 @@ export const mountRack = (also: Partial<PatchFiles> = {}) => {
           ...history,
           duplicate: (id) => void asked.push(`duplicate ${id}`),
           reset: (id) => void asked.push(`reset ${id ?? 'all'}`),
+          recallPreset: (id) => void asked.push(`recall ${id}`),
           unpatch: () => void asked.push('unpatch'),
           autowire,
           setAutowire: (on) => autowire.set(on),

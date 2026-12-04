@@ -1,7 +1,7 @@
 import { combined, derived, flattened, type Grain } from '@grainular/grains';
 import { $each, html, on } from '@grainular/nord';
-import { needsPower, supplyIn, type Wiring } from '@patchable/spec';
-import { Box, Cable, Copy, RotateCcw, X, Zap } from 'lucide';
+import { needsPower, presetControls, supplyIn, type Wiring } from '@patchable/spec';
+import { Box, Cable, Copy, ListMusic, RotateCcw, X, Zap } from 'lucide';
 import type { RackModule } from '../panel/rack-module.js';
 import { Icon } from '../shared/icon.component.js';
 import type { EditedRack } from './edited-rack.js';
@@ -17,6 +17,7 @@ export type ModuleListProps = {
   readonly onFocus: (id: string, from: HTMLElement) => void;
   /** Which module's entry the pointer is on, or none. */
   readonly onHover: (id?: string) => void;
+  readonly onPresets?: ((id: string) => void) | undefined;
 };
 
 /** A supply, something fed by one, or something that needs no feeding. */
@@ -33,7 +34,7 @@ const inPlace = (modules: readonly RackModule[]) =>
   modules.toSorted((a, b) => a.at().row - b.at().row || a.at().x - b.at().x);
 
 /** Everything in the rack. A click picks a module out and brings it into view. */
-export const ModuleList = ({ rack, focused, onFocus, onHover }: ModuleListProps) => {
+export const ModuleList = ({ rack, focused, onFocus, onHover, onPresets }: ModuleListProps) => {
   const { modules, wired, remove, duplicate, reset, unpatch } = rack;
   // Follows where they are, so the order stays that of the case.
   const placed = flattened(
@@ -66,6 +67,21 @@ export const ModuleList = ({ rack, focused, onFocus, onHover }: ModuleListProps)
             ${derived(wired, (all) => (unfed(module, all) ? 'no power' : ''))}
           </span>
         </button>
+        ${
+          onPresets && presetControls(spec).length > 0
+            ? html`
+                <button
+                  type="button"
+                  class="tool px-1!"
+                  title="Presets for ${spec.name}"
+                  data-presets="${id}"
+                  ${on('click', () => onPresets(id))}
+                >
+                  ${Icon({ src: ListMusic, size: 16 })}
+                </button>
+              `
+            : ''
+        }
         <button
           type="button"
           class="tool px-1!"

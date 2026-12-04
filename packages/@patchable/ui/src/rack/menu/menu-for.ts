@@ -1,5 +1,12 @@
 import { derived } from '@grainular/grains';
-import { isSamePlug, needsPower, supplyIn, type Cable, type Place } from '@patchable/spec';
+import {
+  isSamePlug,
+  needsPower,
+  presetControls,
+  supplyIn,
+  type Cable,
+  type Place,
+} from '@patchable/spec';
 import type { RackModule } from '../../panel/rack-module.js';
 import type { EditedRack } from '../edited-rack.js';
 import type { Menu } from '../../menu/menu.js';
@@ -15,6 +22,7 @@ type Options = {
   readonly onEdit: (id: string) => void;
   readonly onShow: (id: string) => void;
   readonly onReference: (id: string) => void;
+  readonly onPresets?: ((id: string) => void) | undefined;
   readonly turnOver: () => void;
   readonly fitView: () => void;
   readonly resetView: () => void;
@@ -33,7 +41,7 @@ export type MenuTarget = {
 
 /** Binds the rack once, and answers each right click with the menu for it. */
 export const menuFor = (options: Options) => {
-  const { rack } = options;
+  const { rack, onPresets } = options;
 
   const cableMenu = (cable: Cable, { x, y }: MenuTarget): Menu => ({
     x,
@@ -60,6 +68,9 @@ export const menuFor = (options: Options) => {
         [
           { label: 'Duplicate', run: () => rack.duplicate(id) },
           { label: 'Reset knobs', run: () => rack.reset(id) },
+          ...(onPresets && presetControls(spec).length > 0
+            ? [{ label: 'Presets…', run: () => onPresets(id) }]
+            : []),
           { label: 'Quick Reference', run: () => options.onReference(id) },
           { label: 'Show in list', run: () => options.onShow(id) },
           { label: 'Open in workshop', run: () => options.onEdit(id) },
