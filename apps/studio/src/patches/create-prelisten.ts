@@ -3,10 +3,9 @@ import { createRack, type RackPatch } from '@patchable/rack';
 import type { MidiSource, SampleStore } from '@patchable/nodes/factories';
 
 type Preparing = { readonly id: string; readonly signal: AbortSignal };
+type Prepared = { readonly patch: RackPatch; readonly samples: SampleStore };
 type Options = {
-  readonly prepare: (
-    options: Preparing,
-  ) => Promise<{ readonly patch: RackPatch; readonly samples: SampleStore }>;
+  readonly prepare: (options: Preparing) => Promise<Prepared>;
   readonly openAudio: () => { readonly context: BaseAudioContext; readonly close: () => void };
   readonly volume: Grain<number>;
   readonly silence: () => () => void;
