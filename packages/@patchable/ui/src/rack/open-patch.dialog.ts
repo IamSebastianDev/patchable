@@ -1,5 +1,5 @@
 import { combined, derived, grain } from '@grainular/grains';
-import { $each, html, on } from '@grainular/nord';
+import { $each, $if, html, on } from '@grainular/nord';
 import { FolderOpen, Pencil, Star, Trash2 } from 'lucide';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { createDialog } from '../dialog/create-dialog.js';
@@ -139,30 +139,28 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             >
               ${Icon({ src: Star, size: 16 })}
             </button>
-            ${
-              !patch.fixed && !patch.community
-                ? html`
-                    <button
-                      type="button"
-                      class="tool"
-                      title="Rename ${patch.name}"
-                      data-rename="${patch.name}"
-                      ${on('click', () => void rename(patch))}
-                    >
-                      ${Icon({ src: Pencil, size: 16 })}
-                    </button>
-                    <button
-                      type="button"
-                      class="tool"
-                      title="Delete ${patch.name}"
-                      data-delete="${patch.name}"
-                      ${on('click', () => void remove(patch))}
-                    >
-                      ${Icon({ src: Trash2, size: 16 })}
-                    </button>
-                  `
-                : ''
-            }
+            ${$if(() => !patch.fixed && !patch.community).$then(
+              () => html`
+                <button
+                  type="button"
+                  class="tool"
+                  title="Rename ${patch.name}"
+                  data-rename="${patch.name}"
+                  ${on('click', () => void rename(patch))}
+                >
+                  ${Icon({ src: Pencil, size: 16 })}
+                </button>
+                <button
+                  type="button"
+                  class="tool"
+                  title="Delete ${patch.name}"
+                  data-delete="${patch.name}"
+                  ${on('click', () => void remove(patch))}
+                >
+                  ${Icon({ src: Trash2, size: 16 })}
+                </button>
+              `,
+            )}
             <button
               type="button"
               class="tool"

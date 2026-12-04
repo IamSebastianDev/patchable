@@ -1,4 +1,4 @@
-import { html, on } from '@grainular/nord';
+import { $if, html, on } from '@grainular/nord';
 import { Download } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import type { PatchModule } from './patch-module.js';
@@ -14,7 +14,7 @@ export const PatchModules = ({ modules, onDownload }: Options) => html`
     <h3 class="text-muted text-xs font-bold tracking-wider uppercase">Modules</h3>
     <ul class="grid gap-2">
       ${modules.map(
-        ({ name, count, spec, download }) => html`
+        ({ name, count, spec, download = '' }) => html`
           <li class="patch-module-row text-sm" data-missing="${!spec}">
             <div class="grid min-w-0 flex-1 gap-1">
               <span>${name}${count > 1 ? ` ×${count}` : ''}</span>
@@ -23,21 +23,19 @@ export const PatchModules = ({ modules, onDownload }: Options) => html`
                 >Download unavailable</span
               >
             </div>
-            ${
-              !spec && download
-                ? html`
-                    <button
-                      type="button"
-                      class="tool shrink-0 self-center"
-                      title="Add ${name} to library"
-                      data-download-module="${name}"
-                      ${on('click', () => onDownload(download))}
-                    >
-                      ${Icon({ src: Download, size: 16 })}
-                    </button>
-                  `
-                : ''
-            }
+            ${$if(() => !spec && !!download).$then(
+              () => html`
+                <button
+                  type="button"
+                  class="tool shrink-0 self-center"
+                  title="Add ${name} to library"
+                  data-download-module="${name}"
+                  ${on('click', () => onDownload(download))}
+                >
+                  ${Icon({ src: Download, size: 16 })}
+                </button>
+              `,
+            )}
           </li>
         `,
       )}
