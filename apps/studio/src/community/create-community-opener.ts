@@ -1,5 +1,6 @@
 import type { createPatches } from '../storage/create-patches.js';
-import { readPatchFile } from '../storage/patch-file.js';
+import type { readPatchFile } from '../storage/patch-file.js';
+import { readPublishedPatch } from './read-published-patch.js';
 
 type Sounds = NonNullable<ReturnType<typeof readPatchFile>>['sounds'];
 
@@ -18,12 +19,7 @@ export const createCommunityOpener =
     const copy = patches.patches().find((patch) => patch.source === source);
     if (copy) return copy.id;
 
-    const response = await fetch(new URL(`/downloads/patches/${file}`, origin), {
-      credentials: 'omit',
-    });
-    if (!response.ok) throw new Error('The community patch could not be downloaded.');
-    const read = readPatchFile(await response.text());
-    if (!read) throw new Error('The downloaded file is not a patch.');
+    const read = await readPublishedPatch({ file, origin });
     await takeSounds(read.sounds);
     const { name, rack, modules, creator, description, tags } = read;
 

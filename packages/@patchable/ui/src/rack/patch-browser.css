@@ -1,27 +1,51 @@
 @reference '../theme/theme.css';
 
 .patch-browser {
-  @apply grid gap-4;
+  @apply grid gap-3;
 }
 
 .patch-browser-content {
-  @apply flex flex-wrap gap-4;
+  @apply grid min-w-0 gap-4;
 }
 
 .patch-browser-lists {
-  @apply grid min-w-0 flex-1 basis-80 content-start gap-6 overflow-y-auto;
-  max-height: 65dvh;
+  @apply grid min-w-0 content-start gap-4 overflow-y-auto;
+  max-height: 50dvh;
 }
 
-.patch-browser-details {
-  @apply border-line min-w-0 flex-1 basis-80 border-t pt-4;
+.patch-browser-table-scroll {
+  @apply min-w-0 overflow-x-auto;
+}
+
+.patch-browser-table {
+  @apply w-full table-fixed border-collapse text-left text-xs;
+
+  & th {
+    @apply text-muted border-line border-b px-2 py-2 font-normal;
+  }
+
+  & th:last-child {
+    @apply text-right;
+  }
+
+  & th button {
+    @apply hover:text-panel-ink cursor-pointer;
+  }
+
+  & th:nth-child(2) {
+    @apply text-right;
+  }
+
+  & td {
+    @apply border-line border-b px-2 py-1;
+  }
 }
 
 .patch-browser-item {
-  @apply border-line flex flex-wrap items-center gap-1 rounded-md border p-1;
+  @apply hover:bg-button;
 
   &[data-selected='true'] {
-    @apply border-accent bg-button;
+    @apply bg-button;
   }
 
   & [data-favorite][data-shown='true'] {
@@ -29,26 +53,58 @@
   }
 }
 
+.patch-browser-name {
+  @apply wrap-break-word;
+}
+
+.patch-browser-module-column {
+  @apply w-20;
+}
+
+.patch-browser-action-column {
+  @apply w-44;
+}
+
+.patch-browser-count {
+  @apply text-muted text-right tabular-nums;
+}
+
+.patch-browser-actions {
+  @apply flex items-center justify-end gap-1;
+
+  & .tool {
+    @apply p-1.5;
+  }
+}
+
 .patch-browser-choice {
-  @apply hover:bg-button flex min-w-0 flex-1 basis-32 cursor-pointer flex-col items-start gap-1 rounded-sm p-2 text-left text-sm;
+  @apply text-panel-ink w-full cursor-pointer py-1 text-left;
+}
+
+.patch-browser-details {
+  @apply border-line min-w-0 border-t pt-3;
 }
 
 .patch-details {
-  @apply grid gap-4;
-}
+  @apply flex flex-wrap items-start gap-x-8 gap-y-3;
 
-.patch-preview {
-  @apply bg-textured overflow-x-auto rounded-md p-2;
-}
+  & > div {
+    @apply min-w-0 flex-auto basis-48;
+  }
 
-.patch-preview-row {
-  @apply border-line relative border;
-}
+  & > section {
+    @apply min-w-0 flex-1 basis-96;
+  }
 
-.patch-preview-panel {
-  @apply absolute top-0;
-}
+  & ul {
+    @apply flex flex-wrap gap-x-4 gap-y-2;
+  }
 
-.patch-preview-missing {
-  @apply border-line bg-surface text-muted grid content-center gap-4 border px-3 text-center text-lg;
+  & li {
+    @apply flex-1 basis-32;
+  }
+
+  & > button {
+    @apply order-last;
+  }
 }

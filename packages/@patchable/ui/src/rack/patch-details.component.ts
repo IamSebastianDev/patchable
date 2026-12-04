@@ -2,7 +2,6 @@ import { html, on } from '@grainular/nord';
 import { Download } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import type { SavedPatch } from './patch-files.js';
-import { PatchPreview } from './patch-preview.component.js';
 
 type Options = {
   readonly patch: SavedPatch;
@@ -13,7 +12,6 @@ type Options = {
 /** Inspecting a patch neither starts audio nor replaces what is being played. */
 export const PatchDetails = ({ patch, onOpen, onDownload }: Options) => html`
   <article class="patch-details" data-patch-details="${patch.id}">
-    ${patch.rack ? PatchPreview({ rack: patch.rack, modules: patch.modules ?? [] }) : ''}
     <div class="grid gap-2">
       <h3 class="text-base font-bold">${patch.name}</h3>
       <p class="text-muted text-xs" hidden="${!patch.creator}">${patch.creator ?? ''}</p>

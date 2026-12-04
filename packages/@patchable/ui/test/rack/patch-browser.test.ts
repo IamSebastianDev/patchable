@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { oscillator } from '@repository/fixtures';
+import { grain } from '@grainular/grains';
 import type { SavedPatch } from '../../src/rack/patch-files.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
@@ -32,7 +33,7 @@ afterEach(async () => {
   await vi.waitUntil(() => !document.querySelector('dialog'));
 });
 
-test('selects and previews without opening, searches module names, and opens explicitly', async () => {
+test('selects without opening, searches module names, and opens explicitly', async () => {
   const { find, memory } = mountRack();
   memory.patches.set([patch]);
   find('[data-part="open-patch"]').click();
@@ -41,9 +42,9 @@ test('selects and previews without opening, searches module names, and opens exp
   expect(document.querySelector('[data-patch-details="drone"]')?.textContent).toContain(
     'Oscillator ×2',
   );
-  expect(document.querySelector('[data-part="patch-preview"]')).not.toBeNull();
-  expect(document.querySelector('[data-pick-patch]')?.textContent?.replace(/\s+/g, ' ')).toContain(
-    '2 modules',
+  expect(document.querySelector('[data-part="patch-preview"]')).toBeNull();
+  expect(document.querySelector('table tbody tr .patch-browser-count')?.textContent?.trim()).toBe(
+    '2',
   );
 
   search('oscillator');
@@ -131,4 +132,39 @@ test('renaming and deleting a selected local patch updates the browser without o
   await expect.poll(() => memory.patches()).toEqual([]);
   await expect.poll(() => document.querySelector('[data-patch-details]')).toBeNull();
   expect(memory.opened).toEqual([]);
+});
+
+test('listens explicitly without opening and stops when the browser closes', async () => {
+  const listening = grain<string | undefined>(undefined);
+  const { find, memory } = mountRack({
+    listening,
+    onListen: async (id) => listening.set(listening() === id ? undefined : id),
+    onStopListening: () => listening.set(undefined),
+  });
+  memory.patches.set([patch]);
+  find('[data-part="open-patch"]').click();
+  await press('[data-pick-patch="Evening drone"]');
+  expect(listening()).toBeUndefined();
+  await press('[data-listen="Evening drone"]');
+  expect(listening()).toBe('drone');
+  expect(memory.opened).toEqual([]);
+  await press('[data-listen="Evening drone"]');
+  expect(listening()).toBeUndefined();
+  await press('[data-listen="Evening drone"]');
+  await press('[data-part="dialog-close"]');
+  await expect.poll(listening).toBeUndefined();
+});
+
+test('missing definitions prevent listening without downloading them', async () => {
+  const played: string[] = [];
+  const { find, memory } = mountRack({
+    onListen: async (id) => {
+      played.push(id);
+    },
+  });
+  memory.patches.set([{ ...patch, modules: [{ source: 'vco', name: 'Missing voice', count: 2 }] }]);
+  find('[data-part="open-patch"]').click();
+  await vi.waitUntil(() => document.querySelector('[data-listen]'));
+  expect(document.querySelector<HTMLButtonElement>('[data-listen]')?.disabled).toBe(true);
+  expect(played).toEqual([]);
 });
