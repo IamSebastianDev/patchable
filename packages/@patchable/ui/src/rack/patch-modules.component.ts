@@ -19,6 +19,9 @@ export const PatchModules = ({ modules, onDownload }: Options) => html`
             <div class="grid min-w-0 flex-1 gap-1">
               <span>${name}${count > 1 ? ` ×${count}` : ''}</span>
               <span class="text-muted text-xs" hidden="${!!spec}">Not in your library</span>
+              <span class="text-muted text-xs" hidden="${!!spec || !!download}"
+                >Download unavailable</span
+              >
             </div>
             ${
               !spec && download

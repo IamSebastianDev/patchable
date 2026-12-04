@@ -180,7 +180,11 @@ test('missing definitions prevent listening without downloading them', async () 
   });
   memory.patches.set([{ ...patch, modules: [{ source: 'vco', name: 'Missing voice', count: 2 }] }]);
   find('[data-part="open-patch"]').click();
-  await vi.waitUntil(() => document.querySelector('[data-listen]'));
+  await press('[data-pick-patch="Evening drone"]');
   expect(document.querySelector<HTMLButtonElement>('[data-listen]')?.disabled).toBe(true);
+  expect(document.querySelector('[data-part="patch-modules"]')?.textContent).toContain(
+    'Download unavailable',
+  );
+  expect(document.querySelector('[data-download-module]')).toBeNull();
   expect(played).toEqual([]);
 });
