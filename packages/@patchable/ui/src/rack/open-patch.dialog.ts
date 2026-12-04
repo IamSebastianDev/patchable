@@ -286,7 +286,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
         </p>
         <div class="patch-browser-content">
           <div class="patch-browser-lists">${list(false)}${list(true)}</div>
-          <aside class="patch-browser-details">
+          <aside class="patch-browser-details" data-part="patch-sidecar">
             ${$each(derived(selected, (patch) => (patch ? [patch] : [])))
               .$as((patch) =>
                 PatchDetails({

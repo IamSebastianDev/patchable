@@ -31,15 +31,17 @@ export const PatchDetails = ({ patch, onOpen, onDownload }: Options) => html`
       <ul class="grid gap-2">
         ${(patch.modules ?? []).map(
           ({ name, count, spec, download }) => html`
-            <li class="flex items-center gap-2 text-sm" data-missing="${!spec}">
-              <span class="min-w-0 flex-1">${name}${count > 1 ? ` ×${count}` : ''}</span>
-              <span class="text-muted text-xs" hidden="${!!spec}">Not in your library</span>
+            <li class="patch-module-row text-sm" data-missing="${!spec}">
+              <div class="grid min-w-0 flex-1 gap-1">
+                <span>${name}${count > 1 ? ` ×${count}` : ''}</span>
+                <span class="text-muted text-xs" hidden="${!!spec}">Not in your library</span>
+              </div>
               ${
                 !spec && download
                   ? html`
                       <button
                         type="button"
-                        class="tool"
+                        class="tool shrink-0 self-center"
                         title="Add ${name} to library"
                         data-download-module="${name}"
                         ${on('click', () => onDownload(download))}

@@ -5,12 +5,12 @@
 }
 
 .patch-browser-content {
-  @apply grid min-w-0 gap-4;
+  @apply flex min-h-0 min-w-0 flex-wrap items-stretch gap-4;
 }
 
 .patch-browser-lists {
-  @apply grid min-w-0 content-start gap-4 overflow-y-auto;
-  max-height: 50dvh;
+  @apply grid min-h-0 min-w-0 flex-1 basis-96 content-start gap-4 overflow-y-auto;
+  max-height: 65dvh;
 }
 
 .patch-browser-table-scroll {
@@ -82,29 +82,14 @@
 }
 
 .patch-browser-details {
-  @apply border-line min-w-0 border-t pt-3;
+  @apply border-line min-h-0 min-w-0 max-w-sm flex-auto basis-80 overflow-y-auto border-l pl-4;
+  max-height: 65dvh;
 }
 
 .patch-details {
-  @apply flex flex-wrap items-start gap-x-8 gap-y-3;
+  @apply grid min-w-0 gap-4 wrap-anywhere;
+}
 
-  & > div {
-    @apply min-w-0 flex-auto basis-48;
-  }
-
-  & > section {
-    @apply min-w-0 flex-1 basis-96;
-  }
-
-  & ul {
-    @apply flex flex-wrap gap-x-4 gap-y-2;
-  }
-
-  & li {
-    @apply flex-1 basis-32;
-  }
-
-  & > button {
-    @apply order-last;
-  }
+.patch-module-row {
+  @apply border-line flex min-w-0 items-start gap-3 border-b py-2;
 }
