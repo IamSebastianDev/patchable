@@ -18,6 +18,7 @@ const catalog = {
       category: 'Sound',
       creator: 'Grundton',
       height: '3u',
+      hp: 12,
       searchable: 'oscillator sound grundton 3u',
     },
     {
@@ -26,6 +27,7 @@ const catalog = {
       category: 'Utility',
       creator: 'TNY',
       height: '1u',
+      hp: 2,
       searchable: 'utility tny 1u',
     },
   ],
@@ -55,16 +57,15 @@ const render = async () => {
             creator: item.creator,
             category: item.category,
             height: item.height,
+            hp: item.hp,
           },
         })),
       },
     },
     () =>
-      mount(
-        () =>
-          html`${ModuleSidebar({ base: '/', filters: ModuleFilters({ base: '/' }) })}${Shelf()}`,
-        { to: host },
-      ),
+      mount(() => html`${ModuleSidebar({ base: '/', filters: ModuleFilters() })}${Shelf()}`, {
+        to: host,
+      }),
   );
   await vi.waitUntil(() => host.querySelector('input[type="search"]') !== null);
   return host;
@@ -86,6 +87,24 @@ test('shows each module name and creator in the sidebar and shelf', async () => 
   expect(getComputedStyle(card.querySelector('small')!).display).not.toBe('none');
 });
 
+test('resizes the static shelf and its panel previews independently of filters', async () => {
+  const host = await render();
+  const size = (value: string) =>
+    host.querySelector<HTMLInputElement>(`[data-tile-size="${value}"]`)!;
+  const card = host.querySelector<HTMLElement>('.site-module-card')!;
+  const panel = card.querySelector<HTMLElement>('.catalog-preview')!;
+  const small = panel.getBoundingClientRect().height;
+  expect(size('small').checked).toBe(true);
+  size('large').click();
+  expect(panel.getBoundingClientRect().height).toBeGreaterThan(small);
+  expect(host.querySelector('.site-module-card')).toBe(card);
+  expect(location.search).toBe('');
+  host.querySelector('form')!.reset();
+  expect(size('large').checked).toBe(true);
+  size('small').click();
+  expect(panel.getBoundingClientRect().height).toBeCloseTo(small);
+});
+
 test('filters the static list and grid by stylesheet, and clears the native form', async () => {
   const host = await render();
   const form = host.querySelector('form')!;
@@ -96,13 +115,6 @@ test('filters the static list and grid by stylesheet, and clears the native form
     [...host.querySelectorAll<HTMLElement>(selector)].filter(
       (element) => getComputedStyle(element).display !== 'none',
     ).length;
-  // The grid's filtered count is painted by the stylesheet over its static text.
-  const sidebar = host.querySelector('form output')!;
-  const grid = host.querySelector('.site-module-count')!;
-  const counts = () => {
-    const painted = getComputedStyle(grid, '::after').content;
-    return [sidebar.textContent, painted === 'none' ? grid.textContent.trim() : painted];
-  };
   const input = (value: string) => {
     query.value = value;
     query.dispatchEvent(new Event('input', { bubbles: true }));
@@ -114,18 +126,18 @@ test('filters the static list and grid by stylesheet, and clears the native form
   input('  UTILITY  ');
   height.click();
   category.click();
-  await vi.waitFor(() => expect(counts()).toEqual(['1 of 2', '"1 of 2"']));
+  await expect.poll(() => shown('.site-shelf > li')).toBe(1);
   expect(shown('.site-shelf > li')).toBe(1);
   expect(shown('.site-module-group li')).toBe(1);
   expect(shown('.site-module-group')).toBe(1);
 
   input('missing');
-  await vi.waitFor(() => expect(counts()).toEqual(['0 of 2', '"0 of 2"']));
+  await expect.poll(() => shown('.site-shelf > li')).toBe(0);
   expect(shown('.site-shelf > li')).toBe(0);
   expect(getComputedStyle(empty).display).toBe('block');
 
   empty.querySelector('button')!.click();
-  await vi.waitFor(() => expect(counts()).toEqual(['2 modules', '2 modules']));
+  await expect.poll(() => shown('.site-shelf > li')).toBe(2);
   expect(shown('.site-shelf > li')).toBe(2);
   expect(query.value).toBe('');
   expect(height.checked).toBe(false);
@@ -157,4 +169,27 @@ test('restores the filters from the address and keeps it in step', async () => {
   await vi.waitFor(() => expect(location.search).toBe(''));
   expect([creator.value, query.value, height.checked]).toEqual(['', '', false]);
   expect(shown()).toBe(2);
+});
+
+test('restores the HP range from the address and filters both the list and shelf', async () => {
+  history.replaceState(history.state, '', '?hpFrom=2&hpTo=2');
+  const host = await render();
+  const form = host.querySelector('form')!;
+  const from = form.querySelector<HTMLInputElement>('[name="hpFrom"]')!;
+  const to = form.querySelector<HTMLInputElement>('[name="hpTo"]')!;
+  const shown = (selector: string) =>
+    [...host.querySelectorAll<HTMLElement>(selector)]
+      .filter((element) => getComputedStyle(element).display !== 'none')
+      .map((element) => element.dataset['module']);
+
+  await expect.poll(() => shown('.site-shelf > li')).toEqual(['utility']);
+  expect(shown('.site-module-group li')).toEqual(['utility']);
+  expect([from.value, to.value]).toEqual(['2', '2']);
+  to.value = '12';
+  to.dispatchEvent(new Event('input', { bubbles: true }));
+  await expect.poll(() => shown('.site-shelf > li')).toEqual(['oscillator', 'utility']);
+  expect(location.search).toBe('?hpFrom=2');
+  form.reset();
+  await expect.poll(() => location.search).toBe('');
+  expect([from.value, to.value]).toEqual(['1', '12']);
 });

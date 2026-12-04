@@ -1,0 +1,17 @@
+@reference '../theme/theme.css';
+
+.catalog-tile-size {
+  @apply border-line bg-rack flex h-10 shrink-0 items-stretch gap-0.5 rounded-md border p-0.5;
+  & label {
+    @apply text-muted relative flex flex-1 cursor-pointer items-center justify-center rounded-sm px-2;
+    &:hover {
+      @apply text-panel-ink;
+    }
+    &:has(:checked) {
+      @apply bg-button text-panel-ink;
+    }
+    &:has(:focus-visible) {
+      @apply outline-accent outline-2;
+    }
+  }
+}

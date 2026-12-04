@@ -52,7 +52,11 @@ export const ModulePreview = (props: ModulePreviewProps) => {
 
   // `inert`: it holds knobs and jacks, none of which is there to be used.
   return html`
-    <div class="catalog-preview" style="zoom: ${zoom}" inert>
+    <div
+      class="catalog-preview"
+      style="zoom: calc(${zoom} * var(--catalog-preview-scale, 1))"
+      inert
+    >
       ${ModulePanel({
         module: 'preview',
         model,

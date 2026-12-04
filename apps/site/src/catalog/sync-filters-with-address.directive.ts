@@ -1,29 +1,26 @@
-import type { WritableGrain } from '@grainular/grains';
 import { mounted } from '@grainular/nord';
+import type { ModuleFiltersModel } from '@patchable/ui';
 import { filterSearch } from './filter-search';
-import type { ModuleFilterValues } from './module-filter-values';
-import { readFilters } from './read-filters';
 
-/**
- * Fills the form from the address once, then keeps the address in step with it,
- * so a filtered view survives going back and can be passed on. Values are set as
- * properties, which leaves the form's defaults empty for a native reset.
- */
-export const syncFiltersWithAddress = (filters: WritableGrain<ModuleFilterValues>) =>
-  mounted<HTMLFormElement>((form) => {
+const hp = (value: string | null) => {
+  const number = Number(value);
+  return Number.isInteger(number) && number > 0 ? number : null;
+};
+
+/** Restores the shared filter state once, then replaces the address as it changes. */
+export const syncFiltersWithAddress = (filters: ModuleFiltersModel) =>
+  mounted(() => {
     const params = new URLSearchParams(location.search);
+    filters.set({
+      query: params.get('q') ?? '',
+      creator: params.get('creator') ?? '',
+      categories: params.getAll('category'),
+      heights: params.getAll('height'),
+      hpFrom: hp(params.get('hpFrom')),
+      hpTo: hp(params.get('hpTo')),
+    });
 
-    for (const input of form.querySelectorAll('input')) {
-      if (input.type === 'search') input.value = params.get('q') ?? '';
-      else input.checked = params.getAll(input.name).includes(input.value);
-    }
-    for (const option of form.querySelectorAll('option')) {
-      if (option.value === params.get('creator')) option.selected = true;
-    }
-    filters.set(readFilters(form));
-
-    // Replaced rather than pushed: typing must not fill up the history.
-    return filters.subscribe((values) => {
+    return filters.value.subscribe((values) => {
       const address = `${location.pathname}${filterSearch(values)}${location.hash}`;
       history.replaceState(history.state, '', address);
     });

@@ -2,8 +2,15 @@
 @reference '../theme/theme.css';
 
 .explorer {
-  & .catalog-shelf {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  & .catalog {
+    --catalog-tile-width: 13rem;
+
+    &:has(.catalog-tile-size [data-tile-size='large']:checked) {
+      --catalog-tile-width: 20rem;
+      & .catalog-panel {
+        @apply min-h-80;
+      }
+    }
   }
 
   /* The panel above its words, as large as the card is wide. */

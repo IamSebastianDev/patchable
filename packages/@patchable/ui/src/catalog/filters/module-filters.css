@@ -1,0 +1,120 @@
+@reference '../../theme/theme.css';
+
+.module-filters {
+  @apply flex flex-1 flex-wrap items-center gap-2;
+  min-inline-size: min(100%, calc(var(--spacing) * 60));
+}
+.module-filter-search-row {
+  @apply flex flex-wrap items-center gap-2;
+}
+.module-filter-search {
+  @apply text-muted relative min-w-24 flex-1;
+  & svg {
+    @apply pointer-events-none absolute top-1/2 left-3 -translate-y-1/2;
+  }
+  & .input {
+    @apply border-line bg-rack text-panel-ink min-h-10 w-full rounded-md border py-2 pr-3 pl-9 text-sm;
+  }
+}
+.module-filter-creator {
+  @apply grid min-w-0 gap-1 text-xs;
+  & .select {
+    @apply min-h-9 w-full;
+  }
+}
+.module-filter-search-row > .tool {
+  @apply inline-flex min-h-10 items-center gap-2;
+}
+.module-filter-toggle {
+  @apply border-line bg-button text-panel-ink inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md border px-3 text-xs;
+  &[data-active='true'] {
+    @apply border-accent/50 text-accent;
+  }
+  &:focus-visible {
+    @apply outline-accent outline-2 outline-offset-2;
+  }
+}
+.module-filters:has(.module-filter-popover:popover-open) .module-filter-toggle {
+  @apply border-accent/50 text-accent;
+}
+.module-filter-count {
+  @apply bg-accent/10 min-w-5 rounded-full px-1 text-center;
+}
+.module-filter-popover {
+  @apply bg-surface border-line text-panel-ink m-0 w-80 overflow-y-auto rounded-lg border p-4 shadow-xl;
+  position: fixed;
+  inset: auto;
+  position-area: block-end span-inline-start;
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-block flip-inline;
+  margin-block-start: calc(var(--spacing) * 2);
+  max-inline-size: calc(100vw - var(--spacing) * 8);
+  max-block-size: calc(100dvh - var(--spacing) * 8);
+  &:popover-open {
+    @apply grid gap-4;
+  }
+}
+.module-filter-heading {
+  @apply flex items-center justify-between gap-2 text-xs;
+  & button {
+    @apply text-muted hover:text-panel-ink cursor-pointer rounded-sm p-1;
+  }
+}
+.module-hp-range {
+  @apply grid min-w-0 gap-1 text-xs;
+  & legend {
+    @apply text-muted;
+  }
+}
+.module-hp-labels {
+  @apply text-muted flex justify-between;
+}
+.module-hp-track {
+  @apply relative mx-2 h-6;
+  &::before {
+    @apply bg-line absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full;
+    content: '';
+  }
+  &::after {
+    @apply bg-accent pointer-events-none absolute top-1/2 h-1 -translate-y-1/2 rounded-full;
+    content: '';
+    left: var(--hp-from);
+    right: calc(100% - var(--hp-to));
+  }
+  & input {
+    @apply pointer-events-none absolute inset-0 m-0 h-full w-full cursor-pointer appearance-none bg-transparent;
+    &::-webkit-slider-thumb {
+      @apply border-line bg-panel-ink pointer-events-auto relative z-10 size-4 appearance-none rounded-full border shadow-sm;
+    }
+    &:focus-visible {
+      @apply outline-none;
+      &::-webkit-slider-thumb {
+        @apply outline-accent outline-2 outline-offset-2;
+      }
+    }
+  }
+}
+.module-filter-chips {
+  @apply flex min-w-0 flex-wrap items-center gap-1.5;
+  & legend {
+    @apply text-muted mb-1 text-xs;
+  }
+  & label {
+    @apply border-line bg-rack text-muted relative max-w-full cursor-pointer rounded-full border px-2.5 py-1 text-xs;
+    overflow-wrap: anywhere;
+    &:hover {
+      @apply border-button-edge text-panel-ink;
+    }
+    &:has(:checked) {
+      @apply border-accent/50 bg-accent/10 text-accent;
+    }
+    &:has(:focus-visible) {
+      @apply outline-accent outline-2 outline-offset-2;
+    }
+  }
+}
+.catalog-clear {
+  @apply text-muted hover:text-panel-ink focus-visible:outline-accent cursor-pointer rounded-sm px-2 py-1 text-xs underline underline-offset-4;
+}

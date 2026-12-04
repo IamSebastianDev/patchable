@@ -25,6 +25,15 @@ export type { PatchFiles, SavedPatch } from './rack/patch-files.js';
 export { manageSounds } from './sounds/manage-sounds.js';
 export type { SoundFiles } from './sounds/sound-files.js';
 export { ModulePreview } from './catalog/module-preview.component.js';
+export { TileSizePicker } from './catalog/tile-size-picker.component.js';
+export {
+  createModuleFilters,
+  type ModuleFiltersModel,
+} from './catalog/filters/create-module-filters.js';
+export { ModuleFilters } from './catalog/filters/module-filters.component.js';
+export { moduleFilterItem, type ModuleFilterItem } from './catalog/filters/module-filter-item.js';
+export { noFilters, type ModuleFilterValues } from './catalog/filters/module-filter-values.js';
+export { matchModules } from './catalog/filters/match-modules.js';
 export { BoardPreview } from './board/board-preview.component.js';
 export type { ModuleFolder } from './explorer/module-folder.js';
 export { describeModule } from './explorer/describe-module.js';
