@@ -17,11 +17,23 @@
   @apply min-w-0 overflow-x-auto;
 }
 
+.patch-browser-tabs {
+  @apply border-line flex gap-1 border-b;
+
+  & button {
+    @apply text-muted hover:text-panel-ink cursor-pointer border-b-2 border-transparent px-4 py-2 text-xs;
+  }
+
+  & button[data-active='true'] {
+    @apply border-accent text-panel-ink;
+  }
+}
+
 .patch-browser-table {
   @apply w-full table-fixed border-collapse text-left text-xs;
 
   & th {
-    @apply text-muted border-line border-b px-2 py-2 font-normal;
+    @apply text-muted border-line border-b px-4 py-3 font-normal;
   }
 
   & th:last-child {
@@ -37,7 +49,7 @@
   }
 
   & td {
-    @apply border-line border-b px-2 py-1;
+    @apply border-line border-b px-4 py-3;
   }
 }
 
@@ -62,7 +74,7 @@
 }
 
 .patch-browser-action-column {
-  @apply w-44;
+  @apply w-52;
 }
 
 .patch-browser-count {

@@ -64,6 +64,11 @@ test('favorites filter both lists and never offers to rename a community origina
   const { find, memory } = mountRack();
   memory.patches.set([patch, { ...patch, id: 'community:sky', name: 'Sky', community: true }]);
   find('[data-part="open-patch"]').click();
+  await press('[data-pick-patch="Evening drone"]');
+  expect(document.querySelector('[data-pick-patch="Sky"]')).toBeNull();
+  await press('[data-patch-tab="community"]');
+  await expect.poll(() => document.querySelector('[data-pick-patch="Evening drone"]')).toBeNull();
+  await expect.poll(() => document.querySelector('[data-part="patch-modules"]')).toBeNull();
   await press('[data-favorite="Sky"]');
   await press('[data-part="patch-favorites"]');
   await expect.poll(() => document.querySelectorAll('[data-pick-patch]').length).toBe(1);
@@ -105,7 +110,7 @@ test('shows missing modules and downloads only when explicitly asked', async () 
   expect(memory.opened).toEqual([]);
 });
 
-test('catalog failures leave local patches available', async () => {
+test('catalog failures stay in the community tab and leave local patches available', async () => {
   const { find, memory } = mountRack({
     onBrowse: async () => {
       throw new Error('Offline');
@@ -113,9 +118,14 @@ test('catalog failures leave local patches available', async () => {
   });
   memory.patches.set([patch]);
   find('[data-part="open-patch"]').click();
+  await press('[data-patch-tab="community"]');
   await expect
     .poll(() => document.querySelector('[data-part="patch-browser-error"]')?.textContent)
     .toContain('Offline');
+  await press('[data-patch-tab="local"]');
+  await expect
+    .poll(() => document.querySelector<HTMLElement>('[data-part="patch-browser-error"]')?.hidden)
+    .toBe(true);
   await press('[data-patch-list="local"] [data-open]');
   await expect.poll(() => memory.opened).toEqual(['drone']);
 });

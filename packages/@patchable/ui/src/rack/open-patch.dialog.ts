@@ -25,6 +25,7 @@ type OpenPatchProps = Pick<
   | 'onStopListening'
 >;
 type Choice = { readonly id: string | undefined };
+type Source = 'local' | 'community';
 
 /** The library is inspected first; only Open asks to replace the current rack. */
 export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
@@ -36,6 +37,12 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
     const search = grain('');
     const favorites = grain(false);
     const status = grain('');
+    const catalogStatus = grain('');
+    const source = grain<Source>('local');
+    const message = derived(
+      combined([status, catalogStatus, source]),
+      ([action, catalog, tab]) => action || (tab === 'community' ? catalog : ''),
+    );
     const busy = grain(false);
     const loading = grain(!!onBrowse);
     const order = grain<'name' | 'modules'>('name');
@@ -85,7 +92,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
     if (onBrowse)
       void onBrowse()
         .catch((error: unknown) =>
-          status.set(
+          catalogStatus.set(
             error instanceof Error ? error.message : 'The community catalog could not be loaded.',
           ),
         )
@@ -93,6 +100,14 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
 
     const searched = ({ target }: Event) => {
       if (target instanceof HTMLInputElement) search.set(target.value);
+    };
+
+    const switchSource = (next: Source) => {
+      if (source() === next) return;
+      onStopListening?.();
+      source.set(next);
+      picked.set(undefined);
+      status.set('');
     };
 
     const open = (id: string | undefined) => {
@@ -205,14 +220,8 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
         </td>
       </tr>
     `;
-    const list = (community: boolean) => html`
-      <section
-        class="grid content-start gap-2"
-        data-patch-list="${community ? 'community' : 'local'}"
-      >
-        <h3 class="text-muted text-xs font-bold tracking-wider uppercase">
-          ${community ? 'Community' : 'Local'}
-        </h3>
+    const list = () => html`
+      <section class="grid content-start gap-2" data-patch-list="${source}">
         <div class="patch-browser-table-scroll">
           <table class="patch-browser-table">
             <colgroup>
@@ -233,14 +242,16 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             </thead>
             <tbody>
               ${$each(
-                derived(filtered, (all) => all.filter((patch) => !!patch.community === community)),
+                derived(combined([filtered, source]), ([all, tab]) =>
+                  all.filter((patch) => !!patch.community === (tab === 'community')),
+                ),
               )
                 .$as(option)
                 .$empty(
                   () =>
                     html`<tr>
                       <td colspan="3" class="text-muted py-3 text-xs">
-                        ${derived(combined([search, favorites]), ([query, starred]) => (query || starred ? 'No matching patches.' : community ? 'No community patches published yet.' : 'No local patches yet.'))}
+                        ${derived(combined([search, favorites, source]), ([query, starred, tab]) => (query || starred ? 'No matching patches.' : tab === 'community' ? 'No community patches published yet.' : 'No local patches yet.'))}
                       </td>
                     </tr>`,
                 )}
@@ -274,18 +285,37 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             Empty rack
           </button>
         </div>
-        <p class="text-muted text-xs" hidden="${derived(loading, (working) => !working)}">
+        <p
+          class="text-muted text-xs"
+          hidden="${derived(combined([loading, source]), ([working, tab]) => !working || tab !== 'community')}"
+        >
           Loading community patches…
         </p>
         <p
           class="text-danger text-xs"
           data-part="patch-browser-error"
-          hidden="${derived(status, (text) => !text)}"
+          hidden="${derived(message, (text) => !text)}"
         >
-          ${status}
+          ${message}
         </p>
         <div class="patch-browser-content">
-          <div class="patch-browser-lists">${list(false)}${list(true)}</div>
+          <div class="patch-browser-lists">
+            <div class="patch-browser-tabs">
+              ${(['local', 'community'] as const).map(
+                (tab) => html`
+                  <button
+                    type="button"
+                    data-patch-tab="${tab}"
+                    data-active="${derived(source, (shown) => shown === tab)}"
+                    ${on('click', () => switchSource(tab))}
+                  >
+                    ${tab === 'local' ? 'Local' : 'Community'}
+                  </button>
+                `,
+              )}
+            </div>
+            ${list()}
+          </div>
           <aside class="patch-browser-details" data-part="patch-sidecar">
             ${$each(derived(selected, (patch) => (patch ? [patch] : [])))
               .$as((patch) =>

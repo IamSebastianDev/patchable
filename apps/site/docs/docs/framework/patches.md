@@ -24,7 +24,7 @@ Use [Share a patch](/docs/share-a-patch) for the steps.
 
 ## Your library
 
-**Open a patch** shows local and community lists. Search by patch name, optional
+**Open a patch** has Local and Community tabs. Search by patch name, optional
 description or tags, or the modules a patch uses. Pick a table row to inspect its
 module dependencies without replacing the current rack. **Open** loads
 the patch; any unsaved rack changes are handled first.
