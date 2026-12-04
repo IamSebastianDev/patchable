@@ -1,5 +1,11 @@
 # @patchable/studio
 
+## 0.6.1
+
+### Patch Changes
+
+- 07fcbf1: Keep the patch browser at its maximum available height, with independently scrolling patch and module lists and stable space for status messages.
+
 ## 0.6.0
 
 ### Minor Changes
