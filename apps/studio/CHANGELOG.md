@@ -1,5 +1,12 @@
 # @patchable/studio
 
+## 0.7.0
+
+### Minor Changes
+
+- 96bde98: Unify module catalog search and filters across Studio and the website. Keep the toolbar compact with a Filters popover, an active-filter count, and a from/to HP range slider alongside creator, category and height filters. Switch between small and large tiles with the tile-size selector.
+- dd273ef: Add personal module presets for knobs, sliders, switches and latching buttons, with local saving and undoable recall.
+
 ## 0.6.1
 
 ### Patch Changes
