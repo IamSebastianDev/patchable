@@ -74,7 +74,7 @@
 }
 
 .patch-browser-action-column {
-  @apply w-52;
+  @apply w-44;
 }
 
 .patch-browser-count {

@@ -488,7 +488,6 @@ export const createRack = (options: Options) => {
     probe,
     reading: readonly(reading),
     mute: (on: boolean) => muted.set(on),
-    muted: readonly(muted),
     setPerformanceMode: (on: boolean) => performanceMode.set(on),
     recording: recorder.recording,
     toggleRecording: () => recorder.toggle(audio),

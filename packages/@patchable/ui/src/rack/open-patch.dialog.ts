@@ -1,6 +1,6 @@
 import { combined, derived, grain } from '@grainular/grains';
-import { $each, html, mounted, on } from '@grainular/nord';
-import { FolderOpen, Pencil, Play, Square, Star, Trash2 } from 'lucide';
+import { $each, html, on } from '@grainular/nord';
+import { FolderOpen, Pencil, Star, Trash2 } from 'lucide';
 import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { createDialog } from '../dialog/create-dialog.js';
 import { openDialog } from '../dialog/open-dialog.js';
@@ -13,16 +13,7 @@ import './patch-browser.css';
 
 type OpenPatchProps = Pick<
   PatchFiles,
-  | 'patches'
-  | 'current'
-  | 'onRename'
-  | 'onDelete'
-  | 'onFavorite'
-  | 'onBrowse'
-  | 'onDownloadModule'
-  | 'listening'
-  | 'onListen'
-  | 'onStopListening'
+  'patches' | 'current' | 'onRename' | 'onDelete' | 'onFavorite' | 'onBrowse' | 'onDownloadModule'
 >;
 type Choice = { readonly id: string | undefined };
 type Source = 'local' | 'community';
@@ -31,8 +22,6 @@ type Source = 'local' | 'community';
 export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
   (props, close) => {
     const { patches, current, onRename, onDelete, onFavorite, onBrowse, onDownloadModule } = props;
-    const { onListen, onStopListening } = props;
-    const listening = props.listening ?? grain<string | undefined>(undefined);
     const picked = grain(current());
     const search = grain('');
     const favorites = grain(false);
@@ -104,26 +93,12 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
 
     const switchSource = (next: Source) => {
       if (source() === next) return;
-      onStopListening?.();
       source.set(next);
       picked.set(undefined);
       status.set('');
     };
 
-    const open = (id: string | undefined) => {
-      onStopListening?.();
-      close({ id });
-    };
-    const listen = async (id: string) => {
-      picked.set(id);
-      status.set('');
-      try {
-        await onListen?.(id);
-      } catch (error) {
-        status.set(error instanceof Error ? error.message : 'This patch could not be played.');
-      }
-    };
-
+    const open = (id: string | undefined) => close({ id });
     const rename = async ({ id, name }: SavedPatch) => {
       const next = await openDialog(namePatchDialog, {
         caption: 'Rename patch',
@@ -156,22 +131,6 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             <button
               type="button"
               class="tool"
-              title="${derived(listening, (id) => (id === patch.id ? 'Stop listening' : `Listen to ${patch.name}`))}"
-              data-listen="${patch.name}"
-              data-playing="${derived(listening, (id) => id === patch.id)}"
-              disabled="${!onListen || !!patch.modules?.some(({ spec }) => !spec)}"
-              ${on('click', () => void listen(patch.id))}
-            >
-              <span hidden="${derived(listening, (id) => id === patch.id)}"
-                >${Icon({ src: Play, size: 16 })}</span
-              >
-              <span hidden="${derived(listening, (id) => id !== patch.id)}"
-                >${Icon({ src: Square, size: 16 })}</span
-              >
-            </button>
-            <button
-              type="button"
-              class="tool"
               title="Favorite ${patch.name}"
               data-favorite="${patch.name}"
               data-shown="${!!patch.favorite}"
@@ -197,10 +156,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
                       class="tool"
                       title="Delete ${patch.name}"
                       data-delete="${patch.name}"
-                      ${on('click', () => {
-                        if (listening() === patch.id) onStopListening?.();
-                        void remove(patch);
-                      })}
+                      ${on('click', () => void remove(patch))}
                     >
                       ${Icon({ src: Trash2, size: 16 })}
                     </button>
@@ -262,7 +218,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
     `;
 
     return html`
-      <div class="patch-browser" ${mounted(() => () => onStopListening?.())}>
+      <div class="patch-browser">
         <div class="flex flex-wrap items-center gap-2">
           <input
             type="search"

@@ -36,9 +36,6 @@ export type PatchFiles = {
   /** Refreshes the published catalog when the browser is opened. */
   readonly onBrowse?: () => Promise<void>;
   readonly onDownloadModule?: (address: string) => Promise<void>;
-  readonly listening?: Grain<string | undefined>;
-  readonly onListen?: (id: string) => Promise<void>;
-  readonly onStopListening?: () => void;
   /** What that file would hold, as things stand. */
   readonly text: Grain<string>;
   /** The rack as a file to keep. */

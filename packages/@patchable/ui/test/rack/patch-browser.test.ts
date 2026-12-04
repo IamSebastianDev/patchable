@@ -1,6 +1,5 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { oscillator } from '@repository/fixtures';
-import { grain } from '@grainular/grains';
 import type { SavedPatch } from '../../src/rack/patch-files.js';
 import { mountRack } from '../fixtures/mount-rack.js';
 
@@ -150,41 +149,13 @@ test('renaming and deleting a selected local patch updates the browser without o
   expect(memory.opened).toEqual([]);
 });
 
-test('listens explicitly without opening and stops when the browser closes', async () => {
-  const listening = grain<string | undefined>(undefined);
-  const { find, memory } = mountRack({
-    listening,
-    onListen: async (id) => listening.set(listening() === id ? undefined : id),
-    onStopListening: () => listening.set(undefined),
-  });
-  memory.patches.set([patch]);
-  find('[data-part="open-patch"]').click();
-  await press('[data-pick-patch="Evening drone"]');
-  expect(listening()).toBeUndefined();
-  await press('[data-listen="Evening drone"]');
-  expect(listening()).toBe('drone');
-  expect(memory.opened).toEqual([]);
-  await press('[data-listen="Evening drone"]');
-  expect(listening()).toBeUndefined();
-  await press('[data-listen="Evening drone"]');
-  await press('[data-part="dialog-close"]');
-  await expect.poll(listening).toBeUndefined();
-});
-
-test('missing definitions prevent listening without downloading them', async () => {
-  const played: string[] = [];
-  const { find, memory } = mountRack({
-    onListen: async (id) => {
-      played.push(id);
-    },
-  });
+test('missing definitions without a published source explain download unavailability', async () => {
+  const { find, memory } = mountRack();
   memory.patches.set([{ ...patch, modules: [{ source: 'vco', name: 'Missing voice', count: 2 }] }]);
   find('[data-part="open-patch"]').click();
   await press('[data-pick-patch="Evening drone"]');
-  expect(document.querySelector<HTMLButtonElement>('[data-listen]')?.disabled).toBe(true);
   expect(document.querySelector('[data-part="patch-modules"]')?.textContent).toContain(
     'Download unavailable',
   );
   expect(document.querySelector('[data-download-module]')).toBeNull();
-  expect(played).toEqual([]);
 });

@@ -29,12 +29,6 @@ description or tags, or the modules a patch uses. Pick a table row to inspect it
 module dependencies without replacing the current rack. **Open** loads
 the patch; any unsaved rack changes are handled first.
 
-**Listen** auditions a patch without opening or saving it. The current rack is
-temporarily quiet, and its previous mute state is restored when listening stops.
-Only one patch plays at a time; closing the browser stops it. Add any missing
-modules explicitly before listening. Community sounds are held temporarily for
-the audition rather than added to your library.
-
 Favorites are kept in this browser. Your own patches can be renamed and deleted.
 Opening a community patch saves a local copy and reuses it on later opens. Required
 modules that are not available locally are marked. Where a published definition is

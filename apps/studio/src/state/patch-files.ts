@@ -1,7 +1,7 @@
 import { combined, derived } from '@grainular/grains';
 import { builtInSource, grundtonPower } from '@patchable/modules';
 import { announce, type PatchFiles } from '@patchable/ui';
-import { type RackPatch, openLiveAudio, soundFromText, soundToText } from '@patchable/rack';
+import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
 import { clouds } from '../patch/clouds.js';
 import { generative } from '../patch/generative.js';
@@ -12,9 +12,6 @@ import { patchLink } from '../share/patch-link.js';
 import { readModuleUrl } from '../share/read-module-url.js';
 import { patchModules } from '../community/patch-modules.js';
 import { createCommunityOpener } from '../community/create-community-opener.js';
-import { readPublishedPatch } from '../community/read-published-patch.js';
-import { createPrelisten } from '../patches/create-prelisten.js';
-import { prelistenSamples } from '../patches/prelisten-samples.js';
 import { siteUrl } from '../site-url.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
@@ -29,7 +26,6 @@ import { community } from './community.js';
 import { patchFavorites } from './patch-favorites.js';
 import { library } from './library.js';
 import { mayRun } from './may-run.js';
-import { midi } from './midi.js';
 
 /**
  * The patches that are always there: the one a new rack starts with, one that
@@ -140,40 +136,6 @@ const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sound
 
 const keepCommunity = createCommunityOpener({ patches: saved, origin: siteUrl, takeSounds });
 
-/** Resolve only existing definitions; listening never imports a patch or its modules. */
-const listening = createPrelisten({
-  openAudio: openLiveAudio,
-  volume: rack.volume,
-  midi,
-  silence: () => {
-    const previous = rack.muted();
-    rack.mute(true);
-    return () => rack.mute(previous);
-  },
-  prepare: async ({ id, signal }) => {
-    const own = builtIn(id);
-    if (own)
-      return {
-        patch: own.patch,
-        samples: await prelistenSamples({ sounds: {}, library: samples }),
-      };
-    const local = saved.patches().find((patch) => patch.id === id || patch.source === id);
-    const published = community.catalog().patches.find(({ file }) => `community:${file}` === id);
-    const read =
-      local ??
-      (published && (await readPublishedPatch({ file: published.file, origin: siteUrl, signal })));
-    if (!read) throw new Error('That patch is no longer available.');
-    const resolved = foundHere({ rack: read.rack, names: read.modules ?? {}, here: offered() });
-    if (resolved.missing.length)
-      throw new Error('Add the missing modules to your library before listening.');
-    const sounds = 'sounds' in read ? read.sounds : {};
-    return {
-      patch: fromKept(resolved.rack),
-      samples: await prelistenSamples({ sounds, library: samples }),
-    };
-  },
-});
-
 /** Says which modules a patch asked for that are not here. */
 const sayMissing = (missing: readonly string[]) =>
   void announce({
@@ -270,9 +232,6 @@ const listed = derived(
 );
 
 export const patchFiles: PatchFiles = {
-  listening: listening.playing,
-  onListen: listening.toggle,
-  onStopListening: listening.stop,
   title,
   onRename,
   onDelete,

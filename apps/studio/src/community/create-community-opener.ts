@@ -1,6 +1,5 @@
 import type { createPatches } from '../storage/create-patches.js';
-import type { readPatchFile } from '../storage/patch-file.js';
-import { readPublishedPatch } from './read-published-patch.js';
+import { readPatchFile } from '../storage/patch-file.js';
 
 type Sounds = NonNullable<ReturnType<typeof readPatchFile>>['sounds'];
 
@@ -10,7 +9,7 @@ type Options = {
   readonly takeSounds: (sounds: Sounds) => Promise<unknown>;
 };
 
-/** Opening again uses the saved copy, including the listener's edits and name. */
+/** Opening again uses the saved copy, including its edits and name. */
 export const createCommunityOpener =
   ({ patches, origin, takeSounds }: Options) =>
   async (file: string) => {
@@ -19,7 +18,12 @@ export const createCommunityOpener =
     const copy = patches.patches().find((patch) => patch.source === source);
     if (copy) return copy.id;
 
-    const read = await readPublishedPatch({ file, origin });
+    const response = await fetch(new URL(`/downloads/patches/${file}`, origin), {
+      credentials: 'omit',
+    });
+    if (!response.ok) throw new Error('The community patch could not be downloaded.');
+    const read = readPatchFile(await response.text());
+    if (!read) throw new Error('The downloaded file is not a patch.');
     await takeSounds(read.sounds);
     const { name, rack, modules, creator, description, tags } = read;
 

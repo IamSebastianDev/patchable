@@ -47,9 +47,7 @@ says what goes into a line of its own. [Designing a module](docs/module-design.m
 short guide to building one.
 
 **Open a patch** browses local and community patches in compact tables, with search,
-favorites and module counts. Listen auditions a patch while the current rack is
-quiet, then restores its previous mute state when stopped or the browser is closed.
-Listening uses only modules already in your library. Community patches are published as
+favorites and module counts. Community patches are published as
 static files by the site build. Opening one saves a local copy; opening it again
 uses that copy. Missing modules are marked and can be added explicitly to the
 browser library from their published definitions. Opening a patch never downloads
