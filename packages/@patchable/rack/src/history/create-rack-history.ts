@@ -72,6 +72,12 @@ export const createRackHistory = ({ patch, restore, delay }: Options) => {
     canRedo: derived(future, (steps) => steps.length > 0),
     undo: step(past, future),
     redo: step(future, past),
+    /** Isolates a discrete action from any settings still settling around it. */
+    act: (change: () => void) => {
+      commit();
+      change();
+      commit();
+    },
     clear,
   };
 };

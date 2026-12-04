@@ -1,7 +1,7 @@
 const NAME = 'patchable';
-const VERSION = 3;
+const VERSION = 4;
 /** What the database holds, one object store each, keyed by `id`. */
-const STORES = ['modules', 'patches', 'state', 'samples'] as const;
+const STORES = ['modules', 'patches', 'state', 'samples', 'presets'] as const;
 
 type Store = (typeof STORES)[number];
 

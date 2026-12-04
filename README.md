@@ -41,6 +41,13 @@ you are working on and which module is open are kept as they change. A rack name
 library modules by identity rather than copying them, and says so when one has changed.
 Nothing leaves the machine; export a module to move it elsewhere.
 
+Modules with knobs, sliders, switches or latching buttons offer **Presets…** in
+their context menu and a preset button in the Modules list. Save current settings,
+recall, rename or delete your presets there. They belong to the module and are
+available to every copy of it, kept only in this browser. Presets store panel
+settings, leaving cables, power and screen selections alone. Recall is one undo
+step; presets are not included in exported modules or patches.
+
 A patch file or a link identifies the modules of a patch and does not carry them. Opened
 where one is not to be had, it is left out, and said. Sounds go along in a file.
 Version 2 patches can still be opened, but their old built-in module references no

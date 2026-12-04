@@ -28,6 +28,7 @@ export const stillRack = (also: Partial<EditedRack> = {}): EditedRack => ({
   move: nothing,
   duplicate: nothing,
   reset: nothing,
+  recallPreset: nothing,
   unpatch: nothing,
   resize: nothing,
   setRowUtility: nothing,

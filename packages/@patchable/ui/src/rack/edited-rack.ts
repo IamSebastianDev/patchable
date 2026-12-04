@@ -14,6 +14,8 @@ export type EditedRack = PlayedRack &
     readonly duplicate: (id: string) => void;
     /** Puts the knobs of a module, or of all, back to their defaults. */
     readonly reset: (id?: string) => void;
+    /** Recalls a personal preset as one undoable change. */
+    readonly recallPreset: (id: string, values: Readonly<Record<string, number>>) => void;
     /** Pulls every cable. */
     readonly unpatch: () => void;
     /** The rack refuses to get smaller than what is in it. */

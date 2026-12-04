@@ -43,6 +43,8 @@ export type { ProbeReading } from './patch/probe-reading.js';
 export type { Wiring } from './patch/wiring.js';
 export { SUPPLY_DEFAULTS } from './supply/supply-defaults.js';
 export { supplyIn } from './supply/supply-in.js';
+export { presetControls } from './preset/preset-controls.js';
+export { ModulePresetSchema, type ModulePreset } from './preset/module-preset.js';
 export { ID_PATTERN, IdSchema } from './shared/id-schema.js';
 export { canConnect } from './port/can-connect.js';
 export type { PortType } from './port/port-type.js';

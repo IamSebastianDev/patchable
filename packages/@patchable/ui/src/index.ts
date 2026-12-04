@@ -3,6 +3,7 @@ export { Rack } from './rack/rack.component.js';
 export { RackCase } from './rack/rack-case.component.js';
 export type { PlayedRack } from './rack/played-rack.js';
 export type { EditedRack } from './rack/edited-rack.js';
+export type { ModulePresets } from './rack/presets/module-presets.js';
 export { legendOpen } from './shared/shortcut-legend.component.js';
 export { sidebarFolded } from './sidebar/sidebar-folded.js';
 export { saveBlob } from './shared/save-blob.js';
