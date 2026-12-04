@@ -10,8 +10,8 @@ type Linked = Parameters<typeof patchFile>[0] & {
 };
 
 /** A link that holds a patch, as its file would be but for the sounds. */
-export const patchLink = async ({ origin, name, rack, modules }: Linked) => {
-  const { text } = patchFile({ name, rack, modules });
+export const patchLink = async ({ origin, ...patch }: Linked) => {
+  const { text } = patchFile(patch);
 
   return `${origin}/${LINK}${await packText(text)}`;
 };

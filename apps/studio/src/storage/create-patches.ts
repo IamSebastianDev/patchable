@@ -11,6 +11,11 @@ type Saving = {
   readonly id?: string | undefined;
   readonly name: string;
   readonly rack: KeptRack;
+  readonly modules?: Readonly<Record<string, string>>;
+  readonly creator?: string;
+  readonly description?: string;
+  readonly tags?: string[];
+  readonly source?: string;
 };
 
 /** The saved patches: what the database holds, kept in a grain by name. */
@@ -32,8 +37,9 @@ export const createPatches = (database: Database) => {
     ),
   );
 
-  const save = async ({ id = crypto.randomUUID(), name, rack }: Saving) => {
-    const entry = { id, version: 1, name, updatedAt: Date.now(), rack } as const;
+  const save = async ({ id = crypto.randomUUID(), ...values }: Saving) => {
+    const previous = patches().find((patch) => patch.id === id);
+    const entry = { ...previous, ...values, id, version: 1, updatedAt: Date.now() } as const;
     await database.put('patches', entry);
     keep([entry]);
 

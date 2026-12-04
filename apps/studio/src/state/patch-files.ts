@@ -9,6 +9,10 @@ import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
 import { foundHere } from '../share/found-here.js';
 import { patchLink } from '../share/patch-link.js';
+import { readModuleUrl } from '../share/read-module-url.js';
+import { patchModules } from '../community/patch-modules.js';
+import { createCommunityOpener } from '../community/create-community-opener.js';
+import { siteUrl } from '../site-url.js';
 import { patchFile, readPatchFile } from '../storage/patch-file.js';
 import { patches as saved } from './patches.js';
 import { fromKept } from './from-kept.js';
@@ -18,6 +22,10 @@ import { rack } from './rack.js';
 import { samples } from './samples.js';
 import { session, unsaved } from './session.js';
 import { toKept } from './to-kept.js';
+import { community } from './community.js';
+import { patchFavorites } from './patch-favorites.js';
+import { library } from './library.js';
+import { mayRun } from './may-run.js';
 
 /**
  * The patches that are always there: the one a new rack starts with, one that
@@ -35,7 +43,10 @@ const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id ==
 /** Writes the rack as a patch, over one or as a new one. */
 const onSave: PatchFiles['onSave'] = async ({ id, name }) => {
   const kept = toKept(rack.patch());
-  const patch = await saved.save({ id, name, rack: kept });
+  const modules = Object.fromEntries(
+    rack.patch().modules.map(({ source = '', spec }) => [source, spec.id]),
+  );
+  const patch = await saved.save({ id, name, rack: kept, modules });
   session.set({ patch, saved: JSON.stringify(kept) });
 };
 
@@ -55,10 +66,22 @@ const contents = (id: string | undefined) => {
 };
 
 /** Swaps the rack for another. A built-in is only ever copied, so saving asks a name. */
-const onOpen: PatchFiles['onOpen'] = (id) => {
-  rack.replace(contents(id));
+const onOpen: PatchFiles['onOpen'] = async (id) => {
+  const published = community.catalog().patches.find(({ file }) => `community:${file}` === id);
+  if (published) {
+    const local = await keepCommunity(published.file);
+    return onOpen(local);
+  }
+
+  const local = saved.patches().find((patch) => patch.id === id);
+  if (id && !local && !builtIn(id)) throw new Error('That patch is no longer available.');
+  const resolved = local
+    ? foundHere({ rack: local.rack, names: local.modules ?? {}, here: offered() })
+    : undefined;
+  rack.replace(resolved ? fromKept(resolved.rack) : contents(id));
   const own = builtIn(id) ? { from: id } : { patch: id };
   session.set({ ...own, saved: JSON.stringify(toKept(rack.patch())) });
+  if (resolved?.missing.length) sayMissing(resolved.missing);
 };
 
 /** The rack as a file would be written, but for the sounds it plays. */
@@ -69,7 +92,14 @@ const written = () => {
     patch.modules.map(({ source = '', spec }) => [source, spec.id]),
   );
 
-  return { name: current?.name ?? 'Patch', rack: toKept(patch), modules };
+  return {
+    name: current?.name ?? 'Patch',
+    creator: current?.creator,
+    description: current?.description,
+    tags: current?.tags,
+    rack: toKept(patch),
+    modules,
+  };
 };
 
 /** The sounds picked anywhere in a rack: what is picked that is a sound's id. */
@@ -103,6 +133,8 @@ const takeSounds = (sounds: NonNullable<ReturnType<typeof readPatchFile>>['sound
       .filter(([id]) => !samples.peek(id))
       .map(([id, sound]) => samples.add(soundFromText(sound), id)),
   );
+
+const keepCommunity = createCommunityOpener({ patches: saved, origin: siteUrl, takeSounds });
 
 /** Says which modules a patch asked for that are not here. */
 const sayMissing = (missing: readonly string[]) =>
@@ -152,14 +184,62 @@ const title = derived(
     all.find(({ id }) => id === patch)?.name ?? builtIn(from)?.name ?? 'Unnamed patch',
 );
 
+/** Definitions are downloaded only from this explicit library action. */
+const onDownloadModule = async (address: string) => {
+  const { spec, message } = await readModuleUrl(address);
+  if (!spec) throw new Error(message || 'The module could not be downloaded.');
+  if (offered().some(({ spec: present }) => present.id === spec.id)) return;
+  if (await mayRun([spec])) await library.save({ id: undefined, spec });
+};
+
+const listed = derived(
+  combined([saved.patches, offered, community.catalog, patchFavorites.ids]),
+  ([local, here, catalog, favorites]) => {
+    const details = (
+      kept: Parameters<typeof patchModules>[0]['rack'],
+      names: Readonly<Record<string, string>>,
+    ) => patchModules({ rack: kept, names, here, published: catalog.modules, origin: siteUrl });
+
+    return [
+      ...BUILT_IN.map(({ id, name, fixed, patch }) => {
+        const kept = toKept(patch);
+        return {
+          id,
+          name,
+          fixed,
+          favorite: favorites.includes(id),
+          rack: kept,
+          modules: details(kept, {}),
+        };
+      }),
+      ...local.map((patch) => ({
+        ...patch,
+        favorite: favorites.includes(patch.source ?? patch.id),
+        modules: details(patch.rack, patch.modules ?? {}),
+      })),
+      ...catalog.patches.map((patch) => {
+        const id = `community:${patch.file}`;
+        return {
+          ...patch,
+          id,
+          community: true,
+          favorite: favorites.includes(id),
+          modules: details(patch.rack, patch.modules),
+        };
+      }),
+    ];
+  },
+);
+
 export const patchFiles: PatchFiles = {
   title,
   onRename,
   onDelete,
-  patches: derived(saved.patches, (all) => [
-    ...BUILT_IN.map(({ id, name, fixed }) => ({ id, name, fixed })),
-    ...all,
-  ]),
+  patches: listed,
+  onBrowse: community.load,
+  onFavorite: (id) =>
+    patchFavorites.toggle(saved.patches().find((patch) => patch.id === id)?.source ?? id),
+  onDownloadModule,
   current: derived(session, ({ patch }) => patch),
   unsaved,
   onSave,

@@ -46,6 +46,13 @@ Modules are grouped by who made them. [Giving a creator an identity](docs/creato
 says what goes into a line of its own. [Designing a module](docs/module-design.md) is the
 short guide to building one.
 
+**Open a patch** browses local and community patches, with search, favorites and
+a silent preview of the saved module layout. Community patches are published as
+static files by the site build. Opening one saves a local copy; opening it again
+uses that copy. Missing modules are marked and can be added explicitly to the
+browser library from their published definitions. Opening a patch never downloads
+its module definitions automatically, and no folder connection is needed.
+
 ## Development
 
 ```sh
