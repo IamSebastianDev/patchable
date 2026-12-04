@@ -1,7 +1,26 @@
 @reference '../theme/theme.css';
 
+dialog[ui-dialog][open]:has(.patch-browser) {
+  @apply flex h-full flex-col overflow-hidden;
+  max-height: calc(100dvh - --spacing(8));
+
+  & > header {
+    @apply shrink-0;
+  }
+
+  & > .dialog-body {
+    @apply min-h-0 flex-1;
+  }
+}
+
 .patch-browser {
-  @apply grid gap-3;
+  @apply grid h-full min-h-0 gap-3;
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.patch-browser-status {
+  /* Loading and error messages share reserved space without moving the panes. */
+  @apply h-8 overflow-y-auto;
 }
 
 .patch-browser-content {
@@ -9,12 +28,19 @@
 }
 
 .patch-browser-lists {
-  @apply grid min-h-0 min-w-0 flex-1 basis-96 content-start gap-4 overflow-y-auto;
-  max-height: 65dvh;
+  @apply grid min-h-0 min-w-0 flex-1 basis-96 gap-4;
+  grid-template-rows: auto minmax(0, 1fr);
+  /* Pane contents must not change the height of wrapped flex rows. */
+  contain: size;
+}
+
+.patch-browser-list {
+  @apply min-h-0 min-w-0;
 }
 
 .patch-browser-table-scroll {
-  @apply min-w-0 overflow-x-auto;
+  @apply h-full min-w-0 overflow-auto;
+  scrollbar-gutter: stable;
 }
 
 .patch-browser-tabs {
@@ -95,7 +121,8 @@
 
 .patch-browser-details {
   @apply border-line min-h-0 min-w-0 max-w-sm flex-auto basis-80 overflow-y-auto border-l pl-4;
-  max-height: 65dvh;
+  contain: size;
+  scrollbar-gutter: stable;
 }
 
 .patch-modules {

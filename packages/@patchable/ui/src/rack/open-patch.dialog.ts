@@ -175,7 +175,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
       </tr>
     `;
     const list = () => html`
-      <section class="grid content-start gap-2" data-patch-list="${source}">
+      <section class="patch-browser-list" data-patch-list="${source}">
         <div class="patch-browser-table-scroll">
           <table class="patch-browser-table">
             <colgroup>
@@ -239,19 +239,21 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             Empty rack
           </button>
         </div>
-        <p
-          class="text-muted text-xs"
-          hidden="${derived(combined([loading, source]), ([working, tab]) => !working || tab !== 'community')}"
-        >
-          Loading community patches…
-        </p>
-        <p
-          class="text-danger text-xs"
-          data-part="patch-browser-error"
-          hidden="${derived(message, (text) => !text)}"
-        >
-          ${message}
-        </p>
+        <div class="patch-browser-status">
+          <p
+            class="text-muted text-xs"
+            hidden="${derived(combined([loading, source]), ([working, tab]) => !working || tab !== 'community')}"
+          >
+            Loading community patches…
+          </p>
+          <p
+            class="text-danger text-xs"
+            data-part="patch-browser-error"
+            hidden="${derived(message, (text) => !text)}"
+          >
+            ${message}
+          </p>
+        </div>
         <div class="patch-browser-content">
           <div class="patch-browser-lists">
             <div class="patch-browser-tabs">
