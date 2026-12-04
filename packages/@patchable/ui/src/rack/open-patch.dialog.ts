@@ -6,7 +6,7 @@ import { createDialog } from '../dialog/create-dialog.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
 import { namePatchDialog } from './name-patch.dialog.js';
-import { PatchDetails } from './patch-details.component.js';
+import { PatchModules } from './patch-modules.component.js';
 import type { PatchFiles, SavedPatch } from './patch-files.js';
 import '../workshop/workshop.component.css';
 import './patch-browser.css';
@@ -289,19 +289,15 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
           <aside class="patch-browser-details" data-part="patch-sidecar">
             ${$each(derived(selected, (patch) => (patch ? [patch] : [])))
               .$as((patch) =>
-                PatchDetails({
-                  patch,
-                  onOpen: () => open(patch.id),
+                PatchModules({
+                  modules: patch.modules ?? [],
                   onDownload: (address) => {
                     if (onDownloadModule) void attempt(() => onDownloadModule(address));
                   },
                 }),
               )
               .$empty(
-                () =>
-                  html`<p class="text-muted text-sm">
-                    Select a patch to see its details and modules.
-                  </p>`,
+                () => html`<p class="text-muted text-sm">Select a patch to see its modules.</p>`,
               )}
           </aside>
         </div>

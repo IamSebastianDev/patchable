@@ -86,7 +86,7 @@
   max-height: 65dvh;
 }
 
-.patch-details {
+.patch-modules {
   @apply grid min-w-0 gap-4 wrap-anywhere;
 }
 

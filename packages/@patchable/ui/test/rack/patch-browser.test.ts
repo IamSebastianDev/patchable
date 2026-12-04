@@ -39,10 +39,14 @@ test('selects without opening, searches module names, and opens explicitly', asy
   find('[data-part="open-patch"]').click();
   await press('[data-pick-patch="Evening drone"]');
   expect(memory.opened).toEqual([]);
-  expect(document.querySelector('[data-patch-details="drone"]')?.textContent).toContain(
+  expect(document.querySelector('[data-part="patch-modules"]')?.textContent).toContain(
     'Oscillator ×2',
   );
   expect(document.querySelector('[data-part="patch-preview"]')).toBeNull();
+  expect(document.querySelector('[data-part="patch-sidecar"] [data-open]')).toBeNull();
+  expect(document.querySelector('[data-part="patch-sidecar"]')?.textContent).not.toContain(
+    'Evening drone',
+  );
   expect(document.querySelector('table tbody tr .patch-browser-count')?.textContent?.trim()).toBe(
     '2',
   );
@@ -52,7 +56,7 @@ test('selects without opening, searches module names, and opens explicitly', asy
   search('absent');
   await expect.poll(() => document.querySelectorAll('[data-pick-patch]').length).toBe(0);
   search('evening');
-  await press('[data-patch-details] [data-open]');
+  await press('[data-patch-list="local"] [data-open="Evening drone"]');
   await expect.poll(() => memory.opened).toEqual(['drone']);
 });
 
@@ -126,11 +130,13 @@ test('renaming and deleting a selected local patch updates the browser without o
   document.querySelector<HTMLInputElement>('[data-part="patch-name"]')!.value = 'Morning drone';
   await press('[data-answer="save"]');
   await vi.waitUntil(() => document.querySelector('[data-pick-patch="Morning drone"]'));
-  expect(document.querySelector('[data-patch-details] h3')?.textContent).toBe('Morning drone');
+  expect(document.querySelector('[data-pick-patch="Morning drone"]')?.textContent).toContain(
+    'Morning drone',
+  );
   await press('[data-delete="Morning drone"]');
   await press('[data-answer="confirm"]');
   await expect.poll(() => memory.patches()).toEqual([]);
-  await expect.poll(() => document.querySelector('[data-patch-details]')).toBeNull();
+  await expect.poll(() => document.querySelector('[data-part="patch-modules"]')).toBeNull();
   expect(memory.opened).toEqual([]);
 });
 

@@ -26,7 +26,7 @@ Use [Share a patch](/docs/share-a-patch) for the steps.
 
 **Open a patch** shows local and community lists. Search by patch name, optional
 description or tags, or the modules a patch uses. Pick a table row to inspect its
-metadata and module dependencies without replacing the current rack. **Open** loads
+module dependencies without replacing the current rack. **Open** loads
 the patch; any unsaved rack changes are handled first.
 
 **Listen** auditions a patch without opening or saving it. The current rack is
