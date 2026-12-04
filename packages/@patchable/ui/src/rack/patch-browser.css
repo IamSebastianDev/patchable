@@ -1,0 +1,54 @@
+@reference '../theme/theme.css';
+
+.patch-browser {
+  @apply grid gap-4;
+}
+
+.patch-browser-content {
+  @apply flex flex-wrap gap-4;
+}
+
+.patch-browser-lists {
+  @apply grid min-w-0 flex-1 basis-80 content-start gap-6 overflow-y-auto;
+  max-height: 65dvh;
+}
+
+.patch-browser-details {
+  @apply border-line min-w-0 flex-1 basis-80 border-t pt-4;
+}
+
+.patch-browser-item {
+  @apply border-line flex flex-wrap items-center gap-1 rounded-md border p-1;
+
+  &[data-selected='true'] {
+    @apply border-accent bg-button;
+  }
+
+  & [data-favorite][data-shown='true'] {
+    @apply text-accent;
+  }
+}
+
+.patch-browser-choice {
+  @apply hover:bg-button flex min-w-0 flex-1 basis-32 cursor-pointer flex-col items-start gap-1 rounded-sm p-2 text-left text-sm;
+}
+
+.patch-details {
+  @apply grid gap-4;
+}
+
+.patch-preview {
+  @apply bg-textured overflow-x-auto rounded-md p-2;
+}
+
+.patch-preview-row {
+  @apply border-line relative border;
+}
+
+.patch-preview-panel {
+  @apply absolute top-0;
+}
+
+.patch-preview-missing {
+  @apply border-line bg-surface text-muted grid content-center gap-4 border px-3 text-center text-lg;
+}

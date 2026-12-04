@@ -29,10 +29,15 @@ export const memoryPatches = () => {
       current.set(id);
     },
     onRename: async (id, name) => {
-      patches.update((all) => all.map((patch) => (patch.id === id ? { id, name } : patch)));
+      patches.update((all) => all.map((patch) => (patch.id === id ? { ...patch, name } : patch)));
     },
     onDelete: async (id) => {
       patches.update((all) => all.filter((patch) => patch.id !== id));
+    },
+    onFavorite: async (id) => {
+      patches.update((all) =>
+        all.map((patch) => (patch.id === id ? { ...patch, favorite: !patch.favorite } : patch)),
+      );
     },
     text: grain('{ "patchable": "patch" }'),
     onExport: () => ({ name: 'patch.patch.json', text: '{}' }),

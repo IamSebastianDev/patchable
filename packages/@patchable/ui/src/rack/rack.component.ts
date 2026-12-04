@@ -141,8 +141,8 @@ export const Rack = ({ rack, choices, files, onEdit }: RackProps) => {
   const fitSoon = () => requestAnimationFrame(() => fitView(1));
   const loading = {
     ...files,
-    onOpen: (id: string | undefined) => {
-      files.onOpen(id);
+    onOpen: async (id: string | undefined) => {
+      await files.onOpen(id);
       fitSoon();
     },
     onImport: async (text: string) => {

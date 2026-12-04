@@ -2,13 +2,14 @@ import { openDialog } from '../dialog/open-dialog.js';
 import { unsavedDialog } from '../workshop/unsaved.dialog.js';
 import { namePatchDialog } from './name-patch.dialog.js';
 import { openPatchDialog } from './open-patch.dialog.js';
+import { announce } from '../dialog/announce.js';
 import type { PatchFiles } from './patch-files.js';
 
 export type PatchActions = ReturnType<typeof patchActions>;
 
 /** Binds the patch files once: what the rail and the sidebar do with them. */
 export const patchActions = (files: PatchFiles) => {
-  const { patches, current, unsaved, onSave, onOpen, onRename, onDelete } = files;
+  const { patches, current, unsaved, onSave, onOpen } = files;
   const named = () => patches().find(({ id }) => id === current());
 
   const saveAs = async () => {
@@ -41,15 +42,23 @@ export const patchActions = (files: PatchFiles) => {
 
   /** Starts over with an empty rack, as opening one does. */
   const startNew = async () => {
-    if (await mayReplace()) onOpen(undefined);
+    if (await mayReplace()) await onOpen(undefined);
   };
 
   const open = async () => {
     const chosen = await openDialog(openPatchDialog, {
       caption: 'Patches',
-      props: { patches, onRename, onDelete },
+      props: files,
     });
-    if (chosen && (await mayReplace())) onOpen(chosen.id);
+    if (!chosen || !(await mayReplace())) return;
+    try {
+      await onOpen(chosen.id);
+    } catch (error) {
+      await announce({
+        caption: 'Patch could not be opened',
+        message: error instanceof Error ? error.message : 'Try opening the patch again.',
+      });
+    }
   };
 
   return { startNew, save, saveAs, open, mayReplace };
