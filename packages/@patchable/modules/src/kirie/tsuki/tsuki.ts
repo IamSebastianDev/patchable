@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { tsukiArt } from './tsuki-art.js';
 
 const parts: PartTexts = {
@@ -72,16 +72,12 @@ While **Hold** is high the envelope goes to the sustain level and stays there, f
     ...kirieHeader({ name: 'Tsuki', type: 'ADSR', widths: [64, 19], kana: 'つき', seal: '月' }),
     ...faders,
     { kind: 'led', id: 'lamp', x: 60, y: 259, size: 8, color: 'vermilion' },
-    {
-      kind: 'decal',
-      id: 'plate',
-      shape: 'square',
-      x: 90,
-      y: 339,
-      size: 46,
-      height: 43,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [67, 317.5],
+      [113, 317.5],
+      [113, 360.5],
+      [67, 360.5],
+    ]),
     {
       kind: 'knob',
       id: 'curve',

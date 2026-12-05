@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { kodamaArt } from './kodama-art.js';
 
 const parts: PartTexts = {
@@ -87,16 +87,12 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     kirieLabel({ id: 'warp_name', x: 60, y: 268, text: 'Warp', ...pale }),
     kirieLabel({ id: 'mix_name', x: 98, y: 268, text: 'Mix', ...pale }),
     // The plate under both outputs.
-    {
-      kind: 'line',
-      id: 'plate',
-      x: 0,
-      y: 0,
-      d: 'M67 276H113V360H67Z',
-      width: 0,
-      filled: true,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [67, 276],
+      [113, 276],
+      [113, 360],
+      [67, 360],
+    ]),
     { kind: 'jack', id: 'cv', x: 30, y: 292, dir: 'in' },
     { kind: 'jack', id: 'echo', x: 90, y: 292, dir: 'out' },
     { kind: 'jack', id: 'in', x: 30, y: 332, dir: 'in' },

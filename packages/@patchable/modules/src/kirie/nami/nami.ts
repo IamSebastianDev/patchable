@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { namiArt } from './nami-art.js';
 
 const parts: PartTexts = {
@@ -70,16 +70,12 @@ Turn **Shape** from a sine through a triangle and a rising ramp to a square. Pat
     { kind: 'led', id: 'lamp', x: 60, y: 251, size: 8, color: 'vermilion' },
     kirieLabel({ id: 'shape_name', x: 28, y: 271, text: 'Shape', ...pale }),
     kirieLabel({ id: 'amount_name', x: 92, y: 271, text: 'CV', ...pale }),
-    {
-      kind: 'decal',
-      id: 'plate',
-      shape: 'square',
-      x: 60,
-      y: 339,
-      size: 106,
-      height: 43,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [7, 317.5],
+      [113, 317.5],
+      [113, 360.5],
+      [7, 360.5],
+    ]),
     { kind: 'jack', id: 'cv', x: 30, y: 292, dir: 'in' },
     { kind: 'jack', id: 'reset', x: 90, y: 292, dir: 'in', gate: true },
     { kind: 'jack', id: 'bi', x: 30, y: 332, dir: 'out' },

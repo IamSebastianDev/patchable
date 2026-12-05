@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { takeArt } from './take-art.js';
 
 const CHANNELS = [
@@ -104,16 +104,12 @@ Patch a sound to **In** and take **Out** to your output. Patch an envelope to **
   controls: [
     ...picture,
     ...kirieHeader({ name: 'Take', type: 'dual VCA', widths: [56, 37], kana: 'たけ', seal: '竹' }),
-    {
-      kind: 'decal',
-      id: 'plate',
-      shape: 'square',
-      x: 60,
-      y: 339,
-      size: 106,
-      height: 43,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [7, 317.5],
+      [113, 317.5],
+      [113, 360.5],
+      [7, 360.5],
+    ]),
     ...CHANNELS.flatMap(controlsOf),
     kirieMaker,
   ],

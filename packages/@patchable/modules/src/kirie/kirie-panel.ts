@@ -1,4 +1,6 @@
 import type { Control } from '@patchable/spec';
+import type { Point } from './brush.js';
+import { rounded } from './rounded.js';
 
 /*
  * What every Kirie panel of 8 HP shares: the name at the top left, the same word
@@ -16,6 +18,35 @@ const kirieTitle = lettered('mincho');
 
 /** Capitals, for everything that is read while patching. */
 export const kirieLabel = lettered('poster');
+
+/** A box of vermilion, its corners softened. */
+const box = (id: string, corners: readonly Point[], radius: number) =>
+  ({
+    kind: 'line',
+    id,
+    x: 0,
+    y: 0,
+    d: rounded(corners, radius),
+    width: 0,
+    filled: true,
+    color: 'vermilion',
+  }) as const;
+
+/** The plate under a panel's outputs. */
+export const kiriePlate = (corners: readonly Point[]) => box('plate', corners, 5);
+
+/** The seal, a square of 16 about its middle. */
+const stamp = (y: number) =>
+  box(
+    'seal',
+    [
+      [98, y - 8],
+      [114, y - 8],
+      [114, y + 8],
+      [98, y + 8],
+    ],
+    3,
+  );
 
 /** Where the name and the type start. */
 const MARGIN = 11;
@@ -57,15 +88,7 @@ export const kirieHeader = ({ name, type, widths, kana, seal, size = 22 }: Heade
       color: 'coal',
     }),
   ),
-  {
-    kind: 'decal',
-    id: 'seal',
-    shape: 'square',
-    x: 106,
-    y: sealAt(kana),
-    size: 16,
-    color: 'vermilion',
-  },
+  stamp(sealAt(kana)),
   kirieTitle({ id: 'seal_mark', x: 106, y: sealAt(kana), text: seal, size: 11, color: 'chalk' }),
 ];
 

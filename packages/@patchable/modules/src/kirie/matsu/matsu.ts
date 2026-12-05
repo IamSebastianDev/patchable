@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { matsuArt } from './matsu-art.js';
 
 const parts: PartTexts = {
@@ -91,16 +91,14 @@ Turn **Swing** up to hold back every second sixteenth. The beat stays put. **Run
     kirieLabel({ id: 'swing_name', x: 28, y: 253, text: 'Swing', ...dark }),
     kirieLabel({ id: 'run_name', x: 92, y: 253, text: 'Run', ...dark }),
     // One plate around the three outputs, stepping up to the fourth jack.
-    {
-      kind: 'line',
-      id: 'plate',
-      x: 0,
-      y: 0,
-      d: 'M63 273H113V360H7V318H63Z',
-      width: 0,
-      filled: true,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [63, 273],
+      [113, 273],
+      [113, 360],
+      [7, 360],
+      [7, 318],
+      [63, 318],
+    ]),
     { kind: 'jack', id: 'reset', x: 30, y: 292, dir: 'in', gate: true },
     { kind: 'jack', id: 'double', x: 90, y: 292, dir: 'out', gate: true },
     { kind: 'jack', id: 'one', x: 30, y: 332, dir: 'out', gate: true },

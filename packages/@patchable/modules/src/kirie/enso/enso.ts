@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { ensoArt } from './enso-art.js';
 
 const parts: PartTexts = {
@@ -72,16 +72,12 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
     { kind: 'led', id: 'lamp', x: 60, y: 231, size: 8, color: 'vermilion' },
     kirieLabel({ id: 'decay_name', x: 28, y: 251, text: 'Decay', ...dark }),
     kirieLabel({ id: 'amount_name', x: 92, y: 251, text: 'CV', ...dark }),
-    {
-      kind: 'decal',
-      id: 'plate',
-      shape: 'square',
-      x: 90,
-      y: 339,
-      size: 46,
-      height: 43,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [67, 317.5],
+      [113, 317.5],
+      [113, 360.5],
+      [67, 360.5],
+    ]),
     { kind: 'jack', id: 'strike', x: 30, y: 292, dir: 'in', gate: true },
     { kind: 'jack', id: 'cv', x: 90, y: 292, dir: 'in' },
     { kind: 'jack', id: 'in', x: 30, y: 332, dir: 'in' },

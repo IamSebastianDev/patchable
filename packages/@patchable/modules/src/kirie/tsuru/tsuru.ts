@@ -1,6 +1,6 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
+import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
 import { tsuruArt } from './tsuru-art.js';
 
 const parts: PartTexts = {
@@ -91,16 +91,12 @@ Patch modulation to **FM** and turn up its amount. A slow LFO gives vibrato; a s
     kirieLabel({ id: 'fine_name', x: 22, y: 226, text: 'Fine', ...dark }),
     kirieLabel({ id: 'fm_name', x: 98, y: 226, text: 'FM', ...dark }),
     // One plate under the four waves.
-    {
-      kind: 'line',
-      id: 'plate',
-      x: 0,
-      y: 0,
-      d: 'M7 277H113V360H7Z',
-      width: 0,
-      filled: true,
-      color: 'vermilion',
-    },
+    kiriePlate([
+      [7, 277],
+      [113, 277],
+      [113, 360],
+      [7, 360],
+    ]),
     ...jack('voct', 'V/Oct', 30, 253, 'in'),
     ...jack('fm_in', 'FM', 90, 253, 'in'),
     ...jack('sine', 'Sine', 30, 293, 'out'),
