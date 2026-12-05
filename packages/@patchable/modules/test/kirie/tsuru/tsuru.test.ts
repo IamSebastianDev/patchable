@@ -1,5 +1,27 @@
 import { expect, test } from 'vitest';
-import { LENGTH, renderTsuru } from '../../fixtures/render-tsuru.js';
+import { tsuru } from '../../../src/kirie/tsuru/tsuru.js';
+import { renderModule } from '../../fixtures/render-module.js';
+
+const LENGTH = 48000;
+const settings = { pitch: 200, fine: 0, fm: 0 };
+
+type Options = {
+  readonly inputs?: Readonly<Record<string, Float32Array>>;
+  readonly values?: Readonly<Record<string, number>>;
+  readonly output?: 'sine' | 'tri' | 'saw' | 'sqr';
+};
+
+const renderTsuru = async ({ inputs, values, output = 'sine' }: Options) => {
+  const heard = await renderModule({
+    spec: tsuru,
+    length: LENGTH,
+    values: { ...settings, ...values },
+    inputs,
+    outputs: [output],
+  });
+
+  return heard(output);
+};
 
 const steady = (value: number) => new Float32Array(LENGTH).fill(value);
 
@@ -22,7 +44,7 @@ test.each([
 ])('is pitched by $moved', async ({ options, hz }) => {
   const heard = pitch(await renderTsuru(options));
 
-  // Within a hertz or so, for its own drift.
+  // Within a few hertz, for its own drift and the part wave at either end.
   expect(Math.abs(heard - hz)).toBeLessThan(3);
 });
 

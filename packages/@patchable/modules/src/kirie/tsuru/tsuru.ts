@@ -1,6 +1,11 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
+import { kiriePlate } from '../panel/plate.js';
 import { tsuruArt } from './tsuru-art.js';
 
 const parts: PartTexts = {
@@ -23,33 +28,24 @@ const waves = [
   ['square', 'sqr'],
 ] as const;
 
-/** A shape of the picture. */
-const ink = (id: keyof typeof tsuruArt, color: 'coal' | 'chalk' | 'vermilion') =>
-  ({ kind: 'line', id, x: 0, y: 0, d: tsuruArt[id], width: 0, filled: true, color }) as const;
+const ink = kirieInk(tsuruArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'sun', shape: 'circle', x: 65, y: 100, size: 95, color: 'vermilion' },
   ink('wings', 'chalk'),
-  ink('primaries', 'coal'),
+  ink('primaries'),
   ink('body', 'chalk'),
   ink('seams', 'vermilion'),
-  ink('barbs', 'coal'),
-  ink('tail', 'coal'),
-  ink('neck', 'coal'),
+  ink('barbs'),
+  ink('tail'),
+  ink('neck'),
   ink('crown', 'vermilion'),
-  ink('reeds', 'coal'),
-  ink('water', 'coal'),
+  ink('reeds'),
+  ink('water'),
 ];
 
 const small = { kind: 'knob', y: 205, size: 27, cap: 'coal' } as const;
 const dark = { size: 8, color: 'coal' } as const;
-const pale = { size: 8, color: 'chalk' } as const;
-
-/** A jack in the water and its name under it. */
-const jack = (id: string, text: string, x: number, y: number, dir: 'in' | 'out'): Control[] => [
-  { kind: 'jack', id, x, y, dir },
-  kirieLabel({ id: `${id}_name`, x, y: y + 19, text, ...pale }),
-];
 
 /** A plain oscillator: a crane, singing. */
 export const tsuru: ModuleSpec = withParts(parts)({
@@ -91,18 +87,13 @@ Patch modulation to **FM** and turn up its amount. A slow LFO gives vibrato; a s
     kirieLabel({ id: 'fine_name', x: 22, y: 226, text: 'Fine', ...dark }),
     kirieLabel({ id: 'fm_name', x: 98, y: 226, text: 'FM', ...dark }),
     // One plate under the four waves.
-    kiriePlate([
-      [7, 277],
-      [113, 277],
-      [113, 360],
-      [7, 360],
-    ]),
-    ...jack('voct', 'V/Oct', 30, 253, 'in'),
-    ...jack('fm_in', 'FM', 90, 253, 'in'),
-    ...jack('sine', 'Sine', 30, 293, 'out'),
-    ...jack('tri', 'Tri', 90, 293, 'out'),
-    ...jack('saw', 'Saw', 30, 333, 'out'),
-    ...jack('sqr', 'Sqr', 90, 333, 'out'),
+    kiriePlate({ left: 7, top: 277 }),
+    ...kirieJack({ id: 'voct', text: 'V/Oct', x: 30, y: 253, dir: 'in' }),
+    ...kirieJack({ id: 'fm_in', text: 'FM', x: 90, y: 253, dir: 'in' }),
+    ...kirieJack({ id: 'sine', text: 'Sine', x: 30, y: 293, dir: 'out' }),
+    ...kirieJack({ id: 'tri', text: 'Tri', x: 90, y: 293, dir: 'out' }),
+    ...kirieJack({ id: 'saw', text: 'Saw', x: 30, y: 333, dir: 'out' }),
+    ...kirieJack({ id: 'sqr', text: 'Sqr', x: 90, y: 333, dir: 'out' }),
     kirieMaker,
   ],
   nodes: [

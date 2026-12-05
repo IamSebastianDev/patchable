@@ -1,5 +1,27 @@
 import { expect, test } from 'vitest';
-import { LENGTH, renderEnso } from '../../fixtures/render-enso.js';
+import { enso } from '../../../src/kirie/enso/enso.js';
+import { renderModule } from '../../fixtures/render-module.js';
+
+const LENGTH = 24000;
+const settings = { open: 0, decay: 0.05, amount: 1 };
+
+type Options = {
+  readonly inputs?: Readonly<Record<string, Float32Array>>;
+  readonly values?: Readonly<Record<string, number>>;
+  readonly output?: 'out';
+};
+
+const renderEnso = async ({ inputs, values, output = 'out' }: Options) => {
+  const heard = await renderModule({
+    spec: enso,
+    length: LENGTH,
+    values: { ...settings, ...values },
+    inputs,
+    outputs: [output],
+  });
+
+  return heard(output);
+};
 
 const tone = Float32Array.from({ length: LENGTH }, (_, frame) =>
   Math.sin((2 * Math.PI * 440 * frame) / 48000),

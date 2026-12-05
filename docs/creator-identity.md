@@ -363,15 +363,16 @@ and Tsuru (an oscillator, a crane crossing the sun).
 | Character         | A print: bold, clean, one picture to a panel                      |
 | Panel and ink     | `chalk` with `coal` ink                                           |
 | Hardware          | The `moulded` finish, caps in `coal` and `vermilion`              |
-| Colour use        | White, black and vermilion only; jacks stand in a black ground                                   |
+| Colour use | White, black and vermilion only; jacks stand in a black ground, outputs on a vermilion plate |
 | Type              | Mincho (`mincho`) for name, kana and seal; Jost capitals (`poster`) elsewhere |
-| Mark              | A vermilion seal with one character                               |
+| Mark | A vermilion seal with one character; seals and plates have soft corners |
 | Header and footer | Name and type flush left, kana down the right over the seal; maker at the foot |
-| Linework          | Filled brush strokes and carved shapes, running off the panel     |
-| Layout grid       | Picture above, two small knobs at 229, jacks at 292 and 332 in the ground |
+| Linework | A vermilion sun or moon on every panel; filled brush strokes and carved shapes, running off it |
+| Layout grid | Picture above; knobs or faders over the ground; jacks in two or three rows 40 apart, the last at 332 or 333 |
 | Module names      | The Japanese word for what is pictured: Ensō, a circle            |
 
-The shared header and brush strokes are in `modules/src/kirie/`.
+The shared parts of the panels are in `modules/src/kirie/panel/`, and the brush
+strokes in `modules/src/kirie/brush/`. Labels are placed by hand.
 
 ## A suggested order
 

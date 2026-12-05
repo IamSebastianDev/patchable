@@ -1,6 +1,11 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
+import { kiriePlate } from '../panel/plate.js';
 import { kodamaArt } from './kodama-art.js';
 
 const parts: PartTexts = {
@@ -8,7 +13,7 @@ const parts: PartTexts = {
   repeat: ['Repeat', 'How much of each echo goes round again. Fully right, they never die.'],
   mix: ['Mix', 'From only the dry signal to only the echoes.'],
   warp: ['Warp', 'How far the Time input throws the echo time: up to a second for each volt.'],
-  cv: [
+  time_cv: [
     'Time input',
     'Moves the echo time about the knob, at once: steps and noise make it glitch.',
   ],
@@ -17,19 +22,17 @@ const parts: PartTexts = {
   out: ['Out', 'The sound with its echoes, as Mix sets them.'],
 };
 
-/** A shape of the picture. */
-const ink = (id: keyof typeof kodamaArt, color: 'coal' | 'chalk') =>
-  ({ kind: 'line', id, x: 0, y: 0, d: kodamaArt[id], width: 0, filled: true, color }) as const;
+const ink = kirieInk(kodamaArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'sun', shape: 'circle', x: 56, y: 129, size: 86, color: 'vermilion' },
   ink('far_paper', 'chalk'),
-  ink('far_edge', 'coal'),
+  ink('far_edge'),
   ink('middle_paper', 'chalk'),
-  ink('middle_edge', 'coal'),
+  ink('middle_edge'),
   ink('near_paper', 'chalk'),
-  ink('near_edge', 'coal'),
-  ink('front', 'coal'),
+  ink('near_edge'),
+  ink('front'),
   ink('cuts', 'chalk'),
 ];
 
@@ -87,20 +90,11 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     kirieLabel({ id: 'warp_name', x: 60, y: 268, text: 'Warp', ...pale }),
     kirieLabel({ id: 'mix_name', x: 98, y: 268, text: 'Mix', ...pale }),
     // The plate under both outputs.
-    kiriePlate([
-      [67, 276],
-      [113, 276],
-      [113, 360],
-      [67, 360],
-    ]),
-    { kind: 'jack', id: 'cv', x: 30, y: 292, dir: 'in' },
-    { kind: 'jack', id: 'echo', x: 90, y: 292, dir: 'out' },
-    { kind: 'jack', id: 'in', x: 30, y: 332, dir: 'in' },
-    { kind: 'jack', id: 'out', x: 90, y: 332, dir: 'out' },
-    kirieLabel({ id: 'cv_name', x: 30, y: 311, text: 'Time', ...pale }),
-    kirieLabel({ id: 'echo_name', x: 90, y: 311, text: 'Echo', ...pale }),
-    kirieLabel({ id: 'in_name', x: 30, y: 351, text: 'In', ...pale }),
-    kirieLabel({ id: 'out_name', x: 90, y: 352, text: 'Out', ...pale }),
+    kiriePlate({ left: 67, top: 276 }),
+    ...kirieJack({ id: 'time_cv', text: 'Time', x: 30, y: 292, dir: 'in' }),
+    ...kirieJack({ id: 'echo', text: 'Echo', x: 90, y: 292, dir: 'out' }),
+    ...kirieJack({ id: 'in', text: 'In', x: 30, y: 332, dir: 'in' }),
+    ...kirieJack({ id: 'out', text: 'Out', x: 90, y: 332, dir: 'out', nameY: 352 }),
     kirieMaker,
   ],
   nodes: [
@@ -119,11 +113,7 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     { id: 'thin', type: 'biquadFilter', params: { type: 'highpass', Q: -3, frequency: 90 } },
     { id: 'warm', type: 'shaper', params: { curve: 'soft' } },
     { id: 'again', type: 'gain', params: { gain: 0 } },
-    { id: 'wet', type: 'gain', params: { gain: 0 } },
-    // The dry side gives way by as much as the wet one comes in.
-    { id: 'dry', type: 'gain', params: { gain: 1 } },
-    { id: 'less', type: 'gain', params: { gain: -1 } },
-    { id: 'amount', type: 'constantSource', params: { offset: 0 } },
+    { id: 'blend', type: 'crossfade' },
   ],
   wires: [
     ['time', 'wanted.offset'],
@@ -131,7 +121,7 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     ['length.out', 'line.delayTime'],
     ['wow.out', 'waver.in'],
     ['waver.out', 'line.delayTime'],
-    ['cv', 'reach.in'],
+    ['time_cv', 'reach.in'],
     ['warp', 'reach.gain'],
     ['reach.out', 'line.delayTime'],
     ['in', 'line.in'],
@@ -141,15 +131,11 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     ['warm.out', 'again.in'],
     ['again.out', 'line.in'],
     ['warm.out', 'echo'],
-    ['warm.out', 'wet.in'],
-    ['wet.out', 'out'],
-    ['in', 'dry.in'],
-    ['dry.out', 'out'],
+    ['in', 'blend.a'],
+    ['warm.out', 'blend.b'],
+    ['mix', 'blend.mix'],
+    ['blend.out', 'out'],
     ['repeat', 'again.gain'],
-    ['mix', 'wet.gain'],
-    ['mix', 'amount.offset'],
-    ['amount.out', 'less.in'],
-    ['less.out', 'dry.gain'],
     ['warm.out', 'lamp'],
   ],
 });

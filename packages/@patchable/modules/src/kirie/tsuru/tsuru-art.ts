@@ -1,4 +1,12 @@
-import { bezier, createScatter, dot, type Point, polygon, stroke, walk } from '../brush.js';
+import { bezier } from '../brush/bezier.js';
+import type { Bend } from '../brush/bezier.js';
+import { dot } from '../brush/dot.js';
+import { ground } from '../brush/ground.js';
+import type { Point } from '../brush/point.js';
+import { polygon } from '../brush/polygon.js';
+import { createScatter } from '../brush/scatter.js';
+import { stroke } from '../brush/stroke.js';
+import { walk } from '../brush/walk.js';
 
 /*
  * A crane crossing the sun, its neck stretched out to sing and its wings at the
@@ -7,12 +15,10 @@ import { bezier, createScatter, dot, type Point, polygon, stroke, walk } from '.
 
 const scatter = createScatter(13);
 
-type Curve = Parameters<typeof bezier>[0];
-
-const curve = (bend: Curve) => walk(bezier(bend), 24);
+const curve = (bend: Bend) => walk(bezier(bend), 24);
 
 /** A closed shape made of curves, one running on from the next. */
-const shape = (...bends: Curve[]) => polygon(bends.flatMap(curve));
+const shape = (...bends: Bend[]) => polygon(bends.flatMap(curve));
 
 /** A flight feather: broad where it leaves the wing, thinning to its tip. */
 const feather = (from: Point, to: Point, width: number, droop: number) => {
@@ -116,32 +122,28 @@ const legs = [
 ].join('');
 
 /** Reeds standing out of the water between the two knobs. */
-const reeds = [
-  [44, 215, -5],
-  [51, 224, -2],
-  [57, 205, 3],
-  [66, 218, 5],
-  [74, 227, 3],
-]
+const reeds = (
+  [
+    [44, 215, -5],
+    [51, 224, -2],
+    [57, 205, 3],
+    [66, 218, 5],
+    [74, 227, 3],
+  ] as const
+)
   .map(([x, top, lean]) =>
     stroke({
       points: curve({
-        from: [x!, 240],
-        pull: [x!, 230],
-        draw: [x! + lean! * 0.4, top! + 6],
-        to: [x! + lean!, top!],
+        from: [x, 240],
+        pull: [x, 230],
+        draw: [x + lean * 0.4, top + 6],
+        to: [x + lean, top],
       }),
       width: 2.6,
       press: (t) => 1 - t,
     }),
   )
   .join('');
-
-/** The still top of the water. */
-const shore = Array.from({ length: 22 }, (_, index): Point => {
-  const x = -3 + index * 6;
-  return [x, 236 + scatter(-1.4, 1.4)];
-});
 
 export const tsuruArt = {
   wings: upperWing + lowerWing,
@@ -153,5 +155,5 @@ export const tsuruArt = {
   crown: dot(16.5, 79.6, 2.7),
   tail: tail + legs,
   reeds,
-  water: polygon([...shore, [124, 383], [-3, 383]]),
+  water: ground({ scatter, top: () => 236, rough: 1.4 }),
 };

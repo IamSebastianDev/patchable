@@ -1,6 +1,11 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
+import { kiriePlate } from '../panel/plate.js';
 import { tsukiArt } from './tsuki-art.js';
 
 const parts: PartTexts = {
@@ -17,14 +22,12 @@ const parts: PartTexts = {
   out: ['Out', 'The envelope, from 0 to 1.'],
 };
 
-/** A shape of the picture. */
-const ink = (id: keyof typeof tsukiArt, color: 'coal' | 'chalk') =>
-  ({ kind: 'line', id, x: 0, y: 0, d: tsukiArt[id], width: 0, filled: true, color }) as const;
+const ink = kirieInk(tsukiArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'moon', shape: 'circle', x: 56, y: 94, size: 62, color: 'vermilion' },
-  ink('clouds', 'coal'),
-  ink('water', 'coal'),
+  ink('clouds'),
+  ink('water'),
   ink('light', 'chalk'),
 ];
 
@@ -72,12 +75,7 @@ While **Hold** is high the envelope goes to the sustain level and stays there, f
     ...kirieHeader({ name: 'Tsuki', type: 'ADSR', widths: [64, 19], kana: 'つき', seal: '月' }),
     ...faders,
     { kind: 'led', id: 'lamp', x: 60, y: 259, size: 8, color: 'vermilion' },
-    kiriePlate([
-      [67, 317.5],
-      [113, 317.5],
-      [113, 360.5],
-      [67, 360.5],
-    ]),
+    kiriePlate({ left: 67, top: 317.5 }),
     {
       kind: 'knob',
       id: 'curve',
@@ -89,13 +87,10 @@ While **Hold** is high the envelope goes to the sustain level and stays there, f
       default: 0.6,
       cap: 'chalk',
     },
-    { kind: 'jack', id: 'hold', x: 90, y: 292, dir: 'in', gate: true },
-    { kind: 'jack', id: 'gate', x: 30, y: 332, dir: 'in', gate: true },
-    { kind: 'jack', id: 'out', x: 90, y: 332, dir: 'out' },
+    ...kirieJack({ id: 'hold', text: 'Hold', x: 90, y: 292, dir: 'in', gate: true }),
+    ...kirieJack({ id: 'gate', text: 'Gate', x: 30, y: 332, dir: 'in', gate: true, nameY: 352 }),
+    ...kirieJack({ id: 'out', text: 'Out', x: 90, y: 332, dir: 'out', nameY: 352 }),
     kirieLabel({ id: 'curve_name', x: 30, y: 311, text: 'Curve', ...pale }),
-    kirieLabel({ id: 'hold_name', x: 90, y: 311, text: 'Hold', ...pale }),
-    kirieLabel({ id: 'gate_name', x: 30, y: 352, text: 'Gate', ...pale }),
-    kirieLabel({ id: 'out_name', x: 90, y: 352, text: 'Out', ...pale }),
     kirieMaker,
   ],
   nodes: [

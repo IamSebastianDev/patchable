@@ -1,33 +1,36 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
+import { kiriePlate } from '../panel/plate.js';
 import { namiArt } from './nami-art.js';
 
 const parts: PartTexts = {
   rate: ['Rate', 'How fast the wave goes, in Hz.'],
   shape: ['Shape', 'From a sine through a triangle and a rising ramp to a square.'],
-  amount: ['CV amount', 'How far CV moves the rate: at full, each 1 is four octaves.'],
+  amount: ['CV amount', 'How many octaves each 1 of CV moves the rate, up to four.'],
   cv: ['Rate CV', 'A voltage that speeds the wave up or slows it down.'],
   reset: ['Reset', 'Each pulse starts the wave over.'],
   bi: ['Bipolar', 'The wave around zero, from -1 to 1.'],
   uni: ['Unipolar', 'The same wave from 0 to 1.'],
 };
 
-/** A shape of the picture. */
-const ink = (id: keyof typeof namiArt, color: 'coal' | 'chalk') =>
-  ({ kind: 'line', id, x: 0, y: 0, d: namiArt[id], width: 0, filled: true, color }) as const;
+const ink = kirieInk(namiArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'sun', shape: 'circle', x: 36, y: 94, size: 68, color: 'vermilion' },
-  ink('sea', 'coal'),
-  ink('claws', 'coal'),
-  ink('knuckles', 'coal'),
-  ink('spray', 'coal'),
+  ink('sea'),
+  ink('claws'),
+  ink('knuckles'),
+  ink('spray'),
   ink('lip', 'chalk'),
   ink('water', 'chalk'),
 ];
 
-const small = { kind: 'knob', y: 249, size: 27, min: 0, max: 1, cap: 'chalk' } as const;
+const small = { kind: 'knob', y: 249, size: 27, min: 0, cap: 'chalk' } as const;
 const pale = { size: 8, color: 'chalk' } as const;
 
 /** One wave with a shape to turn, rising and curling over the sun. */
@@ -65,32 +68,22 @@ Turn **Shape** from a sine through a triangle and a rising ramp to a square. Pat
       cap: 'coal',
     },
     kirieLabel({ id: 'rate_name', x: 36, y: 120, text: 'Rate', ...pale }),
-    { ...small, id: 'shape', x: 28, default: 0 },
-    { ...small, id: 'amount', x: 92, default: 0.25 },
+    { ...small, id: 'shape', x: 28, max: 1, default: 0 },
+    { ...small, id: 'amount', x: 92, max: 4, default: 1 },
     { kind: 'led', id: 'lamp', x: 60, y: 251, size: 8, color: 'vermilion' },
     kirieLabel({ id: 'shape_name', x: 28, y: 271, text: 'Shape', ...pale }),
     kirieLabel({ id: 'amount_name', x: 92, y: 271, text: 'CV', ...pale }),
-    kiriePlate([
-      [7, 317.5],
-      [113, 317.5],
-      [113, 360.5],
-      [7, 360.5],
-    ]),
-    { kind: 'jack', id: 'cv', x: 30, y: 292, dir: 'in' },
-    { kind: 'jack', id: 'reset', x: 90, y: 292, dir: 'in', gate: true },
-    { kind: 'jack', id: 'bi', x: 30, y: 332, dir: 'out' },
-    { kind: 'jack', id: 'uni', x: 90, y: 332, dir: 'out' },
-    kirieLabel({ id: 'cv_name', x: 30, y: 311, text: 'CV', ...pale }),
-    kirieLabel({ id: 'reset_name', x: 90, y: 311, text: 'Reset', ...pale }),
-    kirieLabel({ id: 'bi_name', x: 30, y: 352, text: '±', ...pale, size: 11 }),
-    kirieLabel({ id: 'uni_name', x: 90, y: 352, text: '+', ...pale, size: 11 }),
+    kiriePlate({ left: 7, top: 317.5 }),
+    ...kirieJack({ id: 'cv', text: 'CV', x: 30, y: 292, dir: 'in' }),
+    ...kirieJack({ id: 'reset', text: 'Reset', x: 90, y: 292, dir: 'in', gate: true }),
+    ...kirieJack({ id: 'bi', text: '±', x: 30, y: 332, dir: 'out', nameY: 352, size: 11 }),
+    ...kirieJack({ id: 'uni', text: '+', x: 90, y: 332, dir: 'out', nameY: 352, size: 11 }),
     kirieMaker,
   ],
   nodes: [
     { id: 'wave', type: 'lfo' },
-    // At full amount each 1 of CV is four octaves.
+    // How many octaves each 1 of CV is.
     { id: 'depth', type: 'gain' },
-    { id: 'octaves', type: 'gain', params: { gain: 4 } },
   ],
   wires: [
     ['rate', 'wave.frequency'],
@@ -98,8 +91,7 @@ Turn **Shape** from a sine through a triangle and a rising ramp to a square. Pat
     ['reset', 'wave.reset'],
     ['amount', 'depth.gain'],
     ['cv', 'depth.in'],
-    ['depth.out', 'octaves.in'],
-    ['octaves.out', 'wave.octaveCv'],
+    ['depth.out', 'wave.octaveCv'],
     ['wave.out', 'bi'],
     ['wave.positive', 'uni'],
     ['wave.positive', 'lamp'],

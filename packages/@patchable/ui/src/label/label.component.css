@@ -83,8 +83,7 @@
 
 /* Geometric capitals with air between them. Twice the class, as above. */
 .label.label[data-style='poster'] {
-  @apply font-poster tracking-wider uppercase;
-  font-weight: 500;
+  @apply font-poster font-medium tracking-wider uppercase;
 }
 
 /*

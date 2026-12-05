@@ -1,4 +1,9 @@
-import { bezier, createScatter, type Point, polygon, stroke, walk } from '../brush.js';
+import { bezier } from '../brush/bezier.js';
+import { ground } from '../brush/ground.js';
+import type { Point } from '../brush/point.js';
+import { createScatter } from '../brush/scatter.js';
+import { stroke } from '../brush/stroke.js';
+import { walk } from '../brush/walk.js';
 
 /*
  * A full moon with drifts of cloud across its foot, and below it dark water with
@@ -19,34 +24,30 @@ const clouds = [
 ].join('');
 
 /** The light on the water: short strokes, narrowing as they come nearer. */
-const light = [
-  [252, 44],
-  [258, 30],
-  [265, 18],
-  [271, 8],
-]
+const light = (
+  [
+    [252, 44],
+    [258, 30],
+    [265, 18],
+    [271, 8],
+  ] as const
+)
   .map(([y, wide]) => {
     const middle = 60 + scatter(-3, 3);
 
     return stroke({
       points: [
-        [middle - wide! / 2, y!],
-        [middle, y! + 0.6],
-        [middle + wide! / 2, y!],
+        [middle - wide / 2, y],
+        [middle, y + 0.6],
+        [middle + wide / 2, y],
       ],
       width: 1.5,
     });
   })
   .join('');
 
-/** The still top of the water. */
-const shore = Array.from({ length: 22 }, (_, index): Point => {
-  const x = -3 + index * 6;
-  return [x, 244 + scatter(-1.2, 1.2)];
-});
-
 export const tsukiArt = {
   clouds,
-  water: polygon([...shore, [124, 383], [-3, 383]]),
+  water: ground({ scatter, top: () => 244, rough: 1.2 }),
   light,
 };

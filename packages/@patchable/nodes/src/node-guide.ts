@@ -185,7 +185,7 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
   lfo: {
     title: 'LFO',
     group: 'Modulation',
-    description: 'A slow wave that morphs from sine to square, with a reset.',
+    description: 'A modulation wave that morphs from sine to square, with a reset.',
   },
   slew: {
     title: 'Slew',

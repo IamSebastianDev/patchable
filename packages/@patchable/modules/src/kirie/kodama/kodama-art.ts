@@ -1,4 +1,7 @@
-import { createScatter, type Point, polygon, stroke } from '../brush.js';
+import type { Point } from '../brush/point.js';
+import { polygon } from '../brush/polygon.js';
+import { createScatter } from '../brush/scatter.js';
+import { stroke } from '../brush/stroke.js';
 
 /*
  * A mountain answering itself: one ridge, said again and again below, each time

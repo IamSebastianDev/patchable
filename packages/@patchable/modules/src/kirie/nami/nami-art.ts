@@ -1,4 +1,9 @@
-import { bezier, createScatter, dot, type Point, stroke, walk } from '../brush.js';
+import { bezier } from '../brush/bezier.js';
+import { dot } from '../brush/dot.js';
+import type { Point } from '../brush/point.js';
+import { createScatter } from '../brush/scatter.js';
+import { stroke } from '../brush/stroke.js';
+import { walk } from '../brush/walk.js';
 
 /*
  * One wave, rising from the foot of the panel and curling over to the left: carved

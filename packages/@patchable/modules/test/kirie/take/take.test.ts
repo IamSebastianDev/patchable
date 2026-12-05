@@ -1,5 +1,27 @@
 import { expect, test } from 'vitest';
-import { LENGTH, renderTake } from '../../fixtures/render-take.js';
+import { take } from '../../../src/kirie/take/take.js';
+import { renderModule } from '../../fixtures/render-module.js';
+
+const LENGTH = 4800;
+const settings = { level1: 0, amount1: 1, level2: 0, amount2: 1 };
+
+type Options = {
+  readonly inputs?: Readonly<Record<string, Float32Array>>;
+  readonly values?: Readonly<Record<string, number>>;
+  readonly output?: 'out1' | 'out2';
+};
+
+const renderTake = async ({ inputs, values, output = 'out1' }: Options) => {
+  const heard = await renderModule({
+    spec: take,
+    length: LENGTH,
+    values: { ...settings, ...values },
+    inputs,
+    outputs: [output],
+  });
+
+  return heard(output);
+};
 
 const steady = (value: number) => new Float32Array(LENGTH).fill(value);
 

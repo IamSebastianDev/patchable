@@ -1,4 +1,4 @@
-import type { Point } from './brush.js';
+import type { Point } from './point.js';
 
 /** The place a way along from one point towards another. */
 const toward = (from: Point, to: Point, by: number): Point => {

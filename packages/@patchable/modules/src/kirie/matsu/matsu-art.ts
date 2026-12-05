@@ -1,4 +1,9 @@
-import { bezier, createScatter, type Point, polygon, stroke, walk } from '../brush.js';
+import { bezier } from '../brush/bezier.js';
+import { ground } from '../brush/ground.js';
+import type { Point } from '../brush/point.js';
+import { createScatter } from '../brush/scatter.js';
+import { stroke } from '../brush/stroke.js';
+import { walk } from '../brush/walk.js';
 
 /*
  * A pine reaching in from the right, its needles in fans, over a dark hill that
@@ -58,17 +63,11 @@ const limbs = [
   limb([40, 70], [28, 76], [22, 92], [12, 96], 4),
 ].join('');
 
-/** The ragged top of the hill. */
-const ridge = Array.from({ length: 22 }, (_, index): Point => {
-  const x = -3 + index * 6;
-  return [x, 270 - 9 * Math.sin((x + 20) / 34) + scatter(-2, 2)];
-});
-
 export const matsuArt = {
   limbs,
   needles: fans.map(({ needles }) => needles).join(''),
   pads: fans.map(({ pad }) => pad).join(''),
-  hill: polygon([...ridge, [124, 383], [-3, 383]]),
+  hill: ground({ scatter, top: (x) => 270 - 9 * Math.sin((x + 20) / 34), rough: 2 }),
   /** Light on the bark: a line to be drawn, not a shape to be filled. */
   bark: 'M122 138C116 128 119 112 108 100M101 87C90 79 82 80 74 76',
 };

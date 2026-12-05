@@ -1,5 +1,27 @@
 import { expect, test } from 'vitest';
-import { LENGTH, renderNami } from '../../fixtures/render-nami.js';
+import { nami } from '../../../src/kirie/nami/nami.js';
+import { renderModule } from '../../fixtures/render-module.js';
+
+const LENGTH = 48000;
+const settings = { rate: 4, shape: 0, amount: 1 };
+
+type Options = {
+  readonly inputs?: Readonly<Record<string, Float32Array>>;
+  readonly values?: Readonly<Record<string, number>>;
+  readonly output?: 'bi' | 'uni';
+};
+
+const renderNami = async ({ inputs, values, output = 'bi' }: Options) => {
+  const heard = await renderModule({
+    spec: nami,
+    length: LENGTH,
+    values: { ...settings, ...values },
+    inputs,
+    outputs: [output],
+  });
+
+  return heard(output);
+};
 
 const high = new Float32Array(LENGTH).fill(1);
 const pulse = Float32Array.from({ length: LENGTH }, (_, frame) =>

@@ -1,6 +1,11 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
+import { kiriePlate } from '../panel/plate.js';
 import { takeArt } from './take-art.js';
 
 const CHANNELS = [
@@ -23,21 +28,18 @@ const parts: PartTexts = Object.fromEntries(
   ]),
 );
 
-/** A shape of the picture. */
-const ink = (id: keyof typeof takeArt, color: 'coal' | 'chalk') =>
-  ({ kind: 'line', id, x: 0, y: 0, d: takeArt[id], width: 0, filled: true, color }) as const;
+const ink = kirieInk(takeArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'moon', shape: 'circle', x: 60, y: 90, size: 62, color: 'vermilion' },
-  ink('cane', 'coal'),
+  ink('cane'),
   ink('shine', 'chalk'),
-  ink('joints', 'coal'),
-  ink('leaves', 'coal'),
-  ink('earth', 'coal'),
+  ink('joints'),
+  ink('leaves'),
+  ink('earth'),
 ];
 
 const dark = { size: 8, color: 'coal' } as const;
-const pale = { size: 8, color: 'chalk' } as const;
 
 const controlsOf = ({ n, x, jack }: Channel): Control[] => [
   { kind: 'knob', id: `level${n}`, x, y: 139, size: 32, min: 0, max: 1, default: 0, cap: 'coal' },
@@ -45,41 +47,31 @@ const controlsOf = ({ n, x, jack }: Channel): Control[] => [
   { kind: 'knob', id: `amount${n}`, x, y: 188, size: 25, min: 0, max: 1, default: 1, cap: 'coal' },
   kirieLabel({ id: `amount${n}_name`, x, y: 209, text: 'CV', ...dark }),
   { kind: 'led', id: `lamp${n}`, x, y: 222, size: 7, color: 'vermilion' },
-  { kind: 'jack', id: `cv${n}`, x: jack, y: 253, dir: 'in' },
-  { kind: 'jack', id: `in${n}`, x: jack, y: 293, dir: 'in' },
-  { kind: 'jack', id: `out${n}`, x: jack, y: 333, dir: 'out' },
-  kirieLabel({ id: `cv${n}_name`, x: jack, y: 272, text: 'CV', ...pale }),
-  kirieLabel({ id: `in${n}_name`, x: jack, y: 312, text: 'In', ...pale }),
-  kirieLabel({ id: `out${n}_name`, x: jack, y: 352, text: 'Out', ...pale }),
+  ...kirieJack({ id: `cv${n}`, text: 'CV', x: jack, y: 253, dir: 'in' }),
+  ...kirieJack({ id: `in${n}`, text: 'In', x: jack, y: 293, dir: 'in' }),
+  ...kirieJack({ id: `out${n}`, text: 'Out', x: jack, y: 333, dir: 'out' }),
 ];
 
 /*
- * Level and CV add up, and are kept between 0 and 1, so that a CV below zero
- * closes the channel and never turns the signal over: moved to either side of
- * zero, clipped, and moved back.
+ * Level and CV add up in a crossfade from nothing to one, which holds them between
+ * the two: so a CV below zero closes the channel and never turns the signal over.
  */
 const nodesOf = ({ n }: Channel): Nodes => [
-  { id: `held${n}`, type: 'constantSource' },
   { id: `depth${n}`, type: 'gain' },
-  { id: `clamp${n}`, type: 'shaper', params: { curve: 'clip', drive: 2 } },
-  { id: `level${n}`, type: 'gain', params: { gain: 0.5 } },
+  { id: `open${n}`, type: 'crossfade' },
   { id: `amp${n}`, type: 'gain', params: { gain: 0 } },
 ];
 
 const wiresOf = ({ n }: Channel): Wires => [
-  [`level${n}`, `held${n}.offset`],
   [`amount${n}`, `depth${n}.gain`],
   [`cv${n}`, `depth${n}.in`],
-  [`held${n}.out`, `clamp${n}.in`],
-  [`depth${n}.out`, `clamp${n}.in`],
-  ['centre.out', `clamp${n}.in`],
-  [`clamp${n}.out`, `level${n}.in`],
-  ['lift.out', `amp${n}.gain`],
-  [`level${n}.out`, `amp${n}.gain`],
+  [`level${n}`, `open${n}.mix`],
+  [`depth${n}.out`, `open${n}.mixCv`],
+  ['one.out', `open${n}.b`],
+  [`open${n}.out`, `amp${n}.gain`],
   [`in${n}`, `amp${n}.in`],
   [`amp${n}.out`, `out${n}`],
-  [`level${n}.out`, `lamp${n}`],
-  ['lift.out', `lamp${n}`],
+  [`open${n}.out`, `lamp${n}`],
 ];
 
 /** Two amplifiers, one to each side of a bamboo cane. */
@@ -104,18 +96,12 @@ Patch a sound to **In** and take **Out** to your output. Patch an envelope to **
   controls: [
     ...picture,
     ...kirieHeader({ name: 'Take', type: 'dual VCA', widths: [56, 37], kana: 'たけ', seal: '竹' }),
-    kiriePlate([
-      [7, 317.5],
-      [113, 317.5],
-      [113, 360.5],
-      [7, 360.5],
-    ]),
+    kiriePlate({ left: 7, top: 317.5 }),
     ...CHANNELS.flatMap(controlsOf),
     kirieMaker,
   ],
   nodes: [
-    { id: 'centre', type: 'constantSource', params: { offset: -0.5 } },
-    { id: 'lift', type: 'constantSource', params: { offset: 0.5 } },
+    { id: 'one', type: 'constantSource', params: { offset: 1 } },
     ...CHANNELS.flatMap(nodesOf),
   ],
   wires: CHANNELS.flatMap(wiresOf),

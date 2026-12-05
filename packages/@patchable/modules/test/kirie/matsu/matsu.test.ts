@@ -1,5 +1,27 @@
 import { expect, test } from 'vitest';
-import { LENGTH, renderMatsu } from '../../fixtures/render-matsu.js';
+import { matsu } from '../../../src/kirie/matsu/matsu.js';
+import { renderModule } from '../../fixtures/render-module.js';
+
+/** Two seconds, a bar at 120 beats per minute. */
+const LENGTH = 96000;
+const settings = { tempo: 120, swing: 0, run: 1 };
+
+type Options = {
+  readonly reset?: Float32Array;
+  readonly values?: Readonly<Record<string, number>>;
+};
+
+const renderMatsu = async ({ reset, values }: Options) => {
+  const heard = await renderModule({
+    spec: matsu,
+    length: LENGTH,
+    values: { ...settings, ...values },
+    inputs: reset && { reset },
+    outputs: ['one', 'double', 'quarter'],
+  });
+
+  return { one: heard('one'), double: heard('double'), quarter: heard('quarter') };
+};
 
 /** The samples at which pulses start. */
 const starts = (samples: Float32Array) =>

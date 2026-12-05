@@ -1,6 +1,11 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieBox } from '../panel/box.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
 import { matsuArt } from './matsu-art.js';
 
 const parts: PartTexts = {
@@ -8,23 +13,12 @@ const parts: PartTexts = {
   swing: ['Swing', 'Holds back every second sixteenth. Fully left is straight.'],
   run: ['Run', 'The clock goes while lit, and waits where it is while not.'],
   reset: ['Reset', 'Starts the bar over at each pulse.'],
-  double: ['x2', 'Two pulses to each sixteenth.'],
-  one: ['x1', 'Sixteenth notes, swung.'],
+  double: ['×2', 'Two pulses to each sixteenth.'],
+  one: ['×1', 'Sixteenth notes, swung.'],
   quarter: ['/4', 'Every beat.'],
 };
 
-/** A shape of the picture. */
-const ink = (id: 'limbs' | 'needles' | 'pads' | 'hill') =>
-  ({
-    kind: 'line',
-    id,
-    x: 0,
-    y: 0,
-    d: matsuArt[id],
-    width: 0,
-    filled: true,
-    color: 'coal',
-  }) as const;
+const ink = kirieInk(matsuArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'sun', shape: 'circle', x: 56, y: 138, size: 100, color: 'vermilion' },
@@ -36,7 +30,6 @@ const picture: Control[] = [
 ];
 
 const dark = { size: 8, color: 'coal' } as const;
-const pale = { size: 8, color: 'chalk' } as const;
 
 /** A clock with a swing, under a pine that stands before the sun. */
 export const matsu: ModuleSpec = withParts(parts)({
@@ -48,7 +41,7 @@ export const matsu: ModuleSpec = withParts(parts)({
   tags: ['clock', 'swing', 'shuffle', 'gate', 'divider'],
   manual: `## Getting started
 
-Patch **x1** to a sequencer's clock input and set **Tempo**. The pulses are sixteenth notes; **/4** gives the beat and **x2** runs twice as fast.
+Patch **×1** to a sequencer's clock input and set **Tempo**. The pulses are sixteenth notes; **/4** gives the beat and **×2** runs twice as fast.
 
 ## Swing and stop
 
@@ -91,22 +84,21 @@ Turn **Swing** up to hold back every second sixteenth. The beat stays put. **Run
     kirieLabel({ id: 'swing_name', x: 28, y: 253, text: 'Swing', ...dark }),
     kirieLabel({ id: 'run_name', x: 92, y: 253, text: 'Run', ...dark }),
     // One plate around the three outputs, stepping up to the fourth jack.
-    kiriePlate([
-      [63, 273],
-      [113, 273],
-      [113, 360],
-      [7, 360],
-      [7, 318],
-      [63, 318],
-    ]),
-    { kind: 'jack', id: 'reset', x: 30, y: 292, dir: 'in', gate: true },
-    { kind: 'jack', id: 'double', x: 90, y: 292, dir: 'out', gate: true },
-    { kind: 'jack', id: 'one', x: 30, y: 332, dir: 'out', gate: true },
-    { kind: 'jack', id: 'quarter', x: 90, y: 332, dir: 'out', gate: true },
-    kirieLabel({ id: 'reset_name', x: 30, y: 311, text: 'Reset', ...pale }),
-    kirieLabel({ id: 'double_name', x: 90, y: 311, text: '×2', ...pale }),
-    kirieLabel({ id: 'one_name', x: 30, y: 352, text: '×1', ...pale }),
-    kirieLabel({ id: 'quarter_name', x: 90, y: 352, text: '/4', ...pale }),
+    kirieBox({
+      id: 'plate',
+      corners: [
+        [63, 273],
+        [113, 273],
+        [113, 360],
+        [7, 360],
+        [7, 318],
+        [63, 318],
+      ],
+    }),
+    ...kirieJack({ id: 'reset', text: 'Reset', x: 30, y: 292, dir: 'in', gate: true }),
+    ...kirieJack({ id: 'double', text: '×2', x: 90, y: 292, dir: 'out', gate: true }),
+    ...kirieJack({ id: 'one', text: '×1', x: 30, y: 332, dir: 'out', gate: true, nameY: 352 }),
+    ...kirieJack({ id: 'quarter', text: '/4', x: 90, y: 332, dir: 'out', gate: true, nameY: 352 }),
     kirieMaker,
   ],
   nodes: [

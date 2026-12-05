@@ -1,4 +1,10 @@
-import { bezier, createScatter, type Point, polygon, stroke, walk } from '../brush.js';
+import { bezier } from '../brush/bezier.js';
+import { ground } from '../brush/ground.js';
+import type { Point } from '../brush/point.js';
+import { polygon } from '../brush/polygon.js';
+import { createScatter } from '../brush/scatter.js';
+import { stroke } from '../brush/stroke.js';
+import { walk } from '../brush/walk.js';
 
 /*
  * A bamboo cane up the middle, parting the two channels, its leaves hanging
@@ -39,18 +45,20 @@ const cane = [length(56, 95), length(101, 150), length(156, 202), length(208, 24
 const joints = [98, 153, 205].map(joint).join('');
 
 /** The light down one side of the cane. */
-const shine = [
-  [59, 92],
-  [105, 146],
-  [160, 198],
-  [212, 232],
-]
+const shine = (
+  [
+    [59, 92],
+    [105, 146],
+    [160, 198],
+    [212, 232],
+  ] as const
+)
   .map(([top, foot]) =>
     stroke({
       points: [
-        [MIDDLE - 2.4, top!],
-        [MIDDLE - 1.8, (top! + foot!) / 2],
-        [MIDDLE - 2.4, foot!],
+        [MIDDLE - 2.4, top],
+        [MIDDLE - 1.8, (top + foot) / 2],
+        [MIDDLE - 2.4, foot],
       ],
       width: 1.2,
     }),
@@ -87,16 +95,10 @@ const leaves = [
   leaf([65, 205], [77, 226], 4.5),
 ].join('');
 
-/** The ragged top of the earth. */
-const ridge = Array.from({ length: 22 }, (_, index): Point => {
-  const x = -3 + index * 6;
-  return [x, 235 - 3 * Math.cos((x - 60) / 17) + scatter(-1.5, 1.5)];
-});
-
 export const takeArt = {
   cane,
   joints,
   shine,
   leaves,
-  earth: polygon([...ridge, [124, 383], [-3, 383]]),
+  earth: ground({ scatter, top: (x) => 235 - 3 * Math.cos((x - 60) / 17), rough: 1.5 }),
 };

@@ -1,6 +1,11 @@
 import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
-import { kirieHeader, kirieLabel, kirieMaker, kiriePlate } from '../kirie-panel.js';
+import { kirieHeader } from '../panel/header.js';
+import { kirieInk } from '../panel/ink.js';
+import { kirieJack } from '../panel/jack.js';
+import { kirieLabel } from '../panel/label.js';
+import { kirieMaker } from '../panel/maker.js';
+import { kiriePlate } from '../panel/plate.js';
 import { ensoArt } from './enso-art.js';
 
 const parts: PartTexts = {
@@ -13,14 +18,12 @@ const parts: PartTexts = {
   out: ['Out', 'The sound, louder and brighter the further the gate is open.'],
 };
 
-/** A shape of the picture. */
-const ink = (id: keyof typeof ensoArt, color: 'coal') =>
-  ({ kind: 'line', id, x: 0, y: 0, d: ensoArt[id], width: 0, filled: true, color }) as const;
+const ink = kirieInk(ensoArt);
 
 const picture: Control[] = [
   { kind: 'decal', id: 'sun', shape: 'circle', x: 60, y: 139, size: 92, color: 'vermilion' },
-  ink('band', 'coal'),
-  ink('sweeps', 'coal'),
+  ink('band'),
+  ink('sweeps'),
 ];
 
 const small = { kind: 'knob', y: 229, size: 27, cap: 'coal' } as const;
@@ -72,20 +75,11 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
     { kind: 'led', id: 'lamp', x: 60, y: 231, size: 8, color: 'vermilion' },
     kirieLabel({ id: 'decay_name', x: 28, y: 251, text: 'Decay', ...dark }),
     kirieLabel({ id: 'amount_name', x: 92, y: 251, text: 'CV', ...dark }),
-    kiriePlate([
-      [67, 317.5],
-      [113, 317.5],
-      [113, 360.5],
-      [67, 360.5],
-    ]),
-    { kind: 'jack', id: 'strike', x: 30, y: 292, dir: 'in', gate: true },
-    { kind: 'jack', id: 'cv', x: 90, y: 292, dir: 'in' },
-    { kind: 'jack', id: 'in', x: 30, y: 332, dir: 'in' },
-    { kind: 'jack', id: 'out', x: 90, y: 332, dir: 'out' },
-    kirieLabel({ id: 'strike_name', x: 30, y: 311, text: 'Strike', ...pale }),
-    kirieLabel({ id: 'cv_name', x: 90, y: 311, text: 'CV', ...pale }),
-    kirieLabel({ id: 'in_name', x: 30, y: 351, text: 'In', ...pale }),
-    kirieLabel({ id: 'out_name', x: 90, y: 352, text: 'Out', ...pale }),
+    kiriePlate({ left: 67, top: 317.5 }),
+    ...kirieJack({ id: 'strike', text: 'Strike', x: 30, y: 292, dir: 'in', gate: true }),
+    ...kirieJack({ id: 'cv', text: 'CV', x: 90, y: 292, dir: 'in' }),
+    ...kirieJack({ id: 'in', text: 'In', x: 30, y: 332, dir: 'in' }),
+    ...kirieJack({ id: 'out', text: 'Out', x: 90, y: 332, dir: 'out', nameY: 352 }),
     kirieMaker,
   ],
   nodes: [
@@ -96,15 +90,11 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
       type: 'contour',
       params: { attack: 0.002, sustain: 0, shape: 1, mode: 'trig' },
     },
-    { id: 'held', type: 'constantSource' },
     { id: 'depth', type: 'gain' },
-    // Open, CV and the strike add up, and are kept between 0 and 1: moved to
-    // either side of zero, clipped, and moved back.
-    { id: 'centre', type: 'constantSource', params: { offset: -0.5 } },
-    { id: 'clamp', type: 'shaper', params: { curve: 'clip', drive: 2 } },
-    { id: 'half', type: 'gain', params: { gain: 0.5 } },
-    { id: 'lift', type: 'constantSource', params: { offset: 0.5 } },
-    { id: 'level', type: 'gain' },
+    // Open, CV and the strike add up in a crossfade from nothing to one, which
+    // holds them between the two.
+    { id: 'one', type: 'constantSource', params: { offset: 1 } },
+    { id: 'level', type: 'crossfade' },
     // From 30 Hz closed to about 18 kHz open, in cents.
     { id: 'sweep', type: 'gain', params: { gain: 11000 } },
     // Rounded off a little on the way in, for warmth.
@@ -117,16 +107,12 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
     ['strike', 'ring.gate'],
     ['decay', 'ring.decay'],
     ['decay', 'ring.release'],
-    ['open', 'held.offset'],
     ['amount', 'depth.gain'],
     ['cv', 'depth.in'],
-    ['ring.out', 'clamp.in'],
-    ['held.out', 'clamp.in'],
-    ['depth.out', 'clamp.in'],
-    ['centre.out', 'clamp.in'],
-    ['clamp.out', 'half.in'],
-    ['half.out', 'level.in'],
-    ['lift.out', 'level.in'],
+    ['open', 'level.mix'],
+    ['ring.out', 'level.mixCv'],
+    ['depth.out', 'level.mixCv'],
+    ['one.out', 'level.b'],
     ['level.out', 'sweep.in'],
     ['sweep.out', 'tone.detune'],
     ['level.out', 'gate.gain'],
