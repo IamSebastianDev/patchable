@@ -1,137 +1,82 @@
 import { combined, derived, flattened, type Grain } from '@grainular/grains';
-import { $each, html, on } from '@grainular/nord';
-import {
-  isWired,
-  type ControlModel,
-  type Editor,
-  type NodeModel,
-  type Selection,
-} from '@patchable/editor';
-import { Box, Lock, type IconNode } from 'lucide';
-import { Icon } from '../shared/icon.component.js';
+import { $each, html } from '@grainular/nord';
+import { blocksOf, type Editor, type Layer, type Selection } from '@patchable/editor';
 import type { WorkshopProps } from '../workshop/workshop-props.js';
-import { layerIcons } from './layer-icons.js';
-import { pinPlaces } from './pin-places.js';
-import { sortable } from './sortable.directive.js';
+import { LayerGroup } from './layer-group.component.js';
+import { LayerRow } from './layer-row.component.js';
 import './layer-list.component.css';
 
-type Row = {
-  readonly item: Selection;
-  readonly icon: IconNode;
-  readonly name: Grain<string>;
-};
-
-/** Behind the hardware, whatever their place in the list. */
-const isBehind = ({ kind }: ControlModel) => kind === 'decal' || kind === 'image';
-
-const controlRow = (item: ControlModel): Row => ({
-  item,
-  icon: layerIcons[item.kind],
-  // A label is known by what it says.
-  name: item.kind === 'label' ? derived(item.text, (text) => text) : derived(item.id, (id) => id),
-});
-
-const nodeRow = (item: NodeModel): Row => ({
-  item,
-  icon: Box,
-  name: derived(item.id, (id) => `${id} · ${item.type}`),
-});
-
-type GroupProps = {
+type SideProps = {
   readonly editor: Editor;
   readonly title: string;
   readonly part: string;
-  readonly rows: Grain<readonly Row[]>;
+  readonly parts: Grain<readonly Selection[]>;
   readonly hidden: Grain<boolean>;
 };
 
-/** Rows that can swap places, the one drawn on top first. */
-const Group = ({ editor, title, part, rows, hidden }: GroupProps) => {
-  const { chosen, select, toggle, model, reorder } = editor;
-  const held: { item: Selection | undefined } = { item: undefined };
+/** The layers of one side, the one drawn on top first. */
+const Side = ({ editor, title, part, parts, hidden }: SideProps) => {
+  const held: { item: Layer | undefined } = { item: undefined };
+  const layers = derived(parts, (all) =>
+    blocksOf(all)
+      .toReversed()
+      .map((block): Layer => block[0]!.group() ?? block[0]!),
+  );
+  const membersOf = (layer: Layer) =>
+    derived(parts, (all) => all.filter((item) => item.group() === layer).toReversed());
 
-  const move = (item: Selection, target: Selection) => {
-    // Only what has an automatic place can be moved by changing the order.
-    if ('ports' in item || isWired(item)) pinPlaces(model());
-    reorder(item, target);
-  };
-
-  const row = ({ item, icon, name }: Row) => html`
-    <div class="flex gap-1">
-      <button
-        type="button"
-        class="layer min-w-0 flex-1"
-        data-layer="${item.id}"
-        data-selected="${derived(chosen, (all) => all.includes(item))}"
-        ${on('click', ({ shiftKey, metaKey, ctrlKey }: MouseEvent) =>
-          (shiftKey || metaKey || ctrlKey ? toggle : select)(item),
-        )}
-        ${sortable({ item, held, onMove: move })}
-      >
-        ${Icon({ src: icon, size: 16 })}
-        <span>${name}</span>
-      </button>
-      <button
-        type="button"
-        class="layer"
-        title="Locked in place. Click to unlock."
-        data-unlock="${item.id}"
-        hidden="${derived(item.locked, (locked) => !locked)}"
-        ${on('click', () => item.locked.set(undefined))}
-      >
-        ${Icon({ src: Lock, size: 16 })}
-      </button>
-    </div>
-  `;
+  const row = (layer: Layer) =>
+    'id' in layer
+      ? LayerRow({ editor, held, item: layer })
+      : LayerGroup({ editor, held, group: layer, members: membersOf(layer) });
 
   return html`
     <div class="grid gap-1" data-layers="${part}" hidden="${hidden}">
       <span class="text-muted text-xs">${title}</span>
-      ${$each(derived(rows, (all) => [...all]))
+      ${$each(layers)
         .$as(row)
         .$empty(() => html`<span class="text-muted text-xs opacity-60">Nothing here.</span>`)}
     </div>
   `;
 };
 
-/** The rows of a list of whichever module is open, the one drawn on top first. */
-const topFirst = <T>(list: Grain<Grain<readonly T[]>>, rows: (items: readonly T[]) => Row[]) =>
-  flattened(derived(list, (current) => derived(current, (items) => rows(items.toReversed()))));
+/** A list of whichever module is open, told again when anything changes its group. */
+const regrouped = (list: Grain<Grain<readonly Selection[]>>) =>
+  flattened(
+    derived(list, (current) =>
+      flattened(
+        derived(current, (items) =>
+          derived(combined(items.map(({ group }) => group)), () => items),
+        ),
+      ),
+    ),
+  );
 
 /**
  * Everything the module is made of, for the side that shows: what is on the
- * panel, or the nodes behind it. A click selects, a drag restacks.
+ * panel, or the nodes behind it. A click selects, a drag restacks, and a drag
+ * onto or out of a group moves a part in or out of it.
  */
 export const LayerList = ({ editor }: WorkshopProps) => {
   const { model, side } = editor;
   const controls = derived(combined([model]), ([current]) => current.controls);
   const nodes = derived(combined([model]), ([current]) => current.nodes);
 
-  const front = derived(side, (facing) => facing !== 'front');
-  const back = derived(side, (facing) => facing !== 'back');
-
   return html`
     <div class="grid gap-4">
-      ${Group({
+      ${Side({
         editor,
         title: 'On the panel',
         part: 'panel',
-        hidden: front,
-        rows: topFirst(controls, (all) => all.filter((item) => !isBehind(item)).map(controlRow)),
+        hidden: derived(side, (facing) => facing !== 'front'),
+        parts: regrouped(controls),
       })}
-      ${Group({
-        editor,
-        title: 'Printed behind',
-        part: 'behind',
-        hidden: front,
-        rows: topFirst(controls, (all) => all.filter(isBehind).map(controlRow)),
-      })}
-      ${Group({
+      ${Side({
         editor,
         title: 'Nodes',
         part: 'nodes',
-        hidden: back,
-        rows: topFirst(nodes, (all) => all.map(nodeRow)),
+        hidden: derived(side, (facing) => facing !== 'back'),
+        parts: regrouped(nodes),
       })}
     </div>
   `;

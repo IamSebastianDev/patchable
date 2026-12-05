@@ -11,6 +11,7 @@ import { ledBehaviours } from '../look/led-behaviours.js';
 import { meterStyles } from '../look/meter-styles.js';
 import { socketTypes } from '../look/socket-types.js';
 import { valueFormats } from '../look/value-formats.js';
+import { GroupNameSchema } from '../shared/group-name-schema.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
 
@@ -21,6 +22,7 @@ const base = {
   y: v.optional(NumberSchema),
   // Held where it is while being designed: it cannot be moved or deleted by hand.
   locked: v.optional(v.boolean()),
+  group: v.optional(GroupNameSchema),
 };
 
 /** What a part is called and what it does, for whoever reads about the module. */

@@ -16,3 +16,13 @@
     @apply border-accent text-accent;
   }
 }
+
+/* What has nothing to say is not there. */
+.layer[data-hidden='true'],
+.layer-members[data-folded='true'] {
+  @apply hidden;
+}
+
+.layer-fold[data-folded='true'] svg {
+  @apply -rotate-90;
+}

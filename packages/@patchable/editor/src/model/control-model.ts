@@ -1,5 +1,6 @@
 import type { WritableGrain } from '@grainular/grains';
 import type { Control, PrintedKind } from '@patchable/spec';
+import type { GroupModel } from './group-model.js';
 
 type Kind = Control['kind'];
 type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
@@ -10,9 +11,12 @@ type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
  */
 type ModelOf<S> = { readonly kind: S extends { kind: infer K } ? K : never } & {
   readonly [
-    K in Exclude<keyof Required<S>, 'kind' | 'normal' | 'behind' | 'readout'>
+    K in Exclude<keyof Required<S>, 'kind' | 'normal' | 'behind' | 'readout' | 'group'>
   ]: WritableGrain<S[K & keyof S]>;
-};
+} & Grouped;
+
+/** A part is in a group itself, not in that group's name. */
+type Grouped = { readonly group: WritableGrain<GroupModel | undefined> };
 
 /** A jack is normalled to another jack itself, not to that jack's id. */
 type Normalled = { readonly normal: WritableGrain<ControlModel | undefined> };

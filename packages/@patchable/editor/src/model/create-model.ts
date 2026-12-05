@@ -4,6 +4,7 @@ import type { CreateGrain } from '../history/create-grain.js';
 import { createControlModel } from './create-control-model.js';
 import { createNodeModel } from './create-node-model.js';
 import { isWired } from './is-wired.js';
+import { joinGroups } from './join-groups.js';
 import type { EndModel } from './module-model.js';
 
 type Options = {
@@ -34,6 +35,10 @@ export const createModel = ({ spec, manifests, create = grain }: Options) => {
       model.behind.set(controls.get(control.behind ?? ''));
     }
   });
+
+  // Parts and nodes are on different sides, so their groups are told apart.
+  joinGroups({ parts: [...controls.values()], names: spec.controls.map((c) => c.group), create });
+  joinGroups({ parts: [...nodes.values()], names: spec.nodes.map((n) => n.group), create });
 
   /** `controlId`, or `nodeId.portName`. */
   const end = (name: string): EndModel => {

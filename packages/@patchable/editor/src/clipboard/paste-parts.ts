@@ -3,6 +3,7 @@ import type { Selection } from '../editor/selection.js';
 import type { CreateGrain } from '../history/create-grain.js';
 import { createControlModel } from '../model/create-control-model.js';
 import { createNodeModel } from '../model/create-node-model.js';
+import { joinGroups } from '../model/join-groups.js';
 import type { ModuleModel } from '../model/module-model.js';
 import type { Clip } from './clip.js';
 import { freshIds } from './fresh-ids.js';
@@ -45,6 +46,13 @@ const pasteControls = (options: Options<Extract<Clip, { side: 'front' }>>): Sele
     if (spec.kind === 'led' && control.kind === 'led') control.behind.set(copyOf(spec.behind));
   });
 
+  // A copy of a group is a group of its own.
+  joinGroups({
+    parts: pasted,
+    names: clip.controls.map(({ group }) => group),
+    taken: there.flatMap((control) => control.group()?.name() ?? []),
+    create,
+  });
   model.controls.update((all) => [...all, ...pasted]);
 
   return pasted;
@@ -73,6 +81,12 @@ const pasteNodes = (options: Options<Extract<Clip, { side: 'back' }>>): Selectio
     return pasted.get(id)!.ports[key]!;
   };
 
+  joinGroups({
+    parts: [...pasted.values()],
+    names: clip.nodes.map(({ group }) => group),
+    taken: there.flatMap((node) => node.group()?.name() ?? []),
+    create,
+  });
   model.nodes.update((all) => [...all, ...pasted.values()]);
   model.wires.update((all) => [
     ...all,

@@ -28,6 +28,11 @@ Media play/pause keys switch the rack on or off while the app has focus. Play
 switches it on; pause and stop switch it off. These act on the rack's power,
 so pausing ends a recording and playing starts the patch again.
 
+In the Workshop, **⌘G** groups the chosen parts or nodes and **⇧⌘G** ungroups
+them. A click on the panel or board picks a whole group; **Layers** reaches single
+members, and takes parts into and out of groups by dragging. A group is renamed
+in its properties.
+
 Resting the pointer on a jack or a cable in the rack probes it: a small live trace of the signal
 there, with its pitch or level.
 

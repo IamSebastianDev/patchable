@@ -14,7 +14,7 @@ import { pointOnCanvas } from './point-on-canvas.js';
  * what it asked for shows.
  */
 export const stageMenu = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'bench'>) => {
-  const { model, side, chosen, select } = editor;
+  const { model, side, chosen, pick } = editor;
   const menu = grain<Menu | undefined>(undefined);
 
   /** The control or node under the pointer, if there is one. */
@@ -38,7 +38,7 @@ export const stageMenu = ({ editor, bench }: Pick<WorkshopProps, 'editor' | 'ben
 
     const item = itemAt(target);
     // What is clicked is what is meant: one outside the choice replaces it.
-    if (item && !chosen().includes(item)) select(item);
+    if (item && !chosen().includes(item)) pick(item);
 
     const places = placeOf(layoutModel(model()));
     const offered = item

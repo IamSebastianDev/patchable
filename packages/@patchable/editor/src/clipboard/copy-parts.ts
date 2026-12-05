@@ -7,6 +7,17 @@ import { nodeSpec } from '../model/node-spec.js';
 import type { Clip } from './clip.js';
 import type { PlaceOf } from './place.js';
 
+/** A group comes along only where all of it does: part of one is copied loose. */
+const takeGroup = (chosen: ReadonlySet<Selection>, all: readonly Selection[]) => {
+  const incomplete = new Set(all.filter((item) => !chosen.has(item)).map((item) => item.group()));
+
+  return <T extends { group?: string | undefined }>(item: Selection, spec: T) => {
+    if (incomplete.has(item.group())) delete spec.group;
+
+    return spec;
+  };
+};
+
 /**
  * One control as data. A jack stays normalled, and an LED stays behind printing,
  * only where what it refers to comes along.
@@ -37,7 +48,10 @@ export const copyParts = ({ model, items, placeOf }: Options): Clip | undefined 
   const controls = model.controls().filter((control) => chosen.has(control));
 
   if (controls.length > 0) {
-    return { side: 'front', controls: controls.map(takeControl(chosen, placeOf)) };
+    const grouped = takeGroup(chosen, model.controls());
+    const take = takeControl(chosen, placeOf);
+
+    return { side: 'front', controls: controls.map((control) => grouped(control, take(control))) };
   }
 
   const nodes = model.nodes().filter((node) => chosen.has(node));
@@ -50,7 +64,9 @@ export const copyParts = ({ model, items, placeOf }: Options): Clip | undefined 
 
   return {
     side: 'back',
-    nodes: nodes.map((node) => Object.assign(nodeSpec(node), placeOf(node))),
+    nodes: nodes.map((node) =>
+      takeGroup(chosen, model.nodes())(node, Object.assign(nodeSpec(node), placeOf(node))),
+    ),
     wires: among,
   };
 };

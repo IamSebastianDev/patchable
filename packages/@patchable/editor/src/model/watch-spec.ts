@@ -1,4 +1,4 @@
-import { combined, derived, flattened, type Grain } from '@grainular/grains';
+import { combined, derived, flattened, grain, type Grain } from '@grainular/grains';
 import type { ControlModel } from './control-model.js';
 import type { ModuleModel } from './module-model.js';
 import type { NodeModel } from './node-model.js';
@@ -10,8 +10,18 @@ const isGrain = (value: unknown): value is Grain => typeof value === 'function';
 /** Every grain held by a control or a node. */
 const grainsOf = (item: ControlModel | NodeModel) => Object.values(item).filter(isGrain);
 
-const controlGrains = (control: ControlModel) => grainsOf(control);
-const nodeGrains = (node: NodeModel) => [...grainsOf(node), ...Object.values<Grain>(node.params)];
+const unnamed = grain('');
+
+/** The name of whatever group something is in, which is a grain of that group. */
+const groupName = ({ group }: ControlModel | NodeModel) =>
+  flattened(derived(group, (current) => current?.name ?? unnamed));
+
+const controlGrains = (control: ControlModel) => [...grainsOf(control), groupName(control)];
+const nodeGrains = (node: NodeModel) => [
+  ...grainsOf(node),
+  groupName(node),
+  ...Object.values<Grain>(node.params),
+];
 
 /**
  * Follows the grains of whatever is in a list right now. When something is added

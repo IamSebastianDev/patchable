@@ -13,7 +13,6 @@ import { addImage } from '../action/add-image.js';
 import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
-import { reorder as moved } from '../action/reorder.js';
 import type { Clip } from '../clipboard/clip.js';
 import { copyParts } from '../clipboard/copy-parts.js';
 import { pasteParts } from '../clipboard/paste-parts.js';
@@ -24,6 +23,7 @@ import { readModule } from '../file/read-module.js';
 import { createModel } from '../model/create-model.js';
 import { toSpec } from '../model/to-spec.js';
 import { watchSpec } from '../model/watch-spec.js';
+import { createGrouping } from './create-grouping.js';
 import type { SaveState } from './save-state.js';
 import type { Selection } from './selection.js';
 
@@ -81,17 +81,10 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
 
   const select = (next: Selection | undefined) => chosen.set(next ? [next] : []);
 
-  /** Adds to what is chosen, or takes out of it. A node and a control start afresh. */
-  const toggle = (item: Selection) =>
-    chosen.update((all) => {
-      if (all.includes(item)) return all.filter((other) => other !== item);
-
-      const alike = all.every((other) => 'ports' in other === 'ports' in item);
-      return alike ? [...all, item] : [item];
-    });
-
   /** Chooses these and nothing else. They are all controls, or all nodes. */
   const choose = (items: readonly Selection[]) => chosen.set(items);
+
+  const grouping = createGrouping({ model, chosen, create });
 
   const load = (next: ReturnType<typeof modelOf>) => {
     select(undefined);
@@ -143,17 +136,6 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     select(addImage({ model: model(), source, at, create }));
   const insert = (type: string) =>
     select(addNode({ model: model(), manifest: registry[type]!, create }));
-
-  /** Restacks: puts a control, or a node, where another of its sort is. */
-  const reorder = (item: Selection, target: Selection) => {
-    const { controls, nodes } = model();
-
-    if ('ports' in item) {
-      if ('ports' in target) nodes.update((all) => moved(all, item, target));
-      return;
-    }
-    if (!('ports' in target)) controls.update((all) => moved(all, item, target));
-  };
 
   /** Holds what is chosen where it is, or lets it go. */
   const setLocked = (locked: boolean) =>
@@ -241,7 +223,7 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     markSaved,
     selection,
     chosen: readonly(chosen),
-    toggle,
+    ...grouping,
     choose,
     side: readonly(side),
     grid,
@@ -258,7 +240,6 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     insert,
     removeSelected,
     setLocked,
-    reorder,
     canPaste,
     copy,
     cut,
