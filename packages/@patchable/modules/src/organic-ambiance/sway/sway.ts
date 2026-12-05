@@ -4,11 +4,13 @@ import { swayBodyCode } from './sway-body-code.js';
 import { swayLightCode } from './sway-light-code.js';
 import { swaySpiral } from './sway-spiral.js';
 
+/* The jacks in a row, and what each is fed by. The pitch sits beside the strike that renews it. */
 const outputs = [
-  { id: 'lean', text: 'lean', x: 24, gate: false },
-  { id: 'lift', text: 'lift', x: 58, gate: false },
-  { id: 'stir', text: 'stir', x: 92, gate: false },
-  { id: 'strike', text: 'strike', x: 126, gate: true },
+  { id: 'lean', from: 'body.out1', x: 19, gate: false },
+  { id: 'lift', from: 'body.out2', x: 47, gate: false },
+  { id: 'stir', from: 'body.out3', x: 75, gate: false },
+  { id: 'pitch', from: 'tune.out', x: 103, gate: false },
+  { id: 'strike', from: 'body.out4', x: 131, gate: true },
 ];
 
 /** The buttons that strike: every one there is a gate for. */
@@ -65,6 +67,10 @@ const parts: PartTexts = {
   lean: ['Lean', 'Where the body is from left to right, -1 to 1.'],
   lift: ['Lift', 'Where the body is from down to up, -1 to 1.'],
   stir: ['Stir', 'Builds while the body is kept moving and fades when it rests, 0 to 1.'],
+  pitch: [
+    'Pitch',
+    'A base drawn at random with each strike, with lift on top: 1 per octave, in semitones.',
+  ],
   strike: ['Strike', 'Up while any button is held.'],
 };
 
@@ -74,11 +80,13 @@ export const sway: ModuleSpec = withParts(parts)({
   name: 'Sway',
   manual: `## Getting started
 
-Connect a game controller and press any of its buttons. Patch **lean** to a filter, **lift** to a pitch or level, and turn **weight** to taste.
+Connect a game controller and press any of its buttons. Patch **pitch** to an oscillator’s V/Oct input, **strike** to an envelope and **lean** to a filter, and turn **weight** to taste.
 
 Either stick pushes the body of light. It lags behind, swings past and settles. Pull a **trigger** to hold it where it is.
 
-**Stir** builds while you keep it moving. **Strike** is up while any button other than a trigger is held: patch it to an envelope.`,
+**Stir** builds while you keep it moving. **Strike** is up while any button other than a trigger is held.
+
+Each strike draws a new base for **pitch**, a few semitones around middle ground, and **lift** moves it up or down an octave. Patch it through a quantiser to keep it to a scale.`,
   creator: 'Organic Ambiance',
   description: 'Expression from a game controller: one weighted body of light to push about.',
   label: 'sway',
@@ -100,9 +108,9 @@ Either stick pushes the body of light. It lags behind, swings past and settles. 
       default: 0.35,
     },
     { id: 'screen', kind: 'display', x: 75, y: 105, size: 116, height: 17 },
-    ...outputs.flatMap(({ id, text, x, gate }): Control[] => [
+    ...outputs.flatMap(({ id, x, gate }): Control[] => [
       { id, kind: 'jack', dir: 'out', x, y: 326, gate },
-      { id: `${id}_name`, kind: 'label', text, x, y: 349, size: 8 },
+      { id: `${id}_name`, kind: 'label', text: id, x, y: 349, size: 7.5 },
     ]),
   ],
   nodes: [
@@ -110,6 +118,12 @@ Either stick pushes the body of light. It lags behind, swings past and settles. 
     { id: 'body', type: 'firmware', code: swayBodyCode },
     { id: 'light', type: 'firmware', code: swayLightCode },
     { id: 'still', type: 'constantSource', params: { offset: 0.55 } },
+    // A new base pitch with each strike, up to a few semitones either way.
+    { id: 'chance', type: 'noise' },
+    { id: 'base', type: 'sampleHold' },
+    { id: 'spread', type: 'gain', params: { gain: 0.35 } },
+    // Whole semitones only, so that what comes out is in tune; any scale can follow.
+    { id: 'tune', type: 'quantiser' },
   ],
   wires: [
     // What arrives at an input together is added.
@@ -122,7 +136,13 @@ Either stick pushes the body of light. It lags behind, swings past and settles. 
     ...buttons.map((name): [string, string] => [`pad.${name}`, 'body.in4']),
     ['weight', 'body.p1'],
     ['pad.view', 'screen'],
-    ...outputs.map(({ id }, index): [string, string] => [`body.out${index + 1}`, id]),
+    ...outputs.map(({ id, from }): [string, string] => [from, id]),
+    ['chance.out', 'base.in'],
+    ['body.out4', 'base.trigger'],
+    ['base.out', 'spread.in'],
+    // The base, with the lift on top.
+    ['spread.out', 'tune.in'],
+    ['body.out2', 'tune.in'],
     ['body.out1', 'light.in1'],
     ['body.out2', 'light.in2'],
     ['body.out3', 'light.in3'],
