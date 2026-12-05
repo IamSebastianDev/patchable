@@ -28,6 +28,7 @@ export { drizzle } from './nada-instruments/drizzle/drizzle.js';
 export { knots } from './nada-instruments/knots/knots.js';
 export { mists } from './nada-instruments/mists/mists.js';
 export { pebbles } from './nada-instruments/pebbles/pebbles.js';
+export { sliph } from './nada-instruments/sliph/sliph.js';
 export { wakes } from './nada-instruments/wakes/wakes.js';
 export { weaves } from './nada-instruments/weaves/weaves.js';
 export { oneUAtt } from './one-u/att/one-u-att.js';

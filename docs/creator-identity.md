@@ -149,6 +149,13 @@ module has no room to keep it.
 The source is the clearest reference: `packages/@patchable/modules/src/nada-instruments/`,
 files `wakes.ts`, `drizzle.ts`, `weaves.ts`, `chimes.ts` and `pebbles.ts`.
 
+Sliph adds a dual morphing filter in 18 HP. Rose and teal frequency knobs identify
+its two cores; dotted paired waves sit between the controls. Both cores have
+drive, a clipping-to-folding character control, a continuously variable filter
+mode and cutoff/resonance attenuverters. Routing and Shift sit between them;
+the three output jacks share a dark plate. Its editable board lives in
+`modules/src/nada-instruments/sliph/`.
+
 ## Grundton
 
 The base line: about fifteen plain modules to learn and build a patch on. The name

@@ -28,6 +28,7 @@ import { drizzle } from './nada-instruments/drizzle/drizzle.js';
 import { knots } from './nada-instruments/knots/knots.js';
 import { mists } from './nada-instruments/mists/mists.js';
 import { pebbles } from './nada-instruments/pebbles/pebbles.js';
+import { sliph } from './nada-instruments/sliph/sliph.js';
 import { wakes } from './nada-instruments/wakes/wakes.js';
 import { weaves } from './nada-instruments/weaves/weaves.js';
 import { oneUAtt } from './one-u/att/one-u-att.js';
@@ -88,6 +89,7 @@ export const standardModules: readonly ModuleSpec[] = [
   baaamTss,
   grundtonFilter,
   wakes,
+  sliph,
   grundtonEnvelope,
   grundtonAmp,
   grundtonMixer,
