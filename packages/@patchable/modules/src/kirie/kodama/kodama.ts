@@ -7,7 +7,11 @@ const parts: PartTexts = {
   time: ['Time', 'Seconds between echoes. Turned while they sound, they bend in pitch.'],
   repeat: ['Repeat', 'How much of each echo goes round again. Fully right, they never die.'],
   mix: ['Mix', 'From only the dry signal to only the echoes.'],
-  cv: ['Time CV', 'Moves the time about the knob.'],
+  warp: ['Warp', 'How far the Time input throws the echo time: up to a second for each volt.'],
+  cv: [
+    'Time input',
+    'Moves the echo time about the knob, at once: steps and noise make it glitch.',
+  ],
   echo: ['Echo', 'Only the echoes.'],
   in: ['In', 'The sound to echo.'],
   out: ['Out', 'The sound with its echoes, as Mix sets them.'],
@@ -46,7 +50,7 @@ Patch a sound to **In** and take **Out** to your output. **Time** sets how far a
 
 ## Play it
 
-Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** fully right they feed themselves. Patch a slow LFO to **CV** for a deeper waver, or take **Echo** for the echoes alone.`,
+Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** fully right they feed themselves. Patch a slow LFO to the **Time** input and set how far it throws with **Warp**: a little wavers, stepped or fast signals tear the echoes apart. Take **Echo** for the echoes alone.`,
   hp: 8,
   color: 'chalk',
   finish: 'moulded',
@@ -75,11 +79,13 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
       cap: 'coal',
     },
     kirieLabel({ id: 'time_name', x: 56, y: 156, text: 'Time', ...pale }),
-    { ...small, id: 'repeat', x: 28, min: 0, max: 1.1, default: 0.5 },
-    { ...small, id: 'mix', x: 92, min: 0, max: 1, default: 0.4 },
-    { kind: 'led', id: 'lamp', x: 60, y: 247, size: 8, color: 'vermilion' },
-    kirieLabel({ id: 'repeat_name', x: 28, y: 268, text: 'Repeat', ...pale }),
-    kirieLabel({ id: 'mix_name', x: 92, y: 268, text: 'Mix', ...pale }),
+    { ...small, id: 'repeat', x: 22, min: 0, max: 1.1, default: 0.5 },
+    { ...small, id: 'warp', x: 60, min: 0, max: 1, default: 0.25 },
+    { ...small, id: 'mix', x: 98, min: 0, max: 1, default: 0.4 },
+    { kind: 'led', id: 'lamp', x: 60, y: 312, size: 8, color: 'vermilion' },
+    kirieLabel({ id: 'repeat_name', x: 22, y: 268, text: 'Repeat', ...pale }),
+    kirieLabel({ id: 'warp_name', x: 60, y: 268, text: 'Warp', ...pale }),
+    kirieLabel({ id: 'mix_name', x: 98, y: 268, text: 'Mix', ...pale }),
     // The plate under both outputs.
     {
       kind: 'line',
@@ -95,7 +101,7 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     { kind: 'jack', id: 'echo', x: 90, y: 292, dir: 'out' },
     { kind: 'jack', id: 'in', x: 30, y: 332, dir: 'in' },
     { kind: 'jack', id: 'out', x: 90, y: 332, dir: 'out' },
-    kirieLabel({ id: 'cv_name', x: 30, y: 311, text: 'CV', ...pale }),
+    kirieLabel({ id: 'cv_name', x: 30, y: 311, text: 'Time', ...pale }),
     kirieLabel({ id: 'echo_name', x: 90, y: 311, text: 'Echo', ...pale }),
     kirieLabel({ id: 'in_name', x: 30, y: 351, text: 'In', ...pale }),
     kirieLabel({ id: 'out_name', x: 90, y: 352, text: 'Out', ...pale }),
@@ -109,7 +115,8 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     // A tape never runs quite evenly.
     { id: 'wow', type: 'lfo', params: { frequency: 0.7 } },
     { id: 'waver', type: 'gain', params: { gain: 0.0006 } },
-    { id: 'reach', type: 'gain', params: { gain: 0.25 } },
+    // The Time input is not slowed as the knob is, so that it can jump.
+    { id: 'reach', type: 'gain', params: { gain: 0 } },
     // Each time round it loses some top and some bottom, and what grows too loud
     // is rounded off.
     { id: 'dull', type: 'biquadFilter', params: { type: 'lowpass', Q: -3, frequency: 3200 } },
@@ -129,6 +136,7 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     ['wow.out', 'waver.in'],
     ['waver.out', 'line.delayTime'],
     ['cv', 'reach.in'],
+    ['warp', 'reach.gain'],
     ['reach.out', 'line.delayTime'],
     ['in', 'line.in'],
     ['line.out', 'dull.in'],

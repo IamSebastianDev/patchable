@@ -11,7 +11,7 @@ type Options = {
 export const LENGTH = 72000;
 
 // Explicit test settings allow the instrument's starting sound to change.
-const settings = { time: 0.1, repeat: 0.5, mix: 0.5 };
+const settings = { time: 0.1, repeat: 0.5, warp: 0, mix: 0.5 };
 
 /** Run the module for a second and a half, with plain signal fixtures patched in. */
 export const renderKodama = async ({ inputs = {}, values = {}, output = 'out' }: Options) => {

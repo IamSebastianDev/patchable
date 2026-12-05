@@ -29,3 +29,16 @@ test('passes only the dry sound with Mix fully left', async () => {
   expect(around(heard, 0)).toBeGreaterThan(0.9);
   expect(around(heard, 1)).toBeLessThan(0.01);
 });
+
+test('throws the echo time by the Time input, as far as Warp says', async () => {
+  const later = new Float32Array(LENGTH).fill(0.5);
+  const heard = await renderKodama({
+    inputs: { in: burst, cv: later },
+    values: { warp: 0.2 },
+    output: 'echo',
+  });
+
+  // A tenth of a second more than the knob: the first echo comes where the second would.
+  expect(around(heard, 1)).toBeLessThan(0.01);
+  expect(around(heard, 2)).toBeGreaterThan(0.2);
+});
