@@ -82,7 +82,7 @@ Turn **Time** while it sounds and the echoes bend, as on tape. With **Repeat** f
     { ...small, id: 'repeat', x: 22, min: 0, max: 1.1, default: 0.5 },
     { ...small, id: 'warp', x: 60, min: 0, max: 1, default: 0.25 },
     { ...small, id: 'mix', x: 98, min: 0, max: 1, default: 0.4 },
-    { kind: 'led', id: 'lamp', x: 60, y: 312, size: 8, color: 'vermilion' },
+    { kind: 'led', id: 'lamp', x: 60, y: 222, size: 8, color: 'vermilion' },
     kirieLabel({ id: 'repeat_name', x: 22, y: 268, text: 'Repeat', ...pale }),
     kirieLabel({ id: 'warp_name', x: 60, y: 268, text: 'Warp', ...pale }),
     kirieLabel({ id: 'mix_name', x: 98, y: 268, text: 'Mix', ...pale }),

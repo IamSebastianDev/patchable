@@ -50,6 +50,8 @@ const edge = (points: readonly Point[], width: number) =>
 const cuts = front
   .filter((_, index) => index % 2 === 0)
   .slice(1, -1)
+  // The face below the summit is left dark, for the lamp.
+  .filter(([x]) => Math.abs(x - 60) > 14)
   .map(([x, y]) => {
     const length = scatter(8, 15);
 
