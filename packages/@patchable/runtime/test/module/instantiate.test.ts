@@ -1,49 +1,67 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { expect, test } from 'vitest';
-import { cycles } from '../fixtures/cycles.js';
-import { offline } from '../fixtures/offline.js';
-import { peak } from '../fixtures/peak.js';
-import { render } from '../fixtures/render.js';
-import { tone } from '../fixtures/tone.js';
 import { instantiate } from '../../src/module/instantiate.js';
+import { offline } from '../fixtures/offline.js';
+import { render } from '../fixtures/render.js';
+import { source } from '../fixtures/source.js';
 
-test('plays a 440 Hz tone through its output jack', async () => {
+test.each([
+  [undefined, 0.5],
+  [0.25, 0.25],
+  [2, 1],
+])('maps panel value %s to its wired native parameter', async (value, expected) => {
   const context = offline();
-  instantiate(tone, context).connect('out', context.destination);
-  const samples = await render(context);
+  const module = instantiate(source, context);
+  module.connect('out', context.destination);
+  if (value !== undefined) module.set('level', value);
 
-  expect(peak(samples)).toBeGreaterThan(0.9);
-  expect(Math.abs(cycles(samples) - 440)).toBeLessThanOrEqual(1);
+  expect((await render(context)).every((sample) => sample === expected)).toBe(true);
+  module.dispose();
 });
 
-test('stays silent until the jack is connected', async () => {
+test('stays silent until the output jack is connected', async () => {
   const context = offline();
-  instantiate(tone, context);
+  const module = instantiate(source, context);
 
-  expect(peak(await render(context))).toBe(0);
+  expect((await render(context)).every((sample) => sample === 0)).toBe(true);
+  module.dispose();
 });
 
-test('is silent after dispose, and refuses to reconnect', async () => {
+test('disconnects an output cable safely more than once', async () => {
   const context = offline();
-  const { connect, dispose } = instantiate(tone, context);
+  const module = instantiate(source, context);
+  const disconnect = module.connect('out', context.destination);
 
-  connect('out', context.destination);
-  dispose();
-  dispose();
+  disconnect();
+  disconnect();
 
-  expect(() => connect('out', context.destination)).toThrow('disposed');
-  expect(peak(await render(context))).toBe(0);
+  expect((await render(context)).every((sample) => sample === 0)).toBe(true);
+  module.dispose();
 });
 
-test('refuses an unknown jack', () => {
+test('disposes the graph safely more than once and refuses new connections', async () => {
   const context = offline();
-  const { connect } = instantiate(tone, context);
+  const module = instantiate(source, context);
+  module.connect('out', context.destination);
 
-  expect(() => connect('nope', context.destination)).toThrow('nope');
+  module.dispose();
+  module.dispose();
+
+  expect((await render(context)).every((sample) => sample === 0)).toBe(true);
+  expect(() => module.connect('out', context.destination)).toThrow('disposed');
+  expect(() => module.inlet('missing')).toThrow('disposed');
 });
 
-test('throws the validation issues of an invalid spec', () => {
-  const broken = { ...tone, wires: [['osc.nope', 'out']] };
+test('refuses an unknown output jack', () => {
+  const context = offline();
+  const module = instantiate(source, context);
+
+  expect(() => module.connect('missing', context.destination)).toThrow('missing');
+  module.dispose();
+});
+
+test('refuses a module with invalid wiring', () => {
+  const broken = { ...source, wires: [['value.missing', 'out']] };
 
   expect(() => instantiate(broken, offline())).toThrow(
     expect.objectContaining({
@@ -53,108 +71,37 @@ test('throws the validation issues of an invalid spec', () => {
   );
 });
 
-test('connects a node into a param', async () => {
+test('routes a node output to the native parameter named by a wire', async () => {
   const context = offline();
-  const doubled: ModuleSpec = {
-    ...tone,
-    nodes: [...tone.nodes, { id: 'offset', type: 'constantSource', params: { offset: 440 } }],
-    wires: [...tone.wires, ['offset.out', 'osc.frequency']],
+  const added: ModuleSpec = {
+    ...source,
+    nodes: [...source.nodes, { id: 'offset', type: 'constantSource', params: { offset: 0.25 } }],
+    wires: [...source.wires, ['offset.out', 'value.offset']],
   };
-  instantiate(doubled, context).connect('out', context.destination);
+  const module = instantiate(added, context);
+  module.connect('out', context.destination);
 
-  expect(Math.abs(cycles(await render(context)) - 880)).toBeLessThanOrEqual(1);
+  expect((await render(context)).every((sample) => sample === 0.75)).toBe(true);
+  module.dispose();
 });
 
-test('sets what a switch is wired to, by the number of the option', async () => {
+test.each([0, 1])('routes a panel button at %s through its output jack', async (value) => {
   const context = offline();
-  const switched: ModuleSpec = {
-    ...tone,
-    controls: [...tone.controls, { id: 'wave', kind: 'switch', options: ['sine', 'square'] }],
-    wires: [...tone.wires, ['wave', 'osc.type']],
-  };
-  const instance = instantiate(switched, context);
-  instance.connect('out', context.destination);
-
-  instance.set('wave', 1);
-  const samples = await render(context);
-
-  // A square wave is at full level nearly all the time, which a sine is not.
-  const full = samples.filter((sample) => Math.abs(sample) > 0.8).length;
-  expect(full / samples.length).toBeGreaterThan(0.9);
-});
-
-test('tells how strong the signal into an LED is, without passing it on', async () => {
-  const context = offline();
-  const lit: ModuleSpec = {
-    ...tone,
-    controls: [...tone.controls, { id: 'lamp', kind: 'led' }],
-    wires: [...tone.wires, ['osc.out', 'lamp']],
-  };
-  const { level } = instantiate(lit, context);
-
-  const samples = await render(context);
-
-  expect(level('lamp')).toBeGreaterThan(0.9);
-  expect(peak(samples)).toBe(0);
-  expect(() => level('out')).toThrow('No LED');
-});
-
-test('pulls the pitch by what drifts it, and lets go again', async () => {
-  const context = offline();
-  const instance = instantiate(tone, context);
-  instance.connect('out', context.destination);
-  const octave = new ConstantSourceNode(context, { offset: -1200 });
-  octave.start();
-
-  instance.drift(octave);
-
-  expect(Math.abs(cycles(await render(context)) - 220)).toBeLessThanOrEqual(1);
-});
-
-test('sends 1 while a button is down and 0 while it is up', async () => {
-  const context = offline();
-  const keyed: ModuleSpec = {
-    id: 'Test:Key',
-    name: 'Key',
+  const button: ModuleSpec = {
+    id: 'Test:Button',
+    name: 'Button',
     creator: 'Test',
     controls: [
-      { id: 'key', kind: 'button' },
+      { id: 'press', kind: 'button' },
       { id: 'out', kind: 'jack', dir: 'out' },
     ],
     nodes: [],
-    wires: [['key', 'out']],
+    wires: [['press', 'out']],
   };
-  const instance = instantiate(keyed, context);
-  instance.connect('out', context.destination);
+  const module = instantiate(button, context);
+  module.connect('out', context.destination);
+  module.set('press', value);
 
-  instance.set('key', 1);
-
-  expect(peak(await render(context))).toBe(1);
-});
-
-test('shapes a gate with an envelope', async () => {
-  const context = offline();
-  const shaped: ModuleSpec = {
-    id: 'Test:Shaped',
-    name: 'Shaped',
-    creator: 'Test',
-    controls: [
-      { id: 'key', kind: 'button', default: true },
-      { id: 'out', kind: 'jack', dir: 'out' },
-    ],
-    nodes: [{ id: 'env', type: 'envelope', params: { attack: 0.5, decay: 0.1, sustain: 0.25 } }],
-    wires: [
-      ['key', 'env.gate'],
-      ['env.out', 'out'],
-    ],
-  };
-  const instance = instantiate(shaped, context);
-  instance.connect('out', context.destination);
-  await instance.ready;
-
-  const samples = await render(context);
-  const at = (seconds: number) => Math.round(samples[Math.round(seconds * 48_000)]! * 100) / 100;
-
-  // Half way up, all the way up, then down to what it holds.
-  expect([at(0.25), at(0.5), at(0.9)]).toEqual([0.5, 1, 0.25]);
+  expect((await render(context)).every((sample) => sample === value)).toBe(true);
+  module.dispose();
 });

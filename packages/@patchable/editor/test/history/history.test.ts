@@ -2,7 +2,6 @@ import type { WritableGrain } from '@grainular/grains';
 import { oscillator, output } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor, type Editor } from '../../src/editor/create-editor.js';
-import { createHistory } from '../../src/history/create-history.js';
 import { everything } from '../fixtures/everything.js';
 
 /** Lets the open step close, as it does between two events in a page. */
@@ -152,21 +151,4 @@ test('records every field of a module and its parts', async () => {
     expect(field()).toBe(next);
     editor.undo();
   }
-});
-
-test('remembers only so many steps', async () => {
-  const history = createHistory();
-  const value = history.grain(0);
-
-  /** One step per number, each in a tick of its own. */
-  const count = async (next: number): Promise<void> => {
-    if (next > 150) return;
-    value.set(next);
-    await tick();
-    await count(next + 1);
-  };
-  await count(1);
-  while (history.canUndo()) history.undo();
-
-  expect(value()).toBe(50);
 });

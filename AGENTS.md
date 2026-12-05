@@ -2,6 +2,16 @@
 
 Patchable is free, open source, flexible, extendible and beautiful. Weigh every decision on a feature against the five principles in `README.md`, and say so when an idea or a request works against one.
 
+# Testing principles
+
+- Tests encode product requirements. Test observable behavior, not implementation details.
+- No unit tests. Prefer integration tests that exercise real collaborators together.
+- No mocking, including spies, stubs and handwritten fakes. If a test requires a substitute for real behavior, leave it out. Plain input fixtures are fine.
+- Test deterministic code only. A test that can randomly fail undermines the suite. Wait for work to complete rather than relying on fixed sleeps or timing guesses.
+- Every test needs a reason to exist: a product requirement or a concrete failure mode worth checking again. Don't add tests just to increase the test count.
+- Enforce behavior we want to keep as the product develops. Tests should survive feature changes that preserve requirements; don't freeze implementation choices or limitations of unfinished features.
+- Test Patchable's integration with Web Audio, such as wiring, control-to-parameter mapping, connections and disposal. Don't test Web Audio features or DSP behavior such as oscillator accuracy, filter response or reverb decay.
+
 # Coding principles
 
 These apply to all code in this repository, including tests and configuration.

@@ -2,7 +2,6 @@ import { manifests } from '@patchable/nodes';
 import { expect, test } from 'vitest';
 import { addControl } from '../../src/action/add-control.js';
 import { addNode } from '../../src/action/add-node.js';
-import { endRole } from '../../src/action/end-role.js';
 import { removeControl } from '../../src/action/remove-control.js';
 import { removeNode } from '../../src/action/remove-node.js';
 import { rewire } from '../../src/action/rewire.js';
@@ -74,12 +73,4 @@ test('moves a wire in one step, and never doubles one', () => {
 
   expect(model.wires()).toHaveLength(everything.wires.length);
   expect(toSpec(model).wires.at(-1)).toEqual(['tune', 'osc.detune']);
-});
-
-test('says which way wires go at an end', () => {
-  const { control, node } = modelOf(everything);
-
-  expect(endRole(control('l'))).toEqual({ role: 'source', type: 'sig' });
-  expect(endRole(control('out'))).toEqual({ role: 'target', type: 'sig' });
-  expect(endRole(node('osc').ports['type']!)).toMatchObject({ role: 'target', type: 'enum' });
 });

@@ -5,14 +5,6 @@ import { moduleFile } from '../../src/file/module-file.js';
 import { readModule } from '../../src/file/read-module.js';
 import { everything } from '../fixtures/everything.js';
 
-test.each([
-  ['My Filter', 'my-filter.json'],
-  ['VCO #2 (beta)', 'vco-2-beta.json'],
-  ['✳︎', 'module.json'],
-])('names the file of "%s" %s', (id, file) => {
-  expect(moduleFile({ ...everything, id }).name).toBe(file);
-});
-
 test('reads back what it writes', () => {
   expect(readModule(moduleFile(everything).text)).toEqual({ spec: everything, issues: [] });
 });
