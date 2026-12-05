@@ -80,7 +80,7 @@ const parts: PartTexts = {
   weight: ['Weight', 'How heavy the body is: quick and nervous to slow and syrupy.'],
   scale: [
     'Scale',
-    `Steps through the scales the buttons play: ${swayScales.map(({ name }) => name).join(', ')}.`,
+    `Steps through the scales the buttons play, as a click of the right stick does: ${swayScales.map(({ name }) => name).join(', ')}.`,
   ],
   lean: ['Lean', 'Where the body is from left to right, -1 to 1.'],
   lift: ['Lift', 'Where the body is from down to up, -1 to 1.'],
@@ -100,7 +100,7 @@ Either stick pushes the body of light. It lags behind, swings past and settles: 
 
 Twelve buttons play notes from middle C up. The scale climbs the D-pad and then the face buttons, each taken round from the left: **left, bottom, right, top**. **L2, L1, R1, R2** play four notes from outside it.
 
-Press **scale** on the panel to step through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}. In **Minor** the D-pad and face buttons play C, D, E♭, F, G, A♭, B♭ and B.
+Press **scale** on the panel, or click the **right stick**, to step through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}. In **Minor** the D-pad and face buttons play C, D, E♭, F, G, A♭, B♭ and B.
 `,
   creator: 'Organic Ambiance',
   description:
@@ -150,7 +150,9 @@ Press **scale** on the panel to step through ${swayScales.map(({ name }) => `**$
     ['pad.ry', 'body.in2'],
     ...buttons.map((name, index): [string, string] => [`pad.${name}`, `notes.k${index + 1}`]),
     ['weight', 'body.p1'],
+    // The panel button, or a click of the right stick.
     ['scale', 'picker.a'],
+    ['pad.r3', 'picker.a'],
     ...swayScales.map((_, index): [string, string] => [
       `picker.lamp${index + 1}`,
       `scale${index + 1}`,
