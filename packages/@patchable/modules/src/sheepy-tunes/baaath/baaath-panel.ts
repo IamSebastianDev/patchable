@@ -69,9 +69,9 @@ export const baaathPanel: Control[] = [
         behind: `${stage}_sheep`,
         essential: true,
       },
-      decal(`${stage}_ring`, x, 282, { shape: 'ring', size: 27 }),
-      jack(`${stage}_gate`, 'out', x, 282),
-      felt(`${stage}_gate_name`, stage[0]!.toUpperCase(), x, 302, 5),
+      decal(`${stage}_ring`, x, 290, { shape: 'ring', size: 27 }),
+      jack(`${stage}_gate`, 'out', x, 290),
+      felt(`${stage}_gate_name`, stage[0]!.toUpperCase(), x, 310, 5),
       jack(`${stage}_cv`, 'in', x, 332),
       felt(`${stage}_cv_name`, `${stage[0]!.toUpperCase()} CV`, x, 352, 4),
     ];
