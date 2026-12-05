@@ -55,12 +55,12 @@ export const instantiate = (input: unknown, context: BaseAudioContext) => {
     const outlet = jacks.outlets.get(jack);
     if (!outlet) throw new Error(`No output jack "${jack}".`);
 
-    outlet.connect(destination);
+    const disconnect = outlet.connect(destination);
     let connected = true;
 
     return () => {
       // Disposing has already disconnected everything.
-      if (connected && !disposed) outlet.disconnect(destination);
+      if (connected && !disposed) disconnect();
       connected = false;
     };
   };
