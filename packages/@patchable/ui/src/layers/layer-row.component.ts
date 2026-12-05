@@ -1,8 +1,9 @@
-import { derived, type Grain } from '@grainular/grains';
+import { derived, grain, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { ControlModel, Editor, Layer, NodeModel, Selection } from '@patchable/editor';
 import { Box, Lock, Trash2 } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
+import { EyeButton } from './eye-button.component.js';
 import { layerIcons } from './layer-icons.js';
 import { pinned } from './pinned.js';
 import { sortable } from './sortable.directive.js';
@@ -50,6 +51,7 @@ export const LayerRow = (props: LayerRowProps & { readonly item: Selection }) =>
         ${Icon({ src: icon, size: 16 })}
         <span>${name}</span>
       </button>
+      ${EyeButton({ editor, items: grain([item]) })}
       <button
         type="button"
         class="layer"

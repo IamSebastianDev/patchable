@@ -3,6 +3,7 @@ import { $each, html, on } from '@grainular/nord';
 import type { GroupModel, Layer, Selection } from '@patchable/editor';
 import { ChevronDown, Folder, Lock } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
+import { EyeButton } from './eye-button.component.js';
 import { dragLayer, LayerRow, type LayerRowProps } from './layer-row.component.js';
 import { sortable } from './sortable.directive.js';
 
@@ -55,11 +56,12 @@ export const LayerGroup = (props: LayerGroupProps) => {
           ${Icon({ src: Folder, size: 16 })}
           <span>${group.name}</span>
         </button>
+        ${EyeButton({ editor, items: members })}
         <button
           type="button"
           class="layer"
           title="Locked in place. Click to unlock."
-          data-hidden="${loose}"
+          data-empty="${loose}"
           ${on('click', unlock)}
         >
           ${Icon({ src: Lock, size: 16 })}

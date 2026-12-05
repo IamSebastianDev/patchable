@@ -27,6 +27,9 @@ type BoardProps = {
   readonly layout: ModelLayout;
 };
 
+const unseen = (end: EndModel, hidden: ReadonlySet<unknown>) =>
+  'node' in end && hidden.has(end.node);
+
 /** The logic behind a panel: nodes, and the wires between them and the controls. */
 export const Board = ({ editor, model, layout }: BoardProps) => {
   const guides = grain<Lines>({});
@@ -83,6 +86,14 @@ export const Board = ({ editor, model, layout }: BoardProps) => {
     return endRole(anchor).role === 'source' ? tracePath(from, loose) : tracePath(loose, from);
   });
 
+  // A hidden node takes its wires out of sight with it.
+  const nodes = derived(combined([model.nodes, editor.hidden]), ([all, hidden]) =>
+    all.filter((item) => !hidden.has(item)),
+  );
+  const wires = derived(combined([model.wires, editor.hidden]), ([all, hidden]) =>
+    all.filter(({ from, to }) => !unseen(from, hidden) && !unseen(to, hidden)),
+  );
+
   const size = derived(
     layout.size,
     ({ width, height }) => `width: ${width}px; height: ${height}px`,
@@ -96,9 +107,9 @@ export const Board = ({ editor, model, layout }: BoardProps) => {
         style="${edge}"
       ></div>
       <!-- Wires lie under the pins, which are not to be covered by their reach. -->
-      ${$each(model.wires).$as(wire)}
+      ${$each(wires).$as(wire)}
       ${$each(derived(model.controls, (all) => all.filter(isWired))).$as(control)}
-      ${$each(model.nodes).$as(node)} ${Wire({ path: held })} ${Guides({ guides })}
+      ${$each(nodes).$as(node)} ${Wire({ path: held })} ${Guides({ guides })}
     </div>
   `;
 };

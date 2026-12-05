@@ -24,6 +24,7 @@ import { createModel } from '../model/create-model.js';
 import { toSpec } from '../model/to-spec.js';
 import { watchSpec } from '../model/watch-spec.js';
 import { createGrouping } from './create-grouping.js';
+import { createVisibility } from './create-visibility.js';
 import type { SaveState } from './save-state.js';
 import type { Selection } from './selection.js';
 
@@ -85,6 +86,8 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
   const choose = (items: readonly Selection[]) => chosen.set(items);
 
   const grouping = createGrouping({ model, chosen, create });
+
+  const visibility = createVisibility(chosen);
 
   const load = (next: ReturnType<typeof modelOf>) => {
     select(undefined);
@@ -196,10 +199,11 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     if (clip) put({ clip, placeOf });
   };
 
-  /** All there is on the side that shows. */
+  /** All there is to see on the side that shows. */
   const selectAll = () => {
     const { controls, nodes } = model();
-    chosen.set(side() === 'front' ? controls() : nodes());
+    const all: readonly Selection[] = side() === 'front' ? controls() : nodes();
+    chosen.set(all.filter((item) => !visibility.hidden().has(item)));
   };
 
   /** Undo can take away what is selected, which then no longer is. */
@@ -226,6 +230,7 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     selection,
     chosen: readonly(chosen),
     ...grouping,
+    ...visibility,
     choose,
     side: readonly(side),
     grid,

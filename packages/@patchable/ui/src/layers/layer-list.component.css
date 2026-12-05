@@ -17,6 +17,25 @@
   }
 }
 
+/* One eye or the other, by what a click has done. */
+.layer-eye [data-eye='off'],
+.layer-eye[data-off='true'] [data-eye='on'] {
+  @apply hidden;
+}
+
+.layer-eye[data-off='true'] [data-eye='off'] {
+  @apply block;
+}
+
+.layer-eye[data-off='true'] {
+  @apply text-muted;
+}
+
+/* An empty place, which keeps the buttons of every row in line. */
+.layer[data-empty='true'] {
+  @apply invisible;
+}
+
 /* What has nothing to say is not there. */
 .layer[data-hidden='true'],
 .layer-members[data-folded='true'] {

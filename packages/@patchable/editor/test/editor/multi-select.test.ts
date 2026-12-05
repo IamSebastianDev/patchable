@@ -41,3 +41,20 @@ test('removes one part, leaving the rest chosen, and keeps what is locked', () =
   editor.remove([second!]);
   expect(editor.model().controls()).toContain(second);
 });
+
+test('lets go of what is hidden and leaves it in the module', () => {
+  const editor = createEditor(oscillator);
+  const [first] = editor.model().controls();
+  const written = editor.spec();
+  editor.select(first);
+
+  editor.hide([first!]);
+  expect(editor.chosen()).toEqual([]);
+  editor.selectAll();
+  expect(editor.chosen()).not.toContain(first);
+  expect(editor.spec()).toEqual(written);
+
+  editor.show([first!]);
+  editor.selectAll();
+  expect(editor.chosen()).toContain(first);
+});
