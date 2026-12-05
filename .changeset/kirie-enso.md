@@ -3,4 +3,4 @@
 '@patchable/site': minor
 ---
 
-Add Kirie, a new line after Japanese woodcuts, with Ensō, a low pass gate that opens and brightens together and rings like wood when struck, Nami, an LFO that morphs from sine to square, and Matsu, a clock with swing. The Workshop gains an LFO node, and its sequencer node gains swing and a doubled gate.
+Add Kirie, a new line after Japanese woodcuts, with Ensō, a low pass gate that opens and brightens together and rings like wood when struck, Nami, an LFO that morphs from sine to square, Matsu, a clock with swing, and Kodama, a warm tape-like delay. The Workshop gains an LFO node, and its sequencer node gains swing and a doubled gate.

@@ -23,6 +23,7 @@ import { grundtonSequencer } from './grundton/sequencer/grundton-sequencer.js';
 import { ioCode } from './io-systems/code/io-code.js';
 import { ioMidi } from './io-systems/midi/io-midi.js';
 import { enso } from './kirie/enso/enso.js';
+import { kodama } from './kirie/kodama/kodama.js';
 import { matsu } from './kirie/matsu/matsu.js';
 import { nami } from './kirie/nami/nami.js';
 import { chimes } from './nada-instruments/chimes/chimes.js';
@@ -97,6 +98,7 @@ export const standardModules: readonly ModuleSpec[] = [
   wakes,
   sliph,
   enso,
+  kodama,
   grundtonEnvelope,
   baaath,
   grundtonAmp,

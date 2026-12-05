@@ -23,6 +23,7 @@ export { grundtonSequencer } from './grundton/sequencer/grundton-sequencer.js';
 export { ioCode } from './io-systems/code/io-code.js';
 export { ioMidi } from './io-systems/midi/io-midi.js';
 export { enso } from './kirie/enso/enso.js';
+export { kodama } from './kirie/kodama/kodama.js';
 export { matsu } from './kirie/matsu/matsu.js';
 export { nami } from './kirie/nami/nami.js';
 export { chimes } from './nada-instruments/chimes/chimes.js';

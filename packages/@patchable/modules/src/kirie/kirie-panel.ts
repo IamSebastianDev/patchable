@@ -30,18 +30,20 @@ type Header = {
   readonly widths: readonly [name: number, type: number];
   readonly kana: string;
   readonly seal: string;
+  /** Of the name, smaller for a long one so that it clears the kana. */
+  readonly size?: number;
 };
 
 /** Under the last of the kana, however many there are. */
 const sealAt = (kana: string) => 30 + kana.length * 13;
 
-export const kirieHeader = ({ name, type, widths, kana, seal }: Header): Control[] => [
+export const kirieHeader = ({ name, type, widths, kana, seal, size = 22 }: Header): Control[] => [
   kirieTitle({
     id: 'title',
     x: MARGIN + widths[0] / 2,
     y: 26,
     text: name,
-    size: 22,
+    size,
     color: 'coal',
   }),
   kirieLabel({ id: 'type', x: MARGIN + widths[1] / 2, y: 42, text: type, size: 7, color: 'coal' }),
