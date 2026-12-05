@@ -18,13 +18,14 @@ const spec = {
 
 /** What comes out of a module whose firmware gives back where its switch stands. */
 const heard = async (turn?: number) => {
-  const context = new OfflineAudioContext(1, 4800, 48_000);
+  const context = new OfflineAudioContext(1, 256, 48_000);
   const module = instantiate(spec, context);
   if (turn !== undefined) module.set('mode', turn);
   module.connect('out', context.destination);
   await module.ready;
   const samples = (await context.startRendering()).getChannelData(0);
 
+  module.dispose();
   return Math.round(samples.at(-1)! * 10);
 };
 

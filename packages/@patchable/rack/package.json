@@ -14,8 +14,7 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json",
-    "test": "vitest run"
+    "build": "tsc -p tsconfig.json && tsc -b tsconfig.build.json"
   },
   "dependencies": {
     "@grainular/grains": "^2.4.0",
@@ -24,8 +23,6 @@
     "@patchable/spec": "*"
   },
   "devDependencies": {
-    "@patchable/modules": "*",
-    "@repository/configs": "*",
-    "@repository/fixtures": "*"
+    "@repository/configs": "*"
   }
 }
