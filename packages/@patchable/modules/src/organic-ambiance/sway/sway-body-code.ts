@@ -1,9 +1,11 @@
 /**
  * The body the sticks push: it has weight, so it lags behind them, swings past
- * and settles.
+ * and settles. Squeezing slows its time, to a standstill with L2 pulled all the
+ * way, after which it carries on from where it hung.
  */
 export const swayBodyCode = `// @in1 Push across
 // @in2 Push up
+// @in3 Slow
 // @p1 Weight
 // @out1 Lean
 // @out2 Lift
@@ -15,7 +17,7 @@ const DAMPING = 0.55;
 let x = 0, y = 0, across = 0, up = 0;
 
 return () => {
-  const dt = 1 / sampleRate;
+  const dt = (1 - Math.min(1, Math.max(0, inputs[2]))) / sampleRate;
   // From six swings a second, light, down to one in three seconds.
   const swing = 2 * Math.PI * 6 * (1 / 20) ** p[0];
   // Both sticks push the one body, together or against each other.

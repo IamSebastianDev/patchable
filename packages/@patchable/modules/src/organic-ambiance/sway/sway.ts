@@ -6,19 +6,20 @@ import { swayNotesCode } from './sway-notes-code.js';
 import { swayScales } from './sway-scales.js';
 import { swaySpiral } from './sway-spiral.js';
 
-/* The jacks in a row, and what each is fed by: two from the sticks, two from the buttons. */
+/* The jacks in a row, and what each is fed by: three that are shaped, two that are played. */
 const outputs = [
-  { id: 'lean', from: 'body.out1', x: 30, gate: false },
-  { id: 'lift', from: 'body.out2', x: 70, gate: false },
-  { id: 'pitch', from: 'tuning.out1', x: 110, gate: false },
-  { id: 'strike', from: 'notes.gate', x: 150, gate: true },
+  { id: 'lean', from: 'body.out1', x: 26, gate: false },
+  { id: 'lift', from: 'body.out2', x: 58, gate: false },
+  { id: 'squeeze', from: 'pad.r2', x: 90, gate: false },
+  { id: 'pitch', from: 'tuning.out1', x: 122, gate: false },
+  { id: 'strike', from: 'notes.gate', x: 154, gate: true },
 ];
 
 /**
- * The buttons in the order the scales list their notes: the D-pad and then the
- * face buttons, both taken round from the left, then the triggers and shoulders.
+ * The buttons that play, in the order the scales list their notes: the D-pad and
+ * then the face buttons, both taken round from the left.
  */
-const buttons = ['left', 'down', 'right', 'up', 'x', 'a', 'b', 'y', 'l2', 'l1', 'r1', 'r2'];
+const buttons = ['left', 'down', 'right', 'up', 'x', 'a', 'b', 'y'];
 
 /* A lamp and a name for each scale, in a row under the button that steps through them. */
 const scales: Control[] = swayScales.flatMap(({ id }, index): Control[] => {
@@ -66,6 +67,8 @@ const lights: Control[] = [
     color: 'teal',
     behind: 'water',
   })),
+  // The heart of the coil, which a squeeze warms.
+  { id: 'heart', kind: 'led', ...heart, size: 13, color: 'mustard', behind: 'water' },
   ...keys.map(({ id, x, y }): Control => ({
     id,
     kind: 'led',
@@ -91,8 +94,12 @@ const parts: PartTexts = {
     `Steps through the scales the buttons play, as a click of the right stick does: ${swayScales.map(({ name }) => name).join(', ')}.`,
   ],
   lean: ['Lean', 'Where the body is from left to right, -1 to 1.'],
+  squeeze: ['Squeeze', 'How far R2 is pulled, 0 to 1.'],
   lift: ['Lift', 'Where the body is from down to up, -1 to 1.'],
-  pitch: ['Pitch', 'The note of the last button pressed, 1 per octave from middle C.'],
+  pitch: [
+    'Pitch',
+    'The note of the last button pressed, 1 per octave. L1 and R1 move it an octave.',
+  ],
   strike: ['Strike', 'Up while a button is held, and struck anew by each one pressed.'],
 };
 
@@ -106,13 +113,17 @@ Connect a game controller and press any of its buttons. Patch **pitch** to an os
 
 Either stick pushes the body of light. It lags behind, swings past and settles: **lean** and **lift** say where it is.
 
-Twelve buttons play notes from middle C up. The scale climbs the D-pad and then the face buttons, each taken round from the left: **left, bottom, right, top**. **L2, L1, R1, R2** play four notes from outside it.
+Eight buttons play a scale from middle C up. It climbs the D-pad and then the face buttons, each taken round from the left: **left, bottom, right, top**.
 
-Press **scale** on the panel, or click the **right stick**, to step through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}. In **Minor** the D-pad and face buttons play C, D, E♭, F, G, A♭, B♭ and B.
+- **L1** and **R1**, held, move the notes an octave down or up
+- **L2** slows the body of light, and holds it still when pulled all the way
+- **R2** is yours to patch, from **squeeze**
+
+Press **scale** on the panel, or click the **right stick**, to step through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}.
 `,
   creator: 'Organic Ambiance',
   description:
-    'A game controller as an instrument: sticks push a body of light, buttons play notes.',
+    'A game controller as an instrument: sticks push a body of light, buttons play a scale.',
   label: 'sway',
   category: 'Modulation',
   tags: ['gamepad', 'controller', 'expression', 'keyboard', 'cv', 'gate'],
@@ -150,6 +161,7 @@ Press **scale** on the panel, or click the **right stick**, to step through ${sw
     ['pad.ly', 'body.in2'],
     ['pad.ry', 'body.in2'],
     ...buttons.map((name, index): [string, string] => [`pad.${name}`, `notes.k${index + 1}`]),
+    ['pad.l2', 'body.in3'],
     ['weight', 'body.p1'],
     // The panel button, or a click of the right stick.
     ['scale', 'picker.a'],
@@ -160,6 +172,9 @@ Press **scale** on the panel, or click the **right stick**, to step through ${sw
     ]),
     ['notes.pitch', 'tuning.in1'],
     ['picker.out', 'tuning.in2'],
+    ['notes.gate', 'tuning.in3'],
+    ['pad.l1', 'tuning.in4'],
+    ['pad.r1', 'tuning.in5'],
     ['pad.view', 'screen'],
     ...outputs.map(({ id, from }): [string, string] => [from, id]),
     ['notes.trigger', 'dip.in'],
@@ -169,5 +184,6 @@ Press **scale** on the panel, or click the **right stick**, to step through ${sw
     ...sides.map(({ id, from }): [string, string] => [`light.${from}`, id]),
     ['still.out', 'deep'],
     ...keys.map(({ id, button }): [string, string] => [`pad.${button}`, id]),
+    ['pad.r2', 'heart'],
   ],
 });
