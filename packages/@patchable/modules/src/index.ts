@@ -42,6 +42,7 @@ export { blank2Hp } from './organic-ambiance/blank-2hp/blank-2hp.js';
 export { halos } from './organic-ambiance/halos/halos.js';
 export { march } from './organic-ambiance/march/march.js';
 export { split } from './organic-ambiance/split/split.js';
+export { sway } from './organic-ambiance/sway/sway.js';
 export { swell } from './organic-ambiance/swell/swell.js';
 export { mixrX2 } from './rocket-to-the-moon/mixr-x-2/mixr-x-2.js';
 export { wednesdayRedux } from './rocket-to-the-moon/wednesday-redux/wednesday-redux.js';
