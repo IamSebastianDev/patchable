@@ -1,5 +1,28 @@
 # @patchable/studio
 
+## 0.8.0
+
+### Minor Changes
+
+- 456da32: Frame patches in photo mode with the camera button or C. The
+  interface and hover overlays disappear while pan, zoom and fit remain available;
+  press C again to show the interface.
+- 8ab7c69: Add miniature slide switches and normalled output chains for mixing modules. Output LEDs and meters can monitor the final mixed signal.
+  
+  Allow chained input normals for passive multiples whose groups split when patched.
+- 2ca58d7: Play the rack with a game controller. On Sway, by Organic Ambiance, the sticks
+  push a body of light, eight buttons play a scale picked on the panel, and the
+  shoulders and triggers shape the notes. A new Gamepad node gives every stick,
+  trigger and button to modules of your own.
+- 487708b: Turn knobs from a MIDI controller. Right-click a knob, choose **Map to CC…** and
+  move a control on your device. Mappings are saved with the patch.
+- 352a4b3: Group parts and nodes in the Workshop. ⌘G groups what is chosen and ⇧⌘G ungroups
+  it; a group is picked, moved, copied, locked and restacked as one. Layers shows
+  groups you can fold, name in Properties, and drag parts into and out of, and now
+  lists everything on the panel together. Each layer can be hidden while you work,
+  and each part deleted. Groups are saved with the module, which
+  earlier versions of Patchable will not open.
+
 ## 0.7.0
 
 ### Minor Changes
