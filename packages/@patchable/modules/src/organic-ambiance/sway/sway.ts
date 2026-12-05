@@ -4,17 +4,19 @@ import { swayBodyCode } from './sway-body-code.js';
 import { swayLightCode } from './sway-light-code.js';
 import { swaySpiral } from './sway-spiral.js';
 
-/* The jacks in a row, and what each is fed by. The pitch sits beside the strike that renews it. */
+/* The jacks in a row, and what each is fed by: two from the sticks, two from the buttons. */
 const outputs = [
-  { id: 'lean', from: 'body.out1', x: 19, gate: false },
-  { id: 'lift', from: 'body.out2', x: 47, gate: false },
-  { id: 'stir', from: 'body.out3', x: 75, gate: false },
-  { id: 'pitch', from: 'tune.out', x: 103, gate: false },
-  { id: 'strike', from: 'body.out4', x: 131, gate: true },
+  { id: 'lean', from: 'body.out1', x: 24, gate: false },
+  { id: 'lift', from: 'body.out2', x: 58, gate: false },
+  { id: 'pitch', from: 'notes.pitch', x: 92, gate: false },
+  { id: 'strike', from: 'notes.gate', x: 126, gate: true },
 ];
 
-/** The buttons that strike: every one there is a gate for. */
-const buttons = ['a', 'b', 'x', 'y', 'l1', 'r1', 'l3', 'r3', 'up', 'down', 'left', 'right'];
+/**
+ * A button to a note, from C up to B: the D-pad takes the lowest four, the face
+ * buttons the next, and the shoulders and triggers the highest.
+ */
+const buttons = ['down', 'left', 'right', 'up', 'a', 'x', 'b', 'y', 'l1', 'r1', 'l2', 'r2'];
 
 /* A light on each side of the coil, which the body's lean moves between. */
 const sides = [
@@ -66,12 +68,8 @@ const parts: PartTexts = {
   weight: ['Weight', 'How heavy the body is: quick and nervous to slow and syrupy.'],
   lean: ['Lean', 'Where the body is from left to right, -1 to 1.'],
   lift: ['Lift', 'Where the body is from down to up, -1 to 1.'],
-  stir: ['Stir', 'Builds while the body is kept moving and fades when it rests, 0 to 1.'],
-  pitch: [
-    'Pitch',
-    'A base drawn at random with each strike, with lift on top: 1 per octave, in semitones.',
-  ],
-  strike: ['Strike', 'Up while any button is held.'],
+  pitch: ['Pitch', 'The note of the last button pressed, 1 per octave from middle C.'],
+  strike: ['Strike', 'Up while a button is held, and struck anew by each one pressed.'],
 };
 
 /** A game controller played as one body of light, pushed about by its sticks. */
@@ -82,16 +80,20 @@ export const sway: ModuleSpec = withParts(parts)({
 
 Connect a game controller and press any of its buttons. Patch **pitch** to an oscillator’s V/Oct input, **strike** to an envelope and **lean** to a filter, and turn **weight** to taste.
 
-Either stick pushes the body of light. It lags behind, swings past and settles. Pull a **trigger** to hold it where it is.
+Either stick pushes the body of light. It lags behind, swings past and settles: **lean** and **lift** say where it is.
 
-**Stir** builds while you keep it moving. **Strike** is up while any button other than a trigger is held.
+Twelve buttons play the twelve notes of an octave from middle C:
 
-Each strike draws a new base for **pitch**, a few semitones around middle ground, and **lift** moves it up or down an octave. Patch it through a quantiser to keep it to a scale.`,
+- **D-pad** down, left, right, up: C, C♯, D, D♯
+- **Face buttons** bottom, left, right, top: E, F, F♯, G
+- **L1, R1, L2, R2**: G♯, A, A♯, B
+`,
   creator: 'Organic Ambiance',
-  description: 'Expression from a game controller: one weighted body of light to push about.',
+  description:
+    'A game controller as an instrument: sticks push a body of light, buttons play notes.',
   label: 'sway',
   category: 'Modulation',
-  tags: ['gamepad', 'controller', 'expression', 'cv', 'gate'],
+  tags: ['gamepad', 'controller', 'expression', 'keyboard', 'cv', 'gate'],
   hp: 10,
   color: 'coal',
   finish: 'gilt',
@@ -118,12 +120,9 @@ Each strike draws a new base for **pitch**, a few semitones around middle ground
     { id: 'body', type: 'firmware', code: swayBodyCode },
     { id: 'light', type: 'firmware', code: swayLightCode },
     { id: 'still', type: 'constantSource', params: { offset: 0.55 } },
-    // A new base pitch with each strike, up to a few semitones either way.
-    { id: 'chance', type: 'noise' },
-    { id: 'base', type: 'sampleHold' },
-    { id: 'spread', type: 'gain', params: { gain: 0.35 } },
-    // Whole semitones only, so that what comes out is in tune; any scale can follow.
-    { id: 'tune', type: 'quantiser' },
+    { id: 'notes', type: 'keys' },
+    // Taken from the strike, so that a new note strikes while another is held.
+    { id: 'dip', type: 'gain', params: { gain: -1 } },
   ],
   wires: [
     // What arrives at an input together is added.
@@ -131,24 +130,16 @@ Each strike draws a new base for **pitch**, a few semitones around middle ground
     ['pad.rx', 'body.in1'],
     ['pad.ly', 'body.in2'],
     ['pad.ry', 'body.in2'],
-    ['pad.l2', 'body.in3'],
-    ['pad.r2', 'body.in3'],
-    ...buttons.map((name): [string, string] => [`pad.${name}`, 'body.in4']),
+    ...buttons.map((name, index): [string, string] => [`pad.${name}`, `notes.k${index + 1}`]),
     ['weight', 'body.p1'],
     ['pad.view', 'screen'],
     ...outputs.map(({ id, from }): [string, string] => [from, id]),
-    ['chance.out', 'base.in'],
-    ['body.out4', 'base.trigger'],
-    ['base.out', 'spread.in'],
-    // The base, with the lift on top.
-    ['spread.out', 'tune.in'],
-    ['body.out2', 'tune.in'],
+    ['notes.trigger', 'dip.in'],
+    ['dip.out', 'strike'],
     ['body.out1', 'light.in1'],
     ['body.out2', 'light.in2'],
-    ['body.out3', 'light.in3'],
     ...sides.map(({ id, from }): [string, string] => [`light.${from}`, id]),
     ['still.out', 'deep'],
-    ['body.out3', 'spark'],
-    ['body.out4', 'spark'],
+    ['notes.gate', 'spark'],
   ],
 });
