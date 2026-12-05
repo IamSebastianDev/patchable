@@ -10,6 +10,7 @@ export const workshopShortcutList: readonly Shortcut[] = [
   ['Delete', 'remove what is chosen'],
   ['⌘C  ⌘X  ⌘V', 'copy, cut, paste'],
   ['⌘D  ⌘A', 'duplicate, choose all'],
+  ['⌘G  ⇧⌘G', 'group, ungroup'],
   ['Right click', 'what can be done'],
   ['Esc', 'let go'],
   ['Scroll', 'move, zoom with ⌘'],

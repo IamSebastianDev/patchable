@@ -24,13 +24,13 @@ type Options = {
  * it follows. Only letting go is a change to undo: from where it was picked up to
  * where it was put. A gesture that comes to nothing puts back what was there.
  *
- * What is chosen with it comes along, but for what is locked. With Shift, Cmd or
- * Ctrl a press only adds to what is chosen, or takes out. A locked item can be
- * picked, not carried.
+ * What is chosen with it comes along, but for what is locked. A press picks the
+ * item with its group. With Shift, Cmd or Ctrl it only adds to what is chosen, or
+ * takes out. A locked item can be picked, not carried.
  */
 export const createDragging = (options: Options) => {
   const { editor, item, at, placeOf, lines, within, guides } = options;
-  const { chosen, select, toggle } = editor;
+  const { chosen, pick, togglePick } = editor;
 
   const standing = (other: Selection) => ({
     item: other,
@@ -68,15 +68,15 @@ export const createDragging = (options: Options) => {
   return {
     onGrab: ({ shiftKey, metaKey, ctrlKey }: PointerEvent) => {
       if (shiftKey || metaKey || ctrlKey) {
-        toggle(item);
+        togglePick(item);
         return false;
       }
       if (item.locked()) {
-        select(item);
+        pick(item);
         return false;
       }
       // Pressing one of several keeps them, so that they can be carried.
-      if (!chosen().includes(item)) select(item);
+      if (!chosen().includes(item)) pick(item);
       held = pickUp();
       return true;
     },
@@ -86,7 +86,7 @@ export const createDragging = (options: Options) => {
       editor.quietly(putBack);
       if (drag) place(drag);
       // A mere click on one of several is a choice of that one.
-      else select(item);
+      else pick(item);
 
       guides.set({});
       held = undefined;

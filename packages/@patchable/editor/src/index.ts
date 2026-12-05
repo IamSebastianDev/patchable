@@ -1,3 +1,6 @@
+export { blocksOf } from './action/blocks-of.js';
+export type { Layer } from './action/move-layer.js';
+export type { GroupModel } from './model/group-model.js';
 export { endRole } from './action/end-role.js';
 export { removeControl } from './action/remove-control.js';
 export { moduleFile } from './file/module-file.js';

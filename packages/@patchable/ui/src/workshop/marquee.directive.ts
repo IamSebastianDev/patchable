@@ -26,7 +26,8 @@ const sides = {
 
 /**
  * Dragging from bare canvas or panel draws a rectangle, and what it touches is
- * chosen: controls on the front, nodes on the back, but for what is locked. With
+ * chosen, with its group: controls on the front, nodes on the back. Locked ones are
+ * not touched. With
  * Shift, Cmd or Ctrl that adds to what was chosen. A mere click lets go of
  * everything.
  */
@@ -73,7 +74,7 @@ export const marquee = ({ editor, drawn }: MarqueeOptions) =>
           width: area.right - area.left,
           height: area.bottom - area.top,
         });
-        editor.choose([...new Set([...kept, ...touched(area)])]);
+        editor.chooseWhole([...kept, ...touched(area)]);
       };
 
       const end = (up: PointerEvent) => {

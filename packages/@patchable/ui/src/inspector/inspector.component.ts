@@ -9,6 +9,7 @@ import { ModuleForm } from './forms/module-form.component.js';
 import { NodeBaseForm } from './forms/node-base-form.component.js';
 import { nodeForms } from './forms/node-forms.js';
 import { SeveralForm } from './forms/several-form.component.js';
+import { GroupRow } from './rows/group-row.component.js';
 
 // Node types are plain strings on the model, which was built from valid ones.
 const formsByType: Readonly<Record<string, (node: NodeModel) => ComponentFragment>> = nodeForms;
@@ -63,17 +64,21 @@ export const Inspector = ({ editor }: { readonly editor: Editor }) => {
     items.length > 1 ? items : (items[0] ?? current),
   ]);
 
-  const several = (items: readonly Selection[]) => html`
-    <div class="grid gap-2">
-      <div class="grid grid-fields items-center gap-2">
-        <span class="text-muted text-xs">part</span>
-        <span class="text-accent text-xs font-bold" data-part="part-type">
-          ${items.length} parts
-        </span>
+  const several = (items: readonly Selection[]) => {
+    const group = editor.chosenGroup();
+
+    return html`
+      <div class="grid gap-2">
+        <div class="grid grid-fields items-center gap-2">
+          <span class="text-muted text-xs">part</span>
+          <span class="text-accent text-xs font-bold" data-part="part-type">
+            ${group ? 'group of ' : ''}${items.length} parts
+          </span>
+        </div>
+        ${group ? GroupRow({ editor, group }) : ''} ${SeveralForm({ model: model(), items })}
       </div>
-      ${SeveralForm({ model: model(), items })}
-    </div>
-  `;
+    `;
+  };
 
   const form = (item: Subject | readonly Selection[]) => {
     if (isSeveral(item)) return several(item);

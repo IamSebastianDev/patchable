@@ -3,6 +3,7 @@ import type { Control } from '@patchable/spec';
 import type { CreateGrain } from '../history/create-grain.js';
 import type { ControlModel } from './control-model.js';
 import { FULLY_ROUND } from './fully-round.js';
+import type { GroupModel } from './group-model.js';
 
 type Kind = Control['kind'];
 type SpecOf = { [K in Kind]: Extract<Control, { kind: K }> };
@@ -13,6 +14,8 @@ const base = ({ id, x, y, locked }: Control, create: CreateGrain) => ({
   x: create(x),
   y: create(y),
   locked: create(locked),
+  // Joined once every part exists, as one group is shared by several.
+  group: create<GroupModel | undefined>(undefined),
 });
 
 type About = { readonly name?: string | undefined; readonly description?: string | undefined };

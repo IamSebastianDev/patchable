@@ -1,4 +1,5 @@
 import { createDirective } from '@grainular/nord';
+import { pinned } from '../layers/pinned.js';
 import { layoutModel } from '../layout/layout-model.js';
 import { placeOf } from '../layout/place-of.js';
 import type { WorkshopProps } from './workshop-props.js';
@@ -21,7 +22,8 @@ const always = () => true;
 /**
  * Cmd or Ctrl with Z undoes, and redoes with Shift, wherever the focus is; with
  * S it saves, taking along what is still being typed. C, X, V and D copy, cut,
- * paste and duplicate what is chosen, and A chooses all.
+ * paste and duplicate what is chosen, A chooses all, and G groups it, or ungroups
+ * with Shift.
  */
 export const shortcuts = ({ editor, onSave }: WorkshopProps) => {
   const { undo, redo, chosen, canPaste, selectAll } = editor;
@@ -43,6 +45,9 @@ export const shortcuts = ({ editor, onSave }: WorkshopProps) => {
     v: unclaimed(canPaste, () => editor.paste(places())),
     d: unclaimed(picked, () => editor.duplicate(places())),
     a: unclaimed(always, selectAll),
+    g: unclaimed(always, ({ shiftKey }) =>
+      pinned(editor, shiftKey ? editor.ungroup : editor.group)(),
+    ),
     s: () => {
       save();
       return true;

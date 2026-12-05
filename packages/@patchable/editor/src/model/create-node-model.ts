@@ -1,6 +1,7 @@
 import { grain } from '@grainular/grains';
 import type { ModuleNode, NodeManifest } from '@patchable/spec';
 import type { CreateGrain } from '../history/create-grain.js';
+import type { GroupModel } from './group-model.js';
 import type { NodeModel, PortModel } from './node-model.js';
 
 type Options = {
@@ -26,6 +27,7 @@ export const createNodeModel = ({ spec, manifest, create = grain }: Options) => 
     x: create(x),
     y: create(y),
     locked: create(locked),
+    group: create<GroupModel | undefined>(undefined),
     code: create(code),
     params,
     ports,

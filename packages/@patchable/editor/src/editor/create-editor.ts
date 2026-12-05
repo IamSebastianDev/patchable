@@ -13,7 +13,6 @@ import { addImage } from '../action/add-image.js';
 import { addNode } from '../action/add-node.js';
 import { removeControl } from '../action/remove-control.js';
 import { removeNode } from '../action/remove-node.js';
-import { reorder as moved } from '../action/reorder.js';
 import type { Clip } from '../clipboard/clip.js';
 import { copyParts } from '../clipboard/copy-parts.js';
 import { pasteParts } from '../clipboard/paste-parts.js';
@@ -24,6 +23,8 @@ import { readModule } from '../file/read-module.js';
 import { createModel } from '../model/create-model.js';
 import { toSpec } from '../model/to-spec.js';
 import { watchSpec } from '../model/watch-spec.js';
+import { createGrouping } from './create-grouping.js';
+import { createVisibility } from './create-visibility.js';
 import type { SaveState } from './save-state.js';
 import type { Selection } from './selection.js';
 
@@ -81,17 +82,12 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
 
   const select = (next: Selection | undefined) => chosen.set(next ? [next] : []);
 
-  /** Adds to what is chosen, or takes out of it. A node and a control start afresh. */
-  const toggle = (item: Selection) =>
-    chosen.update((all) => {
-      if (all.includes(item)) return all.filter((other) => other !== item);
-
-      const alike = all.every((other) => 'ports' in other === 'ports' in item);
-      return alike ? [...all, item] : [item];
-    });
-
   /** Chooses these and nothing else. They are all controls, or all nodes. */
   const choose = (items: readonly Selection[]) => chosen.set(items);
+
+  const grouping = createGrouping({ model, chosen, create });
+
+  const visibility = createVisibility(chosen);
 
   const load = (next: ReturnType<typeof modelOf>) => {
     select(undefined);
@@ -144,27 +140,16 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
   const insert = (type: string) =>
     select(addNode({ model: model(), manifest: registry[type]!, create }));
 
-  /** Restacks: puts a control, or a node, where another of its sort is. */
-  const reorder = (item: Selection, target: Selection) => {
-    const { controls, nodes } = model();
-
-    if ('ports' in item) {
-      if ('ports' in target) nodes.update((all) => moved(all, item, target));
-      return;
-    }
-    if (!('ports' in target)) controls.update((all) => moved(all, item, target));
-  };
-
   /** Holds what is chosen where it is, or lets it go. */
   const setLocked = (locked: boolean) =>
     chosen().forEach((item) => item.locked.set(locked || undefined));
 
-  /** What is chosen and not locked, which is all that can be taken away. */
-  const loose = () => chosen().filter((item) => !item.locked());
+  /** What is not locked, which is all that can be taken away. */
+  const loose = (items = chosen()) => items.filter((item) => !item.locked());
 
-  /** What is locked stays, and stays chosen. */
-  const removeSelected = () => {
-    const going = loose();
+  /** Takes these away. What is locked stays, and whatever stays chosen stays so. */
+  const remove = (items: readonly Selection[]) => {
+    const going = loose(items);
     chosen.update((all) => all.filter((item) => !going.includes(item)));
 
     going.forEach((item) => {
@@ -173,6 +158,8 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
       removeControl(model(), item);
     });
   };
+
+  const removeSelected = () => remove(chosen());
 
   const copied = (placeOf: PlaceOf, items = chosen()) =>
     copyParts({ model: model(), items, placeOf });
@@ -212,10 +199,11 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     if (clip) put({ clip, placeOf });
   };
 
-  /** All there is on the side that shows. */
+  /** All there is to see on the side that shows. */
   const selectAll = () => {
     const { controls, nodes } = model();
-    chosen.set(side() === 'front' ? controls() : nodes());
+    const all: readonly Selection[] = side() === 'front' ? controls() : nodes();
+    chosen.set(all.filter((item) => !visibility.hidden().has(item)));
   };
 
   /** Undo can take away what is selected, which then no longer is. */
@@ -241,7 +229,8 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     markSaved,
     selection,
     chosen: readonly(chosen),
-    toggle,
+    ...grouping,
+    ...visibility,
     choose,
     side: readonly(side),
     grid,
@@ -256,9 +245,9 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     decorate,
     illustrate,
     insert,
+    remove,
     removeSelected,
     setLocked,
-    reorder,
     canPaste,
     copy,
     cut,

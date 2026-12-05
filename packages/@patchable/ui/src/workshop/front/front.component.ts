@@ -49,10 +49,14 @@ export const Front = ({ editor, model, layout }: FrontProps) => {
     ${isResizable(item) ? ResizeGrip({ editor, layout, control: item }) : ''}
   `;
 
+  const shown = derived(combined([model.controls, editor.hidden]), ([all, hidden]) =>
+    all.filter((item) => !hidden.has(item)),
+  );
+
   return ModulePanel({
     module: 'draft',
     model,
     layout,
-    children: html`${$each(model.controls).$as(control)} ${PanelGrid(editor)} ${Guides({ guides })}`,
+    children: html`${$each(shown).$as(control)} ${PanelGrid(editor)} ${Guides({ guides })}`,
   });
 };

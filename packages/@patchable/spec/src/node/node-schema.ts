@@ -1,4 +1,5 @@
 import * as v from 'valibot';
+import { GroupNameSchema } from '../shared/group-name-schema.js';
 import { IdSchema } from '../shared/id-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
 
@@ -14,6 +15,7 @@ export const NodeSchema = v.strictObject({
   y: v.optional(NumberSchema),
   // Held where it is while being designed: it cannot be moved or deleted by hand.
   locked: v.optional(v.boolean()),
+  group: v.optional(GroupNameSchema),
 });
 
 export type ModuleNode = v.InferOutput<typeof NodeSchema>;
