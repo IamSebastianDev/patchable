@@ -354,8 +354,8 @@ original Patchable work, inspired by Befaco VC ADSR's functions.
 
 Simple modules with the feel of rich analogue ones, after Japanese woodcuts and cut
 paper. In so far: Ensō (a low pass gate), Nami (an LFO, a wave curling over the sun),
-Matsu (a clock, a pine before the sun), Kodama (a delay, a mountain and its echoes) and
-Take (a dual VCA, a bamboo cane before the moon).
+Matsu (a clock, a pine before the sun), Kodama (a delay, a mountain and its echoes),
+Take (a dual VCA, a bamboo cane before the moon) and Tsuki (an envelope, a moon over water).
 
 | Decision          | Kirie                                                             |
 | ----------------- | ----------------------------------------------------------------- |
