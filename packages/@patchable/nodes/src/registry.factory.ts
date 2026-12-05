@@ -33,6 +33,7 @@ import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
 import { createShaper } from './shaper/shaper.factory.js';
 import { createSampleHold } from './sample-hold/sample-hold.factory.js';
+import { createLfo } from './lfo/lfo.factory.js';
 import { createSlew } from './slew/slew.factory.js';
 import { createClockDivider } from './clock-divider/clock-divider.factory.js';
 import { createQuantiser } from './quantiser/quantiser.factory.js';
@@ -64,6 +65,7 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   supply: createSupply,
   shaper: createShaper,
   sampleHold: createSampleHold,
+  lfo: createLfo,
   slew: createSlew,
   clockDivider: createClockDivider,
   quantiser: createQuantiser,

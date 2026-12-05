@@ -22,6 +22,13 @@ import { grundtonScope } from './grundton/scope/grundton-scope.js';
 import { grundtonSequencer } from './grundton/sequencer/grundton-sequencer.js';
 import { ioCode } from './io-systems/code/io-code.js';
 import { ioMidi } from './io-systems/midi/io-midi.js';
+import { enso } from './kirie/enso/enso.js';
+import { kodama } from './kirie/kodama/kodama.js';
+import { matsu } from './kirie/matsu/matsu.js';
+import { nami } from './kirie/nami/nami.js';
+import { take } from './kirie/take/take.js';
+import { tsuki } from './kirie/tsuki/tsuki.js';
+import { tsuru } from './kirie/tsuru/tsuru.js';
 import { chimes } from './nada-instruments/chimes/chimes.js';
 import { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 import { drizzle } from './nada-instruments/drizzle/drizzle.js';
@@ -78,10 +85,15 @@ export const standardModules: readonly ModuleSpec[] = [
   split,
   march,
   grundtonClock,
+  matsu,
   grundtonBurst,
   grundtonLfo,
   swell,
   sway,
+  nami,
+  take,
+  tsuki,
+  tsuru,
   grundtonNoise,
   grundtonSampler,
   grundtonDrum,
@@ -91,6 +103,8 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonFilter,
   wakes,
   sliph,
+  enso,
+  kodama,
   grundtonEnvelope,
   baaath,
   grundtonAmp,

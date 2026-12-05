@@ -350,6 +350,30 @@ in the same columns. Gate, Breathe and Envelope sit across the top; Mode and
 Curve sit below the faders. The panel and segmented envelope implementation are
 original Patchable work, inspired by Befaco VC ADSR's functions.
 
+## Kirie
+
+Simple modules with the feel of rich analogue ones, after Japanese woodcuts and cut
+paper. In so far: Ensō (a low pass gate), Nami (an LFO, a wave curling over the sun),
+Matsu (a clock, a pine before the sun), Kodama (a delay, a mountain and its echoes),
+Take (a dual VCA, a bamboo cane before the moon), Tsuki (an envelope, a moon over water)
+and Tsuru (an oscillator, a crane crossing the sun).
+
+| Decision          | Kirie                                                             |
+| ----------------- | ----------------------------------------------------------------- |
+| Character         | A print: bold, clean, one picture to a panel                      |
+| Panel and ink     | `chalk` with `coal` ink                                           |
+| Hardware          | The `moulded` finish, caps in `coal` and `vermilion`              |
+| Colour use | White, black and vermilion only; jacks stand in a black ground, outputs on a vermilion plate |
+| Type              | Mincho (`mincho`) for name, kana and seal; Jost capitals (`poster`) elsewhere |
+| Mark | A vermilion seal with one character; seals and plates have soft corners |
+| Header and footer | Name and type flush left, kana down the right over the seal; maker at the foot |
+| Linework | A vermilion sun or moon on every panel; filled brush strokes and carved shapes, running off it |
+| Layout grid | Picture above; knobs or faders over the ground; jacks in two or three rows 40 apart, the last at 332 or 333 |
+| Module names      | The Japanese word for what is pictured: Ensō, a circle            |
+
+The shared parts of the panels are in `modules/src/kirie/panel/`, and the brush
+strokes in `modules/src/kirie/brush/`. Labels are placed by hand.
+
 ## A suggested order
 
 1. Fill in the table at the top.

@@ -66,6 +66,10 @@
   --color-glow: #d44cff;
 }
 
+[data-light='vermilion'] {
+  --color-glow: #ff4a26;
+}
+
 [data-light='rose'] {
   --color-glow: #ff6fa5;
 }

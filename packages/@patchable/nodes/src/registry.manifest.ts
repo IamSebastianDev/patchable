@@ -39,6 +39,7 @@ import { shaper } from './shaper/shaper.manifest.js';
 
 import { sampleHold } from './sample-hold/sample-hold.manifest.js';
 
+import { lfo } from './lfo/lfo.manifest.js';
 import { slew } from './slew/slew.manifest.js';
 
 import { clockDivider } from './clock-divider/clock-divider.manifest.js';
@@ -73,6 +74,7 @@ export const manifests = {
   supply,
   shaper,
   sampleHold,
+  lfo,
   slew,
   clockDivider,
   quantiser,
