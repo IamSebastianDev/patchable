@@ -91,7 +91,7 @@ const parts: PartTexts = {
   weight: ['Weight', 'How heavy the body is: quick and nervous to slow and syrupy.'],
   scale: [
     'Scale',
-    `Steps through the scales the buttons play, as a click of the right stick does: ${swayScales.map(({ name }) => name).join(', ')}.`,
+    `Steps through the scales the buttons play, as a click of the right stick does and one of the left undoes: ${swayScales.map(({ name }) => name).join(', ')}.`,
   ],
   lean: ['Lean', 'Where the body is from left to right, -1 to 1.'],
   squeeze: ['Squeeze', 'How far R2 is pulled, 0 to 1.'],
@@ -119,7 +119,7 @@ Eight buttons play a scale from middle C up. It climbs the D-pad and then the fa
 - **L2** slows the body of light, and holds it still when pulled all the way
 - **R2** is yours to patch, from **squeeze**
 
-Press **scale** on the panel, or click the **right stick**, to step through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}.
+Press **scale** on the panel, or click the **right stick**, to step on, and click the **left stick** to step back through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}.
 `,
   creator: 'Organic Ambiance',
   description:
@@ -163,9 +163,10 @@ Press **scale** on the panel, or click the **right stick**, to step through ${sw
     ...buttons.map((name, index): [string, string] => [`pad.${name}`, `notes.k${index + 1}`]),
     ['pad.l2', 'body.in3'],
     ['weight', 'body.p1'],
-    // The panel button, or a click of the right stick.
+    // The panel button, or a click of the right stick; the left one goes back.
     ['scale', 'picker.a'],
     ['pad.r3', 'picker.a'],
+    ['pad.l3', 'picker.back'],
     ...swayScales.map((_, index): [string, string] => [
       `picker.lamp${index + 1}`,
       `scale${index + 1}`,

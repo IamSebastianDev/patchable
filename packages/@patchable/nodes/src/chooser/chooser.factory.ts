@@ -11,6 +11,7 @@ const source = processorSource({
   parameters: { count: count.default, banks: banks.default },
   start: `
     this.high = [false, false];
+    this.reversing = false;
     this.bank = 0;
     this.at = [0, 0];
     this.recall = (text) => {
@@ -28,7 +29,7 @@ const source = processorSource({
   `,
   hear: `if (data.keep !== undefined) this.recall(data.keep);`,
   block: `
-    const [[a], [b], [cv]] = inputs;
+    const [[a], [b], [cv], [back]] = inputs;
     const many = Math.max(1, Math.round(parameters.count[0]));
     const lists = Math.max(1, Math.round(parameters.banks[0]));
 
@@ -41,6 +42,10 @@ const source = processorSource({
         }
         this.high[list] = up;
       });
+
+      const reverse = back !== undefined && back[i] > 0.5;
+      if (reverse && !this.reversing) this.at[this.bank] = (this.at[this.bank] + many - 1) % many;
+      this.reversing = reverse;
 
       const whole = many * lists;
       const bank = this.bank % lists;
