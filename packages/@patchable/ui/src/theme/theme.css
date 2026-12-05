@@ -13,6 +13,10 @@
 @import '@fontsource/poiret-one/latin-400.css';
 /* Upright, monospaced lettering for instrument panels. */
 @import '@fontsource/ibm-plex-mono/latin-400.css';
+/* A bold mincho, for lettering cut like a woodblock's; kana and kanji load when used. */
+@import '@fontsource/shippori-mincho/latin-700.css';
+@import '@fontsource/shippori-mincho/latin-ext-700.css';
+@import '@fontsource/shippori-mincho/japanese-700.css';
 @import './colors.css';
 @import './screws.css';
 @import './finishes/machined.css';
@@ -36,6 +40,7 @@
   --font-biro: 'Caveat', cursive;
   --font-deco: 'Poiret One', var(--font-rack);
   --font-panel-mono: 'IBM Plex Mono', var(--font-rack);
+  --font-mincho: 'Shippori Mincho', serif;
 
   /* Masking tape and what is written on it, a label maker's strip, a sticker's edge. */
   --color-tape: #e6d6a8;

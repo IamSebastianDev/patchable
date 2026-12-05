@@ -350,6 +350,27 @@ in the same columns. Gate, Breathe and Envelope sit across the top; Mode and
 Curve sit below the faders. The panel and segmented envelope implementation are
 original Patchable work, inspired by Befaco VC ADSR's functions.
 
+## Kirie
+
+Simple modules with the feel of rich analogue ones, after Japanese woodcuts and cut
+paper. Ensō is the first; Nami (an LFO, a wave) and Matsu (a clock, a pine before
+the sun) are to follow.
+
+| Decision          | Kirie                                                             |
+| ----------------- | ----------------------------------------------------------------- |
+| Character         | A print: bold, clean, one picture to a panel                      |
+| Panel and ink     | `chalk` with `coal` ink                                           |
+| Hardware          | The `moulded` finish, caps in `coal` and `vermilion`              |
+| Colour use        | White, black and vermilion only                                   |
+| Type              | Shippori Mincho, the `mincho` label style                         |
+| Mark              | A vermilion seal with one character                               |
+| Header and footer | Name at the top left, kana down the right over the seal; maker at the foot |
+| Linework          | Filled brush strokes and carved shapes, running off the panel     |
+| Layout grid       | Picture above, two small knobs at 229, jacks at 292 and 332 in the ground |
+| Module names      | The Japanese word for what is pictured: Ensō, a circle            |
+
+The shared header and brush strokes are in `modules/src/kirie/`.
+
 ## A suggested order
 
 1. Fill in the table at the top.

@@ -76,6 +76,11 @@
   @apply font-panel-mono tracking-normal normal-case;
 }
 
+/* Cut like the lettering of a woodblock print. Twice the class, as above. */
+.label.label[data-style='mincho'] {
+  @apply font-mincho font-bold tracking-normal normal-case;
+}
+
 /*
  * Written straight on the panel, as hand drawn artwork is. Twice the class, as
  * above.

@@ -75,6 +75,10 @@
   --cap: #5f3566;
 }
 
+[data-cap='vermilion'] {
+  --cap: #c8321c;
+}
+
 [data-cap='rose'] {
   --cap: #d59a9a;
 }

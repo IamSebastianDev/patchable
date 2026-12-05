@@ -85,6 +85,15 @@
   --color-glow: #ff3b30;
 }
 
+[data-color='vermilion'] {
+  --color-panel: #c8321c;
+  --color-panel-ink: #f6efe0;
+  --color-plate: #f6efe0;
+  --color-plate-ink: #7e1c0d;
+  --color-art: #161412;
+  --color-glow: #ff4a26;
+}
+
 [data-color='rust'] {
   --color-panel: #a55a2c;
   --color-panel-ink: #fbf0df;
@@ -164,6 +173,7 @@
 [data-color='pewter'],
 [data-color='slate'],
 [data-color='signal'],
+[data-color='vermilion'],
 [data-color='rust'],
 [data-color='moss'],
 [data-color='teal'],

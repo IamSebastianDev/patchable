@@ -22,6 +22,7 @@ import { grundtonScope } from './grundton/scope/grundton-scope.js';
 import { grundtonSequencer } from './grundton/sequencer/grundton-sequencer.js';
 import { ioCode } from './io-systems/code/io-code.js';
 import { ioMidi } from './io-systems/midi/io-midi.js';
+import { enso } from './kirie/enso/enso.js';
 import { chimes } from './nada-instruments/chimes/chimes.js';
 import { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 import { drizzle } from './nada-instruments/drizzle/drizzle.js';
@@ -91,6 +92,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonFilter,
   wakes,
   sliph,
+  enso,
   grundtonEnvelope,
   baaath,
   grundtonAmp,

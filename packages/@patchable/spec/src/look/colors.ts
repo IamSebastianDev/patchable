@@ -9,6 +9,7 @@ export const colors = [
   'graphite',
   'coal',
   'signal',
+  'vermilion',
   'rust',
   'mustard',
   'moss',
