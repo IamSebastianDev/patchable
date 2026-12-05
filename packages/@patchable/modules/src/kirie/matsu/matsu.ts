@@ -2,7 +2,6 @@ import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
 import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
 import { matsuArt } from './matsu-art.js';
-import { matsuCode } from './matsu-code.js';
 
 const parts: PartTexts = {
   tempo: ['Tempo', 'Beats per minute.'],
@@ -60,7 +59,7 @@ Turn **Swing** up to hold back every second sixteenth. The beat stays put. **Run
   label: '',
   controls: [
     ...picture,
-    ...kirieHeader({ name: 'Matsu', type: 'clock', kana: 'まつ', seal: '松' }),
+    ...kirieHeader({ name: 'Matsu', type: 'clock', widths: [68, 25], kana: 'まつ', seal: '松' }),
     {
       kind: 'knob',
       id: 'tempo',
@@ -112,15 +111,22 @@ Turn **Swing** up to hold back every second sixteenth. The beat stays put. **Run
     kirieLabel({ id: 'quarter_name', x: 90, y: 352, text: '/4', ...pale }),
     kirieMaker,
   ],
-  nodes: [{ id: 'clock', type: 'firmware', code: matsuCode }],
+  nodes: [
+    // One counts the sixteenths, swung; the other the beats, which stay put.
+    { id: 'sixteenths', type: 'sequencer', params: { length: 1, ticks: 4 } },
+    { id: 'beats', type: 'sequencer', params: { length: 1, ticks: 1 } },
+  ],
   wires: [
-    ['reset', 'clock.in1'],
-    ['tempo', 'clock.p1'],
-    ['swing', 'clock.p2'],
-    ['run', 'clock.p3'],
-    ['clock.out1', 'one'],
-    ['clock.out2', 'double'],
-    ['clock.out3', 'quarter'],
-    ['clock.out3', 'lamp'],
+    ['tempo', 'sixteenths.tempo'],
+    ['tempo', 'beats.tempo'],
+    ['swing', 'sixteenths.swing'],
+    ['run', 'sixteenths.run'],
+    ['run', 'beats.run'],
+    ['reset', 'sixteenths.reset'],
+    ['reset', 'beats.reset'],
+    ['sixteenths.gate', 'one'],
+    ['sixteenths.double', 'double'],
+    ['beats.gate', 'quarter'],
+    ['beats.gate', 'lamp'],
   ],
 });

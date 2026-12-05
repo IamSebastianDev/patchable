@@ -2,11 +2,10 @@ import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
 import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
 import { ensoArt } from './enso-art.js';
-import { ensoCode } from './enso-code.js';
 
 const parts: PartTexts = {
   open: ['Open', 'How far the gate stands open by itself. Closed lets nothing through.'],
-  decay: ['Decay', 'Roughly how long the gate takes to close after a strike or a falling CV.'],
+  decay: ['Decay', 'Seconds the gate takes to close after a strike.'],
   amount: ['CV amount', 'How far CV opens the gate.'],
   strike: ['Strike', 'Each pulse flings the gate open, and it rings shut.'],
   cv: ['CV', 'A voltage that opens the gate for as long as it is there.'],
@@ -19,13 +18,13 @@ const ink = (id: keyof typeof ensoArt, color: 'coal' | 'chalk' | 'vermilion') =>
   ({ kind: 'line', id, x: 0, y: 0, d: ensoArt[id], width: 0, filled: true, color }) as const;
 
 const picture: Control[] = [
-  ink('circle', 'coal'),
-  ink('start', 'coal'),
-  ink('bristles', 'coal'),
+  ink('circle', 'vermilion'),
+  ink('start', 'vermilion'),
+  ink('bristles', 'vermilion'),
   ink('gaps', 'chalk'),
-  ink('splashes', 'coal'),
-  ink('band', 'vermilion'),
-  ink('sweeps', 'vermilion'),
+  ink('splashes', 'vermilion'),
+  ink('band', 'coal'),
+  ink('sweeps', 'coal'),
 ];
 
 const small = { kind: 'knob', y: 229, size: 27, cap: 'coal' } as const;
@@ -53,7 +52,13 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
   label: '',
   controls: [
     ...picture,
-    ...kirieHeader({ name: 'Ensō', type: 'low pass gate', kana: 'えんそう', seal: '円' }),
+    ...kirieHeader({
+      name: 'Ensō',
+      type: 'low pass gate',
+      widths: [53, 58],
+      kana: 'えんそう',
+      seal: '円',
+    }),
     {
       kind: 'knob',
       id: 'open',
@@ -63,10 +68,10 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
       min: 0,
       max: 1,
       default: 0.25,
-      cap: 'vermilion',
+      cap: 'coal',
     },
     kirieLabel({ id: 'open_name', x: 100, y: 193, text: 'Open', ...dark }),
-    { ...small, id: 'decay', x: 28, min: 0.02, max: 2, default: 0.18, curve: 'exp' },
+    { ...small, id: 'decay', x: 28, min: 0.03, max: 4, default: 0.5, curve: 'exp' },
     { ...small, id: 'amount', x: 92, min: 0, max: 1, default: 0.6 },
     { kind: 'led', id: 'lamp', x: 60, y: 231, size: 8, color: 'vermilion' },
     kirieLabel({ id: 'decay_name', x: 28, y: 251, text: 'Decay', ...dark }),
@@ -79,7 +84,7 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
       y: 339,
       size: 46,
       height: 43,
-      color: 'coal',
+      color: 'vermilion',
     },
     { kind: 'jack', id: 'strike', x: 30, y: 292, dir: 'in', gate: true },
     { kind: 'jack', id: 'cv', x: 90, y: 292, dir: 'in' },
@@ -91,15 +96,53 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
     kirieLabel({ id: 'out_name', x: 90, y: 352, text: 'Out', ...pale }),
     kirieMaker,
   ],
-  nodes: [{ id: 'gate', type: 'firmware', code: ensoCode }],
+  nodes: [
+    // A strike: up at once, and down along a curve that is quick first and slow to
+    // arrive, as the tail of a vactrol is.
+    {
+      id: 'ring',
+      type: 'contour',
+      params: { attack: 0.002, sustain: 0, shape: 1, mode: 'trig' },
+    },
+    { id: 'held', type: 'constantSource' },
+    { id: 'depth', type: 'gain' },
+    // Open, CV and the strike add up, and are kept between 0 and 1: moved to
+    // either side of zero, clipped, and moved back.
+    { id: 'centre', type: 'constantSource', params: { offset: -0.5 } },
+    { id: 'clamp', type: 'shaper', params: { curve: 'clip', drive: 2 } },
+    { id: 'half', type: 'gain', params: { gain: 0.5 } },
+    { id: 'lift', type: 'constantSource', params: { offset: 0.5 } },
+    { id: 'level', type: 'gain' },
+    // From 30 Hz closed to about 18 kHz open, in cents.
+    { id: 'sweep', type: 'gain', params: { gain: 11000 } },
+    // Rounded off a little on the way in, for warmth.
+    { id: 'warm', type: 'shaper', params: { curve: 'soft', drive: 0.8 } },
+    { id: 'makeup', type: 'gain', params: { gain: 1.25 } },
+    { id: 'tone', type: 'biquadFilter', params: { frequency: 30, Q: -3 } },
+    { id: 'gate', type: 'gain', params: { gain: 0 } },
+  ],
   wires: [
-    ['in', 'gate.in1'],
-    ['strike', 'gate.in2'],
-    ['cv', 'gate.in3'],
-    ['open', 'gate.p1'],
-    ['decay', 'gate.p2'],
-    ['amount', 'gate.p3'],
-    ['gate.out1', 'out'],
-    ['gate.out2', 'lamp'],
+    ['strike', 'ring.gate'],
+    ['decay', 'ring.decay'],
+    ['decay', 'ring.release'],
+    ['open', 'held.offset'],
+    ['amount', 'depth.gain'],
+    ['cv', 'depth.in'],
+    ['ring.out', 'clamp.in'],
+    ['held.out', 'clamp.in'],
+    ['depth.out', 'clamp.in'],
+    ['centre.out', 'clamp.in'],
+    ['clamp.out', 'half.in'],
+    ['half.out', 'level.in'],
+    ['lift.out', 'level.in'],
+    ['level.out', 'sweep.in'],
+    ['sweep.out', 'tone.detune'],
+    ['level.out', 'gate.gain'],
+    ['in', 'warm.in'],
+    ['warm.out', 'makeup.in'],
+    ['makeup.out', 'tone.in'],
+    ['tone.out', 'gate.in'],
+    ['gate.out', 'out'],
+    ['level.out', 'lamp'],
   ],
 });

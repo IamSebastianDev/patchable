@@ -17,9 +17,17 @@ const kirieTitle = lettered('mincho');
 /** Capitals, for everything that is read while patching. */
 export const kirieLabel = lettered('poster');
 
+/** Where the name and the type start. */
+const MARGIN = 11;
+
 type Header = {
   readonly name: string;
   readonly type: string;
+  /**
+   * How wide the two are as printed, in panel pixels. Labels are placed by their
+   * middle, so these are what sets them flush left.
+   */
+  readonly widths: readonly [name: number, type: number];
   readonly kana: string;
   readonly seal: string;
 };
@@ -27,9 +35,16 @@ type Header = {
 /** Under the last of the kana, however many there are. */
 const sealAt = (kana: string) => 30 + kana.length * 13;
 
-export const kirieHeader = ({ name, type, kana, seal }: Header): Control[] => [
-  kirieTitle({ id: 'title', x: 45, y: 26, text: name, size: 22, color: 'coal' }),
-  kirieLabel({ id: 'type', x: 45, y: 42, text: type, size: 7, color: 'coal' }),
+export const kirieHeader = ({ name, type, widths, kana, seal }: Header): Control[] => [
+  kirieTitle({
+    id: 'title',
+    x: MARGIN + widths[0] / 2,
+    y: 26,
+    text: name,
+    size: 22,
+    color: 'coal',
+  }),
+  kirieLabel({ id: 'type', x: MARGIN + widths[1] / 2, y: 42, text: type, size: 7, color: 'coal' }),
   ...kana.split('').map((text, index) =>
     kirieTitle({
       id: `kana${index + 1}`,

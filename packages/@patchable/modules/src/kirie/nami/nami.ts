@@ -2,7 +2,6 @@ import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
 import { kirieHeader, kirieLabel, kirieMaker } from '../kirie-panel.js';
 import { namiArt } from './nami-art.js';
-import { namiCode } from './nami-code.js';
 
 const parts: PartTexts = {
   rate: ['Rate', 'How fast the wave goes, in Hz.'],
@@ -52,7 +51,7 @@ Turn **Shape** from a sine through a triangle and a rising ramp to a square. Pat
   label: '',
   controls: [
     ...picture,
-    ...kirieHeader({ name: 'Nami', type: 'LFO', kana: 'なみ', seal: '波' }),
+    ...kirieHeader({ name: 'Nami', type: 'LFO', widths: [59, 14], kana: 'なみ', seal: '波' }),
     {
       kind: 'knob',
       id: 'rate',
@@ -91,15 +90,22 @@ Turn **Shape** from a sine through a triangle and a rising ramp to a square. Pat
     kirieLabel({ id: 'uni_name', x: 90, y: 352, text: '+', ...pale, size: 11 }),
     kirieMaker,
   ],
-  nodes: [{ id: 'wave', type: 'firmware', code: namiCode }],
+  nodes: [
+    { id: 'wave', type: 'lfo' },
+    // At full amount each 1 of CV is four octaves.
+    { id: 'depth', type: 'gain' },
+    { id: 'octaves', type: 'gain', params: { gain: 4 } },
+  ],
   wires: [
-    ['cv', 'wave.in1'],
-    ['reset', 'wave.in2'],
-    ['rate', 'wave.p1'],
-    ['shape', 'wave.p2'],
-    ['amount', 'wave.p3'],
-    ['wave.out1', 'bi'],
-    ['wave.out2', 'uni'],
-    ['wave.out2', 'lamp'],
+    ['rate', 'wave.frequency'],
+    ['shape', 'wave.shape'],
+    ['reset', 'wave.reset'],
+    ['amount', 'depth.gain'],
+    ['cv', 'depth.in'],
+    ['depth.out', 'octaves.in'],
+    ['octaves.out', 'wave.octaveCv'],
+    ['wave.out', 'bi'],
+    ['wave.positive', 'uni'],
+    ['wave.positive', 'lamp'],
   ],
 });

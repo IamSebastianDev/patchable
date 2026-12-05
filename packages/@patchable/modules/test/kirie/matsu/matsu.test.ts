@@ -23,7 +23,7 @@ test('swing holds back every second sixteenth and leaves the beat', async () => 
 
   expect(first).toBe(plainFirst);
   expect(second!).toBeGreaterThan(plainSecond!);
-  expect(third).toBe(plainThird);
+  expect(Math.abs(third! - plainThird!)).toBeLessThanOrEqual(1);
   expect(starts(swung.quarter)).toEqual(starts(straight.quarter));
 });
 

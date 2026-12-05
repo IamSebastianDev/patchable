@@ -2,7 +2,7 @@ import { createScatter, dot, type Point, polygon, stroke, walk } from '../brush.
 
 /*
  * One dry brush circle, left open where the brush ran out, over a band of
- * vermilion that the jacks stand in.
+ * ground that the jacks stand in.
  */
 
 const scatter = createScatter(7);

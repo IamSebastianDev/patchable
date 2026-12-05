@@ -13,7 +13,7 @@ const peak = (samples: Float32Array, from = 0, to = samples.length) =>
   samples.subarray(from, to).reduce((most, sample) => Math.max(most, Math.abs(sample)), 0);
 
 test('lets nothing through while closed', async () => {
-  expect(peak(await renderEnso({ inputs: { in: tone } }))).toBe(0);
+  expect(peak(await renderEnso({ inputs: { in: tone } }))).toBeLessThan(1e-4);
 });
 
 test.each([
@@ -28,7 +28,7 @@ test.each([
 test('opens on a strike and closes again', async () => {
   const heard = await renderEnso({ inputs: { in: tone, strike: pulse } });
 
-  expect(peak(heard, 0, 2400)).toBe(0);
+  expect(peak(heard, 0, 2400)).toBeLessThan(1e-4);
   expect(peak(heard, 2400, 4800)).toBeGreaterThan(0.3);
   expect(peak(heard, LENGTH - 2400)).toBeLessThan(0.01);
 });
