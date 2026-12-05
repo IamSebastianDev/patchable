@@ -14,15 +14,11 @@ const parts: PartTexts = {
 };
 
 /** A shape of the picture. */
-const ink = (id: keyof typeof ensoArt, color: 'coal' | 'chalk' | 'vermilion') =>
+const ink = (id: keyof typeof ensoArt, color: 'coal') =>
   ({ kind: 'line', id, x: 0, y: 0, d: ensoArt[id], width: 0, filled: true, color }) as const;
 
 const picture: Control[] = [
-  ink('circle', 'vermilion'),
-  ink('start', 'vermilion'),
-  ink('bristles', 'vermilion'),
-  ink('gaps', 'chalk'),
-  ink('splashes', 'vermilion'),
+  { kind: 'decal', id: 'sun', shape: 'circle', x: 60, y: 139, size: 92, color: 'vermilion' },
   ink('band', 'coal'),
   ink('sweeps', 'coal'),
 ];
@@ -31,7 +27,7 @@ const small = { kind: 'knob', y: 229, size: 27, cap: 'coal' } as const;
 const dark = { size: 8, color: 'coal' } as const;
 const pale = { size: 8, color: 'chalk' } as const;
 
-/** A low pass gate: one brush circle that opens around its knob. */
+/** A low pass gate: the sun, which is also a circle, opened by the knob in it. */
 export const enso: ModuleSpec = withParts(parts)({
   id: 'Kirie:Ensō',
   name: 'Ensō',
@@ -62,15 +58,15 @@ Patch an oscillator to **In** and take **Out** to your output. Patch a clock or 
     {
       kind: 'knob',
       id: 'open',
-      x: 58,
-      y: 134,
+      x: 60,
+      y: 133,
       size: 44,
       min: 0,
       max: 1,
       default: 0.25,
       cap: 'coal',
     },
-    kirieLabel({ id: 'open_name', x: 100, y: 193, text: 'Open', ...dark }),
+    kirieLabel({ id: 'open_name', x: 60, y: 171, text: 'Open', ...pale }),
     { ...small, id: 'decay', x: 28, min: 0.03, max: 4, default: 0.5, curve: 'exp' },
     { ...small, id: 'amount', x: 92, min: 0, max: 1, default: 0.6 },
     { kind: 'led', id: 'lamp', x: 60, y: 231, size: 8, color: 'vermilion' },
