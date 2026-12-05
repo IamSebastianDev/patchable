@@ -2,35 +2,33 @@ import type { Control, ModuleSpec } from '@patchable/spec';
 import { type PartTexts, withParts } from '../../parts/with-parts.js';
 import { swayBodyCode } from './sway-body-code.js';
 import { swayLightCode } from './sway-light-code.js';
+import { swayNotesCode } from './sway-notes-code.js';
+import { swayScales } from './sway-scales.js';
 import { swaySpiral } from './sway-spiral.js';
 
 /* The jacks in a row, and what each is fed by: two from the sticks, two from the buttons. */
 const outputs = [
   { id: 'lean', from: 'body.out1', x: 24, gate: false },
   { id: 'lift', from: 'body.out2', x: 58, gate: false },
-  { id: 'pitch', from: 'notes.pitch', x: 92, gate: false },
+  { id: 'pitch', from: 'tuning.out1', x: 92, gate: false },
   { id: 'strike', from: 'notes.gate', x: 126, gate: true },
 ];
 
 /**
- * A button to a note, listed from C up to B. C minor climbs the D-pad and then the
- * face buttons, both taken round from the left, with the leading note B left over
- * at the top. The shoulders and triggers hold the four notes outside it.
+ * The buttons in the order the scales list their notes: the D-pad and then the
+ * face buttons, both taken round from the left, then the triggers and shoulders.
  */
-const buttons = [
-  'left', // C
-  'l2', // C♯
-  'down', // D
-  'right', // D♯
-  'l1', // E
-  'up', // F
-  'r1', // F♯
-  'x', // G
-  'a', // G♯
-  'r2', // A
-  'b', // A♯
-  'y', // B
-];
+const buttons = ['left', 'down', 'right', 'up', 'x', 'a', 'b', 'y', 'l2', 'l1', 'r1', 'r2'];
+
+/* A lamp and a name for each scale, in a row beside the button that steps through them. */
+const scales: Control[] = swayScales.flatMap(({ id }, index): Control[] => {
+  const x = 46 + index * 17;
+
+  return [
+    { id: `scale${index + 1}`, kind: 'led', essential: true, x, y: 122, size: 7, color: 'bone' },
+    { id: `scale${index + 1}_name`, kind: 'label', text: id, x, y: 134, size: 6 },
+  ];
+});
 
 /* A light on each side of the coil, which the body's lean moves between. */
 const sides = [
@@ -80,6 +78,10 @@ const printing: Control[] = [
 
 const parts: PartTexts = {
   weight: ['Weight', 'How heavy the body is: quick and nervous to slow and syrupy.'],
+  scale: [
+    'Scale',
+    `Steps through the scales the buttons play: ${swayScales.map(({ name }) => name).join(', ')}.`,
+  ],
   lean: ['Lean', 'Where the body is from left to right, -1 to 1.'],
   lift: ['Lift', 'Where the body is from down to up, -1 to 1.'],
   pitch: ['Pitch', 'The note of the last button pressed, 1 per octave from middle C.'],
@@ -96,15 +98,9 @@ Connect a game controller and press any of its buttons. Patch **pitch** to an os
 
 Either stick pushes the body of light. It lags behind, swings past and settles: **lean** and **lift** say where it is.
 
-Twelve buttons play the twelve notes of an octave from middle C. C minor climbs the D-pad and then the face buttons, each taken round from the left:
+Twelve buttons play notes from middle C up. The scale climbs the D-pad and then the face buttons, each taken round from the left: **left, bottom, right, top**. **L2, L1, R1, R2** play four notes from outside it.
 
-- **D-pad** left, bottom, right, top: C, D, E♭, F
-- **Face buttons** left, bottom, right, top: G, A♭, B♭, and B to lead back to C
-
-The notes outside it are on the shoulders and triggers:
-
-- **L2, L1**: C♯, E
-- **R1, R2**: F♯, A
+Press **scale** on the panel to step through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}. In **Minor** the D-pad and face buttons play C, D, E♭, F, G, A♭, B♭ and B.
 `,
   creator: 'Organic Ambiance',
   description:
@@ -128,6 +124,8 @@ The notes outside it are on the shoulders and triggers:
       default: 0.35,
     },
     { id: 'screen', kind: 'display', x: 75, y: 105, size: 116, height: 17 },
+    { id: 'scale', kind: 'button', x: 22, y: 127, size: 18 },
+    ...scales,
     ...outputs.flatMap(({ id, x, gate }): Control[] => [
       { id, kind: 'jack', dir: 'out', x, y: 326, gate },
       { id: `${id}_name`, kind: 'label', text: id, x, y: 349, size: 7.5 },
@@ -139,6 +137,8 @@ The notes outside it are on the shoulders and triggers:
     { id: 'light', type: 'firmware', code: swayLightCode },
     { id: 'still', type: 'constantSource', params: { offset: 0.55 } },
     { id: 'notes', type: 'keys' },
+    { id: 'picker', type: 'chooser', params: { count: swayScales.length } },
+    { id: 'tuning', type: 'firmware', code: swayNotesCode },
     // Taken from the strike, so that a new note strikes while another is held.
     { id: 'dip', type: 'gain', params: { gain: -1 } },
   ],
@@ -150,6 +150,13 @@ The notes outside it are on the shoulders and triggers:
     ['pad.ry', 'body.in2'],
     ...buttons.map((name, index): [string, string] => [`pad.${name}`, `notes.k${index + 1}`]),
     ['weight', 'body.p1'],
+    ['scale', 'picker.a'],
+    ...swayScales.map((_, index): [string, string] => [
+      `picker.lamp${index + 1}`,
+      `scale${index + 1}`,
+    ]),
+    ['notes.pitch', 'tuning.in1'],
+    ['picker.out', 'tuning.in2'],
     ['pad.view', 'screen'],
     ...outputs.map(({ id, from }): [string, string] => [from, id]),
     ['notes.trigger', 'dip.in'],
