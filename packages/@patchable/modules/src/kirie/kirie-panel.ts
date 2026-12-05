@@ -24,9 +24,12 @@ type Header = {
   readonly seal: string;
 };
 
+/** Under the last of the kana, however many there are. */
+const sealAt = (kana: string) => 30 + kana.length * 13;
+
 export const kirieHeader = ({ name, type, kana, seal }: Header): Control[] => [
   kirieTitle({ id: 'title', x: 45, y: 26, text: name, size: 22, color: 'coal' }),
-  kirieLabel({ id: 'type', x: 40, y: 42, text: type, size: 7, color: 'coal' }),
+  kirieLabel({ id: 'type', x: 45, y: 42, text: type, size: 7, color: 'coal' }),
   ...kana.split('').map((text, index) =>
     kirieTitle({
       id: `kana${index + 1}`,
@@ -37,8 +40,16 @@ export const kirieHeader = ({ name, type, kana, seal }: Header): Control[] => [
       color: 'coal',
     }),
   ),
-  { kind: 'decal', id: 'seal', shape: 'square', x: 106, y: 82, size: 16, color: 'vermilion' },
-  kirieTitle({ id: 'seal_mark', x: 106, y: 82, text: seal, size: 11, color: 'chalk' }),
+  {
+    kind: 'decal',
+    id: 'seal',
+    shape: 'square',
+    x: 106,
+    y: sealAt(kana),
+    size: 16,
+    color: 'vermilion',
+  },
+  kirieTitle({ id: 'seal_mark', x: 106, y: sealAt(kana), text: seal, size: 11, color: 'chalk' }),
 ];
 
 export const kirieMaker = kirieLabel({

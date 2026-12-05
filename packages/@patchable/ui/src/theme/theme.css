@@ -13,9 +13,7 @@
 @import '@fontsource/poiret-one/latin-400.css';
 /* Upright, monospaced lettering for instrument panels. */
 @import '@fontsource/ibm-plex-mono/latin-400.css';
-/* A bold mincho, for lettering cut like a woodblock's; kana and kanji load when used. */
-@import '@fontsource/shippori-mincho/latin-700.css';
-@import '@fontsource/shippori-mincho/latin-ext-700.css';
+/* A bold mincho, for lettering cut like a woodblock's. Its Japanese cut has the Latin too. */
 @import '@fontsource/shippori-mincho/japanese-700.css';
 /* Geometric capitals, as on a modern poster. */
 @import '@fontsource/jost/latin-500.css';

@@ -353,8 +353,8 @@ original Patchable work, inspired by Befaco VC ADSR's functions.
 ## Kirie
 
 Simple modules with the feel of rich analogue ones, after Japanese woodcuts and cut
-paper. Ensō is the first; Nami (an LFO, a wave) and Matsu (a clock, a pine before
-the sun) are to follow.
+paper. In so far: Ensō (a low pass gate) and Nami (an LFO, a wave curling over the sun);
+Matsu (a clock, a pine before the sun) is to follow.
 
 | Decision          | Kirie                                                             |
 | ----------------- | ----------------------------------------------------------------- |
