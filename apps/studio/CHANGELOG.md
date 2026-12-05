@@ -1,5 +1,17 @@
 # @patchable/studio
 
+## 0.9.0
+
+### Minor Changes
+
+- 61cc97a: Add Kirie, a new line after Japanese woodcuts, with Ensō, a low pass gate that opens and brightens together and rings like wood when struck, Nami, an LFO that morphs from sine to square, Matsu, a clock with swing, Kodama, a warm tape-like delay, Take, a dual VCA, Tsuki, an ADSR envelope, and Tsuru, an oscillator. The Workshop gains an LFO node, and its sequencer node gains swing and a doubled gate.
+- 8e178a0: Add Sheepy Tunes BÄÄÄTH, a voltage-controlled ADSR with four stage-gate outputs, curve control, and Gate/Trigger modes. Its four sheep light as the envelope moves through its stages.
+- 7618380: Add Nada Instruments Sliph, a dual morphing filter with soft clipping, wavefolding, coupled cutoffs and voltage-controlled single, parallel and series routing.
+
+### Patch Changes
+
+- 69b9106: Searching modules is quicker: panels that still match are no longer redrawn on every keystroke.
+
 ## 0.8.0
 
 ### Minor Changes
