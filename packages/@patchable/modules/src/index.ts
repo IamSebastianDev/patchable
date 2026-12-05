@@ -28,6 +28,7 @@ export { matsu } from './kirie/matsu/matsu.js';
 export { nami } from './kirie/nami/nami.js';
 export { take } from './kirie/take/take.js';
 export { tsuki } from './kirie/tsuki/tsuki.js';
+export { tsuru } from './kirie/tsuru/tsuru.js';
 export { chimes } from './nada-instruments/chimes/chimes.js';
 export { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 export { drizzle } from './nada-instruments/drizzle/drizzle.js';
