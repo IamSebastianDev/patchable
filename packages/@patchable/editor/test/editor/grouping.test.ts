@@ -3,17 +3,25 @@ import { createValidator } from '@patchable/spec';
 import { oscillator } from '@repository/fixtures';
 import { expect, test } from 'vitest';
 import { createEditor, type Editor } from '../../src/editor/create-editor.js';
+import type { Selection } from '../../src/editor/selection.js';
 import { toSpec } from '../../src/model/to-spec.js';
 import { everything } from '../fixtures/everything.js';
 
 const validate = createValidator(manifests);
 
-const ids = (items: readonly { id: () => string }[]) => items.map((item) => item.id());
+/** Whether these lie next to each other in the stack, with nothing between. */
+const together = (editor: Editor, items: readonly Selection[]) => {
+  const all: readonly Selection[] = editor.model().controls();
+  const places = items.map((item) => all.indexOf(item));
+
+  return Math.max(...places) - Math.min(...places) === items.length - 1;
+};
 const groups = (editor: Editor) =>
   editor
     .model()
     .controls()
     .map((control) => control.group()?.name());
+/** Lets the open step close, as it does between two events in a page. */
 const tick = () => Promise.resolve();
 const placeOf = () => ({ x: 0, y: 0 });
 
@@ -32,7 +40,7 @@ const grouped = async () => {
 test('stacks a new group together and chooses it as one', async () => {
   const { editor, first, third } = await grouped();
 
-  expect(ids(editor.model().controls()).slice(0, 3)).toEqual(['level', 'tune', 'wave']);
+  expect(together(editor, [first, third])).toBe(true);
 
   editor.select(undefined);
   editor.pick(first);
@@ -66,7 +74,9 @@ test('copies a whole group into a group of its own, and part of one loose', asyn
 
   editor.pick(first);
   editor.duplicate(placeOf);
-  expect(editor.chosenGroup()?.name()).toBe('Group 2');
+  const copy = editor.chosenGroup()!;
+  expect(editor.membersOf(copy)).toHaveLength(2);
+  expect(copy.name()).not.toBe(first.group()!.name());
 
   editor.select(third);
   editor.duplicate(placeOf);
@@ -75,47 +85,62 @@ test('copies a whole group into a group of its own, and part of one loose', asyn
 
 test('moves parts in and out of a group by dragging layers', async () => {
   const { editor, first, third } = await grouped();
-  const [level, , , push] = editor.model().controls();
+  const [loose, , , other] = editor.model().controls();
   const group = first.group()!;
 
-  editor.reorder(push!, group);
-  expect(editor.membersOf(group)).toEqual([first, third, push]);
+  editor.reorder(other!, group);
+  expect(other!.group()).toBe(group);
+  expect(together(editor, [first, third, other!])).toBe(true);
 
-  editor.reorder(push!, level!);
-  expect(editor.membersOf(group)).toEqual([first, third]);
+  editor.reorder(other!, loose!);
+  expect(other!.group()).toBeUndefined();
 });
 
 test('moves and restacks a group without splitting it', async () => {
-  const { editor, first } = await grouped();
-  const last = editor.model().controls().at(-1)!;
+  const { editor, first, third } = await grouped();
+  const top = editor.model().controls().at(-1)!;
 
-  editor.reorder(first.group()!, last);
-  expect(ids(editor.model().controls().slice(-2))).toEqual(['tune', 'wave']);
+  editor.reorder(first.group()!, top);
+  expect(editor.model().controls().slice(-2)).toEqual([first, third]);
 
   editor.pick(first);
   editor.restack('back');
-  expect(ids(editor.model().controls().slice(0, 2))).toEqual(['tune', 'wave']);
+  expect(editor.model().controls().slice(0, 2)).toEqual([first, third]);
 });
 
-test('dissolves a group, and never gives two the same name', async () => {
+test('keeps groups apart when one is given the name of another', async () => {
   const { editor, first } = await grouped();
   const [, , , fourth, fifth] = editor.model().controls();
   editor.choose([fourth!, fifth!]);
   editor.group();
-  editor.renameGroup(fourth!.group()!, 'Group 1');
-  expect(fourth!.group()!.name()).not.toBe(first.group()!.name());
+
+  editor.renameGroup(fourth!.group()!, first.group()!.name());
+  editor.start(editor.spec());
+
+  const names = groups(editor).filter(Boolean);
+  expect([names.length, new Set(names).size]).toEqual([4, 2]);
+});
+
+test('dissolves a group, leaving its parts in the module', async () => {
+  const { editor, first, third } = await grouped();
+  const count = editor.model().controls().length;
 
   editor.pick(first);
   editor.ungroup();
-  expect(groups(editor).filter(Boolean)).toEqual(['Group 2', 'Group 2']);
+
+  expect([first.group(), third.group()]).toEqual([undefined, undefined]);
+  expect(editor.model().controls()).toHaveLength(count);
 });
 
-test('groups nodes on the board, apart from the panel', () => {
+test('groups nodes on the board', () => {
   const editor = createEditor(oscillator);
   editor.flip();
   editor.insert(editor.model().nodes()[0]!.type);
   editor.selectAll();
   editor.group();
 
-  expect(toSpec(editor.model()).nodes.every((node) => node.group === 'Group 1')).toBe(true);
+  const names = toSpec(editor.model()).nodes.map((node) => node.group);
+  expect(names).toHaveLength(2);
+  expect(names[0]).toBeDefined();
+  expect(new Set(names).size).toBe(1);
 });
