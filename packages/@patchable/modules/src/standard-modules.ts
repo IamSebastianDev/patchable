@@ -26,6 +26,7 @@ import { enso } from './kirie/enso/enso.js';
 import { kodama } from './kirie/kodama/kodama.js';
 import { matsu } from './kirie/matsu/matsu.js';
 import { nami } from './kirie/nami/nami.js';
+import { take } from './kirie/take/take.js';
 import { chimes } from './nada-instruments/chimes/chimes.js';
 import { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 import { drizzle } from './nada-instruments/drizzle/drizzle.js';
@@ -88,6 +89,7 @@ export const standardModules: readonly ModuleSpec[] = [
   swell,
   sway,
   nami,
+  take,
   grundtonNoise,
   grundtonSampler,
   grundtonDrum,

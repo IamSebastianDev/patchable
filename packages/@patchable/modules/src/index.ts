@@ -26,6 +26,7 @@ export { enso } from './kirie/enso/enso.js';
 export { kodama } from './kirie/kodama/kodama.js';
 export { matsu } from './kirie/matsu/matsu.js';
 export { nami } from './kirie/nami/nami.js';
+export { take } from './kirie/take/take.js';
 export { chimes } from './nada-instruments/chimes/chimes.js';
 export { dewdrops } from './nada-instruments/dewdrops/dewdrops.js';
 export { drizzle } from './nada-instruments/drizzle/drizzle.js';
