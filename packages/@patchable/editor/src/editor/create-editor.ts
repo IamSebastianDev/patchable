@@ -141,12 +141,12 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
   const setLocked = (locked: boolean) =>
     chosen().forEach((item) => item.locked.set(locked || undefined));
 
-  /** What is chosen and not locked, which is all that can be taken away. */
-  const loose = () => chosen().filter((item) => !item.locked());
+  /** What is not locked, which is all that can be taken away. */
+  const loose = (items = chosen()) => items.filter((item) => !item.locked());
 
-  /** What is locked stays, and stays chosen. */
-  const removeSelected = () => {
-    const going = loose();
+  /** Takes these away. What is locked stays, and whatever stays chosen stays so. */
+  const remove = (items: readonly Selection[]) => {
+    const going = loose(items);
     chosen.update((all) => all.filter((item) => !going.includes(item)));
 
     going.forEach((item) => {
@@ -155,6 +155,8 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
       removeControl(model(), item);
     });
   };
+
+  const removeSelected = () => remove(chosen());
 
   const copied = (placeOf: PlaceOf, items = chosen()) =>
     copyParts({ model: model(), items, placeOf });
@@ -238,6 +240,7 @@ export const createEditor = (first: ModuleSpec = grundtonOscillator) => {
     decorate,
     illustrate,
     insert,
+    remove,
     removeSelected,
     setLocked,
     canPaste,

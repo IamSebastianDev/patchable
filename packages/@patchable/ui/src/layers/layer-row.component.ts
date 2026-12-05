@@ -1,7 +1,7 @@
 import { derived, type Grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { ControlModel, Editor, Layer, NodeModel, Selection } from '@patchable/editor';
-import { Box, Lock } from 'lucide';
+import { Box, Lock, Trash2 } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
 import { layerIcons } from './layer-icons.js';
 import { pinned } from './pinned.js';
@@ -59,6 +59,16 @@ export const LayerRow = (props: LayerRowProps & { readonly item: Selection }) =>
         ${on('click', () => item.locked.set(undefined))}
       >
         ${Icon({ src: Lock, size: 16 })}
+      </button>
+      <button
+        type="button"
+        class="layer"
+        title="Delete"
+        data-remove="${item.id}"
+        data-hidden="${derived(item.locked, Boolean)}"
+        ${on('click', () => editor.remove([item]))}
+      >
+        ${Icon({ src: Trash2, size: 16 })}
       </button>
     </div>
   `;

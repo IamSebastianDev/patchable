@@ -28,3 +28,16 @@ test('keeps controls and nodes apart, and removes all that is chosen', () => {
 
   expect([editor.model().controls().length, editor.chosen()]).toEqual([count - 2, []]);
 });
+
+test('removes one part, leaving the rest chosen, and keeps what is locked', () => {
+  const editor = createEditor(oscillator);
+  const [first, second] = editor.model().controls();
+  editor.choose([first!, second!]);
+
+  editor.remove([first!]);
+  expect([editor.model().controls().includes(first!), editor.chosen()]).toEqual([false, [second]]);
+
+  second!.locked.set(true);
+  editor.remove([second!]);
+  expect(editor.model().controls()).toContain(second);
+});
