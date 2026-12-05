@@ -13,10 +13,24 @@ const outputs = [
 ];
 
 /**
- * A button to a note, from C up to B: the D-pad takes the lowest four, the face
- * buttons the next, and the shoulders and triggers the highest.
+ * A button to a note, listed from C up to B. C minor climbs the D-pad and then the
+ * face buttons, both taken round from the left, with the leading note B left over
+ * at the top. The shoulders and triggers hold the four notes outside it.
  */
-const buttons = ['down', 'left', 'right', 'up', 'a', 'x', 'b', 'y', 'l1', 'r1', 'l2', 'r2'];
+const buttons = [
+  'left', // C
+  'l2', // C♯
+  'down', // D
+  'right', // D♯
+  'l1', // E
+  'up', // F
+  'r1', // F♯
+  'x', // G
+  'a', // G♯
+  'r2', // A
+  'b', // A♯
+  'y', // B
+];
 
 /* A light on each side of the coil, which the body's lean moves between. */
 const sides = [
@@ -82,11 +96,15 @@ Connect a game controller and press any of its buttons. Patch **pitch** to an os
 
 Either stick pushes the body of light. It lags behind, swings past and settles: **lean** and **lift** say where it is.
 
-Twelve buttons play the twelve notes of an octave from middle C:
+Twelve buttons play the twelve notes of an octave from middle C. C minor climbs the D-pad and then the face buttons, each taken round from the left:
 
-- **D-pad** down, left, right, up: C, C♯, D, D♯
-- **Face buttons** bottom, left, right, top: E, F, F♯, G
-- **L1, R1, L2, R2**: G♯, A, A♯, B
+- **D-pad** left, bottom, right, top: C, D, E♭, F
+- **Face buttons** left, bottom, right, top: G, A♭, B♭, and B to lead back to C
+
+The notes outside it are on the shoulders and triggers:
+
+- **L2, L1**: C♯, E
+- **R1, R2**: F♯, A
 `,
   creator: 'Organic Ambiance',
   description:
