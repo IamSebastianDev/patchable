@@ -71,7 +71,7 @@ Turn **Swing** up to hold back every second sixteenth. The beat stays put. **Run
       default: 120,
       curve: 'exp',
       format: 'whole',
-      cap: 'chalk',
+      cap: 'coal',
     },
     kirieLabel({ id: 'tempo_name', x: 52, y: 196, text: 'Tempo', ...dark }),
     { kind: 'knob', id: 'swing', x: 28, y: 232, size: 27, min: 0, max: 1, default: 0, cap: 'coal' },
