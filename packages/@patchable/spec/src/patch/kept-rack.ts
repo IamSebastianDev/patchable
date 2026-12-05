@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { caseStyles } from './case-styles.js';
 import { colors } from '../look/colors.js';
 import { screwHeads } from './screw-heads.js';
+import { MidiMappingSchema } from './midi-mapping.js';
 
 const plug = v.object({ module: v.string(), jack: v.string() });
 const place = v.object({ row: v.number(), x: v.number() });
@@ -19,6 +20,8 @@ export const KeptRackSchema = v.object({
       values: v.record(v.string(), v.number()),
       choices: v.optional(v.record(v.string(), v.string())),
       at: v.optional(place),
+      // By knob id.
+      mappings: v.optional(v.record(v.string(), MidiMappingSchema)),
     }),
   ),
   cables: v.array(v.object({ from: plug, to: plug, color, opacity })),

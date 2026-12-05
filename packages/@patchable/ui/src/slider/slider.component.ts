@@ -1,10 +1,11 @@
+import type { ControlRange } from '@patchable/spec';
 import { combined, derived, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { SliderStyle, ValueFormat } from '@patchable/spec';
 import { scaleOf } from '../shared/scale-of.js';
 import { sizedStyle } from '../shared/sized-style.js';
 import { ValuePopover } from '../shared/value-popover.component.js';
-import { createTurning, type Range } from '../knob/create-turning.js';
+import { createTurning } from '../knob/create-turning.js';
 import { turnable } from '../knob/turnable.directive.js';
 import type { Lamp } from '../control/lamp.js';
 import './slider.component.css';
@@ -16,7 +17,7 @@ import { controlSizes } from '../layout/control-sizes.js';
 type SliderProps = {
   readonly name: Grain<string>;
   readonly value: WritableGrain<number>;
-  readonly range: Grain<Range>;
+  readonly range: Grain<ControlRange>;
   /** Where a double click puts it back to. */
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */

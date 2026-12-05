@@ -17,6 +17,7 @@ import {
 } from '@patchable/spec';
 import { eachFrame } from '../engine/each-frame.js';
 import { createRecorder } from '../recording/create-recorder.js';
+import { createMidiMappings } from '../midi/create-midi-mappings.js';
 import { createRackHistory } from '../history/create-rack-history.js';
 import {
   type GamepadSource,
@@ -72,11 +73,12 @@ type State = {
 /** The rack as plain data, as it is at this moment. */
 const written = ({ modules, ...rest }: State) => ({
   ...rest,
-  modules: modules.map(({ id, spec, source, values, choices, at }) => ({
+  modules: modules.map(({ id, spec, source, values, choices, mappings, at }) => ({
     id,
     spec,
     ...(source !== undefined && { source }),
     ...(Object.keys(choices()).length > 0 && { choices: choices() }),
+    ...(Object.keys(mappings()).length > 0 && { mappings: mappings() }),
     at: at(),
     values: Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value()])),
   })),
@@ -170,7 +172,14 @@ export const createRack = (options: Options) => {
   // Follows every knob and place of every module there is, whichever those are.
   const states = flattened(
     derived(modules, (all) =>
-      combined(all.flatMap(({ values, choices, at }) => [at, choices, ...Object.values(values)])),
+      combined(
+        all.flatMap(({ values, choices, mappings, at }) => [
+          at,
+          choices,
+          mappings,
+          ...Object.values(values),
+        ]),
+      ),
     ),
   );
   /** The rack as plain data, kept current: what to save. */
@@ -355,6 +364,7 @@ export const createRack = (options: Options) => {
 
       old.at.set(fresh.at());
       old.choices.set(fresh.choices());
+      old.mappings.set(fresh.mappings());
       Object.entries(fresh.values).forEach(([name, value]) => old.values[name]?.set(value()));
       return old;
     });
@@ -377,7 +387,10 @@ export const createRack = (options: Options) => {
 
   const history = createRackHistory({ patch, restore, delay: settle });
 
-  /** Another of a module, knobs and all. */
+  const midi =
+    options.midi && createMidiMappings({ source: options.midi, modules, act: history.act });
+
+  /** Another of a module, knobs and all, but for the MIDI controls they follow. */
   const duplicate = (id: string) => {
     const module = modules().find((other) => other.id === id);
     if (!module) return undefined;
@@ -501,6 +514,7 @@ export const createRack = (options: Options) => {
   };
 
   return {
+    midi,
     volume: readonly(volume),
     setVolume: (turned: number) => volume.set(Math.min(1, Math.max(0, turned))),
     toggleAll,

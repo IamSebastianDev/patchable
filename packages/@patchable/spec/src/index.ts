@@ -1,5 +1,8 @@
 export { controlEndpoint } from './control/control-endpoint.js';
 export { type Control, ControlSchema } from './control/control-schema.js';
+export { curves } from './control/curves.js';
+export { type ControlRange, valueAt } from './control/value-at.js';
+export { type MidiMapping, MidiMappingSchema } from './patch/midi-mapping.js';
 export { isPrinted, type PrintedKind, printedKinds } from './control/is-printed.js';
 export { moduleSpecJsonSchema } from './module/module-json-schema.js';
 export { type Blend, blends } from './look/blends.js';

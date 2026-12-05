@@ -1,13 +1,13 @@
 import { combined, type Grain, type WritableGrain } from '@grainular/grains';
 import { createDirective } from '@grainular/nord';
 import type { ValueFormat } from '@patchable/spec';
-import type { Range } from '../knob/create-turning.js';
+import type { ControlRange } from '@patchable/spec';
 import { formatValue } from './format-value.js';
 import { parseValue } from './parse-value.js';
 
 type Options = {
   readonly value: WritableGrain<number>;
-  readonly range: Grain<Range>;
+  readonly range: Grain<ControlRange>;
   readonly format: Grain<ValueFormat | undefined>;
 };
 

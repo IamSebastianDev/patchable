@@ -1,7 +1,7 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ValueFormat } from '@patchable/spec';
-import type { Range } from '../knob/create-turning.js';
+import type { ControlRange } from '@patchable/spec';
 import { floating } from './floating.directive.js';
 import { ControlHint } from './control-hint.component.js';
 import { typedValue } from './typed-value.directive.js';
@@ -10,7 +10,7 @@ import './value-popover.css';
 type ValuePopoverProps = {
   readonly name: Grain<string>;
   readonly value: WritableGrain<number>;
-  readonly range: Grain<Range>;
+  readonly range: Grain<ControlRange>;
   readonly format: Grain<ValueFormat | undefined>;
   readonly part: string;
   readonly description?: Grain<string | undefined>;

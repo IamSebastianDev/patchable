@@ -1,5 +1,5 @@
 import { grain } from '@grainular/grains';
-import type { Place } from '@patchable/spec';
+import type { MidiMapping, Place } from '@patchable/spec';
 import type { PatchModule } from '../patch/rack-patch.js';
 import { createLevels } from './create-levels.js';
 import type { SampleStore } from '@patchable/nodes/factories';
@@ -12,6 +12,14 @@ type Placed = PatchModule & { readonly at: Place };
 /** A module as it sits in a rack: its spec, its place and the state of its panel. */
 export const createRackModule = (placed: Placed, samples?: SampleStore) => {
   const { id, spec, source, values, choices: kept = {}, at } = placed;
+  // A knob that is gone from a revised module takes its mapping with it.
+  const mappings = grain<Readonly<Record<string, MidiMapping>>>(
+    Object.fromEntries(
+      Object.entries(placed.mappings ?? {}).filter(([knob]) =>
+        spec.controls.some((control) => control.id === knob && control.kind === 'knob'),
+      ),
+    ),
+  );
   const choices = grain<Readonly<Record<string, string>>>(kept);
 
   /** Takes a sound file offered on a screen: it is kept, and picked there. */
@@ -29,6 +37,7 @@ export const createRackModule = (placed: Placed, samples?: SampleStore) => {
     at: grain(at),
     values: createValues({ spec, kept: values }),
     choices,
+    mappings,
     offer,
     levels: createLevels(spec),
     views: createViews(spec),

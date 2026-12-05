@@ -2,6 +2,7 @@ import type {
   Cable,
   CaseSize,
   Color,
+  MidiMapping,
   ModuleSpec,
   Place,
   CaseStyle,
@@ -20,6 +21,8 @@ export type PatchModule = {
   readonly values?: Readonly<Record<string, number>>;
   /** What was picked on its screens, by `display.item`. */
   readonly choices?: Readonly<Record<string, string>> | undefined;
+  /** The MIDI controls its knobs follow, by knob id. */
+  readonly mappings?: Readonly<Record<string, MidiMapping>> | undefined;
   /** Where in the case it sits; left out, wherever there is room. */
   readonly at?: Place | undefined;
 };

@@ -2,11 +2,12 @@ import type { PatchModule, RackPatch } from '@patchable/rack';
 import { screwHeads, type Cable } from '@patchable/spec';
 import type { KeptRack } from '../storage/rack-schema.js';
 
-const keptModule = ({ id, source = '', values = {}, choices, at }: PatchModule) => ({
+const keptModule = ({ id, source = '', values = {}, choices, mappings, at }: PatchModule) => ({
   id,
   source,
   values: { ...values },
   ...(choices && { choices: { ...choices } }),
+  ...(mappings && { mappings: { ...mappings } }),
   ...(at && { at: { ...at } }),
 });
 
