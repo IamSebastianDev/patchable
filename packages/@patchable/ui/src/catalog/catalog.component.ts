@@ -116,8 +116,14 @@ export const Catalog = <T extends Item>(props: CatalogProps<T>) => {
       </figcaption>
     </figure>
   `;
+  // Items are wrapped anew each time the chain is read, which every keystroke
+  // does. The spec inside stays the same, so cards that still match are kept.
   const cards = (items: Grain<T[]>) => html`
-    <div class="catalog-shelf">${$each(items).$as(card)}</div>
+    <div class="catalog-shelf">
+      ${$each(items)
+        .$withKey(({ spec }) => spec)
+        .$as(card)}
+    </div>
   `;
   const categorySection = (name: string) => html`
     <section data-category="${name}">
