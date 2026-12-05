@@ -1,4 +1,5 @@
 export { createBench } from './bench/create-bench.js';
+export { openGamepads } from './gamepad/open-gamepads.js';
 export { openMidi } from './midi/open-midi.js';
 export {
   type BuiltInSample,

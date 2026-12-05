@@ -1,7 +1,9 @@
 import { derived, grain, readonly, type Grain } from '@grainular/grains';
 import {
+  type GamepadSource,
   type MidiSource,
   type SampleStore,
+  setGamepadSource,
   setMidiSource,
   setOutputLevel,
   setSampleStore,
@@ -21,6 +23,8 @@ type Options = {
   readonly repeat?: (tick: () => void) => () => void;
   /** Where notes come from, for modules that listen for them. */
   readonly midi?: MidiSource | undefined;
+  /** The game controllers there are, for modules that are played by one. */
+  readonly gamepads?: GamepadSource | undefined;
   /** The sounds there are, for modules that play and record them. */
   readonly samples?: SampleStore | undefined;
 };
@@ -37,7 +41,7 @@ const kept = ({ values }: RackModule) =>
  * one run to the next, and none of it is part of the module.
  */
 export const createBench = (options: Options) => {
-  const { openAudio, volume, repeat = eachFrame, midi, samples } = options;
+  const { openAudio, volume, repeat = eachFrame, midi, gamepads, samples } = options;
   const rail = createRackModule({ id: 'bench', spec: benchSpec, at: placed });
   const module = grain<RackModule | undefined>(undefined);
   const cables = grain<readonly Cable[]>([]);
@@ -72,6 +76,7 @@ export const createBench = (options: Options) => {
 
     const { context, close } = openAudio();
     if (midi) setMidiSource(context, midi);
+    if (gamepads) setGamepadSource(context, gamepads);
     if (samples) setSampleStore(context, samples);
     const unplugged = grain<Readonly<Record<string, number>>>({});
     const end = startEngine({

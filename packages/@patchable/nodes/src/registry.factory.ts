@@ -27,6 +27,7 @@ import { createKeys } from './keys/keys.factory.js';
 import { createLimiter } from './limiter/limiter.factory.js';
 import { createLogic } from './logic/logic.factory.js';
 import { createMacro } from './macro/macro.factory.js';
+import { createGamepad } from './gamepad/gamepad.factory.js';
 import { createMidi } from './midi/midi.factory.js';
 import { createNoise } from './noise/noise.factory.js';
 import { createOscillator } from './oscillator/oscillator.factory.js';
@@ -76,6 +77,7 @@ export const factories: Readonly<Record<NodeType, NodeFactory>> = {
   macro: createMacro,
   firmware: createFirmware,
   midi: createMidi,
+  gamepad: createGamepad,
   keys: createKeys,
   buffer: createBuffer,
   player: createPlayer,

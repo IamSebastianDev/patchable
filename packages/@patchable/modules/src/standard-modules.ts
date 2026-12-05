@@ -42,6 +42,7 @@ import { blank2Hp } from './organic-ambiance/blank-2hp/blank-2hp.js';
 import { halos } from './organic-ambiance/halos/halos.js';
 import { march } from './organic-ambiance/march/march.js';
 import { split } from './organic-ambiance/split/split.js';
+import { sway } from './organic-ambiance/sway/sway.js';
 import { swell } from './organic-ambiance/swell/swell.js';
 import { mixrX2 } from './rocket-to-the-moon/mixr-x-2/mixr-x-2.js';
 import { wednesdayRedux } from './rocket-to-the-moon/wednesday-redux/wednesday-redux.js';
@@ -78,6 +79,7 @@ export const standardModules: readonly ModuleSpec[] = [
   grundtonBurst,
   grundtonLfo,
   swell,
+  sway,
   grundtonNoise,
   grundtonSampler,
   grundtonDrum,

@@ -19,8 +19,10 @@ import { eachFrame } from '../engine/each-frame.js';
 import { createRecorder } from '../recording/create-recorder.js';
 import { createRackHistory } from '../history/create-rack-history.js';
 import {
+  type GamepadSource,
   type MidiSource,
   type SampleStore,
+  setGamepadSource,
   setMidiSource,
   setOutputLevel,
   setSampleStore,
@@ -45,6 +47,8 @@ type Options = {
   readonly samples?: SampleStore | undefined;
   /** Where notes come from, for modules that listen for them. */
   readonly midi?: MidiSource | undefined;
+  /** The game controllers there are, for modules that are played by one. */
+  readonly gamepads?: GamepadSource | undefined;
   /** What drives the LEDs: every screen frame, unless a test says otherwise. */
   readonly repeat?: (tick: () => void) => () => void;
   /** How long the rack is still before that makes a step to undo. */
@@ -444,6 +448,7 @@ export const createRack = (options: Options) => {
     const { context, close } = openAudio();
     audio = context;
     if (options.midi) setMidiSource(context, options.midi);
+    if (options.gamepads) setGamepadSource(context, options.gamepads);
     if (options.samples) setSampleStore(context, options.samples);
     const stop = startEngine({
       modules: live,
