@@ -15,6 +15,12 @@ test('accepts one input normalled to another', () => {
   expect(codes(withControls(jack('l'), jack('r', { normal: 'l' })))).toEqual([]);
 });
 
+test('accepts chained input normals for a multiple with three groups', () => {
+  expect(
+    codes(withControls(jack('a'), jack('b', { normal: 'a' }), jack('c', { normal: 'b' }))),
+  ).toEqual([]);
+});
+
 test('accepts a chain of unused outputs feeding the next output', () => {
   expect(
     codes(
@@ -32,7 +38,7 @@ test.each([
   ['itself', [jack('r', { normal: 'r' })]],
   ['an output', [jack('l', { dir: 'out' }), jack('r', { normal: 'l' })]],
   ['from an output', [jack('l'), jack('r', { dir: 'out', normal: 'l' })]],
-  ['a chain', [jack('a'), jack('b', { normal: 'a' }), jack('c', { normal: 'b' })]],
+  ['an input loop', [jack('a', { normal: 'b' }), jack('b', { normal: 'a' })]],
   [
     'an output loop',
     [jack('a', { dir: 'out', normal: 'b' }), jack('b', { dir: 'out', normal: 'a' })],

@@ -16,10 +16,9 @@ export const checkNormals = ({ controls }: ModuleSpec) => {
 
     const { id, dir, normal } = control;
     const other = jacks.find((jack) => jack.id === normal);
-    if (dir === 'in' && other?.dir === 'in' && other.normal === undefined) return [];
-    if (dir === 'out' && other?.dir === 'out' && !loops(id)) return [];
+    if (other?.dir === dir && !loops(id)) return [];
 
-    const message = `${id}: a normal joins jacks of the same direction; input chains and output loops are not allowed.`;
+    const message = `${id}: a normal joins jacks of the same direction without loops.`;
     return [error('invalid-normal', `controls.${index}.normal`, message)];
   });
 };
