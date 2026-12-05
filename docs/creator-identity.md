@@ -362,7 +362,7 @@ the sun) are to follow.
 | Panel and ink     | `chalk` with `coal` ink                                           |
 | Hardware          | The `moulded` finish, caps in `coal` and `vermilion`              |
 | Colour use        | White, black and vermilion only                                   |
-| Type              | Shippori Mincho, the `mincho` label style                         |
+| Type              | Mincho (`mincho`) for name, kana and seal; Jost capitals (`poster`) elsewhere |
 | Mark              | A vermilion seal with one character                               |
 | Header and footer | Name at the top left, kana down the right over the seal; maker at the foot |
 | Linework          | Filled brush strokes and carved shapes, running off the panel     |

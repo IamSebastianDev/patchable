@@ -81,6 +81,12 @@
   @apply font-mincho font-bold tracking-normal normal-case;
 }
 
+/* Geometric capitals with air between them. Twice the class, as above. */
+.label.label[data-style='poster'] {
+  @apply font-poster tracking-wider uppercase;
+  font-weight: 500;
+}
+
 /*
  * Written straight on the panel, as hand drawn artwork is. Twice the class, as
  * above.

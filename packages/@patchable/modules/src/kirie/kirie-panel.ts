@@ -6,9 +6,16 @@ import type { Control } from '@patchable/spec';
  * foot.
  */
 
-/** A line of lettering in the maker's mincho. */
-export const kirieLabel = (control: Omit<Extract<Control, { kind: 'label' }>, 'kind' | 'style'>) =>
-  ({ kind: 'label', style: 'mincho', ...control }) as const;
+type Lettering = Omit<Extract<Control, { kind: 'label' }>, 'kind' | 'style'>;
+
+const lettered = (style: 'mincho' | 'poster') => (control: Lettering) =>
+  ({ kind: 'label', style, ...control }) as const;
+
+/** The maker's mincho, for the name, its kana and the seal. */
+const kirieTitle = lettered('mincho');
+
+/** Capitals, for everything that is read while patching. */
+export const kirieLabel = lettered('poster');
 
 type Header = {
   readonly name: string;
@@ -18,22 +25,20 @@ type Header = {
 };
 
 export const kirieHeader = ({ name, type, kana, seal }: Header): Control[] => [
-  kirieLabel({ id: 'title', x: 45, y: 26, text: name, size: 22, color: 'coal' }),
+  kirieTitle({ id: 'title', x: 45, y: 26, text: name, size: 22, color: 'coal' }),
   kirieLabel({ id: 'type', x: 40, y: 42, text: type, size: 7, color: 'coal' }),
-  ...kana
-    .split('')
-    .map((text, index) =>
-      kirieLabel({
-        id: `kana${index + 1}`,
-        x: 106,
-        y: 24 + index * 13,
-        text,
-        size: 11,
-        color: 'coal',
-      }),
-    ),
+  ...kana.split('').map((text, index) =>
+    kirieTitle({
+      id: `kana${index + 1}`,
+      x: 106,
+      y: 24 + index * 13,
+      text,
+      size: 11,
+      color: 'coal',
+    }),
+  ),
   { kind: 'decal', id: 'seal', shape: 'square', x: 106, y: 82, size: 16, color: 'vermilion' },
-  kirieLabel({ id: 'seal_mark', x: 106, y: 82, text: seal, size: 11, color: 'chalk' }),
+  kirieTitle({ id: 'seal_mark', x: 106, y: 82, text: seal, size: 11, color: 'chalk' }),
 ];
 
 export const kirieMaker = kirieLabel({
