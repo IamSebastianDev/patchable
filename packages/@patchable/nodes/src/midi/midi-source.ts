@@ -7,6 +7,8 @@ export type MidiSource = {
   readonly devices: () => readonly string[];
   /** Hears every message of every device, until the returned function is called. */
   readonly listen: (hear: (device: string, bytes: ArrayLike<number>) => void) => () => void;
-  /** Told when devices come or go, until the returned function is called. */
+  /** Whether the devices were asked for and not given. */
+  readonly refused: () => boolean;
+  /** Told when devices come or go, or are refused, until the returned function is called. */
   readonly watch: (changed: () => void) => () => void;
 };

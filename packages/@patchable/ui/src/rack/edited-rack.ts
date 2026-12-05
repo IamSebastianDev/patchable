@@ -3,6 +3,7 @@ import type { Cable, CaseSize, CaseStyle, Color, Place, ScrewHead } from '@patch
 import type { History } from '../sidebar/history-buttons.component.js';
 import type { ModuleChoice } from './module-choice.js';
 import type { PlayedRack } from './played-rack.js';
+import type { KnobMappings } from './midi/knob-mappings.js';
 
 /** A rack that can also be built up, rearranged and gone back in. */
 export type EditedRack = PlayedRack &
@@ -34,6 +35,8 @@ export type EditedRack = PlayedRack &
     readonly setAutowire: (on: boolean) => void;
     readonly connectPower: (module: string, supply: string, header: number) => void;
     readonly disconnectPower: (module: string) => void;
+    /** Where there is MIDI to follow. */
+    readonly midi?: KnobMappings | undefined;
     /** One switch for every supply. */
     readonly toggleAll: () => void;
   };

@@ -16,6 +16,7 @@ export const openMidi = (): MidiSource => {
   const watchers = new Set<() => void>();
   let access: MIDIAccess | undefined;
   let asked = false;
+  let refused = false;
   let unplay: (() => void) | undefined;
 
   const tell = (device: string, bytes: ArrayLike<number>) =>
@@ -29,6 +30,8 @@ export const openMidi = (): MidiSource => {
     tell(target.name ?? target.id, data);
   };
 
+  const changed = () => watchers.forEach((watcher) => watcher());
+
   // Every device is heard, whichever of them there are by now.
   const attach = () => {
     inputs().forEach((input) => {
@@ -37,13 +40,14 @@ export const openMidi = (): MidiSource => {
       // A port listened to this way has to be opened by hand.
       void input.open();
     });
-    watchers.forEach((changed) => changed());
+    changed();
   };
 
   const ask = async () => {
     if (asked || !('requestMIDIAccess' in navigator)) return;
 
     asked = true;
+    refused = false;
     try {
       access = await navigator.requestMIDIAccess();
       access.addEventListener('statechange', attach);
@@ -51,11 +55,14 @@ export const openMidi = (): MidiSource => {
     } catch {
       // Refused: the computer's keys remain, and it may be asked again.
       asked = false;
+      refused = true;
+      changed();
     }
   };
 
   return {
     devices: () => [KEYS, ...inputs().map((input) => input.name ?? input.id)],
+    refused: () => refused,
     listen: (hear) => {
       listeners.add(hear);
       unplay ??= computerKeys((bytes) => tell(KEYS, bytes));
@@ -70,10 +77,10 @@ export const openMidi = (): MidiSource => {
         }
       };
     },
-    watch: (changed) => {
-      watchers.add(changed);
+    watch: (watcher) => {
+      watchers.add(watcher);
 
-      return () => void watchers.delete(changed);
+      return () => void watchers.delete(watcher);
     },
   };
 };

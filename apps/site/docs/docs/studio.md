@@ -84,6 +84,18 @@ Without a device, your computer keys work as one: the row starting at **A** play
 upwards from middle C, with sharps on the row above, and **Z** and **X** shift
 down and up an octave.
 
+## Turn knobs from a MIDI controller
+
+Right-click a knob, choose **Map to CC…** and move a knob or fader on your
+device. The knob on screen follows it from then on, at once, over its whole
+range; no MIDI module is needed. The same menu offers **Remap…** and **Remove
+mapping**. One control may turn several knobs.
+
+Mappings are saved with the patch, in files and links too, and know a device by
+its name: two identical controllers count as one. A copy of a module starts
+without mappings. If you refused the browser MIDI access, allow it in the site
+settings and map again.
+
 ## Shortcuts
 
 | Key or gesture         | Does                                   |

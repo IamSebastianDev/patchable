@@ -246,13 +246,16 @@ export const Rack = ({ rack, choices, files, presets, onEdit }: RackProps) => {
 
     const jack = target.closest<HTMLElement>('[data-jack]');
     const slot = target.closest<HTMLElement>('[data-slot], [data-board]');
+    const knob = target.closest<HTMLElement>('[data-knob]')?.dataset['knob'];
     menu.set({
       ...openFor({
         x: clientX,
         y: clientY,
         module: jack?.dataset['module'] ?? slot?.dataset['slot'] ?? slot?.dataset['board'],
         jack: jack?.dataset['jack'],
-        cable: jack ? undefined : cableAt(currentTarget, event),
+        knob,
+        // A cable hanging over a knob leaves the knob what was asked about.
+        cable: jack || knob ? undefined : cableAt(currentTarget, event),
         place: placeAtPoint({ stage: currentTarget, event, size: size() }),
       }),
       pointerId: event instanceof PointerEvent && event.buttons ? event.pointerId : undefined,

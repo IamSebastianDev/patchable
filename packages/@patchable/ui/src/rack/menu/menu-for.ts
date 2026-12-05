@@ -10,6 +10,7 @@ import {
 import type { RackModule } from '../../panel/rack-module.js';
 import type { EditedRack } from '../edited-rack.js';
 import type { Menu } from '../../menu/menu.js';
+import { mapKnob } from '../midi/map-knob.js';
 
 /** The rack, and what only the view of it can do. */
 type Options = {
@@ -34,6 +35,7 @@ export type MenuTarget = {
   readonly y: number;
   readonly module?: string | undefined;
   readonly jack?: string | undefined;
+  readonly knob?: string | undefined;
   /** The input of the cable under the pointer. */
   readonly cable?: string | undefined;
   readonly place?: Place | undefined;
@@ -54,7 +56,28 @@ export const menuFor = (options: Options) => {
     groups: [[{ label: 'Remove cable', danger: true, run: () => rack.unplug(cable.to) }]],
   });
 
-  const moduleMenu = ({ id, spec }: RackModule, { x, y }: MenuTarget): Menu => {
+  /** What a knob under the pointer can follow. */
+  const knobItems = ({ id, mappings }: RackModule, knob: string | undefined) => {
+    const { midi } = rack;
+    if (!midi || !knob) return [];
+
+    const learn = () => void mapKnob({ midi, module: id, control: knob });
+    const mapping = mappings?.()[knob];
+    if (!mapping) return [{ label: 'Map to CC…', run: learn }];
+
+    const { cc, channel, device } = mapping;
+    const away = midi.connected(device) ? '' : ' (not connected)';
+
+    return [
+      // Only to be read.
+      { label: `CC ${cc} · ch ${channel} · ${device}${away}`, disabled: true, run: () => {} },
+      { label: 'Remap…', run: learn },
+      { label: 'Remove mapping', run: () => midi.forget(id, knob) },
+    ];
+  };
+
+  const moduleMenu = (module: RackModule, { x, y, knob }: MenuTarget): Menu => {
+    const { id, spec } = module;
     const own = rack.cables().filter(({ from, to }) => from.module === id || to.module === id);
     const supply = supplyIn(spec);
     const plugged = Object.values(rack.wired()).some((headers) => headers.includes(id));
@@ -65,6 +88,7 @@ export const menuFor = (options: Options) => {
       y,
       title: spec.name,
       groups: [
+        knobItems(module, knob),
         [
           { label: 'Duplicate', run: () => rack.duplicate(id) },
           { label: 'Reset knobs', run: () => rack.reset(id) },

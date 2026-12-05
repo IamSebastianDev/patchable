@@ -1,9 +1,10 @@
+import type { ControlRange } from '@patchable/spec';
 import { combined, derived, grain, type Grain, type WritableGrain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import type { KnobStyle, ValueFormat } from '@patchable/spec';
 import { sizedStyle } from '../shared/sized-style.js';
 import { ValuePopover } from '../shared/value-popover.component.js';
-import { createTurning, type Range } from './create-turning.js';
+import { createTurning } from './create-turning.js';
 import { turnable } from './turnable.directive.js';
 import type { Lamp } from '../control/lamp.js';
 import './knob.component.css';
@@ -11,10 +12,12 @@ import './knob-styles.css';
 import { controlSizes } from '../layout/control-sizes.js';
 
 type KnobProps = {
+  /** Its control id, which a right click on it is told apart by. */
+  readonly id: Grain<string>;
   readonly name: Grain<string>;
   readonly description: Grain<string | undefined>;
   readonly value: WritableGrain<number>;
-  readonly range: Grain<Range>;
+  readonly range: Grain<ControlRange>;
   /** Where a double click turns it back to. */
   readonly initial: () => number;
   /** Where on the panel it sits, as `left` and `top`. */
@@ -34,7 +37,7 @@ const plain = grain<KnobStyle | undefined>(undefined);
 const SWEEP = 270;
 
 export const Knob = (props: KnobProps) => {
-  const { name, description, value, range, initial, style, size, format, look = plain } = props;
+  const { id, name, description, value, range, initial, style, size, format, look = plain } = props;
   const turning = createTurning({ value, range });
 
   // Everything shown follows the value; the knob keeps no state of its own.
@@ -50,6 +53,7 @@ export const Knob = (props: KnobProps) => {
   return html`
     <div
       class="knob absolute grid justify-items-center gap-0.5"
+      data-knob="${id}"
       data-style="${derived(look, (chosen) => chosen || 'standard')}"
       style="${placed}"
     >

@@ -1,18 +1,10 @@
 import type { Grain, WritableGrain } from '@grainular/grains';
-import { curves } from './curves.js';
-
-export type Range = {
-  readonly min: number;
-  readonly max: number;
-  readonly curve?: keyof typeof curves | undefined;
-  /** Whether it stands on whole numbers only. */
-  readonly whole?: boolean | undefined;
-};
+import { curves, valueAt, type ControlRange } from '@patchable/spec';
 
 type Options = {
   readonly value: WritableGrain<number>;
   /** A grain, as the range of a module being designed can change under a knob. */
-  readonly range: Grain<Range>;
+  readonly range: Grain<ControlRange>;
 };
 
 /**
@@ -31,10 +23,8 @@ export const createTurning = ({ value, range }: Options) => {
   const position = () => (turned?.value === value() ? turned.position : positionOf(value()));
 
   const moveTo = (to: number) => {
-    const { curve = 'linear', whole, ...bounds } = range();
     const clamped = Math.min(1, Math.max(0, to));
-    const exact = curves[curve].toValue(bounds, clamped);
-    const next = whole ? Math.round(exact) : exact;
+    const next = valueAt(range(), clamped);
 
     turned = { value: next, position: clamped };
     value.set(next);
