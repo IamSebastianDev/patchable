@@ -339,6 +339,17 @@ input copies the dry signal without gain or clipping. Drive I, II and III span
 are green, amber and red respectively. Fed directly from each shaper's output,
 they show that stage's signal level.
 
+## Sheepy Tunes
+
+Black moulded panels with chalk drawings, red controls, handwritten labels and
+sheep tucked between the parts. BÄÄÄH and the BÄÄÄM drums establish the family.
+
+BÄÄÄTH is its 8 HP ADSR. Four red faders sit above four sheep that light for
+Attack, Decay, Sustain and Release. The matching stage gates and CV inputs stay
+in the same columns. Gate, Breathe and Envelope sit across the top; Mode and
+Curve sit below the faders. The panel and segmented envelope implementation are
+original Patchable work, inspired by Befaco VC ADSR's functions.
+
 ## A suggested order
 
 1. Fill in the table at the top.

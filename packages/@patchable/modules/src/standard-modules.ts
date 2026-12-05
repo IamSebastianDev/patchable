@@ -48,6 +48,7 @@ import { swell } from './organic-ambiance/swell/swell.js';
 import { mixrX2 } from './rocket-to-the-moon/mixr-x-2/mixr-x-2.js';
 import { wednesdayRedux } from './rocket-to-the-moon/wednesday-redux/wednesday-redux.js';
 import { baaah } from './sheepy-tunes/baaah/baaah.js';
+import { baaath } from './sheepy-tunes/baaath/baaath.js';
 import { baaamSnr } from './sheepy-tunes/baaam-snr/baaam-snr.js';
 import { baaamTss } from './sheepy-tunes/baaam-tss/baaam-tss.js';
 import { baaam } from './sheepy-tunes/baaam/baaam.js';
@@ -91,6 +92,7 @@ export const standardModules: readonly ModuleSpec[] = [
   wakes,
   sliph,
   grundtonEnvelope,
+  baaath,
   grundtonAmp,
   grundtonMixer,
   mixrX2,

@@ -48,6 +48,7 @@ export { swell } from './organic-ambiance/swell/swell.js';
 export { mixrX2 } from './rocket-to-the-moon/mixr-x-2/mixr-x-2.js';
 export { wednesdayRedux } from './rocket-to-the-moon/wednesday-redux/wednesday-redux.js';
 export { baaah } from './sheepy-tunes/baaah/baaah.js';
+export { baaath } from './sheepy-tunes/baaath/baaath.js';
 export { baaamSnr } from './sheepy-tunes/baaam-snr/baaam-snr.js';
 export { baaamTss } from './sheepy-tunes/baaam-tss/baaam-tss.js';
 export { baaam } from './sheepy-tunes/baaam/baaam.js';
