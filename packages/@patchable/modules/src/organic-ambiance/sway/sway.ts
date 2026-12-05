@@ -8,10 +8,10 @@ import { swaySpiral } from './sway-spiral.js';
 
 /* The jacks in a row, and what each is fed by: two from the sticks, two from the buttons. */
 const outputs = [
-  { id: 'lean', from: 'body.out1', x: 24, gate: false },
-  { id: 'lift', from: 'body.out2', x: 58, gate: false },
-  { id: 'pitch', from: 'tuning.out1', x: 92, gate: false },
-  { id: 'strike', from: 'notes.gate', x: 126, gate: true },
+  { id: 'lean', from: 'body.out1', x: 30, gate: false },
+  { id: 'lift', from: 'body.out2', x: 70, gate: false },
+  { id: 'pitch', from: 'tuning.out1', x: 110, gate: false },
+  { id: 'strike', from: 'notes.gate', x: 150, gate: true },
 ];
 
 /**
@@ -20,44 +20,61 @@ const outputs = [
  */
 const buttons = ['left', 'down', 'right', 'up', 'x', 'a', 'b', 'y', 'l2', 'l1', 'r1', 'r2'];
 
-/* A lamp and a name for each scale, in a row beside the button that steps through them. */
+/* A lamp and a name for each scale, in a row under the button that steps through them. */
 const scales: Control[] = swayScales.flatMap(({ id }, index): Control[] => {
-  const x = 46 + index * 17;
+  const x = 25 + index * 26;
 
   return [
-    { id: `scale${index + 1}`, kind: 'led', essential: true, x, y: 122, size: 7, color: 'bone' },
-    { id: `scale${index + 1}_name`, kind: 'label', text: id, x, y: 134, size: 6 },
+    { id: `scale${index + 1}`, kind: 'led', essential: true, x, y: 127, size: 6, color: 'bone' },
+    { id: `scale${index + 1}_name`, kind: 'label', text: id, x, y: 141, size: 7 },
   ];
 });
 
+const { heart } = swaySpiral;
+
 /* A light on each side of the coil, which the body's lean moves between. */
 const sides = [
-  { id: 'east', from: 'out1', x: 124, y: 186, size: 15, color: 'teal' },
-  { id: 'north', from: 'out2', x: 84, y: 150, size: 14, color: 'teal' },
-  { id: 'west', from: 'out3', x: 22, y: 240, size: 18, color: 'teal' },
-  { id: 'south', from: 'out4', x: 72, y: 276, size: 17, color: 'teal' },
-] as const;
+  { id: 'east', from: 'out1', x: heart.x + 46, y: heart.y - 6, size: 15 },
+  { id: 'north', from: 'out2', x: heart.x + 6, y: heart.y - 42, size: 14 },
+  { id: 'west', from: 'out3', x: heart.x - 62, y: heart.y + 46, size: 18 },
+  { id: 'south', from: 'out4', x: heart.x - 6, y: heart.y + 84, size: 17 },
+];
+
+/* A light for each button, which climb the coil in the order of the notes they stand for. */
+const keys = buttons.map((button, index) => ({
+  id: `key${index + 1}`,
+  button,
+  ...swaySpiral.along(index / (buttons.length - 1)),
+}));
 
 const lights: Control[] = [
-  { id: 'deep', kind: 'led', x: 75, y: 220, size: 38, color: 'cobalt', behind: 'water' },
-  ...sides.map(({ id, x, y, size, color }): Control => ({
+  {
+    id: 'deep',
+    kind: 'led',
+    x: heart.x,
+    y: heart.y + 28,
+    size: 38,
+    color: 'cobalt',
+    behind: 'water',
+  },
+  ...sides.map(({ id, x, y, size }): Control => ({
     id,
     kind: 'led',
     x,
     y,
     size,
-    color,
+    color: 'teal',
     behind: 'water',
   })),
-  {
-    id: 'spark',
+  ...keys.map(({ id, x, y }): Control => ({
+    id,
     kind: 'led',
-    x: swaySpiral.heart.x,
-    y: swaySpiral.heart.y,
-    size: 13,
+    x,
+    y,
+    size: 7,
     color: 'bone',
     behind: 'water',
-  },
+  })),
 ];
 
 const printing: Control[] = [
@@ -65,15 +82,6 @@ const printing: Control[] = [
   ...lights,
   { id: 'surf', kind: 'line', x: 0, y: 0, d: swaySpiral.outer, width: 1.1 },
   { id: 'shore', kind: 'line', x: 0, y: 0, d: swaySpiral.inner, width: 0.5 },
-  {
-    id: 'ring',
-    kind: 'line',
-    x: 75,
-    y: 62,
-    d: 'M-26 0a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z',
-    width: 1.2,
-  },
-  { id: 'weight_name', kind: 'label', text: 'weight', x: 122, y: 82, size: 8 },
 ];
 
 const parts: PartTexts = {
@@ -108,23 +116,16 @@ Press **scale** on the panel, or click the **right stick**, to step through ${sw
   label: 'sway',
   category: 'Modulation',
   tags: ['gamepad', 'controller', 'expression', 'keyboard', 'cv', 'gate'],
-  hp: 10,
+  hp: 12,
   color: 'coal',
   finish: 'gilt',
   controls: [
     ...printing,
-    {
-      id: 'weight',
-      kind: 'knob',
-      x: 75,
-      y: 62,
-      size: 40,
-      min: 0,
-      max: 1,
-      default: 0.35,
-    },
-    { id: 'screen', kind: 'display', x: 75, y: 105, size: 116, height: 17 },
-    { id: 'scale', kind: 'button', x: 22, y: 127, size: 18 },
+    { id: 'screen', kind: 'display', x: 90, y: 47, size: 132, height: 17 },
+    { id: 'weight', kind: 'knob', x: 54, y: 85, size: 34, min: 0, max: 1, default: 0.35 },
+    { id: 'weight_name', kind: 'label', text: 'weight', x: 54, y: 111, size: 8 },
+    { id: 'scale', kind: 'button', x: 126, y: 85, size: 22 },
+    { id: 'scale_name', kind: 'label', text: 'scale', x: 126, y: 111, size: 8 },
     ...scales,
     ...outputs.flatMap(({ id, x, gate }): Control[] => [
       { id, kind: 'jack', dir: 'out', x, y: 326, gate },
@@ -167,6 +168,6 @@ Press **scale** on the panel, or click the **right stick**, to step through ${sw
     ['body.out2', 'light.in2'],
     ...sides.map(({ id, from }): [string, string] => [`light.${from}`, id]),
     ['still.out', 'deep'],
-    ['notes.gate', 'spark'],
+    ...keys.map(({ id, button }): [string, string] => [`pad.${button}`, id]),
   ],
 });
