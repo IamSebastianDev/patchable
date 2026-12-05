@@ -1,0 +1,39 @@
+/* Leave the patch in view while its surrounding interface steps away. */
+[data-photo-mode='true'] {
+  & [data-chrome],
+  & [popover],
+  & .cable-probe,
+  & .slot-unplugged {
+    display: none !important;
+  }
+
+  /* Keep the case where it was framed when its row buttons disappear. */
+  & .case-side {
+    visibility: hidden;
+  }
+
+  & [data-focused='true'],
+  & [data-slot] :focus-visible {
+    outline: none !important;
+  }
+
+  & [data-dimmed='true']::after {
+    display: none;
+  }
+
+  & .cable {
+    opacity: 1 !important;
+  }
+
+  &[data-night='true'] .cable {
+    opacity: 0.35 !important;
+  }
+
+  & .cable .cable-body {
+    filter: none;
+  }
+
+  & .cable :is(.cable-body, .plug) {
+    opacity: var(--cable-opacity, 1) !important;
+  }
+}

@@ -2,10 +2,11 @@ import { combined, derived, grain } from '@grainular/grains';
 import { html, on } from '@grainular/nord';
 import { Icon, openDialog, valueFrom } from '@patchable/ui';
 import '@patchable/ui/rail.css';
-import { Circle, Power, Settings as Cog, Square, Volume2, VolumeX, X } from 'lucide';
+import { Camera, Circle, Power, Settings as Cog, Square, Volume2, VolumeX, X } from 'lucide';
 import { router } from '../router.js';
 import { editor } from '../state/editor.js';
 import { patchFiles } from '../state/patch-files.js';
+import { photoMode } from '../state/photo-mode.js';
 import { preferences } from '../state/preferences.js';
 import { rack } from '../state/rack.js';
 import { themeChoice } from '../state/theme-choice.js';
@@ -14,11 +15,13 @@ import { mediaKeys } from './media-keys.directive.js';
 import { openWhile } from './open-while.directive.js';
 import { settingsDialog } from './settings.dialog.js';
 import { ThemePicker } from './theme-picker.component.js';
+import './photo-mode.css';
 import './top-bar.css';
 
 // What the bar names is what is being worked on: the module in the workshop,
 // and everywhere else the patch in the rack.
 const inWorkshop = derived(router.state, ({ path }) => path === '/workshop');
+const inRack = derived(router.state, ({ path }) => path !== '/workshop' && path !== '/modules');
 const title = derived(
   combined([inWorkshop, patchFiles.title, editor.spec]),
   ([workshop, patch, { name }]) => (workshop ? name : patch),
@@ -46,12 +49,16 @@ export const TopBar = () => {
   const turn = ({ target }: Event) => {
     if (target instanceof HTMLInputElement) volume.set(Number(target.value));
   };
+  const togglePhotoMode = () => {
+    if (inRack()) photoMode.toggle();
+  };
 
   return html`
     <div
       class="flex min-w-0 flex-1 items-center justify-end gap-3 tracking-normal normal-case"
       ${letterShortcut('m', mute)}
       ${letterShortcut('n', themeChoice.toggleNight)}
+      ${letterShortcut('c', togglePhotoMode)}
       ${mediaKeys({ powered, toggleAll })}
     >
       <!-- Ruled off, muted and slanted: a name, not one more way to somewhere. -->
@@ -115,6 +122,16 @@ export const TopBar = () => {
           ${Icon({ src: Volume2 })}
         </button>
         ${ThemePicker()}
+        <button
+          type="button"
+          class="rail-button"
+          title="Photo mode (C), C to show the interface again"
+          data-part="photo-mode"
+          disabled="${derived(inRack, (shown) => !shown)}"
+          ${on('click', togglePhotoMode)}
+        >
+          ${Icon({ src: Camera })}
+        </button>
         <button
           type="button"
           class="rail-button"

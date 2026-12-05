@@ -8,6 +8,7 @@ export const rackShortcutList: readonly Shortcut[] = [
   ['Space', 'switch on or off'],
   ['M', 'mute'],
   ['N', 'night mode'],
+  ['C', 'photo mode: hide or show the interface'],
   ['F', 'fit to view'],
   ['Delete', 'remove what is picked'],
   ['⌘Z  ⇧⌘Z', 'undo, redo'],

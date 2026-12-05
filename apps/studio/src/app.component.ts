@@ -3,6 +3,7 @@ import { html, mounted } from '@grainular/nord';
 import { $outlet, active } from '@grainular/router';
 import { router } from './router.js';
 import { patchFiles } from './state/patch-files.js';
+import { photoMode } from './state/photo-mode.js';
 import { preferences } from './state/preferences.js';
 import { siteUrl } from './site-url.js';
 import { TopBar } from './top-bar/top-bar.component.js';
@@ -31,7 +32,12 @@ const darkened = derived(
 
 /** The frame around every view: a way to switch between them, and what holds in each. */
 export const App = () => html`
-  <div class="flex h-dvh flex-col" data-night="${darkened}" ${nameTab}>
+  <div
+    class="flex h-dvh flex-col"
+    data-night="${darkened}"
+    data-photo-mode="${photoMode.active}"
+    ${nameTab}
+  >
     <nav
       data-chrome
       class="font-rack text-panel-ink border-line flex items-center gap-4 border-b py-1.5 pr-1.5 pl-6 text-xs tracking-widest uppercase"

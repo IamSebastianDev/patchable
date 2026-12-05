@@ -24,6 +24,10 @@ Five principles guide every decision on a feature.
 The record button in the top bar takes down what the rack plays while it is
 switched on, and downloads it as a WAV file.
 
+The camera button in the top bar, or **C**, toggles photo mode: the interface and
+hover overlays hide so you can frame the patch. Pan, zoom and **F** to fit remain
+available. Press **C** again to show the interface.
+
 Media play/pause keys switch the rack on or off while the app has focus. Play
 switches it on; pause and stop switch it off. These act on the rack's power,
 so pausing ends a recording and playing starts the patch again.
