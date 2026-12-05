@@ -26,6 +26,14 @@ export const checkWires = (manifests: ManifestRegistry) => (spec: ModuleSpec) =>
     const name = describe(wire);
     const source = resolve(from);
     const target = resolve(to);
+    // A lamp can monitor an output's final signal, including its normalled sum.
+    const monitoring =
+      spec.controls.some(
+        (control) => control.id === from && control.kind === 'jack' && control.dir === 'out',
+      ) &&
+      spec.controls.some(
+        (control) => control.id === to && (control.kind === 'led' || control.kind === 'meter'),
+      );
 
     if (!source || !target) {
       return [
@@ -36,7 +44,7 @@ export const checkWires = (manifests: ManifestRegistry) => (spec: ModuleSpec) =>
         .map(({ end }) => error('unknown-endpoint', path, `${name}: "${end}" does not exist.`));
     }
 
-    if (source.role !== 'source' || target.role !== 'target') {
+    if ((source.role !== 'source' && !monitoring) || target.role !== 'target') {
       return [error('wrong-direction', path, `${name}: wires run from a source to a target.`)];
     }
 

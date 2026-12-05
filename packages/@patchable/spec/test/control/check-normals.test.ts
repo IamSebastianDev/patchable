@@ -15,12 +15,28 @@ test('accepts one input normalled to another', () => {
   expect(codes(withControls(jack('l'), jack('r', { normal: 'l' })))).toEqual([]);
 });
 
+test('accepts a chain of unused outputs feeding the next output', () => {
+  expect(
+    codes(
+      withControls(
+        jack('a', { dir: 'out', normal: 'b' }),
+        jack('b', { dir: 'out', normal: 'c' }),
+        jack('c', { dir: 'out' }),
+      ),
+    ),
+  ).toEqual([]);
+});
+
 test.each([
   ['a missing jack', [jack('r', { normal: 'l' })]],
   ['itself', [jack('r', { normal: 'r' })]],
   ['an output', [jack('l', { dir: 'out' }), jack('r', { normal: 'l' })]],
   ['from an output', [jack('l'), jack('r', { dir: 'out', normal: 'l' })]],
   ['a chain', [jack('a'), jack('b', { normal: 'a' }), jack('c', { normal: 'b' })]],
+  [
+    'an output loop',
+    [jack('a', { dir: 'out', normal: 'b' }), jack('b', { dir: 'out', normal: 'a' })],
+  ],
 ])('rejects a normal to %s', (_, controls) => {
-  expect(codes(withControls(...controls))).toEqual(['invalid-normal']);
+  expect(new Set(codes(withControls(...controls)))).toEqual(new Set(['invalid-normal']));
 });

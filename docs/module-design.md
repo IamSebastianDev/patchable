@@ -52,6 +52,10 @@ Useful pieces:
   through them.
 - Light what has a state. A toggle without a lamp needs to be a square pad, which
   stays lit while on.
+- A switch can use `appearance: 'slide'` for a miniature vertical slide selector.
+- An output jack's `normal` names the output it feeds while unused. Patching the
+  source output breaks that feed; removing its last cable restores it. A wire
+  from an output jack to an LED or meter monitors its final mixed signal.
 - Prefer a part's own option (`size`, `dotted`, `cap`) over a rule in a finish.
 
 ## Finish it

@@ -108,7 +108,7 @@ export const ControlSchema = v.variant('kind', [
     ...base,
     ...about,
     options: v.pipe(v.array(v.string()), v.minLength(2)),
-    appearance: v.optional(v.picklist(['toggle', 'rocker', 'rotary', 'leds'])),
+    appearance: v.optional(v.picklist(['toggle', 'slide', 'rocker', 'rotary', 'leds'])),
     // The shape of its dial and how far across it is, while it is a rotary one.
     style: dial,
     size: v.optional(v.pipe(NumberSchema, v.minValue(1))),
@@ -139,7 +139,8 @@ export const ControlSchema = v.variant('kind', [
     dir: v.picklist(['in', 'out']),
     // A hint for whoever draws the jack. It does not restrict patching.
     gate: v.optional(v.boolean()),
-    // Id of the input jack whose signal this input takes while nothing is patched into it.
+    // Inputs take this input's signal while unpatched. Outputs feed this output
+    // while no outside cable takes their signal.
     normal: v.optional(IdSchema),
     color: light,
     // The nut it is screwed down with.

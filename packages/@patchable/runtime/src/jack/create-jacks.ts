@@ -1,5 +1,6 @@
 import type { ModuleSpec } from '@patchable/spec';
 import { createInlet } from './create-inlet.js';
+import { createOutlet } from './create-outlet.js';
 
 type Options = {
   readonly spec: ModuleSpec;
@@ -26,7 +27,12 @@ export const createJacks = ({ spec: { controls }, context, changed }: Options) =
       ]),
   );
   const outlets = new Map(
-    jacks.filter(({ dir }) => dir === 'out').map(({ id }) => [id, nodes.get(id)!]),
+    jacks
+      .filter(({ dir }) => dir === 'out')
+      .map(({ id, normal = '' }) => [
+        id,
+        createOutlet({ node: nodes.get(id)!, normal: nodes.get(normal) }),
+      ]),
   );
 
   return { nodes, inlets, outlets };

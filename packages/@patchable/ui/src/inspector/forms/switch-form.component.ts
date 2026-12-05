@@ -23,7 +23,7 @@ export const SwitchForm = ({
   const values = derived(options, (all) => all.join(', '));
   const names = derived(labels, (all) => all?.join(', ') ?? '');
   return html`
-    ${PickRow({ name: 'appearance', value: appearance, options: ['', 'rocker', 'rotary', 'leds'], empty: 'toggle' })}
+    ${PickRow({ name: 'appearance', value: appearance, options: ['', 'slide', 'rocker', 'rotary', 'leds'], empty: 'toggle' })}
     <div hidden="${derived(appearance, (chosen) => chosen !== 'rotary')}">
       ${DialRow({ value: style })}
       ${NumberRow({ name: 'size', value: size, placeholder: controlSizes.knob })}
