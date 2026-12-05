@@ -40,6 +40,7 @@ export { oscillator } from './oscillator/oscillator.manifest.js';
 export { supply } from './supply/supply.manifest.js';
 export { shaper } from './shaper/shaper.manifest.js';
 export { sampleHold } from './sample-hold/sample-hold.manifest.js';
+export { lfo } from './lfo/lfo.manifest.js';
 export { slew } from './slew/slew.manifest.js';
 export { clockDivider } from './clock-divider/clock-divider.manifest.js';
 export { quantiser } from './quantiser/quantiser.manifest.js';

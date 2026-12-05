@@ -182,6 +182,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Modulation',
     description: 'Shapes a gate into attack, decay, sustain and release.',
   },
+  lfo: {
+    title: 'LFO',
+    group: 'Modulation',
+    description: 'A slow wave that morphs from sine to square, with a reset.',
+  },
   slew: {
     title: 'Slew',
     group: 'Modulation',
@@ -200,7 +205,8 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
   sequencer: {
     title: 'Sequencer',
     group: 'Sequencing',
-    description: 'Counts steps at its own tempo or an outside clock. Wire it to Steps.',
+    description:
+      'Counts steps at its own tempo, with swing, or at an outside clock. Wire it to Steps.',
   },
   steps: {
     title: 'Steps',
