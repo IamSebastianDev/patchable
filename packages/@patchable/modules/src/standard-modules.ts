@@ -28,6 +28,7 @@ import { drizzle } from './nada-instruments/drizzle/drizzle.js';
 import { knots } from './nada-instruments/knots/knots.js';
 import { mists } from './nada-instruments/mists/mists.js';
 import { pebbles } from './nada-instruments/pebbles/pebbles.js';
+import { sliph } from './nada-instruments/sliph/sliph.js';
 import { wakes } from './nada-instruments/wakes/wakes.js';
 import { weaves } from './nada-instruments/weaves/weaves.js';
 import { oneUAtt } from './one-u/att/one-u-att.js';
@@ -47,6 +48,7 @@ import { swell } from './organic-ambiance/swell/swell.js';
 import { mixrX2 } from './rocket-to-the-moon/mixr-x-2/mixr-x-2.js';
 import { wednesdayRedux } from './rocket-to-the-moon/wednesday-redux/wednesday-redux.js';
 import { baaah } from './sheepy-tunes/baaah/baaah.js';
+import { baaath } from './sheepy-tunes/baaath/baaath.js';
 import { baaamSnr } from './sheepy-tunes/baaam-snr/baaam-snr.js';
 import { baaamTss } from './sheepy-tunes/baaam-tss/baaam-tss.js';
 import { baaam } from './sheepy-tunes/baaam/baaam.js';
@@ -88,7 +90,9 @@ export const standardModules: readonly ModuleSpec[] = [
   baaamTss,
   grundtonFilter,
   wakes,
+  sliph,
   grundtonEnvelope,
+  baaath,
   grundtonAmp,
   grundtonMixer,
   mixrX2,

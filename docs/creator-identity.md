@@ -149,6 +149,13 @@ module has no room to keep it.
 The source is the clearest reference: `packages/@patchable/modules/src/nada-instruments/`,
 files `wakes.ts`, `drizzle.ts`, `weaves.ts`, `chimes.ts` and `pebbles.ts`.
 
+Sliph adds a dual morphing filter in 18 HP. Rose and teal frequency knobs identify
+its two cores; dotted paired waves sit between the controls. Both cores have
+drive, a clipping-to-folding character control, a continuously variable filter
+mode and cutoff/resonance attenuverters. Routing and Shift sit between them;
+the three output jacks share a dark plate. Its editable board lives in
+`modules/src/nada-instruments/sliph/`.
+
 ## Grundton
 
 The base line: about fifteen plain modules to learn and build a patch on. The name
@@ -331,6 +338,17 @@ input copies the dry signal without gain or clipping. Drive I, II and III span
 0.1–10, 0.1–20 and 0.1–40 times gain, each starting at 2. Lamps opposite the knobs
 are green, amber and red respectively. Fed directly from each shaper's output,
 they show that stage's signal level.
+
+## Sheepy Tunes
+
+Black moulded panels with chalk drawings, red controls, handwritten labels and
+sheep tucked between the parts. BÄÄÄH and the BÄÄÄM drums establish the family.
+
+BÄÄÄTH is its 8 HP ADSR. Four red faders sit above four sheep that light for
+Attack, Decay, Sustain and Release. The matching stage gates and CV inputs stay
+in the same columns. Gate, Breathe and Envelope sit across the top; Mode and
+Curve sit below the faders. The panel and segmented envelope implementation are
+original Patchable work, inspired by Befaco VC ADSR's functions.
 
 ## A suggested order
 
