@@ -5,6 +5,7 @@ import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
 import { acid } from '../patch/acid.js';
 import { clouds } from '../patch/clouds.js';
 import { generative } from '../patch/generative.js';
+import { kirie } from '../patch/kirie.js';
 import { sampling } from '../patch/sampling.js';
 import { starter } from '../patch/starter.js';
 import { foundHere } from '../share/found-here.js';
@@ -29,7 +30,8 @@ import { mayRun } from './may-run.js';
 
 /**
  * The patches that are always there: the one a new rack starts with, one that
- * plays itself at length, an acid beat, one of samplers, and one of granular clouds.
+ * plays itself at length, an acid beat, one of samplers, one of granular clouds, and
+ * one voice made of Kirie.
  */
 const BUILT_IN = [
   { id: 'intro', name: 'INTRO', fixed: true, patch: starter },
@@ -37,6 +39,7 @@ const BUILT_IN = [
   { id: 'acid', name: 'ACID', fixed: true, patch: acid },
   { id: 'sampling', name: 'SAMPLING', fixed: true, patch: sampling },
   { id: 'clouds', name: 'DRIZZLE', fixed: true, patch: clouds },
+  { id: 'kirie', name: 'KIRIE', fixed: true, patch: kirie },
 ];
 const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id === id);
 
