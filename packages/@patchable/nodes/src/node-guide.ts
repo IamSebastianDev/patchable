@@ -65,6 +65,11 @@ export const nodeGuide: Readonly<Record<NodeType, Guide>> = {
     group: 'Play',
     description: 'Notes from a MIDI device or the computer’s keys, as pitch, gate and more.',
   },
+  gamepad: {
+    title: 'Gamepad',
+    group: 'Play',
+    description: 'The sticks, triggers and buttons of a game controller, as signals and gates.',
+  },
   keys: {
     title: 'Keys',
     group: 'Play',

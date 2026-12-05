@@ -14,6 +14,7 @@ import { logic } from './logic/logic.manifest.js';
 import { macro } from './macro/macro.manifest.js';
 import { firmware } from './firmware/firmware.manifest.js';
 import { keys } from './keys/keys.manifest.js';
+import { gamepad } from './gamepad/gamepad.manifest.js';
 import { midi } from './midi/midi.manifest.js';
 import { buffer } from './buffer/buffer.manifest.js';
 import { player } from './player/player.manifest.js';
@@ -85,6 +86,7 @@ export const manifests = {
   macro,
   firmware,
   midi,
+  gamepad,
   keys,
   buffer,
   player,

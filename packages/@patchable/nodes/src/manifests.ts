@@ -16,6 +16,7 @@ export { envelope } from './envelope/envelope.manifest.js';
 export { firmware } from './firmware/firmware.manifest.js';
 export { portNames } from './firmware/port-names.js';
 export { gain } from './gain/gain.manifest.js';
+export { gamepad } from './gamepad/gamepad.manifest.js';
 export { keys } from './keys/keys.manifest.js';
 export { midi } from './midi/midi.manifest.js';
 export { buffer } from './buffer/buffer.manifest.js';
