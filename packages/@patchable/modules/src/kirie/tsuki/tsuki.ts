@@ -8,6 +8,10 @@ const parts: PartTexts = {
   decay: ['Decay', 'Seconds to fall from the top to the sustain level.'],
   sustain: ['Sustain', 'The level kept for as long as the gate or Hold is up.'],
   release: ['Release', 'Seconds to die away once both are down.'],
+  curve: [
+    'Curve',
+    'Fully left the stages are straight lines; to the right they bend, quick first and slow to arrive.',
+  ],
   gate: ['Gate', 'Starts the envelope, and keeps it up while high.'],
   hold: ['Hold', 'While high, the envelope stays at sustain, whatever Gate does.'],
   out: ['Out', 'The envelope, from 0 to 1.'],
@@ -54,7 +58,7 @@ export const tsuki: ModuleSpec = withParts(parts)({
   tags: ['envelope', 'adsr', 'modulation', 'gate'],
   manual: `## Getting started
 
-Patch the gate of a sequencer or keyboard to **Gate** and **Out** to the CV of an amplifier or filter. **A**, **D** and **R** are times; **S** is the level it settles at while the gate is up.
+Patch the gate of a sequencer or keyboard to **Gate** and **Out** to the CV of an amplifier or filter. **A**, **D** and **R** are times; **S** is the level it settles at while the gate is up. **Curve** bends the stages, from straight lines to quick starts and long tails.
 
 ## Hold
 
@@ -72,29 +76,42 @@ While **Hold** is high the envelope goes to the sustain level and stays there, f
       kind: 'decal',
       id: 'plate',
       shape: 'square',
-      x: 60,
+      x: 90,
       y: 339,
       size: 46,
       height: 43,
       color: 'vermilion',
     },
-    { kind: 'jack', id: 'gate', x: 30, y: 292, dir: 'in', gate: true },
+    {
+      kind: 'knob',
+      id: 'curve',
+      x: 30,
+      y: 292,
+      size: 27,
+      min: 0,
+      max: 1,
+      default: 0.6,
+      cap: 'chalk',
+    },
     { kind: 'jack', id: 'hold', x: 90, y: 292, dir: 'in', gate: true },
-    { kind: 'jack', id: 'out', x: 60, y: 332, dir: 'out' },
-    kirieLabel({ id: 'gate_name', x: 30, y: 311, text: 'Gate', ...pale }),
+    { kind: 'jack', id: 'gate', x: 30, y: 332, dir: 'in', gate: true },
+    { kind: 'jack', id: 'out', x: 90, y: 332, dir: 'out' },
+    kirieLabel({ id: 'curve_name', x: 30, y: 311, text: 'Curve', ...pale }),
     kirieLabel({ id: 'hold_name', x: 90, y: 311, text: 'Hold', ...pale }),
-    kirieLabel({ id: 'out_name', x: 60, y: 352, text: 'Out', ...pale }),
+    kirieLabel({ id: 'gate_name', x: 30, y: 352, text: 'Gate', ...pale }),
+    kirieLabel({ id: 'out_name', x: 90, y: 352, text: 'Out', ...pale }),
     kirieMaker,
   ],
   nodes: [
     // Either of the two keeps the gate up.
     { id: 'either', type: 'logic', params: { mode: 'or' } },
-    { id: 'shape', type: 'envelope' },
+    { id: 'shape', type: 'contour' },
   ],
   wires: [
     ['gate', 'either.a'],
     ['hold', 'either.b'],
     ['either.out', 'shape.gate'],
+    ['curve', 'shape.shape'],
     ...stages.map(({ id }): [string, string] => [id, `shape.${id}`]),
     ['shape.out', 'out'],
     ['shape.out', 'lamp'],

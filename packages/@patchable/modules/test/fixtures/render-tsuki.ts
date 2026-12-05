@@ -11,7 +11,7 @@ type Options = {
 export const LENGTH = 24000;
 
 // Explicit test settings allow the instrument's starting sound to change.
-const settings = { attack: 0.01, decay: 0.05, sustain: 0.5, release: 0.05 };
+const settings = { attack: 0.01, decay: 0.05, sustain: 0.5, release: 0.05, curve: 0.5 };
 
 /** Play plain signal fixtures through the module. */
 export const renderTsuki = async ({ inputs = {}, values = {}, output = 'out' }: Options) => {
