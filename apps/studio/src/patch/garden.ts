@@ -16,6 +16,9 @@ import {
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
+import { withBlanks } from './with-blanks.js';
+
+const size = { hp: 100, rows: 2 };
 
 /** Beats a minute, which are slow ones: everything is counted in whole seconds. */
 const TEMPO = 50;
@@ -39,8 +42,8 @@ const sampler = (id: string, row: number, x: number, sound: string, values = {})
 });
 
 const wired = {
-  power1: ['clock', 'random', 'quantizer', 'chance', 'harp', 'line', 'bass'],
-  power2: ['voice', 'rain', 'birds', 'bed', 'garden', 'drift', 'amount', 'cloud', 'space', 'out'],
+  power1: ['clock', 'random', 'quantizer', 'chance', 'harp', 'line', 'bass', 'voice'],
+  power2: ['rain', 'birds', 'bed', 'garden', 'cloud', 'drift', 'amount', 'space', 'out'],
 };
 
 /** The time, the two harps, the voice and the weather, what moves and the stereo. */
@@ -68,56 +71,58 @@ const stereo = (from: string, to: string) => cable(from, to, 'cobalt');
  */
 export const garden: RackPatch = {
   screws: 'knurled',
-  size: { hp: 64, rows: 3 },
+  size,
   cableColor: 'signal',
   wired,
-  modules: [
-    mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-    mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO } }),
-    mounted({ id: 'random', spec: tnyRnd, x: 10, values: { smooth: 0.8 } }),
-    mounted({ id: 'quantizer', spec: tnyQnt, x: 12, values: { scale: PENTATONIC } }),
-    mounted({ id: 'chance', spec: grundtonLogic, x: 14 }),
-    sampler('harp', 0, 18, 'harp', { tune: 0, length: 0.5 }),
-    mounted({ id: 'line', spec: split, x: 32, values: line }),
-    sampler('bass', 0, 48, 'harp', { tune: -12, length: 0.8 }),
+  modules: withBlanks({
+    size,
+    modules: [
+      mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
+      mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO } }),
+      mounted({ id: 'random', spec: tnyRnd, x: 10, values: { smooth: 0.8 } }),
+      mounted({ id: 'quantizer', spec: tnyQnt, x: 12, values: { scale: PENTATONIC } }),
+      mounted({ id: 'chance', spec: grundtonLogic, x: 14 }),
+      sampler('harp', 0, 18, 'harp', { tune: 0, length: 0.5 }),
+      mounted({ id: 'line', spec: split, x: 32, values: line }),
+      sampler('bass', 0, 48, 'harp', { tune: -12, length: 0.8 }),
+      sampler('voice', 0, 62, 'voice', { tune: 2, length: 0.06 }),
 
-    mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
-    sampler('voice', 1, 6, 'voice', { tune: 2, length: 0.06 }),
-    sampler('rain', 1, 20, 'rain', { length: 1 }),
-    sampler('birds', 1, 34, 'birds', { length: 0.4 }),
-    mounted({
-      id: 'bed',
-      spec: grundtonMixer,
-      row: 1,
-      x: 48,
-      values: { level1: 0.5, level2: 0.4, level3: 0, level4: 0, main: 0.8 },
-    }),
-    mounted({
-      id: 'garden',
-      spec: grundtonMixer,
-      row: 1,
-      x: 56,
-      values: { level1: 0.7, level2: 0.8, level3: 0.35, level4: 0.8, main: 0.8 },
-    }),
-
-    mounted({
-      id: 'cloud',
-      spec: drizzle,
-      row: 2,
-      x: 0,
-      values: { position: 0.3, size: 0.6, density: 0.3, texture: 0.7, blend: 0.6 },
-    }),
-    mounted({ id: 'drift', spec: grundtonLfo, row: 2, x: 18, values: { rate: 0.03 } }),
-    mounted({ id: 'amount', spec: tnyAtt, row: 2, x: 22, values: { amount: 0.4 } }),
-    mounted({
-      id: 'space',
-      spec: halos,
-      row: 2,
-      x: 24,
-      values: { decay: 12, mix: 0.45, shimmer: 0.15 },
-    }),
-    mounted({ id: 'out', spec: grundtonOut, row: 2, x: 42, values: { volume: 0.5 } }),
-  ],
+      mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
+      sampler('rain', 1, 6, 'rain', { length: 1 }),
+      sampler('birds', 1, 20, 'birds', { length: 0.4 }),
+      mounted({
+        id: 'bed',
+        spec: grundtonMixer,
+        row: 1,
+        x: 34,
+        values: { level1: 0.5, level2: 0.4, level3: 0, level4: 0, main: 0.8 },
+      }),
+      mounted({
+        id: 'garden',
+        spec: grundtonMixer,
+        row: 1,
+        x: 42,
+        values: { level1: 0.7, level2: 0.8, level3: 0.35, level4: 0.8, main: 0.8 },
+      }),
+      mounted({
+        id: 'cloud',
+        spec: drizzle,
+        row: 1,
+        x: 50,
+        values: { position: 0.3, size: 0.6, density: 0.3, texture: 0.7, blend: 0.6 },
+      }),
+      mounted({ id: 'drift', spec: grundtonLfo, row: 1, x: 68, values: { rate: 0.03 } }),
+      mounted({ id: 'amount', spec: tnyAtt, row: 1, x: 72, values: { amount: 0.4 } }),
+      mounted({
+        id: 'space',
+        spec: halos,
+        row: 1,
+        x: 74,
+        values: { decay: 12, mix: 0.45, shimmer: 0.15 },
+      }),
+      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 92, values: { volume: 0.5 } }),
+    ],
+  }),
   cables: [
     // Every beat is a second or so: the harps move on what is a few of them.
     time('clock.half', 'random.clock'),

@@ -14,6 +14,9 @@ import {
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
+import { withBlanks } from './with-blanks.js';
+
+const size = { hp: 96, rows: 2 };
 
 /** Minor pentatonic, by its number on TNY QNT. */
 const PENTATONIC = 4;
@@ -47,80 +50,83 @@ const stereo = (from: string, to: string) => cable(from, to, 'cobalt');
  */
 export const monsoon: RackPatch = {
   screws: 'knurled',
-  size: { hp: 70, rows: 2 },
+  size,
   cableColor: 'signal',
   wired,
-  modules: [
-    mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-    mounted({
-      id: 'chance',
-      spec: pebbles,
-      x: 6,
-      values: { rate: 84, deja_vu: 0.35, spread: 0.45 },
-    }),
-    mounted({ id: 'quantizer', spec: tnyQnt, x: 24, values: { scale: PENTATONIC } }),
-    mounted({
-      id: 'bells',
-      spec: chimes,
-      x: 26,
-      values: {
-        tune: 12,
-        structure: 0.3,
-        brightness: 0.55,
-        damping: 0.5,
-        position: 0.3,
-        position_amount: 0.5,
-        brightness_amount: 0.4,
-      },
-    }),
-    mounted({
-      id: 'pad',
-      spec: weaves,
-      x: 40,
-      values: {
-        drone: 1,
-        tune: -12,
-        harmonics: 0.4,
-        timbre: 0.5,
-        morph: 0.55,
-        timbre_amount: 0.4,
-        morph_amount: 0.3,
-      },
-    }),
-    mounted({ id: 'tide', spec: swell, x: 52, values: { rate: 0.08 } }),
+  modules: withBlanks({
+    size,
+    modules: [
+      mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
+      mounted({
+        id: 'chance',
+        spec: pebbles,
+        x: 6,
+        values: { rate: 84, deja_vu: 0.35, spread: 0.45 },
+      }),
+      mounted({ id: 'quantizer', spec: tnyQnt, x: 24, values: { scale: PENTATONIC } }),
+      mounted({
+        id: 'bells',
+        spec: chimes,
+        x: 26,
+        values: {
+          tune: 12,
+          structure: 0.3,
+          brightness: 0.55,
+          damping: 0.5,
+          position: 0.3,
+          position_amount: 0.5,
+          brightness_amount: 0.4,
+        },
+      }),
+      mounted({
+        id: 'pad',
+        spec: weaves,
+        x: 40,
+        values: {
+          drone: 1,
+          tune: -12,
+          harmonics: 0.4,
+          timbre: 0.5,
+          morph: 0.55,
+          timbre_amount: 0.4,
+          morph_amount: 0.3,
+        },
+      }),
+      mounted({ id: 'tide', spec: swell, x: 52, values: { rate: 0.08 } }),
 
-    mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
-    mounted({
-      id: 'filter',
-      spec: sliph,
-      row: 1,
-      x: 6,
-      // Only the first filter is heard, rising and falling with the tide.
-      values: { frequency1: 900, resonance1: 0.3, frequency_amount1: 0.4, routing: 0 },
-    }),
-    mounted({
-      id: 'mixer',
-      spec: mixrX2,
-      row: 1,
-      x: 24,
-      values: { level1: 0.6, level2: 0.6, level3: 0.5, pan1: -0.5, pan2: 0.5, main: 0.6 },
-    }),
-    mounted({
-      id: 'grains',
-      spec: dewdrops,
-      row: 1,
-      x: 32,
-      values: { mix: 0.45, feedback: 0.1, time_amount: 0.3 },
-    }),
-    mounted({
-      id: 'space',
-      spec: halos,
-      row: 1,
-      x: 46,
-      values: { decay: 14, mix: 0.45, shimmer: 0.2 },
-    }),
-    mounted({ id: 'out', spec: grundtonOut, row: 1, x: 64, values: { volume: 0.45 } }),
-  ],
+      mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
+      mounted({
+        id: 'filter',
+        spec: sliph,
+        row: 1,
+        x: 6,
+        // Only the first filter is heard, rising and falling with the tide.
+        values: { frequency1: 900, resonance1: 0.3, frequency_amount1: 0.4, routing: 0 },
+      }),
+      mounted({
+        id: 'mixer',
+        spec: mixrX2,
+        row: 1,
+        x: 24,
+        values: { level1: 0.6, level2: 0.6, level3: 0.5, pan1: -0.5, pan2: 0.5, main: 0.6 },
+      }),
+      mounted({
+        id: 'grains',
+        spec: dewdrops,
+        row: 1,
+        x: 32,
+        values: { mix: 0.45, feedback: 0.1, time_amount: 0.3 },
+      }),
+      mounted({
+        id: 'space',
+        spec: halos,
+        row: 1,
+        x: 46,
+        values: { decay: 14, mix: 0.45, shimmer: 0.2 },
+      }),
+      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 64, values: { volume: 0.45 } }),
+    ],
+  }),
   cables: [
     chance('chance.t1', 'bells.strum'),
     chance('chance.x1', 'quantizer.in'),
