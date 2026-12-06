@@ -158,14 +158,14 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     {
       id: 'thump',
       type: 'envelope',
-      params: { attack: 0.004, decay: 0.2, sustain: 0, release: 0.08 },
+      params: { attack: 0.002, decay: 0.32, sustain: 0, release: 0.1 },
     },
     // Either trigger is felt, and from the first touch: a motor does not stir until it is
     // asked for a fair amount, so a light pull is raised, and the rest only stronger.
-    { id: 'feel', type: 'shaper', params: { curve: 'soft', drive: 4 } },
+    { id: 'feel', type: 'shaper', params: { curve: 'soft', drive: 2.5 } },
     // The heavy motor follows a little behind the light one in strength, which on its own
     // is barely noticed.
-    { id: 'heft', type: 'gain', params: { gain: 0.8 } },
+    { id: 'heft', type: 'gain', params: { gain: 0.6 } },
   ],
   wires: [
     // What arrives at an input together is added.
