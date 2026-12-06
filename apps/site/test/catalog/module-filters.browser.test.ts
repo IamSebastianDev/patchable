@@ -115,6 +115,12 @@ test('filters the static list and grid by stylesheet, and clears the native form
     [...host.querySelectorAll<HTMLElement>(selector)].filter(
       (element) => getComputedStyle(element).display !== 'none',
     ).length;
+  // The shelf's filtered count is painted by the stylesheet over its static text.
+  const grid = host.querySelector('.site-module-count')!;
+  const count = () => {
+    const painted = getComputedStyle(grid, '::after').content;
+    return painted === 'none' ? grid.textContent?.trim() : painted;
+  };
   const input = (value: string) => {
     query.value = value;
     query.dispatchEvent(new Event('input', { bubbles: true }));
@@ -122,12 +128,14 @@ test('filters the static list and grid by stylesheet, and clears the native form
   const empty = host.querySelector<HTMLElement>('.site-module-shelf .site-module-empty')!;
 
   expect(getComputedStyle(empty).display).toBe('none');
+  expect(count()).toBe('2 modules');
 
   input('  UTILITY  ');
   height.click();
   category.click();
   await expect.poll(() => shown('.site-shelf > li')).toBe(1);
   expect(shown('.site-shelf > li')).toBe(1);
+  expect(count()).toBe('"1 of 2"');
   expect(shown('.site-module-group li')).toBe(1);
   expect(shown('.site-module-group')).toBe(1);
 
@@ -139,6 +147,7 @@ test('filters the static list and grid by stylesheet, and clears the native form
   empty.querySelector('button')!.click();
   await expect.poll(() => shown('.site-shelf > li')).toBe(2);
   expect(shown('.site-shelf > li')).toBe(2);
+  expect(count()).toBe('2 modules');
   expect(query.value).toBe('');
   expect(height.checked).toBe(false);
   expect(category.checked).toBe(false);

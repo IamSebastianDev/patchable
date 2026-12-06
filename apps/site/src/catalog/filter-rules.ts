@@ -1,4 +1,5 @@
 import type { ModuleIndexItem } from '../module-index';
+import { countLabel } from './count-label';
 import { matchModules, type ModuleFilterValues } from '@patchable/ui';
 
 const hide = (selectors: string[]) =>
@@ -22,6 +23,9 @@ export const filterRules = (items: ModuleIndexItem[], filters: ModuleFilterValue
   return [
     hide(items.filter((item) => !match(item)).map(({ slug }) => `[data-module="${slug}"]`)),
     hide([...emptied].map((category) => `[data-category="${CSS.escape(category)}"]`)),
+    // The grid's count is static markup; the filtered one is painted over it.
+    '.site-module-count > span { display: none; }',
+    `.site-module-count::after { content: "${countLabel(shown.length, items.length)}"; }`,
     shown.length ? '' : '.site-module-empty { display: block !important; }',
   ].join('\n');
 };
