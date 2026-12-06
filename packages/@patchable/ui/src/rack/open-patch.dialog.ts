@@ -5,6 +5,7 @@ import { confirmDialog } from '../dialog/confirm.dialog.js';
 import { createDialog } from '../dialog/create-dialog.js';
 import { openDialog } from '../dialog/open-dialog.js';
 import { Icon } from '../shared/icon.component.js';
+import { Tip } from '../shared/tip.component.js';
 import { namePatchDialog } from './name-patch.dialog.js';
 import { nextSort } from './next-sort.js';
 import { PatchModules } from './patch-modules.component.js';
@@ -178,44 +179,49 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             <button
               type="button"
               class="tool"
-              title="Favorite ${patch.name}"
               data-favorite="${patch.name}"
               data-shown="${!!patch.favorite}"
               disabled="${derived(busy, (working) => !onFavorite || working)}"
               ${on('click', () => void attempt(() => onFavorite!(patch.id)))}
             >
               ${Icon({ src: Star, size: 16 })}
+              ${Tip({
+                name: patch.favorite ? 'Unfavorite' : 'Favorite',
+                description: patch.favorite
+                  ? 'Stop keeping it at the top of the list.'
+                  : 'Keep it at the top of the list.',
+              })}
             </button>
             ${$if(() => !patch.fixed && !patch.community).$then(
               () => html`
                 <button
                   type="button"
                   class="tool"
-                  title="Rename ${patch.name}"
                   data-rename="${patch.name}"
                   ${on('click', () => void rename(patch))}
                 >
                   ${Icon({ src: Pencil, size: 16 })}
+                  ${Tip({ name: 'Rename', description: 'Give this patch another name.' })}
                 </button>
                 <button
                   type="button"
                   class="tool"
-                  title="Delete ${patch.name}"
                   data-delete="${patch.name}"
                   ${on('click', () => void remove(patch))}
                 >
                   ${Icon({ src: Trash2, size: 16 })}
+                  ${Tip({ name: 'Delete', description: 'Remove this patch for good.' })}
                 </button>
               `,
             )}
             <button
               type="button"
               class="tool"
-              title="Open ${patch.name}"
               data-open="${patch.name}"
               ${on('click', () => open(patch.id))}
             >
               ${Icon({ src: FolderOpen, size: 16 })}
+              ${Tip({ name: 'Open', description: 'Put this patch in the rack.' })}
             </button>
           </div>
         </td>
