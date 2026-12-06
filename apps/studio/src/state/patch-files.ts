@@ -2,11 +2,12 @@ import { combined, derived } from '@grainular/grains';
 import { builtInSource, grundtonPower } from '@patchable/modules';
 import { announce, type PatchFiles } from '@patchable/ui';
 import { type RackPatch, soundFromText, soundToText } from '@patchable/rack';
-import { acid } from '../patch/acid.js';
-import { clouds } from '../patch/clouds.js';
-import { generative } from '../patch/generative.js';
-import { sampling } from '../patch/sampling.js';
+import { garden } from '../patch/garden.js';
+import { house } from '../patch/house.js';
+import { machine } from '../patch/machine.js';
+import { monsoon } from '../patch/monsoon.js';
 import { starter } from '../patch/starter.js';
+import { wood } from '../patch/wood.js';
 import { foundHere } from '../share/found-here.js';
 import { patchLink } from '../share/patch-link.js';
 import { readModuleUrl } from '../share/read-module-url.js';
@@ -28,15 +29,17 @@ import { library } from './library.js';
 import { mayRun } from './may-run.js';
 
 /**
- * The patches that are always there: the one a new rack starts with, one that
- * plays itself at length, an acid beat, one of samplers, and one of granular clouds.
+ * The patches that are always there, from the simplest to the busiest: the one a
+ * new rack starts with, a small wooden ensemble, a house beat, a garden of
+ * samples, a machine that plays itself and rain on a window.
  */
 const BUILT_IN = [
   { id: 'intro', name: 'INTRO', fixed: true, patch: starter },
-  { id: 'generative', name: 'GENERATIVE', fixed: true, patch: generative },
-  { id: 'acid', name: 'ACID', fixed: true, patch: acid },
-  { id: 'sampling', name: 'SAMPLING', fixed: true, patch: sampling },
-  { id: 'clouds', name: 'DRIZZLE', fixed: true, patch: clouds },
+  { id: 'wood', name: 'WOOD', fixed: true, patch: wood },
+  { id: 'house', name: 'HOUSE', fixed: true, patch: house },
+  { id: 'garden', name: 'GARDEN', fixed: true, patch: garden },
+  { id: 'machine', name: 'MACHINE', fixed: true, patch: machine },
+  { id: 'monsoon', name: 'MONSOON', fixed: true, patch: monsoon },
 ];
 const builtIn = (id: string | undefined) => BUILT_IN.find((entry) => entry.id === id);
 
