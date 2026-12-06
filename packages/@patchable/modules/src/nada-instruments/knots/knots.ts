@@ -60,7 +60,7 @@ The **Average** section combines three inputs at one third each. Try it for blen
   creator: 'Nada Instruments',
   description: 'Copies one signal to three, adds two, and averages three.',
   label: '',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['mult', 'multiple', 'mixer'],
   hp: 4,
   color: 'chalk',

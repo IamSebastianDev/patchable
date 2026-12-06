@@ -32,7 +32,7 @@ Patch a signal to **In A** and take **Out A** to its destination. Turn **Amount 
 Channel B works independently. Try inverting an envelope before sending it to a filter.`,
   creator: 'Grundton',
   description: 'Two attenuverters: each scales a signal, or turns it upside down.',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['attenuverter', 'attenuator'],
   hp: 6,
   color: 'graphite',

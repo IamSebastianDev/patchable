@@ -175,7 +175,7 @@ Enable the rhythm or voltage loop and turn **Déjà vu** towards the middle to c
   creator: 'Nada Instruments',
   description: 'Random rhythms and voltages, shaped, and caught in a loop or shuffled.',
   label: '',
-  category: 'Modulation',
+  category: 'Sequencers',
   tags: ['random', 'rhythm', 'gate'],
   hp: 18,
   color: 'chalk',

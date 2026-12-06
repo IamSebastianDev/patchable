@@ -7,7 +7,7 @@ export const everything: ModuleSpec = {
   name: 'Everything',
   label: 'ALL',
   description: 'For round trips.',
-  category: 'Test',
+  category: 'Utilities',
   tags: ['vca', 'low pass'],
   hp: 12,
   color: 'moss',

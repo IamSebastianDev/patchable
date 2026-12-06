@@ -46,7 +46,7 @@ Patch an LFO, envelope, or audio signal to **In** and set **Threshold**. **Gate*
 Use **Inverse** for the opposite state, or patch modulation to **Threshold CV** to move the switching point.`,
   creator: 'Grundton',
   description: 'Turns CV or audio above an adjustable threshold into a gate and its inverse.',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['comparator', 'threshold', 'gate', 'pulse', 'level detector'],
   hp: 4,
   color: 'graphite',

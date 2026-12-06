@@ -30,7 +30,7 @@ Switch **Power** on to power the modules connected to this supply. Look behind t
 The supply has a finite current and header capacity; the rack’s power settings show its load.`,
   creator: 'Grundton',
   description: `Power supply for modules in the rack: ${CAPACITY} mA, ${HEADERS} headers.`,
-  category: 'Power',
+  category: 'Utilities',
   tags: ['power', 'supply', 'psu'],
   hp: 6,
   color: 'graphite',

@@ -124,7 +124,7 @@ Use **Tempo** for its own clock, or patch an external **Clock**. **Reset** retur
   creator: 'Organic Ambiance',
   description: 'A seven step sequencer that plays only the notes switched on.',
   label: 'split',
-  category: 'Sources',
+  category: 'Sequencers',
   tags: ['sequencer', 'melody', 'gate'],
   hp: 16,
   color: 'coal',

@@ -125,7 +125,7 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
   description:
     'A game controller as an instrument: sticks push a body of light, buttons play a scale.',
   label: 'sway',
-  category: 'Modulation',
+  category: 'Controllers',
   tags: ['gamepad', 'controller', 'expression', 'keyboard', 'cv', 'gate'],
   hp: 12,
   color: 'coal',

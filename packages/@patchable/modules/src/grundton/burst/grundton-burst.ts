@@ -81,7 +81,7 @@ Send a trigger to **Trigger**, or press **Hit**, and patch **Pulse** to a voice 
   creator: 'Grundton',
   description:
     'Turns a trigger into one pulse or a finite burst, with count, rate and width control.',
-  category: 'Clock',
+  category: 'Clocks',
   tags: ['burst', 'pulse generator', 'ratchet', 'trigger', 'fill', 'one-shot'],
   hp: 4,
   color: 'graphite',

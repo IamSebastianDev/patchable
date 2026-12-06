@@ -11,7 +11,7 @@ export const output: ModuleSpec = {
   id: 'Test:Output',
   name: 'Output',
   label: 'OUT',
-  category: 'Utility',
+  category: 'Utilities',
   hp: 6,
   controls: [
     { id: 'volume', kind: 'knob', min: 0, max: 1, curve: 'square', default: 0.2 },

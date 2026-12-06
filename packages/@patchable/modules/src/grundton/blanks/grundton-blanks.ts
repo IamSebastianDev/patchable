@@ -18,7 +18,7 @@ Place this blank in an unused space to fill a gap in the rack.
 It has no inputs, outputs, or power requirements.`,
   creator: 'Grundton',
   description: `A blank panel, ${hp} HP wide, to fill a gap.`,
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['blank', 'panel'],
   hp,
   color: 'graphite',

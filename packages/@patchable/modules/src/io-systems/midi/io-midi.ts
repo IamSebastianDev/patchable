@@ -54,7 +54,7 @@ Use **Velocity**, **Bend**, **Mod**, and the selected **CC** to add expression. 
   creator: 'IO Systems',
   description: 'Plays the rack from a MIDI device or the computer’s keys.',
   label: 'IO MIDI',
-  category: 'Sources',
+  category: 'Controllers',
   tags: ['midi', 'keyboard', 'cv', 'gate'],
   hp: 8,
   color: 'coal',

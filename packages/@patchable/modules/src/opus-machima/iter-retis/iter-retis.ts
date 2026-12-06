@@ -133,7 +133,7 @@ Patch **Clock**, or press **Step** while Clock is unpatched. To edit pitches, pr
   creator: 'Opus Machima',
   description:
     'Four-channel 16-step matrix sequencer with staged pitch editing, manual stepping and held pitch through rests.',
-  category: 'Sources',
+  category: 'Sequencers',
   tags: ['sequencer', 'matrix', 'pitch', 'gate', 'four channels'],
   hp: 10,
   color: 'aluminium',

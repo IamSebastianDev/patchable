@@ -39,7 +39,7 @@ Use **Tempo** for its own clock, or patch a clock to advance one step per pulse.
   creator: '1U',
   label: 'SEQUENCER 8x',
   description: 'Minimal 1u 8 step sequencer',
-  category: 'Sources',
+  category: 'Sequencers',
   tags: ['sequencer', 'gate'],
   hp: 32,
   height: '1u',

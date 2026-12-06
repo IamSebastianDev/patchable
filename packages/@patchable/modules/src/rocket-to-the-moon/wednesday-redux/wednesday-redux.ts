@@ -233,7 +233,7 @@ Set Tempo or provide an external **Clock**. Ticks and beats determine the loop; 
   description:
     'Generative sequencer, a tribute to Tuesday by This is Not Rocket Science, with algorithms adapted from its open firmware.',
   label: '',
-  category: 'Sources',
+  category: 'Sequencers',
   tags: ['sequencer', 'generative', 'melody'],
   hp: 18,
   color: 'coal',

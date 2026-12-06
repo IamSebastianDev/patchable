@@ -184,7 +184,7 @@ Use **Tempo** or patch an external **Clock**. **Velocity** carries the last hitâ
   creator: 'Organic Ambiance',
   description: 'A 16 step drum sequencer for one voice, with a velocity for every step.',
   label: 'march',
-  category: 'Sources',
+  category: 'Sequencers',
   tags: ['sequencer', 'drum', 'gate', 'velocity'],
   hp: 16,
   color: 'coal',

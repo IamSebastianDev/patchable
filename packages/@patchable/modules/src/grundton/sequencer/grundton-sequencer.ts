@@ -46,7 +46,7 @@ Patch **CV** to an oscillator’s V/Oct input and **Gate** to an envelope. Set t
 Set **Tempo** and **Length** for the internal loop. Patch **Clock** to follow another rhythm and **Reset** to return to the start.`,
   creator: 'Grundton',
   description: 'Eight-step sequencer with a fader and a pad for each step.',
-  category: 'Sources',
+  category: 'Sequencers',
   tags: ['sequencer'],
   hp: 12,
   color: 'graphite',

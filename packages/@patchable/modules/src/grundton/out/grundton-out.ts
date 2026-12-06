@@ -20,7 +20,7 @@ Patch audio to **Left** and, for stereo, **Right**. With Right unpatched, the le
 Bring **Volume** up gradually and use **Pan** to position the sound. The output includes limiting.`,
   creator: 'Grundton',
   description: 'Stereo speaker output with pan and limiting.',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['output', 'speakers', 'limiter', 'pan'],
   hp: 6,
   color: 'graphite',
