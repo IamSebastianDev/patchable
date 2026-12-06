@@ -8,15 +8,12 @@ import { swaySpiral } from './sway-spiral.js';
 
 /* The jacks in a row, and what each is fed by: three that are shaped, two that are played. */
 const outputs = [
-  { id: 'lean', from: 'body.out1', gate: false },
-  { id: 'lift', from: 'body.out2', gate: false },
-  { id: 'squeeze', from: 'pad.r2', gate: false },
-  { id: 'pitch', from: 'tuning.out1', gate: false },
-  { id: 'strike', from: 'notes.gate', gate: true },
+  { id: 'lean', from: 'body.out1', x: 26, gate: false },
+  { id: 'lift', from: 'body.out2', x: 58, gate: false },
+  { id: 'squeeze', from: 'pad.r2', x: 90, gate: false },
+  { id: 'pitch', from: 'tuning.out1', x: 122, gate: false },
+  { id: 'strike', from: 'notes.gate', x: 154, gate: true },
 ];
-
-/* The jacks stand evenly along the panel, the one that is played to first. */
-const jackAt = (place: number) => 22 + place * 28;
 
 /**
  * The buttons that play, in the order the scales list their notes: the D-pad and
@@ -35,9 +32,6 @@ const scales: Control[] = swayScales.flatMap(({ id }, index): Control[] => {
 });
 
 const { heart } = swaySpiral;
-
-/** Where a sound is divided between the motors of the controller, in Hz. */
-const SPLIT = 180;
 
 /* A light on each side of the coil, which the body's lean moves between. */
 const sides = [
@@ -107,10 +101,6 @@ const parts: PartTexts = {
     'The note of the last button pressed, 1 per octave. L1 and R1 move it an octave.',
   ],
   strike: ['Strike', 'Up while a button is held, and struck anew by each one pressed.'],
-  sound: [
-    'Sound',
-    'Plays the motors of the controller: what is low in it is felt in the heavy one, and what is high in the light one.',
-  ],
 };
 
 /** A game controller played as one body of light, pushed about by its sticks. */
@@ -128,8 +118,7 @@ Eight buttons play a scale from middle C up. It climbs the D-pad and then the fa
 - **L1** and **R1**, held, move the notes an octave down or up
 - **L2** slows the body of light, and holds it still when pulled all the way
 - **R2** is yours to patch, from **squeeze**, and is felt in the controller as it is pulled
-
-Every button pressed is felt as a thump. Patch anything to **sound** to play the motors of the controller with it: the low of it in the heavy motor, the high of it in the light one.
+- Every button pressed is felt in the controller as a thump
 
 Press **scale** on the panel, or click the **right stick**, to step on, and click the **left stick** to step back through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}.
 `,
@@ -150,16 +139,10 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     { id: 'scale', kind: 'button', x: 126, y: 85, size: 22 },
     { id: 'scale_name', kind: 'label', text: 'scale', x: 126, y: 111, size: 8 },
     ...scales,
-    { id: 'sound', kind: 'jack', dir: 'in', x: jackAt(0), y: 326 },
-    { id: 'sound_name', kind: 'label', text: 'sound', x: jackAt(0), y: 349, size: 7.5 },
-    ...outputs.flatMap(({ id, gate }, index): Control[] => {
-      const x = jackAt(index + 1);
-
-      return [
-        { id, kind: 'jack', dir: 'out', x, y: 326, gate },
-        { id: `${id}_name`, kind: 'label', text: id, x, y: 349, size: 7.5 },
-      ];
-    }),
+    ...outputs.flatMap(({ id, x, gate }): Control[] => [
+      { id, kind: 'jack', dir: 'out', x, y: 326, gate },
+      { id: `${id}_name`, kind: 'label', text: id, x, y: 349, size: 7.5 },
+    ]),
   ],
   nodes: [
     { id: 'pad', type: 'gamepad' },
@@ -179,9 +162,6 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     },
     // The squeeze is felt, but gently: the light motor only whirrs.
     { id: 'whirr', type: 'gain', params: { gain: 0.6 } },
-    // A motor has no pitch, only weight, so a sound is divided between the two of them.
-    { id: 'bass', type: 'biquadFilter', params: { type: 'lowpass', frequency: SPLIT, Q: 0.7 } },
-    { id: 'treble', type: 'biquadFilter', params: { type: 'highpass', frequency: SPLIT, Q: 0.7 } },
   ],
   wires: [
     // What arrives at an input together is added.
@@ -215,15 +195,10 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     ['still.out', 'deep'],
     ...keys.map(({ id, button }): [string, string] => [`pad.${button}`, id]),
     ['pad.r2', 'heart'],
-    // What is felt: the strike and what is low in the sound in the heavy motor, the
-    // squeeze and what is high in it in the light one.
+    // What is felt: the strike in the heavy motor, the squeeze in the light one.
     ['notes.trigger', 'thump.gate'],
     ['thump.out', 'pad.strong'],
     ['pad.r2', 'whirr.in'],
     ['whirr.out', 'pad.weak'],
-    ['sound', 'bass.in'],
-    ['sound', 'treble.in'],
-    ['bass.out', 'pad.strong'],
-    ['treble.out', 'pad.weak'],
   ],
 });
