@@ -9,13 +9,17 @@ const gate = { type: 'sig', gate: true } as const;
  * zero. The triggers `l2` and `r2` run from 0 to 1, both smoothed a little, and
  * every other button is a gate. Face buttons are named by where they sit: `a` at
  * the bottom, `b` right, `x` left and `y` on top. `view` is a menu to pick the
- * controller on a display.
+ * controller on a display. What arrives at `strong` and `weak` shakes the motors
+ * of the controller, 0 to 1, as loud as the signal is: the strong one is the heavy,
+ * low motor and the weak one the light, high motor.
  */
 export const gamepad = {
   type: 'gamepad',
   draw: 10,
   inputs: {
     deadZone: { type: 'value', default: 0.1, min: 0, max: 0.9 },
+    strong: signal,
+    weak: signal,
   },
   outputs: {
     lx: signal,
