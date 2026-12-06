@@ -115,7 +115,7 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
     };
     const option = (patch: SavedPatch) => html`
       <tr class="patch-browser-item" data-selected="${derived(picked, (id) => id === patch.id)}">
-        <td class="patch-browser-name">
+        <td class="patch-browser-name" ${on('dblclick', () => open(patch.id))}>
           <button
             type="button"
             class="patch-browser-choice"
@@ -125,7 +125,9 @@ export const openPatchDialog = createDialog<OpenPatchProps, Choice>(
             ${patch.name}
           </button>
         </td>
-        <td class="patch-browser-count">${patch.rack?.modules.length ?? 0}</td>
+        <td class="patch-browser-count" ${on('dblclick', () => open(patch.id))}>
+          ${patch.rack?.modules.length ?? 0}
+        </td>
         <td>
           <div class="patch-browser-actions">
             <button
