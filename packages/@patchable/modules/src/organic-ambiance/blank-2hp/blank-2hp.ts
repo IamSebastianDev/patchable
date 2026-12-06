@@ -11,7 +11,7 @@ export const blank2Hp: ModuleSpec = {
 Place this blank in an unused space to fill a 2 HP gap in the rack.
 
 It has no inputs, outputs, or power requirements.`,
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['blank', '2hp', 'placeholder'],
   hp: 2,
   finish: 'gilt',

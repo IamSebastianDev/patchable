@@ -22,7 +22,7 @@ Use it for audio, modulation, gates, or clocks when one source needs to feed sev
   creator: '1U',
   description: 'Splits one signal into three passive outputs.',
   label: 'MULT',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['mult', 'multiple'],
   hp: 6,
   height: '1u',

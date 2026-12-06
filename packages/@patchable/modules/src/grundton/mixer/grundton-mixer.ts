@@ -44,7 +44,7 @@ Patch up to four signals into the numbered inputs and take **Out** to the next m
 Use it to combine voices or modulation signals; reduce levels if their sum is too strong.`,
   creator: 'Grundton',
   description: 'Mixes four signals, each with its own level.',
-  category: 'Utility',
+  category: 'Mixers',
   tags: ['mixer'],
   hp: 8,
   color: 'graphite',

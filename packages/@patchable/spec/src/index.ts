@@ -35,6 +35,7 @@ export { PatchFileSchema } from './patch/patch-file-schema.js';
 export { PatchCatalogSchema } from './patch/patch-catalog-schema.js';
 export { DEFAULT_CABLE_COLOR } from './patch/default-cable-color.js';
 export { isUtility } from './module/is-utility.js';
+export { type ModuleCategory, moduleCategories } from './module/module-categories.js';
 export { type ModuleHeight, moduleHeights } from './module/module-heights.js';
 export { type CaseSize, DEFAULT_CASE, DEFAULT_HP, type Place } from './patch/case-size.js';
 export { isSamePlug } from './patch/is-same-plug.js';

@@ -2,6 +2,7 @@ import * as v from 'valibot';
 import { ControlSchema } from '../control/control-schema.js';
 import { colors } from '../look/colors.js';
 import { finishes } from '../look/finishes.js';
+import { moduleCategories } from './module-categories.js';
 import { moduleHeights } from './module-heights.js';
 import { NodeSchema } from '../node/node-schema.js';
 import { NumberSchema } from '../shared/number-schema.js';
@@ -14,7 +15,7 @@ export const ModuleSpecSchema = v.strictObject({
   label: v.optional(v.string()),
   description: v.optional(v.string()),
   manual: v.optional(v.string()),
-  category: v.optional(v.string()),
+  category: v.optional(v.picklist(moduleCategories)),
   // Other words it is to be found by, such as `vca`.
   tags: v.optional(v.array(v.string())),
   // Whose it is: a maker, a person or a line of modules.

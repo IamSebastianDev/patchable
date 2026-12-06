@@ -14,7 +14,9 @@ an error rather than silently ignored.
 
 `id`, `name` and `creator` are required. Modules have a stable `id` such as
 `Grundton:Oscillator`, which saved racks and patches use to identify them.
-`creator`, `category`, `tags` and `description` are how a module is found. `hp` is its width and
+`creator`, `category`, `tags` and `description` are how a module is found.
+`category` is one of Sources, Drums, Sequencers, Clocks, Controllers, Modulation,
+Filters, Amplifiers, Mixers, Effects or Utilities. `hp` is its width and
 `height` is `3u` or `1u`. `color` and `finish` set its looks.
 
 ## Three lists

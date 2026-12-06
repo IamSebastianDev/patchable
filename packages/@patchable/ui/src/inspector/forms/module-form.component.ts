@@ -2,7 +2,7 @@ import { bind } from '@grainular/forms';
 import { derived } from '@grainular/grains';
 import { html } from '@grainular/nord';
 import type { ModuleModel } from '@patchable/editor';
-import type { Finish } from '@patchable/spec';
+import { moduleCategories, type Finish } from '@patchable/spec';
 import { DEFAULT_COLOR } from '../../panel/default-color.js';
 import { listText } from '../list-text.js';
 import { ColorRow } from '../rows/color-row.component.js';
@@ -23,8 +23,8 @@ export const ModuleForm = (model: ModuleModel) => {
     ${TextRow({ name: 'name', value: name })} ${TextRow({ name: 'label', value: label })}
     ${NumberRow({ name: 'hp', value: hp })}
     ${PickRow({ name: 'height', value: height, options: ['', '1u'], empty: 'full' })}
-    ${TextRow({ name: 'category', value: category })} ${TextRow({ name: 'tags', value: tags })}
-    ${TextRow({ name: 'creator', value: creator })}
+    ${PickRow({ name: 'category', value: category, options: ['', ...moduleCategories] })}
+    ${TextRow({ name: 'tags', value: tags })} ${TextRow({ name: 'creator', value: creator })}
     ${TextRow({ name: 'description', value: description })}
     ${Row({ name: 'quick reference (Markdown)', input: html`<textarea class="input min-h-32" data-field="manual" ${bind(model.manual, 'change')}></textarea>` })}
     <!-- A finish with its own panel has no colour to pick; what was picked is kept. -->

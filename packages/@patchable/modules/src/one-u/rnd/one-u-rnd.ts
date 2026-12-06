@@ -21,7 +21,7 @@ Patch a pulse to **Trig** and send **Step** to a modulation or pitch input. Each
   creator: '1U',
   description: 'Noise and a random voltage sampled by a trigger.',
   label: 'RND',
-  category: 'Utility',
+  category: 'Modulation',
   tags: ['noise', 'random', 'sample and hold', 's&h'],
   hp: 8,
   height: '1u',

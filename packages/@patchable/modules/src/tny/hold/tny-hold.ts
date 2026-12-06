@@ -18,7 +18,7 @@ Each rising trigger captures the input and holds that value until the next trigg
   creator: 'TNY',
   description: 'Samples one signal on each rising trigger and holds it between triggers.',
   label: '',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['sample and hold', 's&h', 'stepped cv'],
   hp: 2,
   color: 'aluminium',

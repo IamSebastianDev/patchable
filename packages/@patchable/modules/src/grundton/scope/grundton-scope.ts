@@ -44,7 +44,7 @@ Patch a signal to **In A** to see it, and optionally another to **In B**. Use **
 Adjust **Time** and **Trigger** to hold a repeating wave still. The **Thru** jacks pass the signals onward unchanged.`,
   creator: 'Grundton',
   description: 'Two channel oscilloscope for seeing what a patch is doing.',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['scope', 'oscilloscope'],
   hp: 14,
   color: 'graphite',

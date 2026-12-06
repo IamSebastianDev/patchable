@@ -37,7 +37,7 @@ Patch **x1** to a sequencer or other clock input, then set **Tempo**. The divide
 Use **Reset** to restart the count and bring divisions back into step.`,
   creator: 'Grundton',
   description: 'Clock with one tempo knob and four divisions.',
-  category: 'Clock',
+  category: 'Clocks',
   tags: ['clock', 'divider', 'gate'],
   hp: 4,
   color: 'graphite',

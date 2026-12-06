@@ -18,7 +18,7 @@ The inputs are added at unity gain; lower them beforehand if the result is too s
   creator: 'TNY',
   description: 'Adds two audio or CV signals at unity gain. Passive.',
   label: '',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['adder', 'mixer', 'passive'],
   hp: 2,
   color: 'aluminium',

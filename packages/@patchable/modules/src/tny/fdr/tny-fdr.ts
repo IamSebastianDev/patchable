@@ -11,7 +11,7 @@ export const tnyFdr: ModuleSpec = withParts({
   id: 'TNY:FDR',
   name: 'FDR',
   description: 'Attenuates one audio or CV signal with a tactile fader.',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['attenuator', 'fader', 'gain'],
   manual: `## Getting started
 

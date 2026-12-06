@@ -82,7 +82,7 @@ Use **Main** to adjust the overall stereo output without
 changing the balance between individual channels.`,
   creator: 'Rocket to the Moon',
   description: 'Four-channel stereo mixer with voltage-controlled levels and individual panning.',
-  category: 'Utility',
+  category: 'Mixers',
   tags: ['mixer', 'stereo', 'pan', 'volume', 'mute'],
   hp: 8,
   color: 'coal',

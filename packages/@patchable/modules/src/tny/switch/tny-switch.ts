@@ -24,7 +24,7 @@ An unpatched input produces a rest. Try switching between modulation sources or 
   creator: 'TNY',
   description: 'Steps through four inputs with each pulse.',
   label: '',
-  category: 'Utility',
+  category: 'Utilities',
   tags: ['sequential switch', 'router'],
   hp: 2,
   color: 'aluminium',

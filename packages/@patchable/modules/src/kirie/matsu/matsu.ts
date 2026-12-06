@@ -37,7 +37,7 @@ export const matsu: ModuleSpec = withParts(parts)({
   name: 'Matsu',
   creator: 'Kirie',
   description: 'Clock in sixteenths with swing, a doubled and a beat output.',
-  category: 'Clock',
+  category: 'Clocks',
   tags: ['clock', 'swing', 'shuffle', 'gate', 'divider'],
   manual: `## Getting started
 

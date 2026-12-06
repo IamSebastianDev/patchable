@@ -15,7 +15,7 @@ const catalog = {
     {
       slug: 'oscillator',
       name: 'Oscillator',
-      category: 'Sound',
+      category: 'Sources',
       creator: 'Grundton',
       height: '3u',
       hp: 12,
@@ -24,7 +24,7 @@ const catalog = {
     {
       slug: 'utility',
       name: 'Utility',
-      category: 'Utility',
+      category: 'Utilities',
       creator: 'TNY',
       height: '1u',
       hp: 2,
@@ -110,7 +110,7 @@ test('filters the static list and grid by stylesheet, and clears the native form
   const form = host.querySelector('form')!;
   const query = form.querySelector<HTMLInputElement>('[name="q"]')!;
   const height = form.querySelector<HTMLInputElement>('[value="1u"]')!;
-  const category = form.querySelector<HTMLInputElement>('[value="Utility"]')!;
+  const category = form.querySelector<HTMLInputElement>('[value="Utilities"]')!;
   const shown = (selector: string) =>
     [...host.querySelectorAll<HTMLElement>(selector)].filter(
       (element) => getComputedStyle(element).display !== 'none',

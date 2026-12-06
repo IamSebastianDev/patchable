@@ -390,7 +390,7 @@ strokes in `modules/src/kirie/brush/`. Labels are placed by hand.
 1. Put each module in `modules/src/<creator>/<module>/`, export it from
    `modules/src/index.ts` and list it in `standard-modules.ts`. Give it a stable
    `id` of `Creator:Module Name`, a name without the creator, and set `creator`,
-   `category` and `tags` for discovery.
+   `category` (one of `moduleCategories` in the spec) and `tags` for discovery.
 2. Give its parts names and descriptions with `withParts`.
 3. Everything listed there is checked to build. Add a test of its own in
    `modules/test/` for what it does.
