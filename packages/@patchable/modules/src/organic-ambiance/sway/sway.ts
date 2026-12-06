@@ -117,8 +117,8 @@ Eight buttons play a scale from middle C up. It climbs the D-pad and then the fa
 
 - **L1** and **R1**, held, move the notes an octave down or up
 - **L2** slows the body of light, and holds it still when pulled all the way
-- **R2** is yours to patch, from **squeeze**, and is felt in the controller as it is pulled
-- Every button pressed is felt in the controller as a thump
+- **R2** is yours to patch, from **squeeze**
+- Both triggers are felt in the controller as they are pulled, and every button pressed as a thump
 
 Press **scale** on the panel, or click the **right stick**, to step on, and click the **left stick** to step back through ${swayScales.map(({ name }) => `**${name}**`).join(', ')}.
 `,
@@ -160,9 +160,12 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
       type: 'envelope',
       params: { attack: 0.004, decay: 0.2, sustain: 0, release: 0.08 },
     },
-    // The squeeze is felt in both motors, the heavy one half as much as the light one,
-    // which on its own is barely noticed.
-    { id: 'heft', type: 'gain', params: { gain: 0.5 } },
+    // Either trigger is felt, and from the first touch: a motor does not stir until it is
+    // asked for a fair amount, so a light pull is raised, and the rest only stronger.
+    { id: 'feel', type: 'shaper', params: { curve: 'soft', drive: 4 } },
+    // The heavy motor follows a little behind the light one in strength, which on its own
+    // is barely noticed.
+    { id: 'heft', type: 'gain', params: { gain: 0.8 } },
   ],
   wires: [
     // What arrives at an input together is added.
@@ -196,12 +199,14 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     ['still.out', 'deep'],
     ...keys.map(({ id, button }): [string, string] => [`pad.${button}`, id]),
     ['pad.r2', 'heart'],
-    // What is felt: the strike in both motors, the squeeze in both.
+    // What is felt: the strike and either trigger, in both motors.
     ['notes.trigger', 'thump.gate'],
     ['thump.out', 'pad.strong'],
     ['thump.out', 'pad.weak'],
-    ['pad.r2', 'pad.weak'],
-    ['pad.r2', 'heft.in'],
+    ['pad.l2', 'feel.in'],
+    ['pad.r2', 'feel.in'],
+    ['feel.out', 'pad.weak'],
+    ['feel.out', 'heft.in'],
     ['heft.out', 'pad.strong'],
   ],
 });
