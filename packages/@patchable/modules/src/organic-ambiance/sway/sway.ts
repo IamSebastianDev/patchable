@@ -154,14 +154,15 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     { id: 'tuning', type: 'firmware', code: swayNotesCode },
     // Taken from the strike, so that a new note strikes while another is held.
     { id: 'dip', type: 'gain', params: { gain: -1 } },
-    // Each press is felt as a thump, which dies away at once.
+    // Each press is felt as a thump, which dies away quickly but not at once.
     {
       id: 'thump',
       type: 'envelope',
-      params: { attack: 0.004, decay: 0.12, sustain: 0, release: 0.05 },
+      params: { attack: 0.004, decay: 0.2, sustain: 0, release: 0.08 },
     },
-    // The squeeze is felt, but gently: the light motor only whirrs.
-    { id: 'whirr', type: 'gain', params: { gain: 0.6 } },
+    // The squeeze is felt in both motors, the heavy one half as much as the light one,
+    // which on its own is barely noticed.
+    { id: 'heft', type: 'gain', params: { gain: 0.5 } },
   ],
   wires: [
     // What arrives at an input together is added.
@@ -195,10 +196,12 @@ Press **scale** on the panel, or click the **right stick**, to step on, and clic
     ['still.out', 'deep'],
     ...keys.map(({ id, button }): [string, string] => [`pad.${button}`, id]),
     ['pad.r2', 'heart'],
-    // What is felt: the strike in the heavy motor, the squeeze in the light one.
+    // What is felt: the strike in both motors, the squeeze in both.
     ['notes.trigger', 'thump.gate'],
     ['thump.out', 'pad.strong'],
-    ['pad.r2', 'whirr.in'],
-    ['whirr.out', 'pad.weak'],
+    ['thump.out', 'pad.weak'],
+    ['pad.r2', 'pad.weak'],
+    ['pad.r2', 'heft.in'],
+    ['heft.out', 'pad.strong'],
   ],
 });
