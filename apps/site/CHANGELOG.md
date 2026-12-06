@@ -1,5 +1,15 @@
 # @patchable/site
 
+## 0.10.0
+
+### Minor Changes
+
+- c80a70d: File modules under one shared list of categories (Sources, Drums, Sequencers, Clocks, Controllers, Modulation, Filters, Amplifiers, Mixers, Effects and Utilities) and sort every built-in module into it, so amplifiers, mixers and controllers no longer hide under Utility. Choose a module's category from a select in the workshop; a module file with another category is now refused.
+
+### Patch Changes
+
+- 590031b: Restore the module count above the website's catalog grid: "48 modules", or "6 of 48" while filters hide some. Closes #66.
+
 ## 0.9.0
 
 ### Minor Changes
