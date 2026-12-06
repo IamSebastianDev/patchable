@@ -20,16 +20,11 @@ import { cable } from './cable.js';
 import { mounted } from './mounted.js';
 import { withBlanks } from './with-blanks.js';
 
-const size = { hp: 96, rows: 2 };
+const size = { hp: 80, rows: 2 };
 
 /** Markov, by its number on Wednesday Redux, and the minor scale. */
 const MARKOV = 2;
 const MINOR = 1;
-
-const wired = {
-  power1: ['machine', 'pad', 'filter', 'pump', 'amp', 'sway'],
-  power2: ['kick', 'hats', 'grit', 'echo', 'scope', 'mix', 'room', 'out'],
-};
 
 /** The notes, the pad, what opens it and the drums. */
 const notes = (from: string, to: string) => cable(from, to, 'mustard');
@@ -56,20 +51,21 @@ export const machine: RackPatch = {
   screws: 'knurled',
   size,
   cableColor: 'signal',
-  wired,
   modules: withBlanks({
     size,
     modules: [
-      mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
+      mounted({ id: 'power1', spec: grundtonPower, row: 0, x: 0 }),
       mounted({
         id: 'machine',
         spec: wednesdayRedux,
+        row: 0,
         x: 6,
         values: { tempo: 118, way: MARKOV, scale: MINOR, x: 0.55, y: 0.3, density: 0.7 },
       }),
       mounted({
         id: 'pad',
         spec: solAndNox,
+        row: 0,
         x: 24,
         values: {
           mix_a_ramp: 0.7,
@@ -82,6 +78,7 @@ export const machine: RackPatch = {
       mounted({
         id: 'filter',
         spec: sliph,
+        row: 0,
         x: 40,
         values: {
           frequency1: 300,
@@ -98,34 +95,33 @@ export const machine: RackPatch = {
       mounted({
         id: 'pump',
         spec: baaath,
+        row: 0,
         x: 58,
         values: { attack: 0.005, decay: 0.3, sustain: 0.35, release: 0.2 },
       }),
-      mounted({ id: 'amp', spec: grundtonAmp, x: 66 }),
-      mounted({ id: 'sway', spec: nami, x: 72, values: { rate: 0.12, shape: 0.2 } }),
-
-      mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
-      mounted({ id: 'kick', spec: baaam, row: 1, x: 6, values: { tune: 45, decay: 0.5 } }),
-      mounted({ id: 'hats', spec: baaamTss, row: 1, x: 14 }),
-      mounted({ id: 'grit', spec: cinisAcris, row: 1, x: 22, values: { gain_stage_1: 3 } }),
+      mounted({ id: 'amp', spec: grundtonAmp, row: 0, x: 66 }),
+      mounted({ id: 'sway', spec: nami, row: 0, x: 72, values: { rate: 0.12, shape: 0.2 } }),
+      mounted({ id: 'kick', spec: baaam, row: 1, x: 0, values: { tune: 45, decay: 0.5 } }),
+      mounted({ id: 'hats', spec: baaamTss, row: 1, x: 8 }),
+      mounted({ id: 'grit', spec: cinisAcris, row: 1, x: 16, values: { gain_stage_1: 3 } }),
       mounted({
         id: 'echo',
         spec: kodama,
         row: 1,
-        x: 28,
+        x: 22,
         // A dotted eighth at the machine's tempo.
         values: { time: (60 / 118) * 0.75, repeat: 0.5, warp: 0.2, mix: 0.3 },
       }),
-      mounted({ id: 'scope', spec: grundtonScope, row: 1, x: 36, values: { time: 0.02 } }),
+      mounted({ id: 'scope', spec: grundtonScope, row: 1, x: 30, values: { time: 0.02 } }),
       mounted({
         id: 'mix',
         spec: grundtonMixer,
         row: 1,
-        x: 50,
+        x: 44,
         values: { level1: 0.6, level2: 0.75, level3: 0.3, level4: 0, main: 0.8 },
       }),
-      mounted({ id: 'room', spec: grundtonReverb, row: 1, x: 58, values: { decay: 3, mix: 0.25 } }),
-      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 64, values: { volume: 0.3 } }),
+      mounted({ id: 'room', spec: grundtonReverb, row: 1, x: 52, values: { decay: 3, mix: 0.25 } }),
+      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 58, values: { volume: 0.3 } }),
     ],
   }),
   cables: [

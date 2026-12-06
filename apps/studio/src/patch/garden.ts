@@ -18,7 +18,7 @@ import { cable } from './cable.js';
 import { mounted } from './mounted.js';
 import { withBlanks } from './with-blanks.js';
 
-const size = { hp: 100, rows: 2 };
+const size = { hp: 96, rows: 2 };
 
 /** Beats a minute, which are slow ones: everything is counted in whole seconds. */
 const TEMPO = 50;
@@ -77,50 +77,50 @@ export const garden: RackPatch = {
   modules: withBlanks({
     size,
     modules: [
-      mounted({ id: 'power1', spec: grundtonPower, x: 0 }),
-      mounted({ id: 'clock', spec: grundtonClock, x: 6, values: { tempo: TEMPO } }),
-      mounted({ id: 'random', spec: tnyRnd, x: 10, values: { smooth: 0.8 } }),
-      mounted({ id: 'quantizer', spec: tnyQnt, x: 12, values: { scale: PENTATONIC } }),
-      mounted({ id: 'chance', spec: grundtonLogic, x: 14 }),
-      sampler('harp', 0, 18, 'harp', { tune: 0, length: 0.5 }),
-      mounted({ id: 'line', spec: split, x: 32, values: line }),
-      sampler('bass', 0, 48, 'harp', { tune: -12, length: 0.8 }),
-      sampler('voice', 0, 62, 'voice', { tune: 2, length: 0.06 }),
+      mounted({ id: 'power1', spec: grundtonPower, row: 0, x: 0 }),
+      mounted({ id: 'clock', spec: grundtonClock, row: 0, x: 12, values: { tempo: TEMPO } }),
+      mounted({ id: 'random', spec: tnyRnd, row: 0, x: 16, values: { smooth: 0.8 } }),
+      mounted({ id: 'quantizer', spec: tnyQnt, row: 0, x: 18, values: { scale: PENTATONIC } }),
+      mounted({ id: 'chance', spec: grundtonLogic, row: 0, x: 20 }),
+      sampler('harp', 0, 24, 'harp', { tune: 0, length: 0.5 }),
+      mounted({ id: 'line', spec: split, row: 0, x: 38, values: line }),
+      sampler('bass', 0, 54, 'harp', { tune: -12, length: 0.8 }),
+      sampler('voice', 0, 68, 'voice', { tune: 2, length: 0.06 }),
 
-      mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
-      sampler('rain', 1, 6, 'rain', { length: 1 }),
-      sampler('birds', 1, 20, 'birds', { length: 0.4 }),
+      mounted({ id: 'power2', spec: grundtonPower, row: 0, x: 6 }),
+      sampler('rain', 1, 0, 'rain', { length: 1 }),
+      sampler('birds', 1, 14, 'birds', { length: 0.4 }),
       mounted({
         id: 'bed',
         spec: grundtonMixer,
         row: 1,
-        x: 34,
+        x: 28,
         values: { level1: 0.5, level2: 0.4, level3: 0, level4: 0, main: 0.8 },
       }),
       mounted({
         id: 'garden',
         spec: grundtonMixer,
         row: 1,
-        x: 42,
+        x: 36,
         values: { level1: 0.7, level2: 0.8, level3: 0.35, level4: 0.8, main: 0.8 },
       }),
       mounted({
         id: 'cloud',
         spec: drizzle,
         row: 1,
-        x: 50,
+        x: 44,
         values: { position: 0.3, size: 0.6, density: 0.3, texture: 0.7, blend: 0.6 },
       }),
-      mounted({ id: 'drift', spec: grundtonLfo, row: 1, x: 68, values: { rate: 0.03 } }),
-      mounted({ id: 'amount', spec: tnyAtt, row: 1, x: 72, values: { amount: 0.4 } }),
+      mounted({ id: 'drift', spec: grundtonLfo, row: 1, x: 62, values: { rate: 0.03 } }),
+      mounted({ id: 'amount', spec: tnyAtt, row: 1, x: 66, values: { amount: 0.4 } }),
       mounted({
         id: 'space',
         spec: halos,
         row: 1,
-        x: 74,
+        x: 68,
         values: { decay: 12, mix: 0.45, shimmer: 0.15 },
       }),
-      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 92, values: { volume: 0.5 } }),
+      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 86, values: { volume: 0.5 } }),
     ],
   }),
   cables: [

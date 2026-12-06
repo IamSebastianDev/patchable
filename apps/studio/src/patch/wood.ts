@@ -20,7 +20,7 @@ import { cable } from './cable.js';
 import { mounted } from './mounted.js';
 import { withBlanks } from './with-blanks.js';
 
-const size = { hp: 96, rows: 2 };
+const size = { hp: 68, rows: 2 };
 
 const TEMPO = 76;
 /** A dotted eighth, which the echo repeats at. */
@@ -49,11 +49,6 @@ const knocks = Object.fromEntries(
   ]),
 );
 
-const wired = {
-  power1: ['clock', 'tune', 'lead', 'pluck', 'echo', 'room', 'mixer', 'out'],
-  power2: ['taps', 'rim', 'tom', 'low', 'breath', 'level', 'sway'],
-};
-
 /** The timing, the tune, the drone and the knocks, and what sways. */
 const time = (from: string, to: string) => cable(from, to, 'mustard');
 const lead = (from: string, to: string) => cable(from, to, 'moss');
@@ -79,7 +74,6 @@ export const wood: RackPatch = {
   screws: 'knurled',
   size,
   cableColor: 'signal',
-  wired,
   modules: withBlanks({
     size,
     modules: [
@@ -107,39 +101,37 @@ export const wood: RackPatch = {
         values: { level1: 0.8, level2: 0.55, level3: 0.35, level4: 0.45, main: 0.8 },
       }),
       mounted({ id: 'out', spec: grundtonOut, x: 62, values: { volume: 0.35 } }),
-
-      mounted({ id: 'power2', spec: grundtonPower, row: 1, x: 0 }),
-      mounted({ id: 'taps', spec: grundtonSequencer, row: 1, x: 6, values: knocks }),
+      mounted({ id: 'taps', spec: grundtonSequencer, row: 1, x: 0, values: knocks }),
       mounted({
         id: 'rim',
         spec: grundtonDrum,
         row: 1,
-        x: 18,
+        x: 12,
         values: { sound: RIM, decay: 0.6 },
       }),
       mounted({
         id: 'tom',
         spec: grundtonDrum,
         row: 1,
-        x: 26,
+        x: 20,
         values: { sound: TOM, tune: -7, decay: 1.2 },
       }),
       mounted({
         id: 'low',
         spec: grundtonOscillator,
         row: 1,
-        x: 34,
+        x: 28,
         values: { freq: 65.41, fm: 8 },
       }),
       mounted({
         id: 'breath',
         spec: tsuki,
         row: 1,
-        x: 44,
+        x: 38,
         values: { attack: 0.4, decay: 0.8, sustain: 0.4, release: 1.5, curve: 0.6 },
       }),
-      mounted({ id: 'level', spec: grundtonAmp, row: 1, x: 52, values: { cv_1: 0.1 } }),
-      mounted({ id: 'sway', spec: grundtonLfo, row: 1, x: 58, values: { rate: 0.2 } }),
+      mounted({ id: 'level', spec: grundtonAmp, row: 1, x: 46, values: { cv_1: 0.1 } }),
+      mounted({ id: 'sway', spec: grundtonLfo, row: 1, x: 52, values: { rate: 0.2 } }),
     ],
   }),
   cables: [
