@@ -23,6 +23,12 @@ const read = (pad: Gamepad): Pad => ({
 });
 
 /**
+ * How long a shake lasts if it is not said again, in milliseconds: a few frames,
+ * so that a controller whose page stops asking stills itself.
+ */
+const SHAKE = 60;
+
+/**
  * The game controllers of the page, shared by everything that listens. The browser
  * says nothing as they are played, so they are looked at before every repaint,
  * while anyone listens.
@@ -70,6 +76,16 @@ export const openGamepads = (): GamepadSource => {
         stop?.();
         stop = undefined;
       };
+    },
+    rumble: (device, strong, weak) => {
+      const pad = connected().find((candidate) => named(candidate) === device);
+
+      // Only Chrome has the actuator, and only a controller that has motors.
+      void pad?.vibrationActuator?.playEffect('dual-rumble', {
+        duration: SHAKE,
+        strongMagnitude: strong,
+        weakMagnitude: weak,
+      });
     },
     watch: (changed) => {
       watchers.add(changed);

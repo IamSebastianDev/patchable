@@ -19,4 +19,10 @@ export type GamepadSource = {
   readonly listen: (hear: (pads: readonly Pad[]) => void) => () => void;
   /** Told when controllers come or go, until the returned function is called. */
   readonly watch: (changed: () => void) => () => void;
+  /**
+   * Shakes the named controller, 0 to 1 each: the strong motor is the heavy, low
+   * one and the weak motor the light, high one. It lasts only a moment, so it is
+   * said again for as long as it is wanted, and 0 and 0 stills it.
+   */
+  readonly rumble: (device: string, strong: number, weak: number) => void;
 };

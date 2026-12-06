@@ -1,5 +1,7 @@
 import type { MenuView } from '@patchable/spec';
 import type { NodeFactory } from '../instance/node-instance.factory.js';
+import { signalInput } from '../instance/signal-input.factory.js';
+import { createMotor } from './create-motor.js';
 import { gamepadMenu } from './gamepad-menu.js';
 import { gamepadSourceOf } from './gamepad-source-of.js';
 import type { Pad } from './gamepad-source.js';
@@ -20,7 +22,12 @@ export const createGamepad: NodeFactory = (context, params = {}) => {
   // An end for the view too, as every output has one, which carries nothing.
   const shown = new GainNode(context);
 
+  const strong = createMotor(context);
+  const weak = createMotor(context);
+
   let device = 'first';
+  // Only a node that is told to shake does, so that two on one pad do not still each other.
+  let shaking = false;
   let deadZone = Number(params['deadZone'] ?? gamepad.inputs.deadZone.default);
   // What each line was last told, so that only a change is written.
   const told = new Map<string, number>();
@@ -42,6 +49,8 @@ export const createGamepad: NodeFactory = (context, params = {}) => {
     const { smooth, gates } = readPad({ pad, deadZone });
     write(smooth, SMOOTHING);
     write(gates, 0);
+
+    if (shaking && pad) source?.rumble(pad.name, strong.strength(), weak.strength());
   };
 
   const unlisten = source?.listen(hear);
@@ -56,16 +65,26 @@ export const createGamepad: NodeFactory = (context, params = {}) => {
     menu = undefined;
   };
 
+  // A cable on a motor is what makes the node shake the pad.
+  const motor = ({ tap }: ReturnType<typeof createMotor>) => ({
+    connect: (from: AudioNode) => {
+      shaking = true;
+      signalInput(tap).connect(from);
+    },
+  });
+
   const dispose = () => {
     unlisten?.();
     unwatch?.();
-    [...lines.values(), shown].forEach((part) => part.disconnect());
+    [...lines.values(), shown, strong.tap, weak.tap].forEach((part) => part.disconnect());
   };
 
   return {
     inputs: {
       // A wire from a knob carries no signal, as its setter does the work.
       deadZone: { set: (value) => (deadZone = Number(value)), connect: () => undefined },
+      strong: motor(strong),
+      weak: motor(weak),
     },
     outputs: { ...Object.fromEntries(lines), view: shown },
     view,
