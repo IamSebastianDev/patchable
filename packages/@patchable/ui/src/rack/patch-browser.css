@@ -96,7 +96,7 @@ dialog[ui-dialog][open]:has(.patch-browser) {
 }
 
 .patch-browser-module-column {
-  @apply w-20;
+  @apply w-28;
 }
 
 .patch-browser-action-column {
@@ -131,4 +131,33 @@ dialog[ui-dialog][open]:has(.patch-browser) {
 
 .patch-module-row {
   @apply border-line flex min-w-0 items-start gap-3 border-b py-2;
+}
+
+/* Which patch is in the rack right now. */
+.patch-browser-current {
+  @apply text-muted ml-2 hidden text-xs;
+}
+
+.patch-browser-item[data-current='true'] .patch-browser-current {
+  @apply inline;
+}
+
+.patch-browser-tab-count {
+  @apply text-muted ml-1 tabular-nums;
+}
+
+.patch-browser-table th button[data-sort='ascending']::after {
+  content: ' ↑';
+}
+
+.patch-browser-table th button[data-sort='descending']::after {
+  content: ' ↓';
+}
+
+.patch-browser-table th button {
+  @apply whitespace-nowrap;
+}
+
+.patch-browser-table th button:not([data-sort='none']) {
+  @apply text-panel-ink;
 }
