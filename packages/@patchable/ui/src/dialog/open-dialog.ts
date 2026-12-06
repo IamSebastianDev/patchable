@@ -22,14 +22,12 @@ export const openDialog = <T, R>(dialog: Dialog<T, R>, { props, caption }: Dialo
     settled = true;
     resolve(value);
 
-    // Nørd tears down what leaves the page, which it learns of a moment later;
-    // only then is its observer let go.
+    // Closing hands the focus back to where it came from. Taking the host out
+    // of the page then disconnects the whole dialog, and unmounting sweeps the
+    // cleanups of everything that is no longer connected.
     host.querySelector('dialog')?.close();
-    host.replaceChildren();
-    queueMicrotask(() => {
-      unmount();
-      host.remove();
-    });
+    host.remove();
+    unmount();
   };
 
   const unmount = mount(() => dialog({ props, caption, close }), { to: host });
