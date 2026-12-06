@@ -15,9 +15,9 @@ import {
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
-import { withBlanks } from './with-blanks.js';
+import { lay } from './lay.js';
 
-const size = { hp: 96, rows: 1 };
+const size = { hp: 98, rows: 1 };
 
 const TEMPO = 122;
 
@@ -63,41 +63,34 @@ export const house: RackPatch = {
   screws: 'knurled',
   size,
   cableColor: 'signal',
-  modules: withBlanks({
-    size,
-    modules: [
-      mounted({ id: 'power1', spec: grundtonPower, row: 0, x: 0 }),
-      mounted({ id: 'clock', spec: matsu, row: 0, x: 6, values: { tempo: TEMPO, swing: 0.3 } }),
-      { ...mounted({ id: 'steps', spec: iterRetis, row: 0, x: 14 }), choices: patterns },
-      mounted({ id: 'kick', spec: baaam, row: 0, x: 24, values: { tune: 48, decay: 0.45 } }),
-      mounted({ id: 'snare', spec: baaamSnr, row: 0, x: 32, values: { snap: 0.6 } }),
-      mounted({ id: 'hats', spec: baaamTss, row: 0, x: 40 }),
-      mounted({ id: 'sub', spec: baaah, row: 0, x: 48 }),
+  modules: [
+    // The timing and the pattern, the drums, the bass, and the mix.
+    ...lay(0, [
+      mounted({ id: 'power1', spec: grundtonPower }),
+      mounted({ id: 'clock', spec: matsu, values: { tempo: TEMPO, swing: 0.3 } }),
+      { ...mounted({ id: 'steps', spec: iterRetis }), choices: patterns },
+      2,
+      mounted({ id: 'kick', spec: baaam, values: { tune: 48, decay: 0.45 } }),
+      mounted({ id: 'snare', spec: baaamSnr, values: { snap: 0.6 } }),
+      mounted({ id: 'hats', spec: baaamTss }),
+      2,
+      mounted({ id: 'sub', spec: baaah }),
       mounted({
         id: 'pump',
         spec: baaath,
-        row: 0,
-        x: 56,
         values: { attack: 0.003, decay: 0.25, sustain: 0.3, release: 0.12 },
       }),
-      mounted({
-        id: 'filter',
-        spec: wakes,
-        row: 0,
-        x: 64,
-        values: { freq: 260, res: 0.45, fm: 0 },
-      }),
-      mounted({ id: 'grit', spec: cinisAcris, row: 0, x: 72, values: { gain_stage_1: 3 } }),
+      mounted({ id: 'filter', spec: wakes, values: { freq: 260, res: 0.45, fm: 0 } }),
+      mounted({ id: 'grit', spec: cinisAcris, values: { gain_stage_1: 3 } }),
+      2,
       mounted({
         id: 'mixer',
         spec: mixrX2,
-        row: 0,
-        x: 78,
         values: { level1: 0.8, level2: 0.6, level3: 0.35, level4: 0.6, main: 0.7 },
       }),
-      mounted({ id: 'out', spec: grundtonOut, row: 0, x: 86, values: { volume: 0.35 } }),
-    ],
-  }),
+      mounted({ id: 'out', spec: grundtonOut, values: { volume: 0.35 } }),
+    ]),
+  ],
   cables: [
     time('clock.one', 'steps.clock'),
 

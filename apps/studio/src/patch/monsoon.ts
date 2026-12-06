@@ -14,9 +14,9 @@ import {
 import type { RackPatch } from '@patchable/rack';
 import { cable } from './cable.js';
 import { mounted } from './mounted.js';
-import { withBlanks } from './with-blanks.js';
+import { lay } from './lay.js';
 
-const size = { hp: 64, rows: 2 };
+const size = { hp: 68, rows: 2 };
 
 /** Minor pentatonic, by its number on TNY QNT. */
 const PENTATONIC = 4;
@@ -47,23 +47,16 @@ export const monsoon: RackPatch = {
   screws: 'knurled',
   size,
   cableColor: 'signal',
-  modules: withBlanks({
-    size,
-    modules: [
-      mounted({ id: 'power1', spec: grundtonPower, row: 0, x: 0 }),
-      mounted({
-        id: 'chance',
-        spec: pebbles,
-        row: 0,
-        x: 6,
-        values: { rate: 84, deja_vu: 0.35, spread: 0.45 },
-      }),
-      mounted({ id: 'quantizer', spec: tnyQnt, row: 0, x: 24, values: { scale: PENTATONIC } }),
+  modules: [
+    // What chance does, the bells it strikes, and the pad with its tide.
+    ...lay(0, [
+      mounted({ id: 'power1', spec: grundtonPower }),
+      mounted({ id: 'chance', spec: pebbles, values: { rate: 84, deja_vu: 0.35, spread: 0.45 } }),
+      mounted({ id: 'quantizer', spec: tnyQnt, values: { scale: PENTATONIC } }),
+      4,
       mounted({
         id: 'bells',
         spec: chimes,
-        row: 0,
-        x: 26,
         values: {
           tune: 12,
           structure: 0.3,
@@ -74,11 +67,10 @@ export const monsoon: RackPatch = {
           brightness_amount: 0.4,
         },
       }),
+      4,
       mounted({
         id: 'pad',
         spec: weaves,
-        row: 0,
-        x: 40,
         values: {
           drone: 1,
           tune: -12,
@@ -89,39 +81,32 @@ export const monsoon: RackPatch = {
           morph_amount: 0.3,
         },
       }),
-      mounted({ id: 'tide', spec: swell, row: 0, x: 52, values: { rate: 0.08 } }),
+      mounted({ id: 'tide', spec: swell, values: { rate: 0.08 } }),
+    ]),
+    // The pad's filter, the stereo mix and the grains, the room and the output.
+    ...lay(1, [
       mounted({
         id: 'filter',
         spec: sliph,
-        row: 1,
-        x: 0,
         // Only the first filter is heard, rising and falling with the tide.
         values: { frequency1: 900, resonance1: 0.3, frequency_amount1: 0.4, routing: 0 },
       }),
+      2,
       mounted({
         id: 'mixer',
         spec: mixrX2,
-        row: 1,
-        x: 18,
         values: { level1: 0.6, level2: 0.6, level3: 0.5, pan1: -0.5, pan2: 0.5, main: 0.6 },
       }),
       mounted({
         id: 'grains',
         spec: dewdrops,
-        row: 1,
-        x: 26,
         values: { mix: 0.45, feedback: 0.1, time_amount: 0.3 },
       }),
-      mounted({
-        id: 'space',
-        spec: halos,
-        row: 1,
-        x: 40,
-        values: { decay: 14, mix: 0.45, shimmer: 0.2 },
-      }),
-      mounted({ id: 'out', spec: grundtonOut, row: 1, x: 58, values: { volume: 0.45 } }),
-    ],
-  }),
+      2,
+      mounted({ id: 'space', spec: halos, values: { decay: 14, mix: 0.45, shimmer: 0.2 } }),
+      mounted({ id: 'out', spec: grundtonOut, values: { volume: 0.45 } }),
+    ]),
+  ],
   cables: [
     chance('chance.t1', 'bells.strum'),
     chance('chance.x1', 'quantizer.in'),
