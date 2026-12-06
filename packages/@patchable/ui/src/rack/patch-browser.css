@@ -66,8 +66,14 @@ dialog[ui-dialog][open]:has(.patch-browser) {
     @apply text-right;
   }
 
+  /* A sortable header is one button that fills its cell, so all of it can be clicked. */
+  & th:has(button) {
+    @apply p-0;
+  }
+
   & th button {
-    @apply hover:text-panel-ink cursor-pointer;
+    @apply hover:text-panel-ink hover:bg-button block w-full cursor-pointer px-4 py-3;
+    text-align: inherit;
   }
 
   & th:nth-child(2) {
@@ -96,7 +102,7 @@ dialog[ui-dialog][open]:has(.patch-browser) {
 }
 
 .patch-browser-module-column {
-  @apply w-20;
+  @apply w-28;
 }
 
 .patch-browser-action-column {
@@ -131,4 +137,33 @@ dialog[ui-dialog][open]:has(.patch-browser) {
 
 .patch-module-row {
   @apply border-line flex min-w-0 items-start gap-3 border-b py-2;
+}
+
+/* Which patch is in the rack right now. */
+.patch-browser-current {
+  @apply text-muted ml-2 hidden text-xs;
+}
+
+.patch-browser-item[data-current='true'] .patch-browser-current {
+  @apply inline;
+}
+
+.patch-browser-tab-count {
+  @apply text-muted ml-1 tabular-nums;
+}
+
+.patch-browser-table th button[data-sort='ascending']::after {
+  content: ' ↑';
+}
+
+.patch-browser-table th button[data-sort='descending']::after {
+  content: ' ↓';
+}
+
+.patch-browser-table th button {
+  @apply whitespace-nowrap;
+}
+
+.patch-browser-table th button:not([data-sort='none']) {
+  @apply text-panel-ink;
 }

@@ -1,6 +1,7 @@
 import { $if, html, on } from '@grainular/nord';
 import { Download } from 'lucide';
 import { Icon } from '../shared/icon.component.js';
+import { Tip } from '../shared/tip.component.js';
 import type { PatchModule } from './patch-module.js';
 
 type Options = {
@@ -28,11 +29,11 @@ export const PatchModules = ({ modules, onDownload }: Options) => html`
                 <button
                   type="button"
                   class="tool shrink-0 self-center"
-                  title="Add ${name} to library"
                   data-download-module="${name}"
                   ${on('click', () => onDownload(download))}
                 >
                   ${Icon({ src: Download, size: 16 })}
+                  ${Tip({ name: 'Add to library', description: `Download ${name} so this patch can use it.` })}
                 </button>
               `,
             )}
